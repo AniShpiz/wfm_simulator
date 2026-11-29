@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 📤 The monthly summary — simple, nothing said twice
+
+*As a planner, I want to send the month's summary in one click, so that management reads where we stand without
+reading anything twice.* Given months of history + the forecast, When I open the summary, Then the picture shows the
+answer rate with its bar + three columns, the login said once, no sentence that restates a row, one primary button.
+
+- Gone: the sentences that repeated the table (the month-on-month change, the best month, the forecast range) and the
+  "Insights" switch; a line appears only for what the table can't show — the courses joining ahead.
+- "Days on target" is no longer a default column (the bar already says on target or not); it can still be added.
+- The login is said once, under the title, instead of in two column names; the month range is gone from it (the rows
+  are the months).
+- Two buttons: 📋 Copy image (primary) · 📋 Copy as text. Where a browser won't copy a picture, it downloads as PNG
+  by itself. No intro line under the window title.
+
 ### ⏱ Which hours are we counting? · 📁 folders that speak only when needed
 
 *As a planner, I want to see which hours a number stands on, so that two numbers that differ between pages make sense.*

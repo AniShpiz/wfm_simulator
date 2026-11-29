@@ -31,6 +31,7 @@ node tests/browser/design-rules.js      # DESGIN rules 26–35 on every page (em
 node tests/browser/settings-who.js      # Settings: .seg sets + survives reload, units at the number · 👥 team tick, search, red only under target
 node tests/browser/hour-paste.js        # ⏱ by hour: paste/copy/undo, unavailable time in the math, committed-hours update, a full browser
 node tests/browser/folder-status.js     # 📁 the header chip only when a folder needs you; one click allows; statuses with signs
+node tests/browser/share-summary.js     # 📤 the summary: answer rate + 3 columns, the login once, nothing restated, one primary button
 ```
 
 **After EVERY batch of edits to index.html** (the owner opens the working copy mid-session): load the page fresh, with

@@ -15,18 +15,11 @@ const M = [mo("Aug", "act", 0.775, 0, 26, "2026-08-01", "2026-08-31"), mo("Sep",
   mo("Oct", "mix", 0.774, 0, 26, "2026-10-01", "2026-10-31"), mo("Nov", "fc", 0.734, 0, 26, "2026-11-01", "2026-11-30"),
   mo("Dec", "fc", 0.74, 0, 27, "2026-12-01", "2026-12-31")];
 
-test("summary: no 'strongest month' when no month reached the target on any day", () => {
-  const out = mk().shareInsights(M);
-  assert.ok(!out.some(x => x.startsWith("insBest")), out.join(" | "));
+test("summary: never a sentence that restates the table (month-on-month, best month, forecast range are in the rows)", () => {
   const M2 = M.map(g => g.label === "Sep" ? { ...g, met: 5 } : g);
-  assert.ok(mk().shareInsights(M2).some(x => x.startsWith("insBest")));
-});
-
-test("summary: the forecast line is about the forecast months (a mixed month is not 'forecast')", () => {
-  const out = mk().shareInsights(M), r = out.find(x => x.startsWith("insRisk"));
-  assert.ok(r && r.startsWith("insRiskAll"), out.join(" | "));
-  assert.ok(r.includes('"m":"Nov"') && r.includes('"z":"Dec"'), r);
-  assert.ok(r.includes('"v":"73.4%"') && r.includes('"w":"74.0%"'), r);
+  for (const out of [mk().shareInsights(M), mk().shareInsights(M2)])
+    assert.ok(!out.some(x => /^ins(MoM|One|Best|Ok|Risk)/.test(x)), out.join(" | "));
+  assert.deepStrictEqual(mk().shareInsights(M), [], "nothing beyond the table → no insight lines at all");
 });
 
 test("summary: every course joining ahead, in one line", () => {

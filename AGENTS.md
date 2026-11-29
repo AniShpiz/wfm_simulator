@@ -205,10 +205,12 @@ workforce filter lists legitimately show only "(all)" for this file.
 - Your own holidays: `settings.customHol` → `applyCustomHol` (wins over the Hebrew calendar,
   works with it off) and `customHolOn` (names); edited in the holidays table (`renderCustomHol`).
 - Date Trends charts: `renderTrendDash` + `trRelTile`, fed by the same rows as the table.
-- 📤 Monthly summary (`openShare` → `#shPanel`, title key `shWinT`): `shareMonths` → `shareInsights` (forecast lines about
-  `tag==="fc"` months only; courses = one line) → `shareCanvas` (no status column: forecast rows lighter under a dashed line,
-  the mixed month "*", the target bar; every canvas string through `cvDir` — a canvas drops isolates) + `shareText`
-  (WhatsApp: *title*, 🟢🟡🔴 per month). Columns = `SHARE_METRICS`; options folded in `#shOptsD` (`shareOpts().open`).
+- 📤 Monthly summary (`openShare` → `#shPanel`, title key `shWinT`): `shareMonths` → `shareInsights` (ONLY what the table
+  can't show — today the courses joining ahead; never a sentence that restates a row) → `shareCanvas` (no status column:
+  forecast rows lighter under a dashed line, the mixed month "*", the target bar; every canvas string through `cvDir`) +
+  `shareText` (WhatsApp: *title*, 🟢🟡🔴 per month). `shareSub()` = the line under the title: target · the login (ONCE —
+  column names never carry it) · measured through. Default columns vol / occ / prod (dm = optional; the bar says on target).
+  Buttons: copy image (primary; falls back to a PNG download) · copy as text. Test: `tests/browser/share-summary.js`.
 - 📅 `renderSidurChip()` (in `renderAll`): the header chip `#sidurChip` = `sidurWeek()` (the loaded sidur's first date)
   + where it stands vs today's week; the ONE place every page shows which sidur is loaded. Click → Home.
 - 📈 Forecast-day productivity in `trendDayStat`: answered = Σ vol × the matrix's AR, capped at net hours × 3600 ×
