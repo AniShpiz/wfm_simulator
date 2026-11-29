@@ -93,6 +93,8 @@ them is not done.
 18. **A list filter is multi-select chips.** Each chip adds or removes its value (none chosen = everything), with a
     quiet "✕ everyone" once something is chosen — like the 🎧 skill chips. A copy / export of a filtered list carries
     only what the filter shows, down to the line (a rep with several reasons lists only the chosen ones).
+19. **Every mark has its key.** A chart or list that uses colors or shapes shows a small legend above it, in plain
+    words ("Reps in the iron", "Needed by the forecast") — never colors the user has to guess.
 20. **The analyst's choices are automatic — and tested.** A model or a forecast toggle is chosen by testing the
     options on the user's own history (each past day predicted only from the days before it) and keeping the more
     accurate one; a part that makes the forecast worse steps aside by itself. The hover says what was chosen and why,
@@ -105,9 +107,6 @@ them is not done.
     table). No sentence: the eye links the low day to the hatched days after it, and the hover gives the number.
     Settings show each forecast behavior once, as one switch in one list; a check window reports results in plain
     words ("off by 3.4% on average · no lean either way") and holds no switch of its own.
-19. **Every mark has its key.** A chart or list that uses colors or shapes shows a small legend above it, in plain
-    words ("Reps in the iron", "Needed by the forecast") — never colors the user has to guess.
-
 22. **A page toolbar is ONE row in three zones, always in this order** (matrix · Date Trends): ① *when* — the week /
     range and where it stands vs today · ② *how the numbers read* — 🎧 skills, the metric, current vs optimized, and the
     edits as ONE chip "✎ n" (only while there are some; its menu holds ↺ / ⬇) · ③ *the forecast's assumptions + tools*,
@@ -152,6 +151,141 @@ them is not done.
     shown where it belongs; its window says in one plain line what is missing and offers the action right there (the
     file picker, an example file, the folder) — never a button or a menu item that does nothing.
 
+### Rules 26–35 — the floor every page stands on (measured)
+
+Rules 1–25 say *what* to show and *where*. These say how it must read, so a shift manager glancing at the floor
+and a planner at the end of a long day see the same thing. Rules 27–28 and part of 26 are measured by
+`tests/browser/design-rules.js` on every page, in both languages, with data loaded (see rule 35).
+
+26. **Quiet when normal, loud when not.** The healthy state is gray, navy and white; color marks what is *off*, and
+    the further off, the louder: a tint → the tier color → bold + a sign. Red and amber mean a problem the user
+    should act on, never decoration, a brand accent or "selected" (selected = navy). Nothing moves, pulses or flashes
+    unless it asks for one click (`askPulse`, twice, then still), and a number never blinks. **One-glance test:** a
+    healthy page reads "all is well" in 3 seconds. **Grayscale test:** in black and white the order of importance
+    still reads, because a status always has a second cue (rule 27).
+27. **Readable by everyone, by the numbers.**
+    - Text ≥ **4.5:1** against what is behind it (≥ 3:1 at ≥ 24px, or bold ≥ 18.7px). A control that can't be used
+      is exempt; its hover says why (rule 28).
+    - Text colors are tokens (table below): `--ink`, `--muted` (secondary), `--link` (text in the sky family).
+      `--sky` is a *fill*: as text it is 2.6:1, so it is never text.
+    - A row faded on purpose (forecast rows, `opacity:.88`) must still pass, so the tier text colors are set
+      dark enough for it. Fade with a lighter *background* before fading text.
+    - Text floor: **9px** inside a dense grid cell (the matrix), **11px** for secondary text elsewhere, 14px body.
+      A view uses at most 4 sizes and 2 weights. Emphasis = weight or size, never underline (underline = a link).
+    - **Color is never alone.** A status also carries a sign (▲ ▼ ✓ ✕ ↩), a word, a position or a hatch.
+    - Skill colors (`QPAL`) pass as text, as their own tint and under white text.
+28. **The keyboard and the hand.** Every control Tab reaches shows the magenta ring (`:focus-visible`, set once,
+    app-wide); every clickable shows the hand cursor (a summary, a switch's label); an icon-only button has a name
+    (`title` / `aria-label`) that starts with what it does. A control that can't be used **stays in its place**,
+    grayed (`:disabled`), and the hover on it *and on its name* says why and where to fix it — it never vanishes
+    (the user learns where things live). `prefers-reduced-motion` stills every pulse, flash and transition (one
+    global rule); a loading ring keeps turning, slowly. Desktop hit target ≥ 24 × 24px, a primary action ≥ 32px tall.
+29. **Numbers read like instruments.** Digits are tabular (`font-variant-numeric:tabular-nums` on tables, KPIs,
+    pills, fold summaries) so columns line up and a changing number never jitters. One precision per column,
+    matched to what the number can know (reps whole, % one decimal, hours through `hU`); a leading 0 below 1 (0.5);
+    the unit shown once. A value that can't be computed is **"—" with a hover saying why**, never 0, NaN or a blank.
+30. **About four things at a time.** Working memory holds about 4 chunks. A KPI row has ≤ 4 tiles, a card ≤ 4–5
+    independent numbers, and a list or menu of 7 or more items is grouped under headings. **One primary action per
+    view** (the one filled button); the rest are ghost. The key sits next to its chart and the label on its mark
+    (no split attention: the eye never travels to decode); prose never restates the table beside it.
+31. **Levels of depth, a click budget.** Every page is built in four levels:
+    **L1 the answer** (the KPI row / hero: scannable in seconds, nothing to edit) · **L2 the working view** (the
+    matrix, the plan, the sidur) · **L3 the detail** (a hover, a drill-down, a fold) · **L4 the reference** (the "i",
+    ⚙ fine-tune, the 🧮 play window). From anywhere: a page's answer is 1 click away (the nav), its detail ≤ 2,
+    nothing deeper than 4, and there is always one click back up. A window that matters has at least two ways in:
+    one where the decision is made, and one in ⋯ or Settings.
+32. **Show before → after, then let it be undone.** An action that moves numbers (apply a plan, adopt a sidur,
+    drop a file over data) says in numbers what changes ("+12 reps across 3 courses") and leaves one ↶ for the last
+    step (the `crsSnap` / `_brkUndo` pattern) **instead of** an "Are you sure?", because routine confirmations train
+    blind clicking. Confirm only what can't be undone (reset, delete saved data). A button is a verb phrase
+    ("Update the courses"), never "OK".
+33. **Fast is part of the design.** A page shows its frame at once and fills in; a page switch with real data takes
+    ≤ 1s (heavy math memoized or warmed when idle: `warmPlan`); typing or a slider answers in < 100ms; arriving data
+    never makes the layout jump (reserve its space). A feature that makes a page slower is not done.
+34. **A feature starts as a user story.** Before code, write one story and one check in the PR and in CHANGELOG:
+    *As a [persona], I want to [action], so that [outcome].* + *Given [where they stand], When [the one action],
+    Then [what they see, measurably].* The persona comes from the list below, never "a user". "So that" is the
+    outcome, not the action again. One When and one Then; needing more means splitting the feature. The Then is what
+    the browser test checks.
+35. **Measured, not argued.** `node tests/browser/design-rules.js` (`--list` = every offender) checks contrast, the
+    text floor, button names, the hand cursor and reduced motion on all 8 pages × EN/HE. It passes before a merge.
+    A new exemption is written in the test, with its reason.
+
+## Who uses it: personas and their week
+
+| Persona | Their question | Time zone | Where they work |
+|---|---|---|---|
+| **Shift manager** (מנהל/ת משמרת) | "Are we covered right now? Who's missing? Who goes on break when?" | today, now | Matrix (the ⏱ now ring), 👥 who's on, ☕ Breaks (the printed sheet) |
+| **Planner** (WFM / מתכנן/ת) | "What will next week need, and does the sidur cover it?" | next week | Home (files), Matrix, Date Trends, Workforce & Iron, Auto-Scheduler |
+| **Team manager** (ראש/ת צוות) | "What do you need from my reps?" | next week | No app: the `tlMsg` message and the constraints template are their touchpoint |
+| **Recruitment & training lead / management** | "Are the courses enough, and what do I tell management?" | months ahead | Recruitment & Training, 📄 executive report, 📤 monthly summary |
+| **Owner / analyst** | "Are the numbers right, and can I trust the model?" | the history | Settings, 🧪 accuracy, 🧮 how the numbers are calculated, 💾 team settings |
+
+The week, stage by stage (a feature goes on the stage where its decision is made: rule 3):
+
+| Stage | Persona | Moment that matters | The app's answer |
+|---|---|---|---|
+| ① Files arrive (Sun) | Planner | "Is my data in?" without dragging the same file again | 📁 folders read by themselves (rule 24); the 📅 / ⏱ chips say what is loaded |
+| ② Next week's demand | Planner | the week pill: how many calls, which days are odd | Matrix + Date Trends, 📈 / 📣 / ↩ marks, 🧪 when in doubt |
+| ③ The people | Planner | who is below their iron and why | Workforce: KPIs → "Below their iron" → `tlMsg` per team |
+| ④ Build the sidur (Thu) | Planner | one shortage number, then what to move | Auto-Scheduler ①②③, constraints from team managers |
+| ⑤ Send it out | Planner → team managers | one message per team, ready to paste | `tlMsg`, 📋 copy |
+| ⑥ The day itself | Shift manager | the 10:00 peak: now vs needed, who's not in | Matrix today (past washed out, the now ring), 👥, ☕ sheet |
+| ⑦ Months ahead | Recruitment lead | "Are your courses enough?" by the plan date | Recruitment: the plan, What-If, 📄 report |
+
+Pain points the design must never bring back: dragging the same file every week; a number that doesn't say which
+week or which hours; a notice that alarms on a healthy page; two controls for one concept; a click that opens nothing.
+
+## Design tokens (reference)
+
+| Token | Value | Use | Contrast |
+|---|---|---|---|
+| `--ink` | #15263a | body text | 15:1 on white |
+| `--muted` | #5a6b80 | secondary text, captions, inactive `.seg` | ≥ 4.6:1 on white, `--bg`, `.seg`, `--sky-soft` |
+| `--link` | #1a6fb5 | links (`.linklike`), the "i", sky-family text | 5.3:1 on white |
+| `--navy` | #0d2a4d | headings, selected state, the switch thumb | — |
+| `--sky` | #3fa9f5 | **fills only**: primary button, active tab, bars | 2.6:1: never text |
+| `--emerald` / `--amber` / `--crimson` | #0f6a3f / #744c00 / #a11a1a | good / warning / bad, with their `-bg` tints | ≥ 4.5:1 on their tint |
+| `--magenta` | #d63384 | the focus ring only | — |
+| `QPAL` | 7 skill colors | one color per skill, app-wide | ≥ 4.6:1 as text, on its tint, under white |
+| tiers `td.tier-*` | exc → crit | matrix / Trends cell heat | text ≥ 4.5:1 even on a faded forecast row |
+
+A new color is added here first, with its contrast, or it is not added.
+
+**A form of settings** (the Settings page is the model): cards titled by the user's question, in columns by the
+journey; each row = the name at the start, the control in ONE end column (`.setCard .frow`); a number is a `.fld` with
+its unit printed at the number (`%`, `:00`, `sec`, `reps`, never "(%)" in the label); a pick-one is a `.seg`
+(`.selSeg` over a hidden `<select>`); a note is the hover of what it explains (`data-i18n-title`); an action row is
+`.frow.acts`; anything destructive folds quietly at the bottom of its card.
+
+## Where rules 26–35 come from
+
+Distilled in Nov 2026 from a set of public design skills, keeping only what fits a dense, bilingual, desktop
+planning tool:
+- **HMI design (ISA-101 / situation awareness):** quiet normal / loud abnormal, salience in proportion to the
+  deviation, gray first, color never alone, the grayscale test, 4 display levels, click budgets, no blinking numbers,
+  tabular numbers with units.
+- **UI/UX pro-max and the ui-skills playbook:** 4.5:1 contrast, visible focus, reduced motion, the hand cursor,
+  named icon buttons, tabular-nums, errors next to the field, a disabled control that says why.
+- **Cognitive load theory:** about 4 chunks, no split attention, no redundancy, one primary action, progressive
+  disclosure (already rules 1, 2 and 9).
+- **User-story and journey-mapping skills (Product-Manager-Skills):** persona · action · outcome + Given/When/Then;
+  stages × moments that matter × pain points.
+- **System-design skills:** a constraint that changes invalidates only what rests on it, so redesign that part,
+  not the page (matches "prefer minimal, localized edits").
+
+Deliberately **not** adopted:
+- **"No emoji as icons."** The emoji are this app's one icon language, offline and bilingual (rule 4). Instead:
+  one emoji = one meaning app-wide (🎧 skills · 📅 sidur week · ⏱ time base / now · ↩ returning calls · 📈 fast lane
+  · 📣 events · 🎓 trainees · 👥 who's on · ☕ breaks · 🧪 accuracy · 🧮 how it's computed · 🤖 automatic · 📊 interval
+  split · 📋 copy · ⬇ download · 📂 open a file · 📁 folder · 💾 save · 🖨 print · ✎ edits · ↶ undo · 💲 shadow price
+  · 🛠 my model · ⚙ fine-tune · 🎯 target · 🔍 what changed · 🕘 opening hours · ☎ callers / the queue · ✉ feedback).
+  A new emoji for an existing concept is a bug.
+- **Mobile rules** (44px touch targets, thumb zone, bottom nav): this is a desktop tool. It keeps 24px targets and
+  stays usable at 1024px wide.
+- **Alarm blinking and audible alarms:** nothing in planning needs an operator's reflex. The live CMS layer
+  (REALTIME_SPEC.md) revisits this when it is built.
+
 ## Product Design Principles
 
 1. Keep one-screen clarity
@@ -192,20 +326,26 @@ Do not add new pages unless there is a clear workflow boundary.
 
 ## Visual Design Direction
 
-- Keep dense but readable data layouts.
+- Keep dense but readable data layouts (rules 27, 29, 30).
 - Preserve table-first decision views.
-- Keep color semantics stable:
-  - good: green family
-  - warning: amber family
-  - bad: red family
+- Keep color semantics stable, from the token table: good = emerald, warning = amber, bad = crimson, selected =
+  navy, information = sky / navy (never amber or red). Quiet when normal (rule 26).
+- A light, unsaturated page background (`--bg`); never a dark or saturated one behind data.
+- No gradients on static surfaces (the header hero and the brand stripe are the exceptions); a gradient may show a
+  level (a fill, the print Gantt).
+- Space on a 4 / 8px rhythm; group with space before adding a border or a divider.
 - Do not introduce heavy visual themes that reduce readability.
 
 ## Interaction Design Rules
 
-- Data-edit actions must be reversible.
-- Forecast and roster ingest should remain drag-and-drop first.
+- Data-edit actions must be reversible (rule 32: before → after, then ↶).
+- Forecast and roster ingest should remain drag-and-drop first; recurring files are read from their folder (rule 24).
 - Export actions must stay one-click and explicit.
-- Any critical reset action must require confirmation.
+- Any critical reset action must require confirmation, and only that (rule 32).
+- A typed field has a visible label (a placeholder is not a label). A wrong value is answered next to the field, in
+  one line that says what is expected ("A hire rate between 10 and 100"), and what the user typed is kept.
+- A navigation control (opens a page or a window) looks different from an action that changes data (a filled
+  button) and from a field (recessed).
 
 ## State and Feedback Design
 
@@ -225,15 +365,18 @@ Do not add new pages unless there is a clear workflow boundary.
 
 ## Performance Design
 
+- Budgets (rule 33): frame at once, page switch ≤ 1s with real data, input answers < 100ms, no layout jump.
 - Prefer incremental rendering for large date ranges.
 - Avoid expensive full rerenders when a single page changes.
 - Keep memory use stable with bounded caches.
 
 ## Accessibility and Input
 
-- Keep keyboard support for primary actions.
-- Ensure focus-visible states are clear.
-- Preserve RTL/LTR switching behavior.
+- Keep keyboard support for primary actions; the magenta `:focus-visible` ring is global (rule 28).
+- Contrast, text floor, names, the hand cursor and reduced motion: rules 27–28, measured by
+  `tests/browser/design-rules.js`.
+- Preserve RTL/LTR switching behavior. Numbers, dates and times inside Hebrew text are isolates (`.num`, `fmtD`),
+  so they never flip.
 
 ## Definition of Done for Design Changes
 
@@ -244,4 +387,5 @@ A design change is done only if:
 3. It is understandable without extra training.
 4. It keeps offline/single-file constraints.
 5. It is validated with real ingest samples.
-6. It clears "The bar every change must clear" at the top of this file.
+6. It clears "The bar every change must clear" at the top of this file (rules 1–35).
+7. It has its user story + Given/When/Then (rule 34), and `node tests/browser/design-rules.js` passes (rule 35).

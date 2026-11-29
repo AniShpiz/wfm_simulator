@@ -23,7 +23,16 @@ This project is a single-file web app. Most code changes happen in index.html.
 
 Read `DESGIN.md` → "The bar every change must clear" before designing UI. In short: low cognitive
 load, depth one click away, put features on the user's journey, reuse existing components, merge
-instead of adding buttons, silence when all is well, fix root causes, let secondary areas fold.
+instead of adding buttons, silence when all is well, fix root causes, let secondary areas fold —
+and (rules 26–35) quiet when normal / loud when not, readable by everyone (4.5:1, color tokens, never color alone),
+keyboard + hand, numbers like instruments, about four things at a time, before → after then ↶, fast, measured.
+
+Every feature starts as a user story (DESGIN rule 34), written in the PR and in CHANGELOG:
+
+```
+As a <persona from DESGIN.md's table>, I want to <action>, so that <outcome>.
+Given <where they stand>, When <the one action>, Then <what they see — measurable>.
+```
 
 ## Change Style
 
@@ -60,7 +69,9 @@ For any new UI text:
 
 Include:
 
+- The user story + Given/When/Then (DESGIN rule 34)
 - Problem statement
 - What changed
+- `node tests/browser/design-rules.js` result for UI changes (DESGIN rule 35)
 - Risks and edge cases
 - Manual test checklist and results

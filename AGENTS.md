@@ -35,7 +35,7 @@ Companion docs (read the one matching your task before editing):
 - `TROUBLESHOOTING.md`: known failure modes (stale localStorage, header errors)
 - `DATA_PRIVACY.md`: local-processing guarantees
 - `CONTRIBUTING.md`: constraints and branching
-- `DESGIN.md` (sic): product design principles
+- `DESGIN.md` (sic): product design principles — the bar (rules 1–35), personas + the week's journey, design tokens
 - `CHANGELOG.md`: unreleased changes log — update it with your change
 
 ## Non-negotiable rules
@@ -49,7 +49,15 @@ Companion docs (read the one matching your task before editing):
   every word; titles are the user's question), **the hours ladder** (rule 23: committed hours → paid → gross login →
   net login; productivity / no-shows always name their time, the same base on both sides, sums not averages of
   percents, never a circular base; the ⏱ header chip says the login in use on every page), **recurring data is read,
-  not loaded** (rule 24: a folder per kind), **no dead click** (rule 25).
+  not loaded** (rule 24: a folder per kind), **no dead click** (rule 25), **quiet normal, loud abnormal** (rule 26:
+  color only for what is off, never alone, nothing moves unless it asks for a click), **readable by everyone** (rule 27:
+  text ≥ 4.5:1 incl. faded rows; text colors are tokens — `--muted`, `--link`; `--sky` is a fill, never text; a new
+  color goes in DESGIN's token table first), **keyboard + hand** (rule 28: global `:focus-visible`, reduced motion, a
+  disabled control stays and says why), **numbers like instruments** (rule 29: tabular digits, "—" + why, never NaN),
+  **about four things at a time** (rule 30: ≤ 4 KPI tiles, one filled button per card), **L1–L4 depth + click
+  budget** (rule 31), **before → after, then ↶ instead of "are you sure?"** (rule 32), **fast** (rule 33), **a user story
+  first** (rule 34: persona from DESGIN's table + Given/When/Then), **measured** (rule 35: `tests/browser/design-rules.js`
+  passes before a merge).
 - Keep the project single-file and offline-capable. Do not add dependencies.
 - Never send user data to external services. Parsing and analytics remain in-browser.
 - Maintain bilingual behavior. Any new user-facing string must be added to both EN and HE in `I18N` and wired via `data-i18n`/`t()`.
@@ -419,6 +427,15 @@ workforce filter lists legitimately show only "(all)" for this file.
   `whoOn(ds,tm)` = the day's sidur (`schedRows`), else the iron's weekday (Friday via `friW`, leave out), 🎧 skills like
   capacity. Tick who isn't on the floor (`state._whoMiss`, session only) → "missing m of n" + the half hour's rate
   without them (`evalInterval` delta on the shown value) + 📋 one `tlMsg` per team. Silent until someone is ticked.
+  The window is 980px, 3 columns; each rep = tick · name · `.whoBar` (the shift over the opening hours, this half hour
+  navy) · times; `.whoTH` ticks a whole team (indeterminate when partial, "−k"); `#mMsg` is pinned (`.whoTop`: the
+  bar's key · `.whoFind` name search when > 20 reps · `.whoGap` + copy). The gap is navy, red + ▼ only when the rate
+  drops under the target; no change = `whoNoImpact`. Test: `tests/browser/settings-who.js`.
+- ⚙ Settings page = `.setGrid` of three `.setCol`s (🎯 service + ☎ callers · 🎧 who answers + 💾 team · 📈 forecast +
+  ✉ feedback with the quiet reset). Rows `.setCard .frow` (name | one end column), numbers in `.fld` with the unit
+  (`.fld.ltr` for % and :00), `.frow.stack` for a full-width control, `.frow.acts` for buttons. `#setPrimary` /
+  `#setMode` stay as hidden selects driven by a `.selSeg` (`selSegSync()` after restores). Notes are hovers
+  (`shiftNote`, `shrinkNote`, `setMptHint`, `qaNote`). The `.mpanel`s still park inside `.fmCard` (moved to the modal on open).
 - ⏱ Matrix time marks: `mxTimeMarks()` (end of `renderMatrixBody`, every minute, on `visibilitychange`; a new day → `renderMatrix`):
   cells carry `data-ds` / `data-tm`; only in the week that holds today — `.mxPast` (washed out, `td.cell` + the daily row), `.mxNow`
   (sky ring + `--nowP` elapsed line; the row header `th.nowHd`); keys `#mxNowLeg` / `#mxPastLeg` only with their marks.
@@ -508,6 +525,9 @@ After changing ingestion, workforce, or scheduler logic:
 - No build tooling. Tests: `node --test tests/unit/*.test.js` (use the glob — a bare
   dir arg fails on Windows) and `node tests/browser/smoke.js` / `forecast-logic.js`
   (need `puppeteer-core` via `NODE_PATH` + Edge). See `TESTING.md`.
+- UI change → `node tests/browser/design-rules.js --list` (contrast, text floor, names, the hand, reduced motion,
+  no NaN, ≤ 4 KPI tiles, one filled button per card; 8 pages, empty + loaded, EN/HE). A failing color is fixed at
+  its token / root (the palette, the fade), not per element.
 - Claude Code on this machine: the Bash tool's sandbox blocks launching Edge — run
   the browser scripts through the PowerShell tool. Write test scripts with the Write
   tool, not PowerShell `Set-Content` (it mangles the Hebrew repo path).

@@ -8,9 +8,10 @@
 <style>
 :root{
   --navy:#0d2a4d; --navy-2:#123761; --sky:#3fa9f5; --sky-soft:#e8f4fe;
-  --magenta:#d63384; --card:#ffffff; --bg:#f2f5f9; --ink:#15263a; --muted:#6b7c90;
+  --magenta:#d63384; --card:#ffffff; --bg:#f2f5f9; --ink:#15263a; --muted:#5a6b80; /* ≥ 4.5:1 on white, bg, .seg, sky-soft (DESGIN 27) */
+  --link:#1a6fb5; /* text in the sky family: links, the "i" — the sky itself is a fill, never text (2.6:1) */
   --emerald:#0f6a3f; --emerald-bg:#d9f2e4;
-  --amber:#8a5b00; --amber-bg:#fdeec9;
+  --amber:#744c00; --amber-bg:#fdeec9;
   --crimson:#a11a1a; --crimson-bg:#fadbdb;
   --teal:#18b39a;
   --border:#dbe4ee; --radius:9px;
@@ -22,6 +23,14 @@ html,body{height:100%}
 body{font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:78px;font-size:14px}
 
 .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* DESGIN 26–33 — the floor every page stands on (measured by tests/browser/design-rules.js) */
+table,.kpi,.num,.pill,.foldSum,.kSub,.ouLbl{font-variant-numeric:tabular-nums} /* digits line up, numbers never jitter */
+:focus-visible{outline:2px solid var(--magenta);outline-offset:2px} /* every control the keyboard reaches shows where it is */
+summary,label:has(> input[type=checkbox]),label:has(+ input[type=checkbox]),label:has(> input[type=radio]){cursor:pointer}
+@media (prefers-reduced-motion:reduce){ /* the user asked for stillness: nothing pulses, flashes or slides */
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .spinner{animation-duration:1.6s!important;animation-iteration-count:infinite!important} /* a loading ring keeps turning, slowly */
+}
 
 /* ---------- Header ---------- */
 header{background:var(--navy);color:#fff;padding:8px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -64,6 +73,7 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--magenta);o
 .seg button{background:transparent;border:none;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.83rem;color:var(--muted);transition:background .15s,color .15s,box-shadow .15s}
 .seg button:not(.active):hover{background:rgba(255,255,255,.75);color:var(--navy)}
 .seg button.active{background:var(--navy);color:#fff;font-weight:600;box-shadow:0 1px 3px rgba(13,42,77,.3)}
+.seg.hcBasis{display:flex;width:fit-content;margin:6px auto 0} .seg.hcBasis button{font-size:.72rem;padding:3px 10px}
 /* the switch IS a .seg without words: the same recessed track, the same navy thumb — off = a gray thumb at the
    start, on = the navy thumb at the end. One size everywhere (never stretched by a form row). */
 input.sw,.frow input.sw{-webkit-appearance:none;appearance:none;flex:none;width:36px;min-width:36px;height:20px;margin:0;border-radius:999px;cursor:pointer;vertical-align:middle;
@@ -111,7 +121,7 @@ input.sw:disabled{opacity:.45;cursor:default}
 .mini{font-size:.76rem;color:var(--muted)}
 
 /* ---------- Tooltip (i) ---------- */
-.info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--sky);color:#fff;font-size:.62rem;font-weight:700;cursor:help;position:relative;flex:0 0 15px;font-style:normal}
+.info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--link);color:#fff;font-size:.62rem;font-weight:700;cursor:help;position:relative;flex:0 0 15px;font-style:normal}
 /* "i" tooltips float on <body> (see showTip) — never clipped by a table, card, modal or the window edge */
 #tipFloat{position:fixed;display:none;max-width:280px;background:var(--navy);color:#fff;padding:8px 10px;border-radius:8px;font-size:.74rem;font-weight:400;line-height:1.45;z-index:1000;text-align:start;box-shadow:0 6px 18px rgba(13,42,77,.35);white-space:pre-line;pointer-events:none}
 
@@ -133,7 +143,7 @@ input.sw:disabled{opacity:.45;cursor:default}
 .dropzone .schema{font-family:Consolas,monospace;direction:ltr;unicode-bidi:embed;font-size:.68rem;color:#3c5a78;margin-top:4px}
 .dropzone .err-card{color:var(--crimson);font-weight:600;font-size:.82rem;margin-top:5px}
 .dropzone .status{color:var(--emerald);font-weight:600;font-size:.82rem;margin:6px auto;background:#fff;border:1px solid #bfe8d0;border-radius:8px;padding:7px 12px;max-width:95%}
-.linklike{background:none;border:none;color:var(--sky);text-decoration:underline;cursor:pointer;font-size:.8rem}
+.linklike{background:none;border:none;color:var(--link);text-decoration:underline;cursor:pointer;font-size:.8rem}
 
 /* ---------- Tables ---------- */
 .tablewrap{overflow-x:auto}
@@ -145,12 +155,12 @@ tr.fcast th{background:#eef6fd;font-style:italic}
 tr.fcast td{opacity:.88}
 td.cell{cursor:pointer;min-width:74px}
 td .v{font-weight:700;font-size:.78rem;direction:ltr;unicode-bidi:isolate}
-td .sub{font-size:.58rem;opacity:.75;direction:ltr;unicode-bidi:isolate}
+td .sub{font-size:.62rem;opacity:.9;direction:ltr;unicode-bidi:isolate}
 td.tier-exc{background:#bfe9cf;color:#084f2e;font-weight:600}
-td.tier-good{background:var(--emerald-bg);color:var(--emerald)}
-td.tier-near{background:#eef3c6;color:#5a651a}
+td.tier-good{background:var(--emerald-bg);color:#0c5c36}
+td.tier-near{background:#eef3c6;color:#4c5616}
 td.tier-warn{background:var(--amber-bg);color:var(--amber)}
-td.tier-poor{background:#fbe1c8;color:#a65312}
+td.tier-poor{background:#fbe1c8;color:#85400c} /* tier text stays ≥ 4.5:1 even faded on a forecast row (tr.fcast .88) */
 td.tier-bad{background:var(--crimson-bg);color:var(--crimson);box-shadow:inset 0 0 0 1.5px #d98a8a}
 td.tier-crit{background:#f3c1c1;color:#7c1010;font-weight:700;box-shadow:inset 0 0 0 2px #c05252}
 td.closed{background:repeating-linear-gradient(45deg,#eef1f5 0 8px,#e5eaf1 8px 16px);color:#9aa8b8;font-size:.66rem;cursor:default}
@@ -227,6 +237,28 @@ td .short.soft{background:transparent;box-shadow:inset 0 0 0 1.5px #c22}
 .frow label{font-size:.82rem;display:flex;align-items:center;gap:5px}
 .frow input,.frow select{width:150px}
 /* input + override-link stacked, input stays aligned with the other rows */
+/* ⚙ SETTINGS (DESGIN 16, 26–30): three columns by the user's questions; every control in ONE end column, the unit at
+   the number (not in the label), a pick-one = the .seg, notes in the hover, the reset quiet at the bottom */
+.setGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:12px;align-items:start}
+.setCol{display:flex;flex-direction:column;gap:12px;min-width:0} .setCol>.card{margin-bottom:0}
+.setCard h2{font-size:1rem;margin-bottom:4px}
+.setCard h3{font-size:.84rem;color:var(--navy);margin:14px 0 0;font-weight:700;display:flex;align-items:center;gap:6px}
+.setCard .frow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:7px 0}
+.setCard .frow>label{font-size:.84rem;line-height:1.3;min-width:0;flex-wrap:wrap}
+.setCard .frow>:last-child:not(label){justify-self:end}
+.setCard .frow.stack{grid-template-columns:1fr;row-gap:6px} .setCard .frow.stack>:last-child{justify-self:stretch}
+.setCard .frow.acts{display:flex;flex-wrap:wrap;gap:8px;border:none;padding-top:10px}
+.setCard .seg{display:flex} .setCard .seg button{flex:1;padding:6px 10px}
+.setCard .skChips{margin:2px 0 0}
+.fld{display:inline-flex;align-items:center;width:112px;border:1px solid var(--border);border-radius:7px;background:#fff;overflow:hidden}
+.fld:focus-within{outline:2px solid var(--magenta);outline-offset:1px} .fld:has(input[hidden]){display:none}
+.frow .fld input,.fld input{border:none;border-radius:0;width:100%;min-width:0;text-align:end;padding-block:6px;padding-inline:8px 2px;font-variant-numeric:tabular-nums;background:transparent;outline:none}
+.fld>i{font-style:normal;font-size:.78rem;color:var(--muted);padding-inline:1px 9px;white-space:nowrap} .setCard .skChips input{width:auto} /* the number sits against its unit; a chip's tick stays a tick */
+.fld.ltr{direction:ltr} /* % and :00 follow the number in both languages; a word unit follows the page */
+.fld.hr{width:72px} .hrs{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.ctlCol{display:flex;flex-direction:column;align-items:flex-end;gap:3px} .ctlCol .linklike{font-size:.76rem;padding:0;white-space:nowrap}
+.setCard details.danger{border:none;padding:0;margin-top:12px}
+.setCard details.danger summary{color:var(--muted);font-weight:500}
 .ovrwrap{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px}
 .ovrwrap .linklike{font-size:.72rem;padding:0}
 .f2{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
@@ -251,7 +283,7 @@ th.todayHd{box-shadow:inset 0 -3px 0 var(--sky)} td.todayCol{box-shadow:inset 2p
 .page.isEmpty>*:not(.emptyState){display:none!important}
 /* ⏱ time on the cells (mxTimeMarks): passed = washed out, the numbers keep their color */
 #matrixTable td.cell.mxPast,#matrixTable tr.msum td.mxPast{background-image:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6))}
-#matrixTable td.cell.mxPast>*,#matrixTable tr.msum td.mxPast>*{opacity:.7}
+#matrixTable td.cell.mxPast>*,#matrixTable tr.msum td.mxPast>*{opacity:.82} /* the white wash on the cell carries "passed"; the text stays ≥ 4.5:1 (DESGIN 27) */
 #matrixTable td.cell.mxPast.xh{background-image:linear-gradient(rgba(63,169,245,.14),rgba(63,169,245,.14)),linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6))}
 #matrixTable td.cell.mxPast.xhc{background-image:none} #matrixTable td.cell.mxPast.xhc>*{opacity:1}
 #matrixTable td.xh{background-image:linear-gradient(rgba(63,169,245,.14),rgba(63,169,245,.14))}
@@ -550,10 +582,24 @@ td.gapCell.closed{background:#d6f3e2!important;color:#0f6a3f;font-weight:700}
 td.cell:hover .whoLnk{text-decoration:none;background:#fff;border-color:#3f8fd8;color:var(--navy);font-weight:700;box-shadow:0 1px 3px #0b254433;padding:0 4px}
 td.cell:hover .whoLnk::before{content:"👥 ";font-size:.9em} .whoLnk:hover{background:#3f8fd8!important;color:#fff!important}
 .legend i.lg-who{width:auto!important;height:auto!important;background:none!important;font-style:normal;font-size:.8rem}
-#mList li.whoTeam{display:block;list-style:none} .whoReps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 10px;margin-top:4px}
-.whoRep{display:flex;align-items:center;gap:6px;font-size:.8rem;cursor:pointer;padding:2px 4px;border-radius:5px} .whoRep .mini{margin-inline-start:auto;direction:ltr;unicode-bidi:isolate}
-.whoRep:has(input:checked){background:#fdecec;color:var(--crimson)} .whoRep:has(input:checked) span:first-of-type{text-decoration:line-through}
-.whoGap{font-weight:700;color:var(--crimson);margin-inline-end:10px}
+/* 👥 who should be on: wide enough for a floor of reps (3 columns), the top line pinned while the list scrolls */
+#modal:has(#mList .whoTeam){max-width:980px}
+#mMsg:has(.whoTop){position:sticky;top:-18px;z-index:2;background:#fff;margin:0 -18px 8px;padding:8px 18px;border-bottom:1px solid var(--border)}
+.whoTop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:.8rem;color:var(--ink)}
+.whoFind{width:190px;padding:5px 9px;border:1px solid var(--border);border-radius:7px;font:inherit}
+.whoKey{display:inline-flex;align-items:center;gap:5px;color:var(--muted)} .whoKey i{display:inline-block;width:16px;height:7px;border-radius:4px;background:#9fb3c8} .whoKey i.nw{width:5px;height:11px;border-radius:2px;background:var(--navy);margin-inline-start:6px}
+.whoGap{font-weight:700;color:var(--navy);margin-inline-start:auto} .whoGap.bad{color:var(--crimson)} .whoGap[hidden],.whoTop .btn[hidden]{display:none}
+#mList li.whoTeam{display:block;list-style:none} #mList li.whoTeam[hidden]{display:none}
+.whoTH{display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 2px 5px;border-bottom:1px solid #eef2f7;font-size:.86rem}
+.whoN{font-size:.72rem;color:var(--muted);background:#eef2f7;border-radius:999px;padding:0 7px;font-variant-numeric:tabular-nums} .whoTM{color:var(--crimson);font-weight:700;font-variant-numeric:tabular-nums}
+.whoReps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px 14px;margin-top:5px}
+.whoRep{display:grid;grid-template-columns:auto minmax(0,1fr) 60px 78px;align-items:center;gap:8px;font-size:.8rem;cursor:pointer;padding:3px 5px;border-radius:5px}
+.whoRep[hidden]{display:none} .whoRep:hover{background:var(--sky-soft)}
+.whoNm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.whoBar{position:relative;height:7px;border-radius:4px;background:#e7edf4} .whoBar i{position:absolute;top:0;bottom:0;background:#9fb3c8;border-radius:4px}
+.whoBar b{position:absolute;top:-3px;bottom:-3px;background:var(--navy);border-radius:2px;min-width:3px}
+.whoSh{font-size:.74rem;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.whoRep:has(input:checked){background:#fdecec} .whoRep:has(input:checked) .whoNm{text-decoration:line-through;color:var(--crimson)} .whoRep:has(input:checked) .whoBar i{background:#e0a0a0}
 .evPill.retPill{color:#1d5f99;border-color:#3f8fd8;background:repeating-linear-gradient(45deg,#eaf4fd 0 3px,#cfe6fb 3px 5px);cursor:help} /* ↩ the effect = the charts' hatched blue */
 .legend i.lg-cause{width:0!important;height:0!important;border-radius:0!important;background:none!important;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid #3f8fd8} .trRetKey{justify-content:flex-start;margin:2px 0 0;font-size:.68rem} .trRetKey i{width:10px;height:10px}
 .legend i.lg-fresh{background:#2c7fb8} .legend i.lg-ret{background:repeating-linear-gradient(45deg,#cfe6fb 0 2px,#3f8fd8 2px 3.5px)} #mList details.btMore{margin-top:4px} #mList details.btMore summary{cursor:pointer;color:var(--muted)}
@@ -621,7 +667,7 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.9em} .whoLnk:hover{back
 .brkCov i.no{background:var(--crimson)} .brkCov i.sp{background:none;border:1px solid #1e9e5a}
 .brkBar{position:relative;height:10px;border-radius:5px;background:#e7edf4;overflow:hidden;margin-top:4px;min-width:150px} .brkBar b{position:absolute;top:0;bottom:0;inset-inline-start:0;border-radius:5px}
 .brkBar b.g{background:#c3cfdd;z-index:0} .brkBar b.a{z-index:1;opacity:.92} .brkBar b.a{background:var(--navy)} .brkBar u{position:absolute;top:0;bottom:0;width:2px;background:var(--crimson)}
-.brkLeg{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted,#6b7c90);margin:0 0 6px} .brkLeg .brkSeats{margin-inline-start:8px}
+.brkLeg{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted,#5a6b80);margin:0 0 6px} .brkLeg .brkSeats{margin-inline-start:8px}
 .undoPill{align-self:center;display:inline-flex;align-items:center;gap:6px;border:1px solid #c3cddb;background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(13,42,77,.08)}
 .undoPill:hover{background:#f2f5f9;border-color:#9aa9b9}
 .brkSetM{min-width:250px} .brkSetM label.mini{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
@@ -664,7 +710,7 @@ label.hpRow{grid-template-columns:auto minmax(110px,1.2fr) 1.5fr auto;cursor:poi
 .trnGrid input{width:100%;min-width:0;text-align:center;font:inherit;font-size:.8rem;padding:3px 2px;border:1px solid var(--border);border-radius:6px} .trnDays label{display:inline-flex;align-items:center;gap:2px;cursor:pointer}
 .trnMenu .trnActs{display:flex;align-items:center;gap:12px;margin-top:6px}
 .splitbtn .menu .trnActs .btn.navy{display:inline-block;width:auto;background:var(--navy);color:#fff;padding:6px 14px;border-radius:7px;font-weight:600}
-.splitbtn .menu .trnActs .linklike{display:inline;width:auto;padding:0;background:none;color:var(--sky);text-decoration:underline}
+.splitbtn .menu .trnActs .linklike{display:inline;width:auto;padding:0;background:none;color:var(--link);text-decoration:underline}
 #trnWrap > button::after{content:none} #trnBtn.on{border-color:var(--navy);color:var(--navy);font-weight:700}
 .crsBar .crsHint{color:var(--muted)}
 .crsSample{margin:6px auto 4px;font-size:.72rem;border-collapse:collapse;background:#fff;direction:inherit}
@@ -707,8 +753,8 @@ details.foldCard:not([open])>summary h3::before{transform:rotate(-90deg)} [dir=r
 .trTileH{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--navy)}
 [dir=rtl] .trTileH{flex-direction:row-reverse}
 .trTileH span{font-weight:700;font-variant-numeric:tabular-nums} .trTileH small{font-weight:400;color:var(--muted)}
-.trGrid{stroke:#e7edf4;stroke-width:1} .trTick{font-size:11px;fill:#6b7c90}
-.trFcBand{fill:#f4f7fa} .trTgt{stroke:#6b7c90;stroke-width:1;stroke-dasharray:4 3}
+.trGrid{stroke:#e7edf4;stroke-width:1} .trTick{font-size:11px;fill:#5a6b80}
+.trFcBand{fill:#f4f7fa} .trTgt{stroke:#5a6b80;stroke-width:1;stroke-dasharray:4 3}
 .trBar{fill:#2c7fb8} .trBar.fc{fill:#2c7fb8;opacity:.4}
 .trLine{fill:none;stroke:#2c7fb8;stroke-width:2;stroke-linejoin:round} .trLine.fc{stroke-dasharray:5 4;opacity:.7}
 .trXh{stroke:var(--navy);stroke-width:1;opacity:.35} .trDot{fill:#2c7fb8;stroke:#fff;stroke-width:2}
@@ -1451,61 +1497,64 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
   </section>
 
   <section class="page" id="page-settings">
-    <div class="grid2">
-      <div class="card">
-        <h2 data-i18n="targetsTitle">Service Targets</h2>
-        <div class="frow"><label><span data-i18n="setPrimary">Primary Target Metric</span> <span class="info" data-tipkey="tipPrimary" tabindex="0">i</span></label>
-          <select id="setPrimary" style="width:220px">
+    <div class="setGrid">
+      <!-- ① what good looks like + when the center is open · then how callers behave (the queue's model) -->
+      <div class="setCol">
+      <div class="card setCard">
+        <h2 data-i18n="targetsTitle">🎯 What counts as good service?</h2>
+        <div class="frow stack"><label><span data-i18n="setPrimary">The target is measured by</span> <span class="info" data-tipkey="tipPrimary" tabindex="0">i</span></label>
+          <div class="seg selSeg" data-sel="setPrimary"><button type="button" data-v="ar" data-i18n="segAr">Answer rate</button><button type="button" data-v="tsf" data-i18n="segTsf">Speed of answer (TSF)</button></div>
+          <select id="setPrimary" hidden>
             <option value="tsf" data-i18n="optTsf">TSF — speed of answer</option>
             <option value="ar" data-i18n="optAr">Answer Rate — capture every call</option>
           </select></div>
-        <div class="frow"><label><span data-i18n="setTarget">Attainment target (%)</span> <span class="info" data-tipkey="tipTarget" tabindex="0">i</span></label><input type="number" id="setTarget" min="50" max="100" step="1"></div>
-        <div class="frow"><label data-i18n="setTsfT">Answer-speed window (TSF, seconds)</label><input type="number" id="setTsfT" min="5" max="600" step="5"></div>
-        <h2 style="margin-top:14px" data-i18n="shiftTitle">Shift Hours Window</h2>
-        <div class="frow"><label data-i18n="setDayStart">Day starts (hour)</label><input type="number" id="setDayStart" min="0" max="22" step="1"></div>
-        <div class="frow"><label data-i18n="setDayEnd">Day ends (hour)</label><input type="number" id="setDayEnd" min="1" max="23" step="1"></div>
-        <div class="frow"><label data-i18n="setFriEnd">Friday ends (hour)</label><input type="number" id="setFriEnd" min="0" max="23" step="1"></div>
-        <p class="mini" data-i18n="shiftNote">Applies to the weekly matrix, candidate profiles and predictive calculations.</p>
+        <div class="frow"><label><span data-i18n="setTarget">Target</span> <span class="info" data-tipkey="tipTarget" tabindex="0">i</span></label><span class="fld ltr"><input type="number" id="setTarget" min="50" max="100" step="1"><i>%</i></span></div>
+        <div class="frow"><label data-i18n="setTsfT">Answered within (TSF)</label><span class="fld"><input type="number" id="setTsfT" min="5" max="600" step="5"><i data-i18n="uSec">sec</i></span></div>
+        <h3 data-i18n="shiftTitle" data-i18n-title="shiftNote">🕘 When are you open?</h3>
+        <div class="frow"><label data-i18n="setOpenDays">Sunday–Thursday</label><span class="hrs"><span class="fld ltr hr"><input type="number" id="setDayStart" min="0" max="22" step="1"><i>:00</i></span>–<span class="fld ltr hr"><input type="number" id="setDayEnd" min="1" max="23" step="1"><i>:00</i></span></span></div>
+        <div class="frow"><label data-i18n="setOpenFri">Friday, until</label><span class="fld ltr hr"><input type="number" id="setFriEnd" min="0" max="23" step="1"><i>:00</i></span></div>
       </div>
-      <div class="card">
-        <h2 data-i18n="wfTitle">Workforce Dynamics</h2>
-        <div class="frow"><label data-i18n="setAttr">Monthly attrition (%)</label><input type="number" id="setAttr" min="0" max="30" step="0.5"></div>
-        <div class="frow"><label><span data-i18n="setHc">Current headcount (reps)</span> <span class="info" data-tipkey="tipHc" tabindex="0">i</span></label>
-          <span class="ovrwrap">
-            <input type="number" id="setHc" min="0" max="2000" step="1">
-            <button class="linklike" id="hcOvr" style="display:none"></button>
-          </span></div>
-        <div class="frow"><label><span data-i18n="setAbsence">No-shows (%)</span> <span class="info" data-tipkey="tipAbsence" tabindex="0">i</span></label><input type="number" id="setAbsence" min="0" max="60" step="1"><button type="button" class="btn ghost" id="setAbsBtn"></button></div>
-        <div class="frow"><label><span data-i18n="setShrink">Unavailable time (%)</span> <span class="info" data-tipkey="tipShrink" tabindex="0">i</span></label><input type="number" id="setShrink" min="0" max="60" step="1"></div>
-        <!-- the note sits under the two values it is about -->
-        <p class="mini" data-i18n="shrinkNote">With measured answer rates in your file, the model calibrates to them — these two matter most without them.</p>
-        <h2 style="margin-top:14px"><span data-i18n="skTitle">🎧 Answering skills</span> <span class="info" data-tipkey="tipSk" tabindex="0">i</span></h2>
-        <div id="setSkills" class="skChips"></div>
-        <details class="danger">
-          <summary data-i18n="resetZone">Workspace reset (danger zone)</summary>
-          <div class="inner">
-            <button class="btn ghost" id="resetWs" style="border-color:var(--crimson);color:var(--crimson)" data-i18n="resetWs">↺ Reset workspace</button>
-            <span class="mini" data-i18n="resetNote">Clears saved settings, policies, courses, simulations and cached datasets from this browser.</span>
-          </div>
-        </details>
-      </div>
-      <div class="card">
-        <h2 data-i18n="queueTitle">Queue Behavior (Advanced)</h2>
-        <div class="frow"><label data-i18n="setMode">Queue type</label>
-          <select id="setMode" style="width:270px">
+      <div class="card setCard">
+        <h2 data-i18n="queueTitle">☎ How do callers behave?</h2>
+        <div class="frow stack"><label data-i18n="setMode">Do callers hang up while they wait?</label>
+          <div class="seg selSeg" data-sel="setMode"><button type="button" data-v="normal" data-i18n="segAband">Yes, some do</button><button type="button" data-v="clinic" data-i18n="segNoAband">No — an emergency line</button></div>
+          <select id="setMode" hidden>
             <option value="normal" data-i18n="modeAband">Queue permitting customer abandonment / callback</option>
             <option value="clinic" data-i18n="modeNoAband">No-abandonment emergency / hotline queue</option>
           </select></div>
-        <div class="frow"><label><span data-i18n="setMpt">Mean Patience Time — MPT (mm:ss)</span> <span class="info" data-tipkey="tipMpt" tabindex="0">i</span></label>
+        <div class="frow"><label data-i18n-title="setMptHint"><span data-i18n="setMpt">How long they wait before hanging up (MPT)</span> <span class="info" data-tipkey="tipMpt" tabindex="0">i</span></label>
           <span class="ovrwrap">
-            <input type="text" id="setMpt" style="width:74px;direction:ltr;text-align:center">
+            <span class="fld ltr"><input type="text" id="setMpt" data-i18n-title="setMptHint"><i>m:ss</i></span>
             <button class="linklike" id="mptOvr" style="display:none"></button>
           </span></div>
         <p class="mini" id="mptSrc" style="display:none"></p>
-        <p class="mini" data-i18n="setMptHint">Don't know your MPT? Pull the 'average delay of abandoned calls' from your telephony/ACD abandoned-calls report — that value in seconds is your MPT.</p>
-        <div class="frow" style="border:none;margin-top:8px"><button class="btn ghost" id="revealLogic" data-i18n="revealLogic">🧮 Reveal Analytical Logic</button></div>
+        <div class="frow acts"><button class="btn ghost" id="revealLogic" data-i18n="revealLogic">🧮 Reveal Analytical Logic</button></div>
       </div>
-      <div class="card fmCard">
+      </div>
+      <!-- ② who answers, and how much of their time reaches the phones · then the team's shared settings file -->
+      <div class="setCol">
+      <div class="card setCard">
+        <h2 data-i18n="wfTitle">🎧 Who answers — and how much of their time?</h2>
+        <div class="frow stack"><label><span data-i18n="skTitle">Answering skills</span> <span class="info" data-tipkey="tipSk" tabindex="0">i</span></label><div id="setSkills" class="skChips"></div></div>
+        <div class="frow"><label><span data-i18n="setHc">Reps today</span> <span class="info" data-tipkey="tipHc" tabindex="0">i</span></label>
+          <span class="ovrwrap">
+            <span class="fld"><input type="number" id="setHc" min="0" max="2000" step="1"><i data-i18n="uReps">reps</i></span>
+            <button class="linklike" id="hcOvr" style="display:none"></button>
+          </span></div>
+        <div class="frow"><label data-i18n="setAttr">Leave each month (attrition)</label><span class="fld ltr"><input type="number" id="setAttr" min="0" max="30" step="0.5"><i>%</i></span></div>
+        <div class="frow"><label data-i18n-title="shrinkNote"><span data-i18n="setAbsence">No-shows</span> <span class="info" data-tipkey="tipAbsence" tabindex="0">i</span></label><span class="ctlCol"><span class="fld ltr"><input type="number" id="setAbsence" min="0" max="60" step="1"><i>%</i></span><button type="button" class="linklike" id="setAbsBtn"></button></span></div>
+        <div class="frow"><label data-i18n-title="shrinkNote"><span data-i18n="setShrink">Unavailable time</span> <span class="info" data-tipkey="tipShrink" tabindex="0">i</span></label><span class="fld ltr"><input type="number" id="setShrink" min="0" max="60" step="1"><i>%</i></span></div>
+      </div>
+      <!-- 💾 the team's settings file: everyone who opens the app from this folder starts with them -->
+      <div class="card setCard">
+        <h2 data-i18n="teamT">💾 Same settings for the whole team?</h2>
+        <p class="mini" id="teamNow"></p>
+        <div class="frow acts"><button class="btn navy" id="teamSave" type="button" data-i18n="teamBtn">💾 Save these settings for the team</button></div>
+      </div>
+      </div>
+      <!-- ③ what the forecast takes into account · then feedback and the reset, last -->
+      <div class="setCol">
+      <div class="card fmCard setCard">
         <h2><span data-i18n="fmTitle">Forecasting Models</span> <span class="info" data-tipkey="tipFm" tabindex="0">i</span></h2>
         <!-- what the forecast does by itself: ONE switch each, in one list. ↩ is the same setting as the switch on the
              matrix and Date Trends (connected both ways); its optional known rate sits right under it -->
@@ -1513,8 +1562,8 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <div class="frow"><label for="setAutoAnom" data-i18n="fmAutoAnom">Auto war/outage detection</label><input type="checkbox" class="sw" id="setAutoAnom"></div>
         <div class="frow"><label for="setFastAdapt"><span data-i18n="fmFast">📈 Follow sudden changes in demand</span> <span class="info" data-tipkey="tipFast" tabindex="0">i</span> <button class="linklike" id="faBtn" type="button" data-i18n-title="faBtnTip" title="What it sees now and how it works">⚙</button></label><input type="checkbox" class="sw" id="setFastAdapt"></div>
         <div class="frow"><label for="setCuOn"><span data-i18n="cuBtn">↩ Returning calls</span> <span class="info" id="cuSetTip" tabindex="0">i</span></label><input type="checkbox" class="sw" id="setCuOn"></div>
-        <div class="frow fmSub" id="retryKnownRow"><label for="setRetryKnown"><span data-i18n="fmRetryK">Abandoners who call again (%)</span> <span class="optTag" data-i18n="optTag">optional</span> <span class="info" data-tipkey="tipRetryK" tabindex="0">i</span></label><input type="number" id="setRetryKnown" min="0" max="100" step="5" style="width:110px"></div>
-        <div class="frow" style="border:none;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="holTableBtn" data-i18n="holTableBtn">🕎 Holidays table</button><button class="btn ghost" id="evBtn"><span data-i18n="evTitle">📣 Planned demand events</span> <span class="pill" id="evCount" style="display:none"></span></button></div>
+        <div class="frow fmSub" id="retryKnownRow"><label for="setRetryKnown"><span data-i18n="fmRetryK">Abandoners who call again (%)</span> <span class="optTag" data-i18n="optTag">optional</span> <span class="info" data-tipkey="tipRetryK" tabindex="0">i</span></label><span class="fld ltr"><input type="number" id="setRetryKnown" min="0" max="100" step="5"><i>%</i></span></div>
+        <div class="frow acts"><button class="btn ghost" id="holTableBtn" data-i18n="holTableBtn">🕎 Holidays table</button><button class="btn ghost" id="evBtn"><span data-i18n="evTitle">📣 Planned demand events</span> <span class="pill" id="evCount" style="display:none"></span></button></div>
         <!-- the models are chosen automatically by testing them; picking one by hand is here, one click deep -->
         <details class="hpLim fmAdv"><summary><span data-i18n="fmAdvT">⚙ Models &amp; checks</span> <span class="foldSum" id="fmAdvSum"></span></summary>
         <div class="frow"><label data-i18n="fmVol">Call volume model</label><select id="setModelVol" style="width:210px"></select></div>
@@ -1522,7 +1571,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <div class="frow" id="mptModelRow"><label data-i18n="fmMpt">MPT model</label><select id="setModelMpt" style="width:210px"></select></div>
         <div class="frow" id="absModelRow" style="display:none"><label data-i18n="fmAbs">No-shows model</label><select id="setModelAbs" style="width:210px"></select></div>
         <div class="frow"><label><span data-i18n="fmProfile">Calls over the day — learned from</span></label><select id="setProfile" style="width:210px"><option value="auto">🤖</option><option value="adaptive" data-i18n="fmProfAdapt">The last 8 weeks</option><option value="w12" data-i18n="fmProf12">The last 12 weeks</option><option value="smart" data-i18n="fmProfSmart">The whole file, recent weighs more</option></select></div>
-        <div class="frow" style="border:none;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="backtestBtn" data-i18n="backtestBtn">🧪 Backtest models</button><button class="btn ghost" id="lgFcBtn" data-i18n="lgTabFc">📈 How is the forecast built?</button><button class="btn ghost" id="profBtn" type="button" data-i18n="profBtnL" data-i18n-title="profBtnTip" title="How the calls spread over the day — see and edit">📊 Calls over the day</button><button class="btn ghost" id="reviewExclBtn" data-i18n="reviewExclBtn">📅 Review excluded days</button></div>
+        <div class="frow acts"><button class="btn ghost" id="backtestBtn" data-i18n="backtestBtn">🧪 Backtest models</button><button class="btn ghost" id="lgFcBtn" data-i18n="lgTabFc">📈 How is the forecast built?</button><button class="btn ghost" id="profBtn" type="button" data-i18n="profBtnL" data-i18n-title="profBtnTip" title="How the calls spread over the day — see and edit">📊 Calls over the day</button><button class="btn ghost" id="reviewExclBtn" data-i18n="reviewExclBtn">📅 Review excluded days</button></div>
         </details>
         <!-- planned one-off surges the history can't know (vendor change, campaign): sized once,
              added to the forecast, and kept OUT of learning once the days become history.
@@ -1637,21 +1686,22 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           </div>
         </div>
       </div>
-      <!-- 💾 the team's settings file: everyone who opens the app from this folder starts with them -->
-      <div class="card">
-        <h2 data-i18n="teamT">💾 Same settings for the whole team?</h2>
-        <p class="mini" id="teamNow"></p>
-        <div class="toolbar" style="margin-top:6px"><button class="btn navy" id="teamSave" type="button" data-i18n="teamBtn">💾 Save these settings for the team</button></div>
-      </div>
-      <!-- QA / feedback in its own card — nothing is sent automatically -->
-      <div class="card">
-        <h2 data-i18n="qaTitle">QA &amp; Feedback</h2>
+      <!-- feedback — nothing is sent automatically · the reset, quiet and last (DESGIN 26: red only inside, when used) -->
+      <div class="card setCard">
+        <h2 data-i18n="qaTitle">✉ Something look wrong?</h2>
         <textarea id="qaMsg" rows="3" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px;font:inherit;font-size:.82rem;resize:vertical"></textarea>
-        <div class="toolbar" style="margin-top:6px">
-          <button class="btn navy" id="qaSend" data-i18n="qaSend">📧 Send by email</button>
+        <div class="frow acts">
+          <button class="btn navy" id="qaSend" data-i18n="qaSend" data-i18n-title="qaNote">📧 Send by email</button>
           <button class="btn ghost" id="qaCopy" data-i18n="qaCopy">📋 Copy</button>
-          <span class="mini" data-i18n="qaNote">Opens your email app — includes the page and app context automatically.</span>
         </div>
+        <details class="danger">
+          <summary data-i18n="resetZone">Workspace reset (danger zone)</summary>
+          <div class="inner">
+            <button class="btn ghost" id="resetWs" style="border-color:var(--crimson);color:var(--crimson)" data-i18n="resetWs">↺ Reset workspace</button>
+            <span class="mini" data-i18n="resetNote">Clears saved settings, policies, courses, simulations and cached datasets from this browser.</span>
+          </div>
+        </details>
+      </div>
       </div>
     </div>
   </section>
@@ -1798,7 +1848,7 @@ en:{
   expHourlyTag:"hourly consolidation (volume summed, demand = hourly peak)",
   expHalfTag:"half-hourly intervals",
   setFriEnd:"Friday ends (hour)",
-  fmTitle:"Forecasting Models",
+  fmTitle:"📈 What does the forecast take into account?",
   tipFm:"Choose a model for each forecast. 'Backtest' shows which is most accurate on your own history.",
   fmVol:"Call volume model", fmAht:"Call-length model", fmMpt:"Patience model",
   fmMptNote:"Global setting / per-interval 'mpt' file column (model slot reserved)",
@@ -1831,7 +1881,7 @@ en:{
   whoCoreSidur:"{n} reps by the sidur. Tick who isn't on the floor.", whoCoreIron:"{n} reps by the iron (no sidur for this day). Tick who isn't on the floor.", whoCoreNow:"{n} reps by this week's sidur (week {w}). Tick who isn't on the floor.",
   whoNone:"No rep's shift covers this half hour.", whoGap:"Missing {m} of {n}", whoImpact:"{a}: {x} → {y}", mxWhoLeg:"click the reps number — who should be on", mxNowLeg:"now", mxPastLeg:"already passed",
   whoTlImpact:"Without your {m}, this half hour's {a} goes from {x} down to {y} (target {t}%).",
-  whoCopy:"📋 Copy for the team managers", whoTlPurpose:"{d} {a}–{b} — on the sidur but not on the floor:", whoCopied:"Copied — one message per team",
+  whoCopy:"📋 Copy for the team managers", whoNoImpact:"{a} stays {x}", whoAllTeam:"Tick the whole team", whoKeyNow:"this half hour", whoKeySh:"the shift", whoFind:"Find a rep", whoTlPurpose:"{d} {a}–{b} — on the sidur but not on the floor:", whoCopied:"Copied — one message per team",
   profAutoBtn:"🤖 Automatic", profTestT:"What is best to learn from? Tested on {n} past days", profTestErr:"{e}% of the calls in the wrong half hour",
   profTestAuto:"In use: {m} — the most accurate on your past.", profTestHand:"You chose by hand. The test prefers: {m}.",
   profTestTip:"Tested on {n} past days: the last 8 weeks put {a}% of the calls in the wrong half hour, the last 12 weeks {b}%.",
@@ -1861,12 +1911,12 @@ en:{
   mxVerdMetric:"Note: 'needed' is sized for your primary metric ({p}), not the metric shown here.",
   
   
-  setPrimary:"Primary Target Metric",
+  setPrimary:"The target is measured by",
   tipPrimary:"The metric everything is measured against: answer speed (TSF) or share of calls answered (answer rate).",
   optTsf:"TSF — speed of answer", optAr:"Answer Rate — capture every call",
   primAr:"Answer Rate", primTsf:"TSF {s}",
-  shiftTitle:"Shift Hours Window", setDayStart:"Day starts (hour)", setDayEnd:"Day ends (hour)",
-  shiftNote:"Applies to the weekly matrix, candidate profiles and predictive calculations.",
+  shiftTitle:"🕘 When are you open?", setDayStart:"Day starts (hour)", setDayEnd:"Day ends (hour)",
+  shiftNote:"The matrix, the forecast and the breaks only use these hours.",
   revealLogic:"🧮 How are the numbers calculated?", lgTitle:"How are the numbers calculated?",
   lgTabErl:"👥 How many reps does a half hour need?", lgTabFc:"📈 How is the forecast built?",
   lgPeak:"Your peak half hour", lgQuiet:"A quiet half hour", lgFcW:"forecast", lgDemo:"Example numbers",
@@ -1910,12 +1960,12 @@ en:{
   lgTuA:"React to the last week", lgTuT:"Continue the trend", lgTuFit:"🎯 Fit to my history", lgTuSeen:"measured only on weeks the model had not seen",
   lgOf100:"Out of 100 callers", lgDNow:"Answered at once", lgDWait:"Waited and answered", lgRaceQ:"How long are callers willing to wait?", lgSlW:"Waiting time",
   lgRaceRes:"After {s} of waiting, {n} of 100 have hung up", lgRaceFree:"when everyone is busy, a rep frees up every {s} sec", lgRaceStay:"Still on the line",
-  resetZone:"Workspace reset (danger zone)",
+  resetZone:"Reset the workspace",
   resetConfirm:"Are you sure you want to reset all active settings and clear loaded forecast arrays?",
   confirmYes:"Yes, reset everything", confirmNo:"Cancel",
-  setAbsence:"No-shows (%)",
+  setAbsence:"No-shows",
   tipAbsence:"Scheduled reps who don't come at all (sick, no-show). Present = scheduled × (1 − no-shows).",
-  setShrink:"Unavailable time (%)",
+  setShrink:"Unavailable time",
   tipShrink:"Unavailable time of reps who did come: breaks, training, meetings (typically 10–20%). Productive = present × (1 − unavailable).",
   resetWs:"↺ Reset workspace",
   resetNote:"Clears saved settings, policies, courses, simulations and cached datasets from this browser.",
@@ -1973,7 +2023,7 @@ en:{
   brkPdf:"🖨 PDF / print", brkWord:"📄 Word", brkXls:"📊 Excel (.xlsx)", brkPopup:"The browser blocked the print window — allow pop-ups for this page", brkSetT:"⚙ Slots and rules",
   brkFirst:"First break", brkLast:"Last break", brkExcL:"Exception slot", brkStep:"Slot (min)", brkCap:"Most on a break at once", brkMaxRun:"Most break minutes in a row", brkPerHour:"Break min per working hour",
   wfNoIron:"No iron yet — drop the Tikshuv workbook (סידור עבודה + סידור ברזל) to see who is below their iron.",
-  wfTeamL:"Team", wfSkillL:"Skill", wfSiteL:"Site", wfAll:"(all)", skTitle:"🎧 Answering skills", tipSk:"The skills that answer the queue — the same choice as every 🎧 button. Reps without a skill always count.",
+  wfTeamL:"Team", wfSkillL:"Skill", wfSiteL:"Site", wfAll:"(all)", skTitle:"Answering skills", tipSk:"The skills that answer the queue — the same choice as every 🎧 button. Reps without a skill always count.",
   skEmpty:"The list appears after you load your first sidur. Until then every rep counts as answering.", skNotInSidur:"Not in the current sidur — your choice is kept for when it returns.",
   skNew:"New skill in this sidur: {s} — not counted as answering yet. Change it in Settings → Answering skills.", skInSettings:"⚙ Settings",
   wfNSel:"{n} selected", wfShowAll:"↺ Show all", wfNoVals:"This file has no values in this column.",
@@ -2207,9 +2257,9 @@ en:{
   saTlSendAll:"📱 Message all team leaders", saAllHead:"🗓️ Schedule update — changes by team",
   waCopiedAll:"Copied — one summary for every team leader.", schMovedFrom:"moved from {w}",
   wfTreeTotal:"100% = {n} of iron this week",
-  qaTitle:"QA & Feedback", qaPh:"Found a bug? Numbers look off? Missing something? Write it here…",
+  qaTitle:"✉ Something look wrong?", qaPh:"Found a bug? Numbers look off? Missing something? Write it here…",
   qaSend:"📧 Send by email", qaCopy:"📋 Copy",
-  qaNote:"Opens your email app — the page and app context are attached automatically. Nothing is ever sent without you.",
+  qaNote:"Opens your email app with the page's context. Nothing is sent without you.",
   qaSubject:"WFM Simulator — QA feedback", qaEmpty:"Write something first 🙂", qaCopied:"Copied — paste it anywhere.",
   trajNoData:"Load a forecast and set headcount to unlock predictive trajectory insights.",
   wiTitle:"What gets us to target sooner?",
@@ -2251,16 +2301,16 @@ en:{
   optShiftLine:"{day}: shift {n} FTE of aggregate capacity from {from} to cover the {to} deficit",
   optNone:"No understaffed windows in the selected week — schedule is structurally sound.",
   mClose:"Close",
-  targetsTitle:"Service Targets",
-  setTarget:"Attainment target (%)", tipTarget:"The score every interval and day is measured against.",
-  setTsfT:"Answer-speed window (TSF, seconds)",
-  wfTitle:"Workforce Dynamics", setAttr:"Monthly attrition (%)",
-  setHc:"Current headcount (reps)",
+  targetsTitle:"🎯 What counts as good service?",
+  setTarget:"Target", tipTarget:"The score every interval and day is measured against.",
+  setTsfT:"Answered within (TSF)",
+  wfTitle:"🎧 Who answers — and how much of their time?", setAttr:"Leave each month (attrition)",
+  setHc:"Reps today",
   tipHc:"Used for forward projections. Where a sidur is loaded, its staffing is used instead.",
-  queueTitle:"Queue Behavior (Advanced)", setMode:"Queue type",
+  queueTitle:"☎ How do callers behave?", setMode:"Do callers hang up while they wait?", uReps:"reps", uSec:"sec", setOpenFri:"Friday, until", setOpenDays:"Sunday–Thursday", segNoAband:"No — an emergency line", segAband:"Yes, some do", segTsf:"Speed of answer (TSF)", segAr:"Answer rate",
   modeAband:"Queue permitting customer abandonment / callback",
   modeNoAband:"No-abandonment emergency / hotline queue",
-  setMpt:"Mean Patience Time — MPT (mm:ss)",
+  setMpt:"How long they wait before hanging up (MPT)",
   tipMpt:"Average wait before a caller hangs up; 0 = never (hotline). A value in your file wins.",
   setMptHint:"Don't know it? Take the average wait of abandoned calls from your phone system's report.",
   ceTitle:"Edit {day} {time}", ceCancel:"Cancel", ceApply:"Apply",
@@ -2332,7 +2382,7 @@ en:{
   trShowMore:"Show {k} more days ({r} remaining) ▼",
   mxSum:"Daily",
   mxOffGrid:"incl. {n} calls outside the shift window (not shown as grid rows)",
-  rrNoWhy:"No status in the sidur — shorter shifts", rrWhyL:"Why:", rrWhyTip:"{n} reps — click to add to the filter (again = remove)", rrWhyAll:"✕ everyone", trCauseL:"a day that sends calls back", trCauseTip:"↩ sends back to the next days", retCauseTip:"↩ about {n} of this day's calls come back over the next days (lost calls / extra abandonment)", btNoBias:"no lean either way", btHigh:"forecasts {d}% too high on average", btLow:"forecasts {d}% too low on average", btDays:"{n} days tested", btErr:"off by {e}% on average", btInUse:"✓ in use", btBetter:"more accurate: {m}", btOthers:"{n} more models", rtBtT:"↩ Abandoned callers who call again", rtBtRes:"tested on {n} days after high abandonment — the next days' error: without {a}% · with {b}% (learned: {p}% call again)", rtBtGuard:"on your history it does worse ({n} days: without {a}% · with {b}%) — so it steps aside by itself", rtBtNone:"no day with high abandonment in your history to test it on yet", rtBtNoAns:"your file has no answered calls — it needs them to see abandonment", modelAuto:"🤖 Automatic — {m}", trFresh:"new calls", trRetL:"↩ returning calls (estimated · forecast ahead)", trRetTip:"↩ of them returning (estimated)", trRetTipFc:"↩ of them returning (forecast)", fmRetryK:"Abandoners who call again (%)", optTag:"optional", tipRetryK:"Empty = learned from your file. If your repeat-contacts measurement knows how many abandoned callers call again, enter it — the model stops guessing that part.", retryAuto:"automatic · {p}%", retryAutoNone:"automatic", icTitle:"What changed in the iron?", tipIc:"Each week's iron is kept on this computer (the latest file of that week · the last 12 changes) and compared with the week before: hours down or up, days removed or added, shifts moved within the same hours. Loading this week's and next week's files in turn changes nothing. The small line by each team = its iron hours week by week.", icSum:"vs week {w}: {n} reps · {h}", wkN:"week {w}", ic_down:"fewer hours", ic_del:"day removed", ic_up:"more hours", ic_add:"day added", ic_move:"shift moved", ic_new:"new in the iron", ic_gone:"left the iron", icTeamN:"{n} reps", icTlBtn:"📱 To the team manager", icTlPurpose:"Iron changes vs week {w} — please confirm:", icTrendTip:"The team's iron hours, week by week:", rrLgBig:"8h+ can come back", rrLgSome:"less than 8h", rrLgLeave:"the whole gap is leave", rrLgDay:"Days (open a rep):", rrLgFull:"full day", rrLgShort:"shorter shift", rrLgMiss:"missing day", rrLgRot:"not their Friday", rrCopyNone:"Nothing to add for the chosen reasons", rrShort:"shorter shift", rrTlPurpose:"Week {w}, below their iron — what can be added, day by day (in the sidur / iron):", rrFriOff:"off this Friday (every other Friday)",
+  rrNoWhy:"No status in the sidur — shorter shifts", rrWhyL:"Why:", rrWhyTip:"{n} reps — click to add to the filter (again = remove)", rrWhyAll:"✕ everyone", trCauseL:"a day that sends calls back", trCauseTip:"↩ sends back to the next days", retCauseTip:"↩ about {n} of this day's calls come back over the next days (lost calls / extra abandonment)", btNoBias:"no lean either way", btHigh:"forecasts {d}% too high on average", btLow:"forecasts {d}% too low on average", btDays:"{n} days tested", btErr:"off by {e}% on average", btInUse:"✓ in use", btBetter:"more accurate: {m}", btOthers:"{n} more models", rtBtT:"↩ Abandoned callers who call again", rtBtRes:"tested on {n} days after high abandonment — the next days' error: without {a}% · with {b}% (learned: {p}% call again)", rtBtGuard:"on your history it does worse ({n} days: without {a}% · with {b}%) — so it steps aside by itself", rtBtNone:"no day with high abandonment in your history to test it on yet", rtBtNoAns:"your file has no answered calls — it needs them to see abandonment", modelAuto:"🤖 Automatic — {m}", trFresh:"new calls", trRetL:"↩ returning calls (estimated · forecast ahead)", trRetTip:"↩ of them returning (estimated)", trRetTipFc:"↩ of them returning (forecast)", fmRetryK:"Abandoners who call again", optTag:"optional", tipRetryK:"Empty = learned from your file. If your repeat-contacts measurement knows how many abandoned callers call again, enter it — the model stops guessing that part.", retryAuto:"automatic · {p}%", retryAutoNone:"automatic", icTitle:"What changed in the iron?", tipIc:"Each week's iron is kept on this computer (the latest file of that week · the last 12 changes) and compared with the week before: hours down or up, days removed or added, shifts moved within the same hours. Loading this week's and next week's files in turn changes nothing. The small line by each team = its iron hours week by week.", icSum:"vs week {w}: {n} reps · {h}", wkN:"week {w}", ic_down:"fewer hours", ic_del:"day removed", ic_up:"more hours", ic_add:"day added", ic_move:"shift moved", ic_new:"new in the iron", ic_gone:"left the iron", icTeamN:"{n} reps", icTlBtn:"📱 To the team manager", icTlPurpose:"Iron changes vs week {w} — please confirm:", icTrendTip:"The team's iron hours, week by week:", rrLgBig:"8h+ can come back", rrLgSome:"less than 8h", rrLgLeave:"the whole gap is leave", rrLgDay:"Days (open a rep):", rrLgFull:"full day", rrLgShort:"shorter shift", rrLgMiss:"missing day", rrLgRot:"not their Friday", rrCopyNone:"Nothing to add for the chosen reasons", rrShort:"shorter shift", rrTlPurpose:"Week {w}, below their iron — what can be added, day by day (in the sidur / iron):", rrFriOff:"off this Friday (every other Friday)",
   wfIronT:"Iron vs sidur — by day", tipWfIron:"Per day, in reps: the iron (light) vs the sidur (navy) vs the forecast need (orange tick); Friday by the rotation. Click a day to see its hours.",
   ibTipIron:"Iron: {n} reps ({h}h)", ibTipFri:"Friday by rotation (every other Friday)", ibTipSched:"Sidur: {n} reps ({h}h)", ibTipUtil:"{p}% of the iron hours are in the sidur", ibTipSchedH:"In the sidur {a}",
   ibLgIron:"Reps in the iron", ibLgSched:"Reps in the sidur", ibLgNeed:"Needed by the forecast", ibNarrow:"Filtered view — the forecast need shows for the whole center only.", ibPickHint:"Click a day — its hours",
@@ -2420,7 +2470,7 @@ he:{
   expHourlyTag:"איחוד שעתי (נפח מסוכם; דרישה לפי שיא שעתי)",
   expHalfTag:"אינטרוולים של חצי שעה",
   setFriEnd:"סוף יום שישי (שעה)",
-  fmTitle:"מודלי חיזוי",
+  fmTitle:"📈 במה החיזוי מתחשב?",
   tipFm:"בחרו מודל לכל חיזוי. 'בדיקה לאחור' מראה מי המדויק ביותר על ההיסטוריה שלכם.",
   fmVol:"מודל נפח שיחות", fmAht:"מודל משך שיחה", fmMpt:"מודל סבלנות עד ניתוק",
   fmMptNote:"הגדרה גלובלית / עמודת 'mpt' פר־אינטרוול (משבצת מודל שמורה)",
@@ -2453,7 +2503,7 @@ he:{
   whoCoreSidur:"{n} נציגים לפי הסידור. סמנו מי לא נמצא/ת בפועל.", whoCoreIron:"{n} נציגים לפי הברזל (אין סידור ליום הזה). סמנו מי לא נמצא/ת בפועל.", whoCoreNow:"{n} נציגים לפי סידור השבוע (שבוע {w}). סמנו מי לא נמצא/ת בפועל.",
   whoNone:"אין נציג שהמשמרת שלו מכסה את חצי השעה הזו.", whoGap:"חסרים {m} מתוך {n}", whoImpact:"{a}: ⁦{x}⁩ ← ⁦{y}⁩", mxWhoLeg:"לחצו על מספר הנציגים — מי אמור לעבוד", mxNowLeg:"עכשיו", mxPastLeg:"כבר עבר",
   whoTlImpact:"בלי ה־{m} מהצוות שלך, {a} בחצי השעה הזו יורד מ־{x} ל־{y} (יעד {t}%).",
-  whoCopy:"📋 העתקה למנהלי הצוות", whoTlPurpose:"{d} {a}–{b} — בסידור אבל לא נמצאים בפועל:", whoCopied:"הועתק — הודעה לכל צוות",
+  whoCopy:"📋 העתקה למנהלי הצוות", whoNoImpact:"{a} נשאר ⁦{x}⁩", whoAllTeam:"סימון כל הצוות", whoKeyNow:"האינטרוול הזה", whoKeySh:"המשמרת", whoFind:"חיפוש נציג", whoTlPurpose:"{d} {a}–{b} — בסידור אבל לא נמצאים בפועל:", whoCopied:"הועתק — הודעה לכל צוות",
   profAutoBtn:"🤖 אוטומטי", profTestT:"ממה כדאי ללמוד? נבדק על {n} ימים מהעבר", profTestErr:"‎{e}%‎ מהשיחות באינטרוול הלא נכון",
   profTestAuto:"בשימוש: {m} — הכי מדויק על העבר שלך.", profTestHand:"בחרת ידנית. הבדיקה מעדיפה: {m}.",
   profTestTip:"נבדק על {n} ימים מהעבר: 8 השבועות האחרונים — ‎{a}%‎ מהשיחות באינטרוול הלא נכון, 12 השבועות האחרונים — ‎{b}%‎.",
@@ -2483,12 +2533,12 @@ he:{
   mxVerdMetric:"שימו לב: 'נדרשים' מחושב למדד היעד הראשי ({p}), לא למדד המוצג כאן.",
   
   
-  setPrimary:"מדד יעד מוביל",
+  setPrimary:"היעד נמדד לפי",
   tipPrimary:"המדד שהכול נמדד מולו: מהירות מענה (TSF) או אחוז השיחות שנענו (אחוז מענה).",
   optTsf:"TSF — מהירות מענה", optAr:"אחוז מענה — קליטת כל שיחה",
   primAr:"אחוז מענה", primTsf:"TSF {s}",
-  shiftTitle:"חלון שעות משמרת", setDayStart:"תחילת יום (שעה)", setDayEnd:"סוף יום (שעה)",
-  shiftNote:"חל על המטריצה השבועית, פרופילי מועמדים וחישובי חיזוי.",
+  shiftTitle:"🕘 מתי פתוחים?", setDayStart:"תחילת יום (שעה)", setDayEnd:"סוף יום (שעה)",
+  shiftNote:"המטריצה, החיזוי וההפסקות משתמשים רק בשעות האלה.",
   revealLogic:"🧮 איך המספרים מחושבים?", lgTitle:"איך המספרים מחושבים?",
   lgTabErl:"👥 כמה נציגים צריך לאינטרוול?", lgTabFc:"📈 איך נבנית התחזית?",
   lgPeak:"אינטרוול השיא שלך", lgQuiet:"אינטרוול שקט", lgFcW:"תחזית", lgDemo:"מספרים לדוגמה",
@@ -2532,12 +2582,12 @@ he:{
   lgTuA:"תגובה לשבוע האחרון", lgTuT:"המשך המגמה", lgTuFit:"🎯 התאמה להיסטוריה שלי", lgTuSeen:"נמדד רק על שבועות שהמודל לא ראה",
   lgOf100:"מתוך 100 מתקשרים", lgDNow:"נענו מיד", lgDWait:"המתינו ונענו", lgRaceQ:"כמה זמן לקוחות מוכנים לחכות?", lgSlW:"זמן המתנה",
   lgRaceRes:"אחרי {s} המתנה, {n} מתוך 100 כבר ניתקו", lgRaceFree:"כשכולם עסוקים, נציג מתפנה כל {s} שנ׳", lgRaceStay:"עדיין על הקו",
-  resetZone:"איפוס סביבת עבודה (אזור רגיש)",
+  resetZone:"איפוס סביבת העבודה",
   resetConfirm:"האם אתם בטוחים שברצונכם לאפס את כל ההגדרות הפעילות ולמחוק את מערכי התחזית שנטענו?",
   confirmYes:"כן, לאפס הכול", confirmNo:"ביטול",
-  setAbsence:"חוסרים (%)",
+  setAbsence:"חוסרים",
   tipAbsence:"נציגים משובצים שלא מגיעים בכלל (מחלה, הברזה). מגיעים = משובצים × (1 − חוסרים).",
-  setShrink:"זמן לא זמין (%)",
+  setShrink:"זמן לא זמין",
   tipShrink:"זמן של מי שהגיע ולא עונה: הפסקות, הדרכות, ישיבות (לרוב 10–20%). עונים = מגיעים × (1 − זמן לא זמין).",
   resetWs:"↺ איפוס סביבת עבודה",
   resetNote:"מוחק הגדרות, מדיניות, קורסים, סימולציות ומערכי נתונים שנשמרו בדפדפן זה.",
@@ -2595,7 +2645,7 @@ he:{
   brkPdf:"🖨 PDF / הדפסה", brkWord:"📄 Word", brkXls:"📊 Excel (.xlsx)", brkPopup:"הדפדפן חסם את חלון ההדפסה — אפשרו חלונות קופצים לדף הזה", brkSetT:"⚙ משבצות וכללים",
   brkFirst:"הפסקה ראשונה", brkLast:"הפסקה אחרונה", brkExcL:"משבצת חריגים", brkStep:"משבצת (דק׳)", brkCap:"מקסימום בהפסקה בו־זמנית", brkMaxRun:"מקסימום דקות הפסקה ברצף", brkPerHour:"דק׳ הפסקה לכל שעת עבודה",
   wfNoIron:"אין עדיין ברזל — גררו את קובץ התקשוב (סידור עבודה + סידור ברזל) כדי לראות מי מתחת לברזל.",
-  wfTeamL:"מנהל צוות", wfSkillL:"מיומנות", wfSiteL:"מוקד", wfAll:"(הכול)", skTitle:"🎧 מיומנויות עונות", tipSk:"המיומנויות שעונות לתור — אותה בחירה כמו בכל כפתור 🎧. נציגים בלי מיומנות תמיד נספרים.",
+  wfTeamL:"מנהל צוות", wfSkillL:"מיומנות", wfSiteL:"מוקד", wfAll:"(הכול)", skTitle:"מיומנויות עונות", tipSk:"המיומנויות שעונות לתור — אותה בחירה כמו בכל כפתור 🎧. נציגים בלי מיומנות תמיד נספרים.",
   skEmpty:"הרשימה תופיע אחרי טעינת סידור העבודה הראשון. עד אז כל הנציגים נספרים כעונים.", skNotInSidur:"לא בסידור הנוכחי — הבחירה שלכם נשמרת לפעם שיחזור.",
   skNew:"מיומנות חדשה בסידור: {s} — עדיין לא נספרת כעונה. לשינוי: הגדרות ← מיומנויות עונות.", skInSettings:"⚙ הגדרות",
   wfNSel:"{n} נבחרו", wfShowAll:"↺ הצג הכול", wfNoVals:"אין ערכים בעמודה הזו בקובץ.",
@@ -2829,9 +2879,9 @@ he:{
   saTlSendAll:"📱 הודעה לכל מנהלי הצוות", saAllHead:"🗓️ עדכון סידור — שינויים לפי צוות",
   waCopiedAll:"הועתק — סיכום אחד לכל מנהלי הצוות.", schMovedFrom:"הוזז מ־{w}",
   wfTreeTotal:"100% = {n} ברזל השבוע",
-  qaTitle:"משוב ודיווח תקלות (QA)", qaPh:"מצאתם באג? מספר נראה מוזר? חסר משהו? כתבו כאן…",
+  qaTitle:"✉ משהו לא נראה נכון?", qaPh:"מצאתם באג? מספר נראה מוזר? חסר משהו? כתבו כאן…",
   qaSend:"📧 שליחה במייל", qaCopy:"📋 העתקה",
-  qaNote:"נפתחת אפליקציית המייל שלכם — ההקשר (עמוד, נתונים) מצורף אוטומטית. שום דבר לא נשלח בלעדיכם.",
+  qaNote:"נפתחת אפליקציית המייל עם ההקשר של העמוד. שום דבר לא נשלח בלעדיכם.",
   qaSubject:"סימולטור WFM — משוב QA", qaEmpty:"כתבו משהו קודם 🙂", qaCopied:"הועתק — הדביקו בכל מקום.",
   trajNoData:"טענו תחזית והגדירו מצבה כדי לקבל תובנות מגמה חזויות.",
   wiTitle:"מה יקרב אותנו ליעד?",
@@ -2873,16 +2923,16 @@ he:{
   optShiftLine:"{day}: הזיזו ‎{n}‎ משרות קיבולת מצרפית מ־{from} לכיסוי הפער ב־{to}",
   optNone:"אין חלונות תת־איוש בשבוע הנבחר — הסידור תקין מבנית.",
   mClose:"סגירה",
-  targetsTitle:"יעדי שירות",
-  setTarget:"יעד עמידה (%)", tipTarget:"הציון שכל אינטרוול ויום נמדדים מולו.",
-  setTsfT:"חלון מהירות מענה (TSF, שניות)",
-  wfTitle:"דינמיקת כוח אדם", setAttr:"עזיבה חודשית (%)",
-  setHc:"מצבת נציגים נוכחית",
+  targetsTitle:"🎯 מה נחשב שירות טוב?",
+  setTarget:"יעד", tipTarget:"הציון שכל אינטרוול ויום נמדדים מולו.",
+  setTsfT:"נענה תוך (TSF)",
+  wfTitle:"🎧 מי עונה — ובכמה מהזמן?", setAttr:"עזיבה בכל חודש",
+  setHc:"נציגים היום",
   tipHc:"משמש לתחזיות קדימה. איפה שסידור טעון, האיוש שלו משמש במקום.",
-  queueTitle:"התנהגות תור (מתקדם)", setMode:"סוג תור",
+  queueTitle:"☎ איך המתקשרים מתנהגים?", setMode:"מתקשרים מנתקים בזמן ההמתנה?", uReps:"נציגים", uSec:"שנ׳", setOpenFri:"שישי, עד", setOpenDays:"ראשון–חמישי", segNoAband:"לא — קו חירום", segAband:"כן, חלק מנתקים", segTsf:"מהירות מענה (TSF)", segAr:"אחוז מענה",
   modeAband:"תור מאפשר המתנה / נטישה",
   modeNoAband:"תור ללא המתנה / חירום",
-  setMpt:"זמן סבלנות ממוצע — MPT (mm:ss)",
+  setMpt:"כמה מחכים לפני שמנתקים (MPT)",
   tipMpt:"זמן ההמתנה הממוצע עד שמתקשר מנתק; 0 = אף פעם (קו חירום). ערך בקובץ גובר.",
   setMptHint:"לא יודעים? קחו את זמן ההמתנה הממוצע של שיחות נטושות מדוח מערכת הטלפוניה.",
   ceTitle:"עריכת {day} {time}", ceCancel:"ביטול", ceApply:"החלה",
@@ -2954,7 +3004,7 @@ he:{
   trShowMore:"הצג עוד {k} ימים (נותרו {r}) ▼",
   mxSum:"יומי",
   mxOffGrid:"כולל {n} שיחות מחוץ לחלון המשמרת (לא מוצגות כשורות בגריד)",
-  rrNoWhy:"אין סטטוס בסידור — משמרות קצרות", rrWhyL:"למה:", rrWhyTip:"{n} נציגים — לחיצה מוסיפה לסינון (שוב = מוריד)", rrWhyAll:"✕ כולם", trCauseL:"יום ששולח שיחות חזרה", trCauseTip:"↩ שולח חזרה לימים הבאים", retCauseTip:"↩ כ־{n} משיחות היום הזה חוזרות בימים הבאים (שיחות שאבדו / נטישה עודפת)", btNoBias:"בלי נטייה לשום כיוון", btHigh:"חוזה בממוצע {d}% יותר מדי", btLow:"חוזה בממוצע {d}% פחות מדי", btDays:"נבדקו {n} ימים", btErr:"סוטה בממוצע ב־{e}%", btInUse:"✓ בשימוש", btBetter:"מדויק יותר: {m}", btOthers:"עוד {n} מודלים", rtBtT:"↩ נוטשים שחוזרים", rtBtRes:"נבדק על {n} ימים אחרי נטישה גבוהה — הטעות בימים שאחריהם: בלי {a}% · עם {b}% (נלמד: {p}% חוזרים)", rtBtGuard:"בהיסטוריה שלכם זה מחמיר ({n} ימים: בלי {a}% · עם {b}%) — ולכן הוא לא מופעל, אוטומטית", rtBtNone:"עדיין אין בהיסטוריה יום עם נטישה גבוהה לבדוק עליו", rtBtNoAns:"בקובץ אין שיחות נענות — בלעדיהן אין איך לראות נטישה", modelAuto:"🤖 אוטומטי — {m}", trFresh:"שיחות חדשות", trRetL:"↩ שיחות חוזרות (הערכה · תחזית בהמשך)", trRetTip:"↩ מהן חוזרות (הערכה)", trRetTipFc:"↩ מהן חוזרות (תחזית)", fmRetryK:"נוטשים שחוזרים (%)", optTag:"לא חובה", tipRetryK:"ריק = נלמד מהקובץ שלכם. אם מדידת הפניות החוזרות (סמ״ט) יודעת כמה מהנוטשים מתקשרים שוב — הזינו, והמודל יפסיק לנחש את החלק הזה.", retryAuto:"אוטומטי · {p}%", retryAutoNone:"אוטומטי", icTitle:"מה השתנה בברזל?", tipIc:"הברזל של כל שבוע נשמר במחשב שלכם (הקובץ האחרון של אותו שבוע · 12 השינויים האחרונים) ומושווה לשבוע שלפניו: שעות שירדו או עלו, ימים שהוסרו או נוספו, משמרות שזזו באותן שעות. טעינה לסירוגין של קובץ השבוע ושל שבוע הבא לא משנה כלום. הקו הקטן ליד כל צוות = שעות הברזל שלו, שבוע אחרי שבוע.", icSum:"לעומת שבוע {w}: {n} נציגים · {h}", wkN:"שבוע {w}", ic_down:"פחות שעות", ic_del:"יום הוסר", ic_up:"יותר שעות", ic_add:"יום נוסף", ic_move:"משמרת זזה", ic_new:"חדש בברזל", ic_gone:"יצא מהברזל", icTeamN:"{n} נציגים", icTlBtn:"📱 למנהל/ת הצוות", icTlPurpose:"שינויים בברזל לעומת שבוע {w} — נא לאשר:", icTrendTip:"שעות הברזל של הצוות, שבוע אחרי שבוע:", rrLgBig:"8+ ש׳ אפשר להחזיר", rrLgSome:"פחות מ־8 ש׳", rrLgLeave:"כל הפער היעדרות", rrLgDay:"ימים (בפתיחת נציג):", rrLgFull:"יום מלא", rrLgShort:"משמרת קצרה", rrLgMiss:"יום חסר", rrLgRot:"לא בתורו בשישי", rrCopyNone:"אין מה להוסיף בסיבות שנבחרו", rrShort:"משמרת קצרה", rrTlPurpose:"שבוע {w}, מתחת לברזל — מה אפשר להוסיף, יום אחרי יום (בסידור / בברזל):", rrFriOff:"לא בשישי הזה (שישי לסירוגין)",
+  rrNoWhy:"אין סטטוס בסידור — משמרות קצרות", rrWhyL:"למה:", rrWhyTip:"{n} נציגים — לחיצה מוסיפה לסינון (שוב = מוריד)", rrWhyAll:"✕ כולם", trCauseL:"יום ששולח שיחות חזרה", trCauseTip:"↩ שולח חזרה לימים הבאים", retCauseTip:"↩ כ־{n} משיחות היום הזה חוזרות בימים הבאים (שיחות שאבדו / נטישה עודפת)", btNoBias:"בלי נטייה לשום כיוון", btHigh:"חוזה בממוצע {d}% יותר מדי", btLow:"חוזה בממוצע {d}% פחות מדי", btDays:"נבדקו {n} ימים", btErr:"סוטה בממוצע ב־{e}%", btInUse:"✓ בשימוש", btBetter:"מדויק יותר: {m}", btOthers:"עוד {n} מודלים", rtBtT:"↩ נוטשים שחוזרים", rtBtRes:"נבדק על {n} ימים אחרי נטישה גבוהה — הטעות בימים שאחריהם: בלי {a}% · עם {b}% (נלמד: {p}% חוזרים)", rtBtGuard:"בהיסטוריה שלכם זה מחמיר ({n} ימים: בלי {a}% · עם {b}%) — ולכן הוא לא מופעל, אוטומטית", rtBtNone:"עדיין אין בהיסטוריה יום עם נטישה גבוהה לבדוק עליו", rtBtNoAns:"בקובץ אין שיחות נענות — בלעדיהן אין איך לראות נטישה", modelAuto:"🤖 אוטומטי — {m}", trFresh:"שיחות חדשות", trRetL:"↩ שיחות חוזרות (הערכה · תחזית בהמשך)", trRetTip:"↩ מהן חוזרות (הערכה)", trRetTipFc:"↩ מהן חוזרות (תחזית)", fmRetryK:"נוטשים שחוזרים", optTag:"לא חובה", tipRetryK:"ריק = נלמד מהקובץ שלכם. אם מדידת הפניות החוזרות (סמ״ט) יודעת כמה מהנוטשים מתקשרים שוב — הזינו, והמודל יפסיק לנחש את החלק הזה.", retryAuto:"אוטומטי · {p}%", retryAutoNone:"אוטומטי", icTitle:"מה השתנה בברזל?", tipIc:"הברזל של כל שבוע נשמר במחשב שלכם (הקובץ האחרון של אותו שבוע · 12 השינויים האחרונים) ומושווה לשבוע שלפניו: שעות שירדו או עלו, ימים שהוסרו או נוספו, משמרות שזזו באותן שעות. טעינה לסירוגין של קובץ השבוע ושל שבוע הבא לא משנה כלום. הקו הקטן ליד כל צוות = שעות הברזל שלו, שבוע אחרי שבוע.", icSum:"לעומת שבוע {w}: {n} נציגים · {h}", wkN:"שבוע {w}", ic_down:"פחות שעות", ic_del:"יום הוסר", ic_up:"יותר שעות", ic_add:"יום נוסף", ic_move:"משמרת זזה", ic_new:"חדש בברזל", ic_gone:"יצא מהברזל", icTeamN:"{n} נציגים", icTlBtn:"📱 למנהל/ת הצוות", icTlPurpose:"שינויים בברזל לעומת שבוע {w} — נא לאשר:", icTrendTip:"שעות הברזל של הצוות, שבוע אחרי שבוע:", rrLgBig:"8+ ש׳ אפשר להחזיר", rrLgSome:"פחות מ־8 ש׳", rrLgLeave:"כל הפער היעדרות", rrLgDay:"ימים (בפתיחת נציג):", rrLgFull:"יום מלא", rrLgShort:"משמרת קצרה", rrLgMiss:"יום חסר", rrLgRot:"לא בתורו בשישי", rrCopyNone:"אין מה להוסיף בסיבות שנבחרו", rrShort:"משמרת קצרה", rrTlPurpose:"שבוע {w}, מתחת לברזל — מה אפשר להוסיף, יום אחרי יום (בסידור / בברזל):", rrFriOff:"לא בשישי הזה (שישי לסירוגין)",
   wfIronT:"ברזל מול סידור — לפי יום", tipWfIron:"לכל יום, בנציגים: הברזל (בהיר) מול הסידור (כחול כהה) מול מה שהתחזית דורשת (קו כתום); שישי לפי הסבב. לחיצה על יום מראה את השעות.",
   ibTipIron:"ברזל: {n} נציגים ({h} ש׳)", ibTipFri:"שישי לפי סבב (לסירוגין)", ibTipSched:"סידור: {n} נציגים ({h} ש׳)", ibTipUtil:"{p}% משעות הברזל נכנסו לסידור", ibTipSchedH:"בסידור {a}",
   ibLgIron:"נציגים בברזל", ibLgSched:"נציגים בסידור", ibLgNeed:"נדרשים לפי התחזית", ibNarrow:"תצוגה מסוננת — הצורך מהתחזית מוצג רק לכל המוקד.", ibPickHint:"לחיצה על יום — לפי שעות",
@@ -4745,7 +4795,7 @@ function renderFriCard(card,wk){
     groups.push({k:empty?"dueE":"due",c:empty?"#1b7fd0":"#c8372d",names:ironFri.filter(n=>!last.has(n)&&!now.has(n)&&active(n)),open:empty});
     groups.push({k:every===2?"on":"onAll",c:"#1e9e5a",names:[...now].filter(n=>every===1||!last.has(n))});
     groups.push({k:"rest",c:"#9aa9b9",names:lastP.filter(n=>!now.has(n)&&active(n))});
-    groups.push({k:"left",c:"#6b7c90",names:lastP.filter(n=>!active(n))});
+    groups.push({k:"left",c:"#5a6b80",names:lastP.filter(n=>!active(n))});
   }else{
     if(!empty) groups.push({k:"onAll",c:"#1e9e5a",names:[...now]});
   }
@@ -4808,9 +4858,9 @@ function computeWorkforce(){
   }
   return {ironTotal,sched,absByType,absTot,absN:absNames.size,unBy,unTot,dev,tot};
 }
-const WF_COLORS={prod:"#18b39a",vacation:"#3fa9f5",miluim:"#7a5fd0",medical:"#f06423",training:"#f5b301",exam:"#d63384",other:"#6b7c90",unalloc:"#dbe4ee"};
+const WF_COLORS={prod:"#18b39a",vacation:"#3fa9f5",miluim:"#7a5fd0",medical:"#f06423",training:"#f5b301",exam:"#d63384",other:"#5a6b80",unalloc:"#dbe4ee"};
 /* status tiles get stable palette colors by insertion order (raw sidur statuses) */
-const ST_PALETTE=["#6b7c90","#8a5fd0","#c0762c","#2c7fb8","#b03060","#5f9e6e","#a08a2e","#7d5a50"];
+const ST_PALETTE=["#5a6b80","#8a5fd0","#c0762c","#2c7fb8","#b03060","#5f9e6e","#a08a2e","#7d5a50"];
 function statusLabel(st){ return st?st:t("wfNoStatus"); }
 function statusColor(st,order){ return ST_PALETTE[order.indexOf(st)%ST_PALETTE.length]; }
 function renderTreemap(W){
@@ -4925,7 +4975,7 @@ function renderTreeDrill(){
   if(src) for(const r of src){ const k=r[dim]||"—", g=who[k]=who[k]||{}; g[r.name]=(g[r.name]||0)+(r.h||0); }
   const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const bar=(k,v)=>`<span style="min-width:140px">${esc(k)}</span>
-      <div style="flex:1;background:var(--sky-soft);border-radius:4px;height:14px;direction:ltr"><div style="width:${(v/tot*100).toFixed(1)}%;background:${WF_COLORS[seg]||(seg.startsWith("st:")?"#6b7c90":"#999")};height:14px;border-radius:4px"></div></div>
+      <div style="flex:1;background:var(--sky-soft);border-radius:4px;height:14px;direction:ltr"><div style="width:${(v/tot*100).toFixed(1)}%;background:${WF_COLORS[seg]||(seg.startsWith("st:")?"#5a6b80":"#999")};height:14px;border-radius:4px"></div></div>
       <span style="min-width:76px">${hU(v)} (${(v/tot*100).toFixed(0)}%)</span>`;
   const people=k=>{ const g=who[k]; if(!g) return "";
     const list=Object.entries(g).sort((x,y)=>y[1]-x[1]);
@@ -5123,7 +5173,7 @@ function ironChanges(){ const H0=state.settings.ironHist||[], wk=state.iron&&sta
       const hx=icHrs(x), hy=icHrs(y); days.push({di,from:x,to:y,dh:hy-hx,k:!x?"add":!y?"del":Math.abs(hy-hx)>0.01?(hy<hx?"down":"up"):"move"}); }
     if(days.length) list.push({n,t:b.t||a.t,kinds:[...new Set(days.map(d=>d.k))],dh:days.reduce((s,d)=>s+d.dh,0),days}); }
   return {from:A.wk||sundayOf(A.at),to:B.wk||sundayOf(B.at),list,H}; }
-const IC_KINDS=[["down","#cf5a46"],["del","#a11a1a"],["up","#2f9e66"],["add","#0f6a3f"],["move","#8a63d2"],["new","#3fa9f5"],["gone","#6b7c90"]];
+const IC_KINDS=[["down","#cf5a46"],["del","#a11a1a"],["up","#2f9e66"],["add","#0f6a3f"],["move","#8a63d2"],["new","#3fa9f5"],["gone","#5a6b80"]];
 function renderIronChanges(){
   const card=document.getElementById("wfIronChg"), box=document.getElementById("icBody"), sum=document.getElementById("icSum"); if(!card) return;
   const C=state.iron?ironChanges():null; card.style.display=C&&C.list.length?"":"none"; if(!C||!C.list.length) return; // silence: nothing changed
@@ -5352,7 +5402,7 @@ function renderSkillCoverage(){
     sum.style.cssText="cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.82rem;list-style:none";
     const pctMet=cov&&cov.dataCells?Math.round((cov.met/cov.dataCells)*100):null;
     const tier=!cov||!cov.hasData?"nodata":(cov.breaches>0?"bad":(cov.pref<cov.dataCells?"warn":"good"));
-    const tcol=tier==="good"?"#0f6a3f":tier==="warn"?"#c58a1a":tier==="bad"?"#b3271e":"#6b7c90";
+    const tcol=tier==="good"?"#0f6a3f":tier==="warn"?"#c58a1a":tier==="bad"?"#b3271e":"#5a6b80";
     const statusLabel=!cov||!cov.hasData?"⏳ "+t("covWait")
       :(cov.breaches>0?"⚠ "+t("covGaps",{n:cov.breaches}):"✓ "+t("covFull"));
     sum.innerHTML=
@@ -9171,7 +9221,7 @@ function th(x){ const e=document.createElement("th"); e.textContent=x; return e;
 /* ---- ONE queue palette for the whole app: a skill keeps its color on every
    page (recruit chips, matrix scope menu, scheduler pool menu). Index is the
    skill's stable position in state.skillList, not per-page sort order. ---- */
-const QPAL=["#0f6a3f","#2c7fb8","#8a5fd0","#c0762c","#b03060","#5f9e6e","#a08a2e"];
+const QPAL=["#0f6a3f","#2770a2","#7c55bb","#9a5e23","#b03060","#467551","#7d6c24"]; // each ≥ 4.6:1 as text on white, on its own tint, and under white text (DESGIN 27)
 function skillColor(sk){
   const i=(state.skillList||[]).indexOf(sk);
   return QPAL[(i<0?0:i)%QPAL.length];
@@ -9945,7 +9995,7 @@ function renderTrends(){
   // 🕎 holiday pill — red for CLOSED (demand zeroed), amber for eve/Chol-HaMoed
   const HOL_COL={closed:"#b3271e",eve:"#b45309",chm:"#b45309"};
   const holPill=(ds,lvl)=>{
-    const c=HOL_COL[lvl]||"#6b7c90", nm=holidayName(ds);
+    const c=HOL_COL[lvl]||"#5a6b80", nm=holidayName(ds);
     // named holiday → append the level for CLOSED ("יום כיפור · סגור"); the eve/chm
     // names already say it. No name (rare) → the generic level label, no double-up.
     // pill trails the date in reading order (start-aligned cell, LTR-isolated date)
@@ -10151,13 +10201,13 @@ function openIntraday(ds){
   document.getElementById("mTitle").textContent=t("overlayTitle")+" — "+fmtD(ds)+" ("+t("days")[di]+")";
   document.getElementById("mCore").innerHTML=
     `<span style="display:inline-flex;align-items:center;gap:6px;margin-inline-end:16px"><i style="display:inline-block;width:14px;height:3px;background:#3fa9f5;border-radius:2px"></i>${t("legFc")}</span>
-     <span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:14px;height:0;border-top:3px dashed #6b7c90"></i>${t("legHist")}</span>`;
+     <span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:14px;height:0;border-top:3px dashed #5a6b80"></i>${t("legHist")}</span>`;
   document.getElementById("mMsg").innerHTML=
     `<div style="direction:ltr"><svg viewBox="0 0 ${w} ${h}" width="100%" role="img">
       ${ticks.map(v=>`<line x1="${pl}" y1="${Y(v)}" x2="${w-pr}" y2="${Y(v)}" stroke="#e7edf4"></line>
-        <text x="${pl-5}" y="${Y(v)+3}" text-anchor="end" font-size="8.5" fill="#6b7c90">${Math.round(v)}</text>`).join("")}
-      ${tms.map((tm,i)=>i%step===0?`<text x="${X(i)}" y="${h-8}" text-anchor="middle" font-size="8" fill="#6b7c90">${tm}</text>`:"").join("")}
-      <polyline points="${line(hv)}" fill="none" stroke="#6b7c90" stroke-width="2" stroke-dasharray="5,4" stroke-linejoin="round"></polyline>
+        <text x="${pl-5}" y="${Y(v)+3}" text-anchor="end" font-size="8.5" fill="#5a6b80">${Math.round(v)}</text>`).join("")}
+      ${tms.map((tm,i)=>i%step===0?`<text x="${X(i)}" y="${h-8}" text-anchor="middle" font-size="8" fill="#5a6b80">${tm}</text>`:"").join("")}
+      <polyline points="${line(hv)}" fill="none" stroke="#5a6b80" stroke-width="2" stroke-dasharray="5,4" stroke-linejoin="round"></polyline>
       <polyline points="${line(fc)}" fill="none" stroke="#3fa9f5" stroke-width="2" stroke-linejoin="round"></polyline>
       ${hover}
     </svg></div>`;
@@ -10364,7 +10414,7 @@ function whatIfRun(){
     const el=document.getElementById(id); if(!el) return;
     const dead=!(base>0);
     el.disabled=dead; el.title=dead?t("wiZeroBase"):"";
-    const lab=document.querySelector(`[data-i18n=${id}]`); if(lab) lab.style.opacity=dead?".5":"1";
+    const lab=document.querySelector(`[data-i18n=${id}]`); if(lab){ lab.style.opacity=dead?".5":"1"; lab.title=el.title; } // the name says why too
   });
   const res=whatIfCurve(wi);
   renderWhatIfOut(res);
@@ -10451,7 +10501,7 @@ function renderWhatIfOut(res){
       ${p0?`<circle cx="${p0[0].toFixed(1)}" cy="${p0[1].toFixed(1)}" r="3.2" fill="#fff" stroke="#2c7fb8" stroke-width="2"></circle>`:""}
       ${pN?`<circle cx="${pN[0].toFixed(1)}" cy="${pN[1].toFixed(1)}" r="3.4" fill="#2c7fb8"></circle>`:""}
       <line x1="${pl}" y1="${baseY}" x2="${w-pr}" y2="${baseY}" stroke="#d3dbe4" stroke-width="1"></line>
-      ${ticks.map((tk,i)=>`<text x="${tk.x.toFixed(1)}" y="${h-9}" text-anchor="${i===0?"start":i===ticks.length-1?"end":"middle"}" font-size="10" fill="#6b7c90">${tk.lab}</text>`).join("")}
+      ${ticks.map((tk,i)=>`<text x="${tk.x.toFixed(1)}" y="${h-9}" text-anchor="${i===0?"start":i===ticks.length-1?"end":"middle"}" font-size="10" fill="#5a6b80">${tk.lab}</text>`).join("")}
       <g class="wiHov" style="display:none"><line y1="${pt}" y2="${baseY}" stroke="#15263a" stroke-width="1" stroke-dasharray="2,2"></line><circle r="4" fill="#15263a"></circle></g>
     </svg><div class="wiTip" style="display:none"></div>`;
     // hover: the week under the pointer — its date, the answer rate, the target, the gap
@@ -10530,8 +10580,8 @@ function renderOutlook(plan){
       <stop offset="1" stop-color="#3fa9f5" stop-opacity="0"></stop>
     </linearGradient></defs>
     ${ticks.map(v=>`<line x1="${pl}" y1="${Y(v)}" x2="${w-pr}" y2="${Y(v)}" stroke="#dfe7f0" stroke-width="1" stroke-dasharray="4,4"></line>
-      <text x="${pl-5}" y="${Y(v)+3}" text-anchor="end" font-size="8.5" fill="#6b7c90">${Math.round(v)}</text>`).join("")}
-    ${xlabs.map(([d,l])=>`<text x="${X(d)}" y="${h-6}" text-anchor="middle" font-size="8.5" fill="#6b7c90">${l}</text>`).join("")}
+      <text x="${pl-5}" y="${Y(v)+3}" text-anchor="end" font-size="8.5" fill="#5a6b80">${Math.round(v)}</text>`).join("")}
+    ${xlabs.map(([d,l])=>`<text x="${X(d)}" y="${h-6}" text-anchor="middle" font-size="8.5" fill="#5a6b80">${l}</text>`).join("")}
     <polygon points="${pl},${Y(min)} ${line} ${w-pr},${Y(min)}" fill="url(#coGrad)"></polygon>
     <polyline points="${line}" fill="none" stroke="#3fa9f5" stroke-width="2" stroke-linejoin="round"></polyline>
     <circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="3" fill="#fff" stroke="#3fa9f5" stroke-width="2"></circle>
@@ -10680,13 +10730,12 @@ function renderRecruit(){
           box.appendChild(chip);
         };
         entries.forEach(([sk,n])=>mkChip(sk.replace(/^נציג /,""),sk,n,skillColor(sk),sk));
-        if(untagged>0) mkChip(t("hcNoSkill"),t("hcNoSkill"),untagged,"#6b7c90",null);
+        if(untagged>0) mkChip(t("hcNoSkill"),t("hcNoSkill"),untagged,"#5a6b80",null);
         // basis toggle: whole workforce (planning default) vs scheduled only
-        const seg=document.createElement("span");
-        seg.style.cssText="width:100%;display:flex;justify-content:center;gap:4px;margin-top:4px";
+        const seg=document.createElement("span"); seg.className="seg hcBasis"; // pick-one = the one .seg (DESGIN 13)
         [["all","hcBasisAll",total],["sched","hcBasisSched",state.roster.length]].forEach(([v,k,n])=>{
-          const b2=document.createElement("button"); b2.className="linklike";
-          b2.style.cssText="font-size:.7rem"+(plan.basis===v?";font-weight:800;text-decoration:underline":";opacity:.6");
+          const b2=document.createElement("button"); if(plan.basis===v) b2.className="active";
+          b2.setAttribute("aria-pressed",plan.basis===v);
           b2.textContent=t(k)+" ("+n+")";
           b2.addEventListener("click",()=>{ S.recruitBasis=v; saveState(); renderRecruit(); });
           seg.appendChild(b2);
@@ -11893,7 +11942,7 @@ function shareCanvas(M,ins,o){
   if(fcLine!=null&&fcLine>t0+hh){ // a dashed line where the forecast starts, its word at the row's start
     x.save(); x.strokeStyle="#6b46c1"; x.setLineDash([5,4]); x.lineWidth=1.5; x.beginPath(); x.moveTo(pad,fcLine); x.lineTo(W-pad,fcLine); x.stroke(); x.restore();
     x.font="bold 11px "+F; x.fillStyle="#6b46c1"; x.textAlign=rtl?"right":"left"; x.fillText(t("shFcStart"),rtl?W-pad-6:pad+6,fcLine-4); }
-  if(mixed){ y+=20; x.font="12px "+F; x.fillStyle="#6b7c90"; x.textAlign=rtl?"right":"left"; x.fillText(cvDir(t("shMixNote",{d:fmtDs(state.maxDate)})),edge,y); }
+  if(mixed){ y+=20; x.font="12px "+F; x.fillStyle="#5a6b80"; x.textAlign=rtl?"right":"left"; x.fillText(cvDir(t("shMixNote",{d:fmtDs(state.maxDate)})),edge,y); }
   if(insL.length){ y+=24; x.font="14px "+F; x.fillStyle="#1d2b3a"; x.textAlign=rtl?"right":"left"; insL.forEach(l=>{ x.fillText(l,edge,y); y+=22; }); }
   x.font="11px "+F; x.fillStyle="#8a98a8"; x.textAlign=rtl?"right":"left"; x.fillText(cvDir(t("shFoot",{d:fmtD(iso(new Date()))})),edge,H-14);
   return c;
@@ -12483,31 +12532,51 @@ function openWho(ds,tm){
   document.getElementById("mCore").textContent=W.reps.length?t(W.src==="sidur"?"whoCoreSidur":W.src==="now"?"whoCoreNow":"whoCoreIron",{n:W.reps.length,w:state.nowSidur?isoWeek(state.nowSidur.wk):""}):t("whoNone");
   document.getElementById("mExport").style.display="none";
   const mL=document.getElementById("mList"); mL.innerHTML="";
+  // each rep = a tick · the name · their shift as a bar across the opening hours, this half hour in navy (who is about
+  // to leave / just came, without reading times) · the times. Teams fold their reps under one tick for the whole team.
+  const S=state.settings, o0=S.dayStart*60, span=Math.max(60,(di===5?S.friEnd:S.dayEnd)*60-o0), m0=toMinW(tm);
+  const pos=m=>Math.max(0,Math.min(100,(m-o0)/span*100)), pc=v=>v.toFixed(1)+"%";
+  const bar=r=>`<span class="whoBar">`+r.sh.map(x=>{ const [a,b]=x.split("–").map(toMinW), e=b>a?b:b+1440;
+      return `<i style="inset-inline-start:${pc(pos(a))};width:${pc(Math.max(2,pos(e)-pos(a)))}"></i>`; }).join("")
+    +`<b style="inset-inline-start:${pc(pos(m0))};width:${pc(Math.max(2,30/span*100))}"></b></span>`;
   const teams=new Map(); for(const r of W.reps.sort((a,b)=>a.name.localeCompare(b.name,"he"))){ const k=r.team||t("whoNoTeam"); (teams.get(k)||teams.set(k,[]).get(k)).push(r); }
   for(const [team,list] of [...teams].sort((a,b)=>a[0].localeCompare(b[0],"he"))){
     const li=document.createElement("li"); li.className="whoTeam";
-    li.innerHTML=`<b>${esc(team)}</b> <span class="mini">${list.length}</span><div class="whoReps">`+list.map(r=>
-      `<label class="whoRep"><input type="checkbox" data-n="${esc(r.name)}"${miss.has(r.name)?" checked":""}><span>${esc(r.name)}</span><span class="mini">${esc(r.sh.join(" · "))}</span></label>`).join("")+`</div>`;
+    li.innerHTML=`<label class="whoTH" title="${esc(t("whoAllTeam"))}"><input type="checkbox" data-team="${esc(team)}"><b>${esc(team)}</b><span class="whoN">${list.length}</span><span class="whoTM"></span></label><div class="whoReps">`+list.map(r=>
+      `<label class="whoRep" data-q="${esc(r.name.toLowerCase())}" title="${esc(r.sh.join(" · "))}"><input type="checkbox" data-n="${esc(r.name)}"${miss.has(r.name)?" checked":""}><span class="whoNm">${esc(r.name)}</span>${bar(r)}<span class="whoSh">${esc(r.sh.join(" · "))}</span></label>`).join("")+`</div>`;
     mL.appendChild(li); }
-  // the gap: only once someone is ticked (silence while all are there)
-  const msg=document.getElementById("mMsg");
   // the half hour's rate without n of its reps: the shown value + the model's difference (null without a forecast row)
-  const S=state.settings, day=computeDay(ds), row=day&&day.rows.find(r=>r.tm===tm&&r.rec&&!r.exc&&!r.closed), mk=state.metric==="tsf"?"tsf":"ar";
+  const day=computeDay(ds), row=day&&day.rows.find(r=>r.tm===tm&&r.rec&&!r.exc&&!r.closed), mk=state.metric==="tsf"?"tsf":"ar";
   const mName=state.metric==="tsf"?"TSF "+S.tsfT:t("metricAr");
   const rateW=n=>{ if(!row||!(row.sched>0)) return null; const f=row.agents/row.sched, base=evalInterval(row.rec.volume,row.rec.aht,row.agents,S,row.rec.mpt)[mk],
-    after=evalInterval(row.rec.volume,row.rec.aht,Math.max(0,Math.round((row.sched-n)*f)),S,row.rec.mpt)[mk], x=row.perf[mk]; return {x:pct(x),y:pct(Math.max(0,x+after-base))}; };
-  const paint=()=>{ msg.innerHTML=""; if(!miss.size) return;
-    let line=t("whoGap",{m:miss.size,n:W.reps.length}); const R=rateW(miss.size);
-    if(R) line+=" · "+t("whoImpact",{a:mName,...R});
-    const s=document.createElement("span"); s.className="whoGap"; s.textContent=line; msg.appendChild(s);
-    const b=document.createElement("button"); b.className="btn ghost"; b.type="button"; b.textContent=t("whoCopy");
-    b.addEventListener("click",()=>{ const by=new Map(); for(const r of W.reps) if(miss.has(r.name)){ const k=r.team||t("whoNoTeam"); (by.get(k)||by.set(k,[]).get(k)).push("• "+r.name+" — "+r.sh.join(" · ")); }
-      // each team manager reads what THEIR team's missing reps cost the half hour, against the target
-      const txt=[...by].map(([team,lines])=>{ const r=rateW(lines.length);
-        return tlMsg(team,t("whoTlPurpose",{d:dl,a:tm,b:addHalf(tm)}),r?lines.concat("",t("whoTlImpact",{m:lines.length,a:mName,x:r.x,y:r.y,t:S.target})):lines); }).join("\n\n");
-      navigator.clipboard&&navigator.clipboard.writeText(txt); showToast("📋 "+t("whoCopied"),true); });
-    msg.appendChild(b); };
+    after=evalInterval(row.rec.volume,row.rec.aht,Math.max(0,Math.round((row.sched-n)*f)),S,row.rec.mpt)[mk], x=row.perf[mk], y=Math.max(0,x+after-base);
+    return {x:pct(x),y:pct(y),yn:y}; };
+  // ONE line pinned on top while the list scrolls: the bar's key · find a rep (a long list) · the gap + copy once someone is ticked
+  const msg=document.getElementById("mMsg"); msg.innerHTML="";
+  const top=document.createElement("div"); top.className="whoTop"; msg.appendChild(top);
+  top.innerHTML=`<span class="whoKey"><i class="sh"></i>${esc(t("whoKeySh"))}<i class="nw"></i>${esc(t("whoKeyNow"))}</span>`;
+  if(W.reps.length>20){ const f=document.createElement("input"); f.type="search"; f.className="whoFind"; f.placeholder="🔍 "+t("whoFind"); f.setAttribute("aria-label",t("whoFind"));
+    f.addEventListener("input",()=>{ const q=f.value.trim().toLowerCase();
+      mL.querySelectorAll(".whoRep").forEach(l=>l.hidden=!!q&&!l.dataset.q.includes(q));
+      mL.querySelectorAll(".whoTeam").forEach(li=>li.hidden=![...li.querySelectorAll(".whoRep")].some(l=>!l.hidden)); });
+    top.prepend(f); }
+  const gap=document.createElement("span"); gap.className="whoGap"; top.appendChild(gap);
+  const cp=document.createElement("button"); cp.className="btn ghost"; cp.type="button"; cp.textContent=t("whoCopy"); top.appendChild(cp);
+  cp.addEventListener("click",()=>{ const by=new Map(); for(const r of W.reps) if(miss.has(r.name)){ const k=r.team||t("whoNoTeam"); (by.get(k)||by.set(k,[]).get(k)).push("• "+r.name+" — "+r.sh.join(" · ")); }
+    // each team manager reads what THEIR team's missing reps cost the half hour, against the target
+    const txt=[...by].map(([team,lines])=>{ const r=rateW(lines.length);
+      return tlMsg(team,t("whoTlPurpose",{d:dl,a:tm,b:addHalf(tm)}),r?lines.concat("",t("whoTlImpact",{m:lines.length,a:mName,x:r.x,y:r.y,t:S.target})):lines); }).join("\n\n");
+    navigator.clipboard&&navigator.clipboard.writeText(txt); showToast("📋 "+t("whoCopied"),true); });
+  const paint=()=>{
+    mL.querySelectorAll(".whoTeam").forEach(li=>{ const cbs=[...li.querySelectorAll(".whoRep input")], k=cbs.filter(c=>c.checked).length, all=li.querySelector(".whoTH input");
+      all.checked=k===cbs.length; all.indeterminate=k>0&&k<cbs.length; li.querySelector(".whoTM").textContent=k?"−"+k:""; });
+    gap.hidden=cp.hidden=!miss.size; if(!miss.size) return; // silence while all are there
+    const R=rateW(miss.size), low=!!R&&R.yn*100<S.target; // red only when the half hour drops under the target (DESGIN 26)
+    gap.textContent=(low?"▼ ":"")+t("whoGap",{m:miss.size,n:W.reps.length})+(R?" · "+(R.x===R.y?t("whoNoImpact",{a:mName,x:R.x}):t("whoImpact",{a:mName,x:R.x,y:R.y})):"");
+    gap.classList.toggle("bad",low); };
   mL.querySelectorAll(".whoRep input").forEach(cb=>cb.addEventListener("change",()=>{ cb.checked?miss.add(cb.dataset.n):miss.delete(cb.dataset.n); paint(); }));
+  mL.querySelectorAll(".whoTH input").forEach(cb=>cb.addEventListener("change",()=>{ // the whole team at once (a team in training, a team meeting)
+    cb.closest(".whoTeam").querySelectorAll(".whoRep input").forEach(c=>{ c.checked=cb.checked; cb.checked?miss.add(c.dataset.n):miss.delete(c.dataset.n); }); paint(); }));
   paint();
   document.getElementById("modalBg").classList.add("show");
 }
@@ -12653,7 +12722,7 @@ function renderProfTime(){
   if(!selOk(state._profSel)) state._profSel=g==="day"&&F.top&&C.some(c=>c.ds===F.top.ds)?F.top.ds:C[C.length-1].ds;
   // ---- the strip: how far the day leaned to the morning / the afternoon, then every half hour against a usual day ----
   const W=720, L=104, R=6, TA=30, HA=62, GAP=10, rh=Math.max(6,Math.min(12,230/H.tms.length)), HB=rh*H.tms.length, Hh=TA+HA+GAP+HB+18, cw=(W-L-R)/C.length, X=i=>L+i*cw, f=v=>v.toFixed(1);
-  const mxA=Math.max(0.02,...C.map(c=>Math.abs(c.am))), y0=TA+HA/2, cap=g==="day"?0.025:0.012, tx=(x,y,s,o)=>`<text x="${f(x)}" y="${f(y)}" font-size="${(o&&o.z)||9}" fill="${(o&&o.c)||"#6b7c90"}" text-anchor="${(o&&o.a)||"end"}"${o&&o.b?' font-weight="700"':""}>${esc(s)}</text>`;
+  const mxA=Math.max(0.02,...C.map(c=>Math.abs(c.am))), y0=TA+HA/2, cap=g==="day"?0.025:0.012, tx=(x,y,s,o)=>`<text x="${f(x)}" y="${f(y)}" font-size="${(o&&o.z)||9}" fill="${(o&&o.c)||"#5a6b80"}" text-anchor="${(o&&o.a)||"end"}"${o&&o.b?' font-weight="700"':""}>${esc(s)}</text>`;
   state._profX={L,cw,n:C.length};
   let s=`<svg viewBox="0 0 ${W} ${f(Hh)}" role="img"><rect x="${L}" y="${TA}" width="${W-L-R}" height="${HA/2}" fill="#eef6fd"/><rect x="${L}" y="${y0}" width="${W-L-R}" height="${HA/2}" fill="#f6f4f1"/>`
     +tx(L-6,TA+12,t("profMoreAm"),{c:"#0d2a4d",z:10})+tx(L-6,TA+23,"+"+profPts(mxA)+" "+t("profPt"))+tx(L-6,TA+HA-13,t("profMorePm"),{c:"#0d2a4d",z:10})+tx(L-6,TA+HA-2,"+"+profPts(mxA)+" "+t("profPt"))
@@ -12986,15 +13055,15 @@ function lgErlChart(){
   for(let m=n0;m<=n1;m++){ const r=lgEval(e,m); a+=f(X(m))+","+f(Y(primVal(r)))+" "; o+=f(X(m))+","+f(Y(r.occ))+" "; }
   const cur=lgEval(e,e.n), pv=primVal(cur), col=pv*100>=S.target?"#0f6a3f":"#b3271e", tg=S.target/100, hv=LG.hov, xn=f(X(Math.max(n0,e.n)));
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
-  for(const p of [0,.5,1]) s+=`<line x1="${L}" x2="${W-R}" y1="${Y(p)}" y2="${Y(p)}" stroke="#e3eaf2"/><text x="${L-5}" y="${Y(p)+3.5}" text-anchor="end" font-size="10" fill="#6b7c90">${p*100}%</text>`;
+  for(const p of [0,.5,1]) s+=`<line x1="${L}" x2="${W-R}" y1="${Y(p)}" y2="${Y(p)}" stroke="#e3eaf2"/><text x="${L-5}" y="${Y(p)+3.5}" text-anchor="end" font-size="10" fill="#5a6b80">${p*100}%</text>`;
   if(load>n0) s+=`<rect x="${L}" y="${T}" width="${f(Math.min(X(load),W-R)-L)}" height="${H-T-B}" fill="#fadbdb" opacity=".55"/>`;
-  const stp=Math.max(1,Math.ceil((n1-n0)/10)); for(let m=n0;m<=n1;m+=stp) s+=`<text x="${f(X(m))}" y="${H-8}" text-anchor="middle" font-size="10" fill="#6b7c90">${m}</text>`;
+  const stp=Math.max(1,Math.ceil((n1-n0)/10)); for(let m=n0;m<=n1;m+=stp) s+=`<text x="${f(X(m))}" y="${H-8}" text-anchor="middle" font-size="10" fill="#5a6b80">${m}</text>`;
   s+=`<line x1="${L}" x2="${W-R}" y1="${f(Y(tg))}" y2="${f(Y(tg))}" stroke="#0d2a4d" stroke-dasharray="5 4" stroke-width="1.2"/>`
     +`<polyline points="${o}" fill="none" stroke="#9fb3c8" stroke-width="2"/><polyline points="${a}" fill="none" stroke="#0d2a4d" stroke-width="2.6" stroke-linejoin="round"/>`;
   s+=`<line x1="${f(X(req))}" x2="${f(X(req))}" y1="${f(Y(tg))}" y2="${H-B}" stroke="#0d2a4d" stroke-dasharray="2 3"/><text x="${f(X(req)+4)}" y="${H-B-5}" font-size="10" fill="#0d2a4d">${t("lgNeedMk",{n:req})}</text>`; // the equation's answer, on the curve
   if(hv!=null&&hv!==e.n) s+=`<line x1="${f(X(hv))}" x2="${f(X(hv))}" y1="${T}" y2="${H-B}" stroke="#3fa9f5" stroke-dasharray="3 3"/>`;
   s+=`<line x1="${xn}" x2="${xn}" y1="${f(Y(pv))}" y2="${H-B}" stroke="${col}"/><circle cx="${xn}" cy="${f(Y(pv))}" r="6.5" fill="${col}" stroke="#fff" stroke-width="2"/>`
-    +`<text x="${xn}" y="${f(Y(pv)-11)}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${Math.round(pv*100)}%</text><text x="${f(+xn+9)}" y="${f(Y(cur.occ)+4)}" font-size="10" fill="#6b7c90">${Math.round(cur.occ*100)}%</text></svg>`;
+    +`<text x="${xn}" y="${f(Y(pv)-11)}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${Math.round(pv*100)}%</text><text x="${f(+xn+9)}" y="${f(Y(cur.occ)+4)}" font-size="10" fill="#5a6b80">${Math.round(cur.occ*100)}%</text></svg>`;
   $lg("lgChart").innerHTML=s;
   const m=hv??e.n, r=lgEval(e,m), d=(primVal(lgEval(e,m+1))-primVal(r))*100;
   $lg("lgRead").textContent=t("lgRead",{n:m,m:primName(),a:Math.round(primVal(r)*100),o:Math.round(r.occ*100)})+(d>=0.05?t("lgReadD",{d:d.toFixed(1)}):""); }
@@ -13031,9 +13100,9 @@ function lgSimBuild(){
     if(!c.ab){ const x0=Math.max(0,c.s), x1=Math.min(1800,c.e); if(x1>x0) s+=`<rect x="${X(x0)}" y="${(c.k*rh+.4).toFixed(1)}" width="${Math.max(.8,(x1-x0)/3).toFixed(1)}" height="${Math.max(1.2,rh-.8).toFixed(1)}" rx="1" fill="#3fa9f5"/>`; }
     if(c.w>2){ const x0=Math.max(0,c.a), x1=Math.min(1800,c.a+c.w); if(x1>x0){ const y=(lh+7+(q++%5)*5).toFixed(1); s+=`<line x1="${X(x0)}" x2="${X(x1)}" y1="${y}" y2="${y}" stroke="${c.ab?"#b3271e":"#d9822b"}" stroke-width="3" stroke-linecap="round"/>`; } } }
   s+=`</g><line id="lgCur" x1="600" x2="600" y1="0" y2="${(lh+30).toFixed(1)}" stroke="#0d2a4d" opacity="0"/>`;
-  const gl=(y,x)=>`<text x="-6" y="${y.toFixed(1)}" text-anchor="end" font-size="10" fill="#6b7c90">${x}</text>`; // every row = one rep; under them, the waiting line
+  const gl=(y,x)=>`<text x="-6" y="${y.toFixed(1)}" text-anchor="end" font-size="10" fill="#5a6b80">${x}</text>`; // every row = one rep; under them, the waiting line
   s+=gl(Math.max(9,rh/2+3.5),t("lgRep",{n:1}))+(e.n>3?gl(lh-Math.max(1,rh/2-3.5),t("lgRep",{n:e.n})):"")+gl(lh+20,t("lgLgWait"));
-  for(const m of [0,10,20,30]) s+=`<text x="${m*20}" y="${H-4}" text-anchor="${m?m===30?"end":"middle":"start"}" font-size="10" fill="#6b7c90">${m} ${t("lgMin")}</text>`;
+  for(const m of [0,10,20,30]) s+=`<text x="${m*20}" y="${H-4}" text-anchor="${m?m===30?"end":"middle":"start"}" font-size="10" fill="#5a6b80">${m} ${t("lgMin")}</text>`;
   $lg("lgSim").innerHTML=s+`</svg>`; $lg("lgSimCap").textContent=t("lgSimCap",{n:e.n,v:e.v.toLocaleString(),a:fmtSec(e.aht)}); lgSimAt(1800); }
 function lgSimAt(T){
   const cr=$lg("lgClipR"), cu=$lg("lgCur"); if(!cr) return;
@@ -13110,7 +13179,7 @@ function lgFcChart(){
   const oth=Object.keys(Models[LG.kind]).filter(m=>m!==LG.mid).map(m=>[m,lgPred(m,N)]);
   let fy=LG.drag>=0?LG.fy:null;
   if(!fy){ const vs=A.slice(from).concat(pr.map(p=>p[1]),oth.map(o=>o[1])).filter(v=>v>0), lo=Math.min(...vs), hi=Math.max(...vs), pad=(hi-lo)*.3||hi*.1||1; fy=LG.fy={lo:Math.max(0,lo-pad),hi:hi+pad,T,B,H}; }
-  const Y=v=>T+(1-(Math.min(fy.hi,Math.max(fy.lo,v))-fy.lo)/(fy.hi-fy.lo))*(H-T-B), w=(W-L-R)/cnt, lab=(x,s,an)=>`<text x="${f(x)}" y="${H-8}" text-anchor="${an||"middle"}" font-size="10" fill="#6b7c90">${s}</text>`;
+  const Y=v=>T+(1-(Math.min(fy.hi,Math.max(fy.lo,v))-fy.lo)/(fy.hi-fy.lo))*(H-T-B), w=(W-L-R)/cnt, lab=(x,s,an)=>`<text x="${f(x)}" y="${H-8}" text-anchor="${an||"middle"}" font-size="10" fill="#5a6b80">${s}</text>`;
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img"><rect x="${f(X(N)-w/2)}" y="${T-14}" width="${f(w)}" height="${H-T-B+18}" rx="6" fill="#e8f4fe"/>`+lab(X(N),t("lgNext"))+lab(X(N-1),t("lgLast"));
   if(N-from>=4) s+=lab(L,t("lgBack",{n:N-from}),"start");
   s+=`<polyline points="${A.map((v,i)=>i>=from&&v>0?f(X(i))+","+f(Y(v)):"").join(" ")}" fill="none" stroke="#0d2a4d" stroke-width="2"/>`;
@@ -13119,7 +13188,7 @@ function lgFcChart(){
   for(const [m,v] of oth) s+=`<line x1="${f(X(N)-9)}" x2="${f(X(N)+9)}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="#9fb3c8" stroke-width="2"><title>${t(Models[LG.kind][m].label)}: ${lgFmt(v)}</title></line>`;
   for(const [i,p] of pr) s+=i<N?`<circle cx="${f(X(i))}" cy="${f(Y(p))}" r="3" fill="#d9822b"/>`
     :`<circle cx="${f(X(i))}" cy="${f(Y(p))}" r="6" fill="#d9822b" stroke="#fff" stroke-width="2"/><text x="${f(X(i))}" y="${f(Y(p)-10)}" text-anchor="middle" font-size="11" font-weight="700" fill="#b96a14">${lgFmt(p)}</text>`;
-  for(let i=from;i<N;i++) if(A[i]>0) s+=`<circle data-i="${i}" cx="${f(X(i))}" cy="${f(Y(A[i]))}" r="6" ${A[i]!==LG.base[i]?`fill="#fff" stroke="#0d2a4d" stroke-width="2.5"`:`fill="#0d2a4d" stroke="#fff" stroke-width="1.5"`}><title>${lgFmt(A[i])}</title></circle><text x="${f(X(i))}" y="${f(Y(A[i])-10)}" text-anchor="middle" font-size="9" fill="#6b7c90" pointer-events="none">${lgFmt(A[i])}</text>`;
+  for(let i=from;i<N;i++) if(A[i]>0) s+=`<circle data-i="${i}" cx="${f(X(i))}" cy="${f(Y(A[i]))}" r="6" ${A[i]!==LG.base[i]?`fill="#fff" stroke="#0d2a4d" stroke-width="2.5"`:`fill="#0d2a4d" stroke="#fff" stroke-width="1.5"`}><title>${lgFmt(A[i])}</title></circle><text x="${f(X(i))}" y="${f(Y(A[i])-10)}" text-anchor="middle" font-size="9" fill="#5a6b80" pointer-events="none">${lgFmt(A[i])}</text>`;
   $lg("lgFcChart").innerHTML=s+`</svg>`; }
 function lgCards(){
   const k=LG.kind, key=MODEL_KINDS.find(x=>x[0]===k)[1], use=state.settings[key];
@@ -13230,6 +13299,11 @@ modeSel.addEventListener("change",()=>{ state.settings.mode=modeSel.value; memo.
 const primSel=document.getElementById("setPrimary"); primSel.value=state.settings.primaryMetric;
 primSel.addEventListener("change",()=>{ state.settings.primaryMetric=primSel.value;
   state.policyApplied=false; refreshDynamicLabels(); renderAll(); });
+/* a pick-one <select> shown as the one .seg (DESGIN 13): the hidden select stays the value — its bindings and restores */
+function selSegSync(){ document.querySelectorAll(".selSeg").forEach(g=>{ const s=document.getElementById(g.dataset.sel);
+  g.querySelectorAll("button[data-v]").forEach(b=>b.classList.toggle("active",b.dataset.v===s.value)); }); }
+document.querySelectorAll(".selSeg").forEach(g=>g.addEventListener("click",e=>{ const b=e.target.closest("button[data-v]"), s=document.getElementById(g.dataset.sel);
+  if(!b||s.value===b.dataset.v) return; s.value=b.dataset.v; s.dispatchEvent(new Event("change")); selSegSync(); }));
 /* modular shift window (item 9): rebuild the grid skeleton on change */
 const winBind=(id,key)=>{ const el=document.getElementById(id); el.value=state.settings[key];
   el.addEventListener("change",()=>{
@@ -13788,7 +13862,7 @@ function rcReportHtml(){
   if(rtl) b=b.replace(/<(td|th)(?=[\s>])/g,'<$1 dir="rtl"');
   return `<!doctype html><html dir="${rtl?"rtl":"ltr"}" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)} — ${when}</title><style>
     @page{size:595.3pt 841.9pt;margin:36pt} @page WordSection1{size:595.3pt 841.9pt;margin:36pt;mso-page-orientation:portrait} div.WordSection1{page:WordSection1} body{font-family:Arial,sans-serif;color:#15263a;margin:0;font-size:12px} h2{font-size:19px;margin:0 0 2px;color:#0d2a4d}
-    h3{page-break-after:avoid;font-size:14px;margin:16px 0 6px;color:#0d2a4d;border-bottom:2px solid #b4c6e7;padding-bottom:3px} .lead{font-size:13px;font-weight:700;margin:4px 0 6px} .sub{font-size:11px;color:#6b7c90}
+    h3{page-break-after:avoid;font-size:14px;margin:16px 0 6px;color:#0d2a4d;border-bottom:2px solid #b4c6e7;padding-bottom:3px} .lead{font-size:13px;font-weight:700;margin:4px 0 6px} .sub{font-size:11px;color:#5a6b80}
     .how{font-size:10.5px;color:#7a8794;margin:-2px 0 6px;line-height:1.45;text-align:start;unicode-bidi:isolate}
     .scenBox{font-size:12px;font-weight:700;color:#7a4b00;background:#fff3cd;border:1px solid #e3c67a;border-radius:4px;padding:6px 8px;margin:6px 0}
     .scope{font-size:12px;font-weight:700;background:#eef3fa;border:1px solid #b4c6e7;padding:5px 8px;margin:6px 0}
@@ -13796,7 +13870,7 @@ function rcReportHtml(){
     table.nar{width:70%;margin-left:auto;margin-right:auto} table.nar th,table.nar td{padding:4px 14px} table.clist{margin-top:10px} table.clist th,table.clist td{border-color:#c9d3df}
     td .bad,.bad{color:#b3261e} table.gantt{table-layout:fixed;width:100%} table.gantt tr,table.clist tr{page-break-inside:avoid} table.gantt th,table.gantt td{padding:2px;font-size:9px}
     table.gantt th.wk{padding:1pt 0;white-space:nowrap;overflow:hidden} table.gantt th.nm{text-align:${rtl?"right":"left"};background:#f2f5f9;padding:2pt 3pt}
-    .n1{margin:0;font-family:Arial,sans-serif;font-size:7.5pt;font-weight:700;color:#0d2a4d} .n2{margin:0;font-family:Arial,sans-serif;font-size:8.5pt;font-weight:400;color:#6b7c90;white-space:nowrap}
+    .n1{margin:0;font-family:Arial,sans-serif;font-size:7.5pt;font-weight:700;color:#0d2a4d} .n2{margin:0;font-family:Arial,sans-serif;font-size:8.5pt;font-weight:400;color:#5a6b80;white-space:nowrap}
     .sth{margin:0;text-align:center;font-family:Arial,sans-serif;font-size:7pt;font-weight:700;color:#8a8a8a} .stn{margin:0;text-align:center;font-family:Arial,sans-serif;font-size:7pt;font-weight:700;color:#d9822b}
     table.gantt td.g{height:18px} ul{margin:4px 0;padding-inline-start:18px} .endP{margin:0;font-size:1pt;line-height:1pt;mso-line-height-rule:exactly}
     </style></head><body><div class="WordSection1"><h2>${esc(title)}</h2><p class="sub">${esc(t("repSub",{d:when}))}</p>
@@ -14200,7 +14274,7 @@ buildTimes(); // restored window settings reshape the grid skeleton
   .forEach(([id,k])=>document.getElementById(id).value=state.settings[k]);
 [["polMaxDrops","maxDrops"],["polGap","gapHours"],["polFloor","floor"]].forEach(([id,k])=>document.getElementById(id).value=state.policy[k]);
 modeSel.value=state.settings.mode;
-primSel.value=state.settings.primaryMetric;
+primSel.value=state.settings.primaryMetric; selSegSync();
 buildDayWins();
 // item 11: cached datasets re-populate the workspace (sidur-only restores without touching forecast state)
 // no auto-demo: a fresh workspace starts EMPTY so real uploads are unmistakable —
