@@ -49,7 +49,7 @@ const cm = (C, skip) => { const r = ["תאריך,שעה,סה״כ שעות"]; for
   r = await p.evaluate(() => { document.querySelector('#hrKind [data-k="abs"]').click();
     hrPaste("\t12/07/2026\n09:00\t0.2\n09:30\t0.3"); const row = computeDay("2026-07-12").rows.find(x => x.tm === "09:00"); // a day ahead of the file
     return { abs: row.abs, note: document.getElementById("hrNote").textContent, off: !!document.querySelector("#absGrid .absOff") }; });
-  ok(Math.abs(r.abs - 0.25) < 1e-9 && r.off && /half hours → hours/.test(r.note) && /0\.12 = 12%/.test(r.note), `no-shows without the committed hours: a dated paste in shares, half hours → 09:00 = ${r.abs * 100}% — "${r.note.slice(0, 70)}"`);
+  ok(Math.abs(r.abs - 0.25) < 1e-9 && !r.off /* no "what is missing" block — the tabs are the same */ && /half hours → hours/.test(r.note) && /0\.12 = 12%/.test(r.note), `no-shows without the committed hours: a dated paste in shares, half hours → 09:00 = ${r.abs * 100}% — "${r.note.slice(0, 70)}"`);
 
   // ---- the committed-hours update: an hour emptied in the new file doesn't keep its old value ----
   await load(cm(40), null); await load(cm(50, 12), null);
@@ -66,6 +66,11 @@ const cm = (C, skip) => { const r = ["תאריך,שעה,סה״כ שעות"]; for
   await p.evaluate(() => saveState()); await p.reload({ waitUntil: "load" });
   r = await p.evaluate(() => ({ u: unavAt("2026-07-12", "10:00"), a: absAt("2026-07-05", "09:00") }));
   ok(r.u === 0.3, `after a reload the weekly table still holds (next Sunday 10:00 = ${r.u * 100}%)`);
+
+  // ---- 📂 a FILE is the whole table (a paste adds; a file replaces) — the same way its folder reads it ----
+  r = await p.evaluate(async () => { await hrFile(new File(["\tראשון\n09:00\t40%"], "זמן לא זמין.csv"), "unav");
+    return { a: unavAt("2026-07-12", "09:00"), old: unavAt("2026-07-12", "10:00"), kind: FD_KINDS.includes("unav") }; });
+  ok(r.a === 0.4 && r.old === null && r.kind, `a file is the whole weekly table: Sunday 09:00 = ${r.a * 100}%, the pasted 10:00 is gone · unavailable time has its own folder kind`);
 
   ok(!errs.length, "no page errors " + errs.slice(0, 2).join(" | "));
   console.log(out.join("\n")); const bad = out.filter(x => x.startsWith("not")).length; console.log(bad ? `\n${bad} FAILED` : "\nall passed");

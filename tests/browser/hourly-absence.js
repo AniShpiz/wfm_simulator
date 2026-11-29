@@ -49,11 +49,11 @@ const NEXT = "2026-07-05"; // the first forecast day (a Sunday)
   ok(!before.on && before.hs === 36 && before.abs === 9, `without the committed hours nothing changes: the flat ${before.abs}% and the file's own "scheduled" (${before.hs})`);
   // ---- never a dead click: the way in is always there, and without the data the window says what is missing + takes the file ----
   r = await p.evaluate(() => { const q = x => document.querySelector(x); document.getElementById("tab-matrix").click(); const mn = q("#mxAbs"), vis = getComputedStyle(mn).display !== "none" && !mn.hidden;
-    mn.click(); const open = q("#modalBg").classList.contains("show") && !q("#absPanel").hidden, txt = q("#absGrid .absOff") ? q("#absGrid .absOff").textContent : "", btn = [...document.querySelectorAll("#absGrid .absAct button")].map(b => b.id);
+    mn.click(); const open = q("#modalBg").classList.contains("show") && !q("#absPanel").hidden, txt = q("#mCore").textContent, block = !!q("#absGrid .absOff"), btn = [...document.querySelectorAll("#absPanel .hrIO button")].map(b => b.id);
     const nav = q("#absPanel .absNav").style.display, set = q("#setAbsBtn"), setTxt = set.hidden ? "" : set.textContent, inp = !q("#setAbsence").hidden; q("#modalBg").classList.remove("show");
-    return { vis, open, txt, btn, nav, setTxt, inp, row: q("#absModelRow").style.display }; });
-  ok(r.vis && r.open && /one % for every hour \(9%\)/.test(r.txt) && /committed hours: date · hour · total hours/.test(r.txt) && r.btn.includes("absPick") && r.btn.includes("absEx") && r.nav !== "none", // the week stays, to type or paste your own
-    `before any committed hours: the matrix ⋯ entry opens the window, which says what is missing and offers the file picker + an example file — "${r.txt.slice(0, 62)}…"`);
+    return { vis, open, txt, block, btn, nav, setTxt, inp, row: q("#absModelRow").style.display }; });
+  ok(r.vis && r.open && !r.block && /committed hours \+ login/.test(r.txt) && r.btn.includes("hrFileBtn") && r.nav !== "none",
+    `before any committed hours: the matrix ⋯ entry opens the window — no "what is missing" block, one quiet line ("${r.txt.slice(0, 48)}…"), the week to type or paste, 📂 takes the committed-hours file too`);
   if (SHOTS) { await p.evaluate(() => { setLang("he"); document.getElementById("mxAbs").click(); }); await p.screenshot({ path: path.join(SHOTS, "abs-empty.png") }); await p.evaluate(() => { document.getElementById("modalBg").classList.remove("show"); setLang("en"); }); }
   ok(/by hour…/.test(r.setTxt) && r.inp && r.row === "none", `Settings keeps the % box and adds the way in next to it ("${r.setTxt}"); no model list yet`);
 
@@ -125,8 +125,14 @@ const NEXT = "2026-07-05"; // the first forecast day (a Sunday)
 
   // ---- ⏱ the time base: one chip in the header says which login everything counts on; a click moves it all together ----
   r = await p.evaluate(() => { const D = "2026-06-30", chip = document.getElementById("baseChip"), lg = () => state.days.get(D).get("12:00").login, st = () => ({ txt: chip.textContent, l: lg(), a: absAt(D, "12:00"), lab: t("thNetProd"), prod: trendDayStat(D).netProd, set: state.settings.absence });
-    const n = st(), tipN = chip.title, dis = chip.disabled; chip.click(); const g = st(), tipG = chip.title; chip.click(); const n2 = st(); return { n, g, n2, tipN, tipG, dis, shown: !chip.hidden }; });
-  ok(r.shown && !r.dis && /net login/.test(r.n.txt) && /gross login/.test(r.g.txt) && /NET login/.test(r.tipN) && /Click: switch to gross login/.test(r.tipN), `the header says the time in use on every page (${r.n.txt.trim()}); the file has both, so a click switches`);
+    const sw = b => { chip.click(); document.querySelector(`#mList [data-tb="${b}"]`).click(); }; // the chip opens the ladder; the switch is in it
+    const n = st(), tipN = chip.title, dis = chip.disabled; chip.click();
+    const lad = [...document.querySelectorAll("#mList .tbR")].map(x => x.textContent), gaps = [...document.querySelectorAll("#mList .tbGap")].map(x => x.textContent), title = document.getElementById("mTitle").textContent;
+    sw("gross"); const g = st(), tipG = chip.title, useG = (document.querySelector("#mList .tbR.use .tbL") || {}).textContent; sw("net"); const n2 = st();
+    document.getElementById("modalBg").classList.remove("show"); return { n, g, n2, tipN, tipG, dis, shown: !chip.hidden, lad, gaps, title, useG }; });
+  ok(r.shown && !r.dis && /net login/.test(r.n.txt) && /gross login/.test(r.g.txt) && /NET login/.test(r.tipN) && /which hours are counted/.test(r.tipN), `the header says the time in use on every page (${r.n.txt.trim()}); a click opens "which hours are we counting?"`);
+  ok(/Which hours/.test(r.title) && r.lad.length === 3 && /Committed/.test(r.lad[0]) && /counted on/.test(r.lad[2]) && /no-shows \+ disconnections/.test(r.gaps[0]) && /feedback \+ briefing/.test(r.gaps[1]) && /gross login/.test(r.useG),
+    `the ladder of a file week: ${r.lad.map(x => x.replace(/\s+/g, " ").trim().slice(0, 34)).join(" ↓ ")} — the gaps named, the rung in use marked (and it follows the switch)`);
   ok(r.g.l > r.n.l && r.g.a < r.n.a && r.g.prod < r.n.prod && /gross/i.test(r.g.lab) && !/gross/i.test(r.n.lab) && r.g.set < r.n.set,
     `on gross login everything moves together: the hour's login ${r.n.l.toFixed(2)} → ${r.g.l.toFixed(2)}h, its no-shows ${pc(r.n.a)} → ${pc(r.g.a)}, productivity ${r.n.prod.toFixed(2)} → ${r.g.prod.toFixed(2)}, the label "${r.g.lab}"`);
   ok(Math.abs(r.n2.l - r.n.l) < 1e-9 && Math.abs(r.n2.a - r.n.a) < 1e-9 && r.n2.lab === r.n.lab, "and back to net login: the same numbers as before");
@@ -157,12 +163,12 @@ const NEXT = "2026-07-05"; // the first forecast day (a Sunday)
     await fdGuideUpd(); window.__shot = 1;
     const rows = Object.fromEntries([...document.querySelectorAll("#fdRows .fdK")].map(x => [x.dataset.k, x.querySelector(".fdAt").textContent + " · " + x.querySelector("[data-new]").textContent]));
     return { home0, rows0, rows, calls: [...calls], title: document.getElementById("mTitle").textContent, core: document.getElementById("mCore").textContent }; }, fcCsv(), cmCsv());
-  ok(/Read your files by themselves/.test(r.home0) && /Where are your files saved\?/.test(r.title) && r.rows0.length === 5 && r.rows0.every(x => /Choose folder/.test(x)) && /sub-folders are searched/.test(r.core),
+  ok(/Read your files by themselves/.test(r.home0) && /Where are your files saved\?/.test(r.title) && r.rows0.length === 6 /* + unavailable time */ && r.rows0.every(x => /Choose folder/.test(x)) && /sub-folders are searched/.test(r.core),
     `one window, one line per kind, one 📂 each — no "which folder first": ${r.rows0.map(x => x.split(" | ")[0].replace(/(\D)([a-z])/, "$1 $2")).slice(0, 3).join(" · ")} …`);
   if (SHOTS) { await p.evaluate(async () => { setLang("he"); fdGuide(); await fdGuideUpd(); }); await p.screenshot({ path: path.join(SHOTS, "fd-guide.png") }); await p.evaluate(() => setLang("en")); }
   ok(r.calls.join(" | ") === "forecast:דוח 360 היסטורי.csv | auto:התחייבות_שעתית.csv | roster:סידור שבוע 48.csv | cons:אילוצים שבוע 48.csv",
     `each folder chosen = its newest file loads at once — ${r.calls.map(x => x.split(":")[1]).join(" → ")} (the backup, the lock file and the note are left alone)`);
-  ok(/סידור עבודה · newest: 2026\/11\/29\/סידור שבוע 48\.csv/.test(r.rows.sidur) && /newest: התחייבות_שעתית\.csv/.test(r.rows.commit) && !r.rows.courses.trim().replace("·", ""),
+  ok(/סידור עבודה · ✓ newest: 2026\/11\/29\/סידור שבוע 48\.csv/.test(r.rows.sidur) && /✓ newest: התחייבות_שעתית\.csv/.test(r.rows.commit) && !r.rows.courses.trim().replace("·", ""),
     `each line says where it reads and what it found — ${r.rows.sidur}; courses: not chosen, nothing said`);
   r = await p.evaluate(async () => { const again = await fdScan(), n0 = window.__calls.length;
     window.__weeks.push(window.__dir("06", () => [window.__mk("סידור שבוע 49.csv", window.__sid(49), 3.2e12)])); const n3 = await fdScan();
