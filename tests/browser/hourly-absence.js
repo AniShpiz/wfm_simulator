@@ -52,7 +52,7 @@ const NEXT = "2026-07-05"; // the first forecast day (a Sunday)
     mn.click(); const open = q("#modalBg").classList.contains("show") && !q("#absPanel").hidden, txt = q("#absGrid .absOff") ? q("#absGrid .absOff").textContent : "", btn = [...document.querySelectorAll("#absGrid .absAct button")].map(b => b.id);
     const nav = q("#absPanel .absNav").style.display, set = q("#setAbsBtn"), setTxt = set.hidden ? "" : set.textContent, inp = !q("#setAbsence").hidden; q("#modalBg").classList.remove("show");
     return { vis, open, txt, btn, nav, setTxt, inp, row: q("#absModelRow").style.display }; });
-  ok(r.vis && r.open && /one % for every hour \(9%\)/.test(r.txt) && /committed hours: date · hour · total hours/.test(r.txt) && r.btn.includes("absPick") && r.btn.includes("absEx") && r.nav === "none",
+  ok(r.vis && r.open && /one % for every hour \(9%\)/.test(r.txt) && /committed hours: date · hour · total hours/.test(r.txt) && r.btn.includes("absPick") && r.btn.includes("absEx") && r.nav !== "none", // the week stays, to type or paste your own
     `before any committed hours: the matrix ⋯ entry opens the window, which says what is missing and offers the file picker + an example file — "${r.txt.slice(0, 62)}…"`);
   if (SHOTS) { await p.evaluate(() => { setLang("he"); document.getElementById("mxAbs").click(); }); await p.screenshot({ path: path.join(SHOTS, "abs-empty.png") }); await p.evaluate(() => { document.getElementById("modalBg").classList.remove("show"); setLang("en"); }); }
   ok(/by hour…/.test(r.setTxt) && r.inp && r.row === "none", `Settings keeps the % box and adds the way in next to it ("${r.setTxt}"); no model list yet`);
@@ -115,10 +115,11 @@ const NEXT = "2026-07-05"; // the first forecast day (a Sunday)
     const td2 = q(`td[data-k="${nx}|08:00"]`), R = computeDay(nx).rows;
     return { title: document.getElementById("mTitle").textContent, head: head.slice(1, 3).join(" | "), hours, day, was, now: td2.textContent, ed: td2.classList.contains("ed"), clear: !document.getElementById("absClear").hidden,
       a8: R.find(x => x.tm === "08:30").abs, a9: R.find(x => x.tm === "09:00").abs, leg: document.getElementById("absLeg").textContent, test: document.querySelector("#absMdl").title }; }, NEXT);
-  ok(/How many don't come, by hour\?/.test(r.title) && r.hours === 10 && /forecast/.test(r.head) && /^\d\d%$/.test(r.day), `the window: the week on screen, ${r.hours} hours × the days (${r.head.replace(/\s+/g, " ")}), the day in one number (${r.day})`);
+  ok(/By the hour/.test(r.title) && r.hours === 10 && /forecast/.test(r.head) && /^\d\d(\.\d)?%$/.test(r.day), `the window: the week on screen, ${r.hours} hours × the days (${r.head.replace(/\s+/g, " ")}), the day in one number (${r.day})`);
   ok(r.was !== r.now && /10% ✎/.test(r.now) && r.ed && r.clear && Math.abs(r.a8 - 0.10) < 1e-9 && r.a9 > 0.25, `a click on Sunday 08:00 (${r.was}) and typing 10 → ${r.now}: that hour only (09:00 stays ${pc(r.a9)}), with ↺ back to the forecast`);
   ok(/measured.*forecast.*yours/.test(r.leg) && /Checked on your past \(\d+ days\): .+ — off by \d+\.\d%/.test(r.test), "every mark has its key; the forecast's key names the model and how it was checked — " + r.test);
-  r = await p.evaluate(() => { document.getElementById("absPrev").click(); const G = document.getElementById("absGrid"); return { act: /actual/.test(G.querySelector("thead").textContent), editable: G.querySelectorAll("td[data-k]").length, wk: document.getElementById("absWkL").textContent }; });
+  r = await p.evaluate(mx => { document.getElementById("absPrev").click(); const G = document.getElementById("absGrid"); // a measured day: nothing to type (its Friday is already ahead of the file)
+    return { act: /actual/.test(G.querySelector("thead").textContent), editable: [...G.querySelectorAll("td[data-k]")].filter(td => td.dataset.k.slice(0, 10) <= mx).length, wk: document.getElementById("absWkL").textContent }; }, "2026-07-02");
   ok(r.act && r.editable === 0, `‹ goes back to a measured week (${r.wk}): what happened, nothing to type`);
   await p.evaluate(() => document.getElementById("absNext").click());
 

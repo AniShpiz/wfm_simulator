@@ -29,6 +29,15 @@ node tests/browser/this-week-sidur.js   # this week's kept sidur + iron/Friday m
 node tests/browser/matrix-time.js       # the matrix's past · now · ahead marks follow a moving clock
 node tests/browser/design-rules.js      # DESGIN rules 26–35 on every page (empty + loaded, EN/HE); --list = every offender
 node tests/browser/settings-who.js      # Settings: .seg sets + survives reload, units at the number · 👥 team tick, search, red only under target
+node tests/browser/hour-paste.js        # ⏱ by hour: paste/copy/undo, unavailable time in the math, committed-hours update, a full browser
+```
+
+**After EVERY batch of edits to index.html** (the owner opens the working copy mid-session): load the page fresh, with
+data and after a reload, click all 8 tabs and look for page errors — the unit tests do not catch a runtime
+ReferenceError (a `//` comment added mid-line once hid a `const` and blanked the matrix). Minimum set before handing
+back: `node --test tests/unit/*.test.js` + that sweep + `design-rules.js` + the browser test of the area touched.
+
+```
 ```
 
 `design-rules.js` measures what the eye misses: text contrast ≥ 4.5:1 against the real background (faded rows and

@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### ⏱ No-shows + unavailable time by the hour — typed or pasted from Excel · an update that really loads
+
+*As a planner, I want to paste my hour-by-hour table from Excel, so that the forecast uses it without retyping.*
+Given a forecast file, When I paste a weekday × hour table of unavailable time, Then only those hours answer with fewer
+of their reps, the rest keep Settings' %, copy → paste back is the same table, and ↶ puts it back.
+
+- Fixed: an updated committed-hours file kept the old value of every hour it left empty — a newer file now replaces
+  whole days. Fixed: when the browser was full the save failed silently, so the next open brought back the OLD copy and
+  the folder thought the new file was in — the old copy is removed, and the folder reads the file again (`wfmSimSrc`).
+- The window "⏱ By the hour" has two tabs: No-shows · Unavailable time (new — its own number, never folded into
+  no-shows). Type a cell, or paste any table: hours down or across, with or without headers, dates or weekday names
+  (every week), half hours or hours, 12% / 12 / 0.12. "📋 Copy for Excel" copies the week and pastes back.
+- Settings: "⏱ by hour…" next to unavailable time too; the % stays yours for every hour the table leaves empty.
+- The matrix hover says the hour's unavailable time; the 🎧 button never cuts its label ("קו 1 + מרפאות", narrow: "🎧 2").
+- In progress (not finished): Settings › team card got a new layout (ids `teamDiff`, `teamTake`, `teamNote`) — the
+  three-way merge + "take the team's" are still to be written; saving works as before.
+
 ### ⚙ Settings by the questions you ask · 👥 "Who should be on?" for a full floor
 
 *As a planner, I want Settings to read like the questions I answer, so that I set a value without hunting for it.*

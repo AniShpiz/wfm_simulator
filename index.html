@@ -98,7 +98,7 @@ input.sw:disabled{opacity:.45;cursor:default}
 .tbZone{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
 .tbZone.tbEnd{margin-inline-start:auto}
 .tbBar .btn.sw .swI{font-size:.95em;line-height:1}
-.tbBar #skillScopeBtn{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbBar #skillScopeBtn{white-space:nowrap} .tbBar #skillScopeBtn .scN{display:none}
 .edChip > button{color:var(--navy);border-color:#9cc3ea;background:#e8f3fd;font-weight:700}
 .moreBtn > button{padding-inline:11px;font-weight:800;letter-spacing:1px} .splitbtn.moreBtn > button::after,.splitbtn.moreBtn.open > button::after{content:none}
 .splitbtn .menu.pad .mnItem{border-radius:6px;padding:8px 10px;font-weight:600;color:var(--navy)}
@@ -107,7 +107,7 @@ input.sw:disabled{opacity:.45;cursor:default}
 .splitbtn .menu .mnH{font-size:.8rem;font-weight:700;color:var(--navy);margin:0 0 6px}
 .dpRange{gap:4px}
 @container (max-width:1240px){ .tbEnd .btn.sw .swL{display:none} .tbEnd .btn.sw{gap:6px;padding-inline:9px} }
-@container (max-width:1060px){ .tbBar .wkctx .jmpL,.tbBar #matrixViewSeg .swL{display:none} .tbBar #skillScopeBtn{max-width:60px;padding-inline:9px} .tbBar .seg button{padding:5px 9px} .tbZone{gap:4px} .tbBar{column-gap:10px} }
+@container (max-width:1060px){ .tbBar .wkctx .jmpL,.tbBar #matrixViewSeg .swL{display:none} .tbBar #skillScopeBtn{padding-inline:9px} .tbBar #skillScopeBtn .scL{display:none} .tbBar #skillScopeBtn .scN{display:inline} .tbBar .seg button{padding:5px 9px} .tbZone{gap:4px} .tbBar{column-gap:10px} }
 .btn{background:var(--sky);color:#06233f;border:none;padding:8px 15px;border-radius:7px;font-weight:600;font-size:.86rem;cursor:pointer}
 .btn:hover{filter:brightness(1.07)}
 .btn.navy{background:var(--navy);color:#fff}
@@ -405,6 +405,13 @@ tr.sumrow td,tr.sumrow th{font-weight:700;background:var(--sky-soft);border-bott
 .absOff{font-size:.86rem;line-height:1.5;margin:6px 0 12px} .absAct{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .absNav{display:flex;align-items:center;gap:8px;margin:4px 0 8px;flex-wrap:wrap} #absLeg{margin-inline-start:auto;display:inline-flex;gap:10px;align-items:center}
 .absKey{display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(217,119,6,.6);vertical-align:-1px} .absKey.fc{background:rgba(217,119,6,.28)}
+/* ⏱ by the hour, two tabs · ↻ = from the weekly table · gray = Settings' one % · 📋 paste line + the result with ↶ */
+#hrKind{margin:0 0 8px} #modal:has(#absPanel:not([hidden])){max-width:860px}
+.absT td.tp{font-style:italic;color:var(--navy)} .absT td.tp::after{content:" ↻";font-style:normal;color:var(--muted);font-size:.85em} .absT td.flat{color:var(--muted)}
+.hrPaste{display:block;width:100%;margin-top:10px;padding:8px 10px;border:1.5px dashed #9cc3ea;border-radius:8px;background:#f6fbff;font:inherit;font-size:.82rem;resize:none;color:var(--ink);height:38px;overflow:hidden}
+.hrPaste:focus{border-style:solid;outline:2px solid var(--magenta);outline-offset:1px}
+.hrNote{margin:6px 0 0;font-size:.8rem;color:var(--navy);display:flex;gap:10px;align-items:center;flex-wrap:wrap} .hrNote[hidden]{display:none} .hrNote.bad{color:var(--crimson)}
+#hrCopy{margin-inline-start:6px}
 .evAskH{font-weight:700;color:var(--navy);font-size:.82rem;margin:2px 0 4px} .evAskR{background:#fff8e6;border-color:#f0d58a} .evAskR.hl{box-shadow:0 0 0 2px var(--sky)}
 .evUp{font-weight:800;color:#6b46c1} .evUp,.evD small{unicode-bidi:isolate;direction:ltr} /* "+32%" reads the same in Hebrew */ .evFx{display:inline-flex;align-items:flex-end;gap:2px;height:18px} .evFx i{width:7px;height:var(--h);background:#8b6fd6;border-radius:2px 2px 0 0}
 .evDs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px;align-items:center} .evPick{display:flex;flex-wrap:wrap;gap:5px;align-items:center} #evChips{display:contents}
@@ -1543,13 +1550,16 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           </span></div>
         <div class="frow"><label data-i18n="setAttr">Leave each month (attrition)</label><span class="fld ltr"><input type="number" id="setAttr" min="0" max="30" step="0.5"><i>%</i></span></div>
         <div class="frow"><label data-i18n-title="shrinkNote"><span data-i18n="setAbsence">No-shows</span> <span class="info" data-tipkey="tipAbsence" tabindex="0">i</span></label><span class="ctlCol"><span class="fld ltr"><input type="number" id="setAbsence" min="0" max="60" step="1"><i>%</i></span><button type="button" class="linklike" id="setAbsBtn"></button></span></div>
-        <div class="frow"><label data-i18n-title="shrinkNote"><span data-i18n="setShrink">Unavailable time</span> <span class="info" data-tipkey="tipShrink" tabindex="0">i</span></label><span class="fld ltr"><input type="number" id="setShrink" min="0" max="60" step="1"><i>%</i></span></div>
+        <div class="frow"><label data-i18n-title="shrinkNote"><span data-i18n="setShrink">Unavailable time</span> <span class="info" data-tipkey="tipShrink" tabindex="0">i</span></label><span class="ctlCol"><span class="fld ltr"><input type="number" id="setShrink" min="0" max="60" step="1"><i>%</i></span><button type="button" class="linklike" id="setUnavBtn"></button></span></div>
       </div>
       <!-- 💾 the team's settings file: everyone who opens the app from this folder starts with them -->
-      <div class="card setCard">
-        <h2 data-i18n="teamT">💾 Same settings for the whole team?</h2>
-        <p class="mini" id="teamNow"></p>
-        <div class="frow acts"><button class="btn navy" id="teamSave" type="button" data-i18n="teamBtn">💾 Save these settings for the team</button></div>
+      <!-- in the user's words: "this computer" vs "the team" — one line of state, the differences team → here, one action -->
+      <div class="card setCard" id="teamCard">
+        <h2 data-i18n="teamT">💾 Is the whole team on these settings?</h2>
+        <p class="teamLine" id="teamNow"></p>
+        <div id="teamDiff"></div>
+        <div class="frow acts" id="teamActs"><button class="btn ghost" id="teamTake" type="button" data-i18n="teamTake" hidden>Take the team's</button><button class="btn navy" id="teamSave" type="button" data-i18n="teamBtn">Share with the team</button></div>
+        <p class="hrNote" id="teamNote" hidden></p>
       </div>
       </div>
       <!-- ③ what the forecast takes into account · then feedback and the reset, last -->
@@ -1659,9 +1669,14 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <div id="fdRows"></div>
         </div>
         <div id="absPanel" class="mpanel" data-tkey="absTitle" hidden>
+          <!-- ⏱ by the hour: two numbers that take reps off the phones, each its own tab (never folded together — DESGIN 23) -->
+          <div class="seg" id="hrKind"><button type="button" data-k="abs" data-i18n="hrKAbs">No-shows</button><button type="button" data-k="unav" data-i18n="hrKUnav">Unavailable time</button></div>
           <div class="absNav"><button class="btn ghost wknav" id="absPrev" type="button">‹</button><b id="absWkL"></b><button class="btn ghost wknav" id="absNext" type="button">›</button>
-            <span id="absLeg" class="mini"></span><button type="button" class="linklike" id="absClear" data-i18n="absClear" hidden>↺ back to the forecast</button></div>
+            <span id="absLeg" class="mini"></span><button type="button" class="linklike" id="absClear" data-i18n="absClear" hidden>↺ back to the forecast</button><button type="button" class="linklike" id="hrTplClear" data-i18n="hrTplClear" hidden>✕ the weekly table</button><button type="button" class="hpChip" id="hrCopy" data-i18n="hrCopy" data-i18n-title="hrCopyT">📋 Copy for Excel</button></div>
           <div id="absGrid"></div>
+          <!-- 📋 paste a table straight from Excel: any layout (parseHourPaste) — one line, the result + ↶ right under it -->
+          <textarea id="hrPaste" class="hrPaste" rows="1" spellcheck="false" data-i18n-ph="hrPastePh" placeholder="📋 Paste a table from Excel here (Ctrl+V)"></textarea>
+          <p class="hrNote" id="hrNote" hidden></p>
           <input type="file" id="absFile" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls" style="display:none">
         </div>
         <div id="evPanel" class="mpanel" data-tkey="evTitle" hidden>
@@ -2076,7 +2091,7 @@ en:{
   rosterCopyBtn:"Copy list",
   rosterAll:"Show all {n} ▾", rosterLess:"Show fewer ▴", rosterRowTip:"Click to see which days", rosterDayTip:"{s}h in the sidur / {i}h in the iron base",
   rosterMissing:"Iron days missing from the sidur: {d} — the natural place to give the hours back", rosterSpread:"No whole iron day is missing — the gap is shorter shifts; extend on the amber days.", rosterNoIron:"No iron day breakdown for this rep.",
-  skillScopeAll:"All skills answer", skillScopeN:"{n} answering skills", wfScopeHint:"The skills this page counts — the same 🎧 answering skills the whole app uses (matrix, scheduler, recruitment, Settings). Reps without a skill always count.",
+  skillScopeAll:"All skills answer", skillScopeN:"{n} answering skills", saveFullFd:"This browser is full — the data is read again from its folder next time you open the app.", saveFull:"This browser is full — the data stays for this session only. Reading it from its folder keeps it.", skillScopeN2:"{n} skills", skillScopeAll2:"All skills", wfScopeHint:"The skills this page counts — the same 🎧 answering skills the whole app uses (matrix, scheduler, recruitment, Settings). Reps without a skill always count.",
   skillScopeHint:"Which skills answer this queue? On billing days add בכיר; מרפאות often answer קו 1 too.",
   skillScopeAllBtn:"Count every skill",
   rcScopeAll:"Answering: whole center", rcScopePfx:"Answering: ",
@@ -2315,7 +2330,7 @@ en:{
   setMptHint:"Don't know it? Take the average wait of abandoned calls from your phone system's report.",
   ceTitle:"Edit {day} {time}", ceCancel:"Cancel", ceApply:"Apply",
   ceFutL:"Apply to this and all future weeks (same weekday & interval)",
-  mxCum:"Day so far ({a}–{b}): {v} · {n} calls", mxHour:"Hour {a}–{b}: {n} calls · {v}", mxAbs:"Don't come this hour: {p}%", mAbsMix:"3 weeks · 50/30/20", mAbsFast:"3 weeks + the last days' change", fmAbs:"No-shows model", lgKAbs:"No-shows", lgDayAbs:"{d}: the day's no-shows, week by week", lgM_mix3_h:"The last 3 same weekdays: half the weight on last week, then 30% and 20%.", lgM_mix3_g:"Steady — one odd week moves it only halfway.", lgM_mix3_b:"Slow — a real change takes 3 weeks to show in full.", lgM_fast_h:"The same 3 weeks, moved by what changed in the last 5 days, on any weekday.", lgM_fast_g:"A sharp change shows within days.", lgM_fast_b:"A few odd days can pull it too far.", absTest2:"Checked on your past ({n} days): {m} — off by {e}%. Click to see the models and play with them.", absBtnL:"⏱ No-shows by hour", absTitle:"⏱ How many don't come, by hour?", absIntro:"From your files: the hours that were planned against the hours that were logged in, hour by hour. The days ahead follow the model that was closest on your own past — click a number to set your own.", absDayL:"Day", absLegAct:"measured", absLegFc:"forecast", absLegEd:"yours", absClear:"↺ back to the forecast", absNone:"No committed hours for this week.", absTest:"Checked on your last {n} days: off by {a} points with the last days' change, {b} with the 3 weeks alone — the closer one is used.", absTestMix:"Checked on your last {n} days: the 3 weeks alone were closer (off by {b} points vs {a}) — they are used.", fdPick:"Read your files by themselves — choose where each kind is saved", fdOn:"Read by themselves: {k}", fdChange:"Click to change", fdTip:"Choose once where each kind of file is saved (history, committed hours, sidur, constraints, courses). From then on the newest file of each loads by itself. Nothing leaves the computer.", fdOff:"Stop reading every folder", fdTitle:"📁 Where are your files saved?", fdIntro:"For each kind of file, choose the folder it is saved in. Its sub-folders are searched too — a new folder every week is fine. From then on the newest file loads by itself.", fdK_fc:"History file (calls)", fdK_commit:"Committed hours", fdK_sidur:"Sidur", fdK_cons:"Constraints", fdK_courses:"Courses", fdH_fc:"the queue / 360 reports", fdH_commit:"the committed-hours store", fdH_sidur:"the sidur folder — weeks in sub-folders are fine", fdH_cons:"the managers' constraints files", fdH_courses:"the courses Gantt", fdChoose:"Choose folder", fdChange2:"Change", fdStop:"Stop reading this kind", fdNewest:"newest: {f} · {d}", fdNoneIn:"no such file in this folder yet", fdPerm:"click anywhere on the page to allow reading", fdLooking:"looking…", teamT:"💾 Same settings for the whole team?", teamBtn:"💾 Save these settings for the team", teamNone:"Save your settings as a file next to the app (wfm-config.js, where index.html is). Everyone who opens the app from there starts with them — and keeps their own changes.", teamIs:"The team's settings from {d} are in use (wfm-config.js next to the app). Saving again replaces them; each person keeps their own changes until then.", teamSaved:"Saved — put wfm-config.js next to index.html (the folder the app opens from)", tbNet:"net login", tbGross:"gross login", tbTipNet:"Productivity, occupancy and no-shows are counted on NET login: gross minus feedback and briefing.", tbTipGross:"Productivity, occupancy and no-shows are counted on GROSS login: all the time the rep is logged in, feedback and briefing included.", tbSwitch:"Click: switch to {o}.", tbOnly:"Your file has only this one.", tbNow:"Now on {b}: productivity, occupancy and no-shows", absSetOff:"by hour…", absSetOffTip:"One % for every hour today — the app can measure it hour by hour. Click to see how", absOffA:"Today the app uses one % for every hour ({p}%). To measure it hour by hour it needs one more file — the committed hours: date · hour · total hours (scheduled + courses that answer).", absOffB:"The committed hours are loaded. The history file has no login hours yet — load one with a net (or gross) login hours column.", absOffC:"The committed hours ({a}–{b}) and the history file ({c}–{d}) don't share enough days yet (3 are needed).", absOffD:"First the history file (calls + login hours), on the Home page — then the committed hours.", absPick:"📂 Choose the file", absEx:"⬇ Example file", absFolder:"📁 Read it from a folder", absExFile:"committed hours - example", absSetBtn:"{p} · by hour", absSetTip:"From your files, hour by hour — click to see the week and change it", cmOk:"Committed hours loaded ({d} days) — no-shows are now by the hour", cmOkWait:"Committed hours loaded ({d} days) — no-shows by the hour start when the history file has login hours", fcX_commit:"committed hours", fcX_commit_d:"No-shows by the hour instead of one % — drop the committed-hours file (date · hour · total hours) anywhere on the page.", ceCum:"Day so far {a}–{b}:",
+  mxCum:"Day so far ({a}–{b}): {v} · {n} calls", mxHour:"Hour {a}–{b}: {n} calls · {v}", mxAbs:"Don't come this hour: {p}%", mAbsMix:"3 weeks · 50/30/20", mAbsFast:"3 weeks + the last days' change", fmAbs:"No-shows model", lgKAbs:"No-shows", lgDayAbs:"{d}: the day's no-shows, week by week", lgM_mix3_h:"The last 3 same weekdays: half the weight on last week, then 30% and 20%.", lgM_mix3_g:"Steady — one odd week moves it only halfway.", lgM_mix3_b:"Slow — a real change takes 3 weeks to show in full.", lgM_fast_h:"The same 3 weeks, moved by what changed in the last 5 days, on any weekday.", lgM_fast_g:"A sharp change shows within days.", lgM_fast_b:"A few odd days can pull it too far.", absTest2:"Checked on your past ({n} days): {m} — off by {e}%. Click to see the models and play with them.", absBtnL:"⏱ No-shows & unavailable time, by hour", absTitle:"⏱ By the hour: who doesn't come, and who is unavailable", hrHour:"Hour", hrUndone:"Back as it was.", hrPAllMeasured:"Those hours are all in the past — no-shows of past days come from your files. Paste the days ahead.", hrPSkip:"{n} past hours left as they were (past no-shows come from your files)", hrPFrac:"0.12 = 12%", hrPHalf:"half hours → hours", hrPScreen:"the week on screen", hrPDates:"{a} – {b}", hrPWeek:"every week (by weekday)", hrPasted:"Read {d} days × {h} hours", hrPasteErr:"No table of numbers in what was pasted — copy the cells from Excel (days × hours, or day · hour · %).", hrPastePh:"📋 Paste a table from Excel here (Ctrl+V) — days and hours in any layout", hrCopied:"Copied — paste it in Excel (and back here when it's changed)", hrCopyT:"The week on screen as a table — paste it in Excel, change it, paste it back here", hrCopy:"📋 Copy for Excel", hrTplGone:"The weekly table is gone — every hour is back to Settings' %.", hrTplClear:"✕ the weekly table", hrClearWk:"↺ clear this week", hrLegFlat:"gray = Settings' {p}", hrLegTp:"every week", unavSetOffTip:"One % for every hour today — click to set it hour by hour (type or paste from Excel)", unavSetTip:"Your table, hour by hour — click to see the week and change it", unavIntro:"Breaks, aux and training inside the shift — hour by hour. Type a number, or paste a table from Excel: by dates, or by weekdays for every week.", hrKUnav:"Unavailable time", hrKAbs:"No-shows", mxUnav:"Unavailable this hour: {p}%", absIntro:"From your files: the hours that were planned against the hours that were logged in, hour by hour. The days ahead follow the model that was closest on your own past — click a number to set your own.", absDayL:"Day", absLegAct:"measured", absLegFc:"forecast", absLegEd:"yours", absClear:"↺ back to the forecast", absNone:"No committed hours for this week.", absTest:"Checked on your last {n} days: off by {a} points with the last days' change, {b} with the 3 weeks alone — the closer one is used.", absTestMix:"Checked on your last {n} days: the 3 weeks alone were closer (off by {b} points vs {a}) — they are used.", fdPick:"Read your files by themselves — choose where each kind is saved", fdOn:"Read by themselves: {k}", fdChange:"Click to change", fdTip:"Choose once where each kind of file is saved (history, committed hours, sidur, constraints, courses). From then on the newest file of each loads by itself. Nothing leaves the computer.", fdOff:"Stop reading every folder", fdTitle:"📁 Where are your files saved?", fdIntro:"For each kind of file, choose the folder it is saved in. Its sub-folders are searched too — a new folder every week is fine. From then on the newest file loads by itself.", fdK_fc:"History file (calls)", fdK_commit:"Committed hours", fdK_sidur:"Sidur", fdK_cons:"Constraints", fdK_courses:"Courses", fdH_fc:"the queue / 360 reports", fdH_commit:"the committed-hours store", fdH_sidur:"the sidur folder — weeks in sub-folders are fine", fdH_cons:"the managers' constraints files", fdH_courses:"the courses Gantt", fdChoose:"Choose folder", fdChange2:"Change", fdStop:"Stop reading this kind", fdNewest:"newest: {f} · {d}", fdNoneIn:"no such file in this folder yet", fdPerm:"click anywhere on the page to allow reading", fdLooking:"looking…", teamT:"💾 Same settings for the whole team?", teamBtn:"💾 Save these settings for the team", teamTake:"Take the team's", teamNone:"Save your settings as a file next to the app (wfm-config.js, where index.html is). Everyone who opens the app from there starts with them — and keeps their own changes.", teamIs:"The team's settings from {d} are in use (wfm-config.js next to the app). Saving again replaces them; each person keeps their own changes until then.", teamSaved:"Saved — put wfm-config.js next to index.html (the folder the app opens from)", tbNet:"net login", tbGross:"gross login", tbTipNet:"Productivity, occupancy and no-shows are counted on NET login: gross minus feedback and briefing.", tbTipGross:"Productivity, occupancy and no-shows are counted on GROSS login: all the time the rep is logged in, feedback and briefing included.", tbSwitch:"Click: switch to {o}.", tbOnly:"Your file has only this one.", tbNow:"Now on {b}: productivity, occupancy and no-shows", absSetOff:"by hour…", absSetOffTip:"One % for every hour today — the app can measure it hour by hour. Click to see how", absOffA:"Today the app uses one % for every hour ({p}%). To measure it hour by hour it needs one more file — the committed hours: date · hour · total hours (scheduled + courses that answer).", absOffB:"The committed hours are loaded. The history file has no login hours yet — load one with a net (or gross) login hours column.", absOffC:"The committed hours ({a}–{b}) and the history file ({c}–{d}) don't share enough days yet (3 are needed).", absOffD:"First the history file (calls + login hours), on the Home page — then the committed hours.", absPick:"📂 Choose the file", absEx:"⬇ Example file", absFolder:"📁 Read it from a folder", absExFile:"committed hours - example", absSetBtn:"{p} · by hour", absSetTip:"From your files, hour by hour — click to see the week and change it", cmOk:"Committed hours loaded ({d} days) — no-shows are now by the hour", cmOkWait:"Committed hours loaded ({d} days) — no-shows by the hour start when the history file has login hours", fcX_commit:"committed hours", fcX_commit_d:"No-shows by the hour instead of one % — drop the committed-hours file (date · hour · total hours) anywhere on the page.", ceCum:"Day so far {a}–{b}:",
   ceSched:"scheduled", ceNeed:"needed", ceAfter:"after the change", ceDayTotal:"· daily total",
   ceHintVolFc:"Model forecast for this half-hour — change it if you know something the model doesn't.",
   ceHintVolAct:"Measured in your file — edit only to correct bad data.",
@@ -2698,7 +2713,7 @@ he:{
   rosterCopyBtn:"העתקת רשימה",
   rosterAll:"הצג את כל {n} ▾", rosterLess:"הצג פחות ▴", rosterRowTip:"לחצו כדי לראות באילו ימים", rosterDayTip:"{s} ש׳ בסידור / {i} ש׳ בברזל",
   rosterMissing:"ימי ברזל שחסרים בסידור: {d} — המקום הטבעי להחזיר את השעות", rosterSpread:"אין יום ברזל שלם שחסר — הפער הוא משמרות קצרות; הארכה בימים הכתומים.", rosterNoIron:"אין פירוט ימי ברזל לנציג זה.",
-  skillScopeAll:"כל המיומנויות עונות", skillScopeN:"{n} מיומנויות עונות", wfScopeHint:"המיומנויות שהעמוד הזה סופר — אותן מיומנויות עונות 🎧 של כל המערכת (מטריצה, שיבוץ, גיוס, הגדרות). נציגים ללא מיומנות תמיד נספרים.",
+  skillScopeAll:"כל המיומנויות עונות", skillScopeN:"{n} מיומנויות עונות", saveFullFd:"הדפדפן מלא — הנתונים ייקראו שוב מהתיקייה בפתיחה הבאה.", saveFull:"הדפדפן מלא — הנתונים נשארים רק לפתיחה הזו. קריאה מהתיקייה שומרת אותם.", skillScopeN2:"{n} מיומנויות", skillScopeAll2:"כל המיומנויות", wfScopeHint:"המיומנויות שהעמוד הזה סופר — אותן מיומנויות עונות 🎧 של כל המערכת (מטריצה, שיבוץ, גיוס, הגדרות). נציגים ללא מיומנות תמיד נספרים.",
   skillScopeHint:"אילו מיומנויות עונות לתור? בימי גבייה הוסיפו בכיר; מרפאות לרוב עונות גם קו 1.",
   skillScopeAllBtn:"ספרו את כל המיומנויות",
   rcScopeAll:"מענה: כל המוקד", rcScopePfx:"מענה: ",
@@ -2937,7 +2952,7 @@ he:{
   setMptHint:"לא יודעים? קחו את זמן ההמתנה הממוצע של שיחות נטושות מדוח מערכת הטלפוניה.",
   ceTitle:"עריכת {day} {time}", ceCancel:"ביטול", ceApply:"החלה",
   ceFutL:"החל על שורה זו ועל כל השבועות הבאים (אותו יום ואותו אינטרוול)",
-  mxCum:"מצטבר יומי ({a}–{b}): {v} · {n} שיחות", mxHour:"שעה {a}–{b}: {n} שיחות · {v}", mxAbs:"לא מגיעים בשעה הזו: {p}%", mAbsMix:"3 שבועות · 50/30/20", mAbsFast:"3 שבועות + השינוי של הימים האחרונים", fmAbs:"מודל חוסרים", lgKAbs:"חוסרים", lgDayAbs:"יום {d}: החוסרים של היום, שבוע אחר שבוע", lgM_mix3_h:"3 הפעמים האחרונות של אותו יום בשבוע: חצי מהמשקל לשבוע האחרון, ואז 30% ו־20%.", lgM_mix3_g:"יציב — שבוע חריג אחד מזיז אותו רק חצי.", lgM_mix3_b:"איטי — שינוי אמיתי נכנס במלואו רק אחרי 3 שבועות.", lgM_fast_h:"אותם 3 שבועות, בתוספת מה שהשתנה ב־5 הימים האחרונים, בכל ימות השבוע.", lgM_fast_g:"שינוי חד נכנס תוך ימים.", lgM_fast_b:"כמה ימים חריגים יכולים למשוך אותו רחוק מדי.", absTest2:"נבדק על העבר שלך ({n} ימים): {m} — סטייה {e}%. לחיצה מציגה את המודלים ומאפשרת לשחק איתם.", absBtnL:"⏱ חוסרים לפי שעה", absTitle:"⏱ כמה לא מגיעים, לפי שעה?", absIntro:"מהקבצים שלך: השעות שתוכננו מול השעות שהיו בלוגין, שעה־שעה. הימים הבאים לפי המודל שהיה הכי קרוב על העבר שלך — לחיצה על מספר קובעת ערך משלך.", absDayL:"יומי", absLegAct:"נמדד", absLegFc:"תחזית", absLegEd:"שלך", absClear:"↺ חזרה לתחזית", absNone:"אין שעות התחייבות לשבוע הזה.", absTest:"נבדק על {n} הימים האחרונים שלך: סטייה של {a} נק׳ עם השינוי של הימים האחרונים, {b} עם 3 השבועות לבד — נבחר הקרוב יותר.", absTestMix:"נבדק על {n} הימים האחרונים שלך: 3 השבועות לבד היו קרובים יותר (סטייה של {b} נק׳ מול {a}) — הם בשימוש.", fdPick:"קריאת הקבצים לבד — בוחרים איפה כל סוג נשמר", fdOn:"נקראים לבד: {k}", fdChange:"לחיצה כדי לשנות", fdTip:"בוחרים פעם אחת איפה נשמר כל סוג קובץ (היסטוריה, שעות התחייבות, סידור, אילוצים, קורסים). מאז הקובץ הכי חדש מכל סוג נטען לבד. שום דבר לא יוצא מהמחשב.", fdOff:"הפסקת הקריאה מכל התיקיות", fdTitle:"📁 איפה הקבצים שלך נשמרים?", fdIntro:"לכל סוג קובץ בוחרים את התיקייה שבה הוא נשמר. גם תתי־התיקיות שלה נבדקות — תיקייה חדשה כל שבוע זה בסדר. מאז הקובץ הכי חדש נטען לבד.", fdK_fc:"קובץ היסטוריה (שיחות)", fdK_commit:"שעות התחייבות", fdK_sidur:"סידור עבודה", fdK_cons:"אילוצים", fdK_courses:"קורסים", fdH_fc:"דוחות התורים / 360", fdH_commit:"מאגר שעות ההתחייבות", fdH_sidur:"תיקיית הסידורים — שבועות בתתי־תיקיות זה בסדר", fdH_cons:"קובצי האילוצים של המנהלים", fdH_courses:"גאנט הקורסים", fdChoose:"בחירת תיקייה", fdChange2:"החלפה", fdStop:"הפסקת הקריאה של הסוג הזה", fdNewest:"הכי חדש: {f} · {d}", fdNoneIn:"עדיין אין בתיקייה הזו קובץ כזה", fdPerm:"לחיצה בכל מקום בעמוד כדי לאשר קריאה", fdLooking:"מחפשת…", teamT:"💾 אותן הגדרות לכל הצוות?", teamBtn:"💾 שמירת ההגדרות האלה לצוות", teamNone:"שומרים את ההגדרות כקובץ ליד האפליקציה (wfm-config.js, איפה ש־index.html נמצא). כל מי שפותח את האפליקציה משם מתחיל איתן — ושומר את השינויים שלו.", teamIs:"בשימוש ההגדרות של הצוות מ־{d} (wfm-config.js ליד האפליקציה). שמירה חוזרת מחליפה אותן; עד אז כל אחד שומר את השינויים שלו.", teamSaved:"נשמר — שימו את wfm-config.js ליד index.html (התיקייה שממנה האפליקציה נפתחת)", tbNet:"לוגין נטו", tbGross:"לוגין ברוטו", tbTipNet:"פריון, תעסוקה וחוסרים נספרים על לוגין נטו: ברוטו פחות משוב ותדריך.", tbTipGross:"פריון, תעסוקה וחוסרים נספרים על לוגין ברוטו: כל הזמן שהנציג בלוגין, כולל משוב ותדריך.", tbSwitch:"לחיצה: מעבר ל{o}.", tbOnly:"בקובץ שלך יש רק את זה.", tbNow:"מעכשיו על {b}: פריון, תעסוקה וחוסרים", absSetOff:"לפי שעה…", absSetOffTip:"היום אחוז אחד לכל השעות — האפליקציה יכולה למדוד שעה־שעה. לחיצה מראה איך", absOffA:"היום האפליקציה משתמשת באחוז אחד לכל השעות ({p}%). כדי למדוד שעה־שעה חסר לה קובץ אחד — שעות ההתחייבות: תאריך · שעה · סה״כ שעות (שיבוץ + קורסים במענה).", absOffB:"שעות ההתחייבות נטענו. בקובץ ההיסטוריה עדיין אין שעות לוגין — טענו קובץ עם עמודת שעות לוגין נטו (או ברוטו).", absOffC:"שעות ההתחייבות ({a}–{b}) וקובץ ההיסטוריה ({c}–{d}) עוד לא חופפים במספיק ימים (צריך 3).", absOffD:"קודם קובץ ההיסטוריה (שיחות + שעות לוגין), בעמוד הבית — ואחריו שעות ההתחייבות.", absPick:"📂 בחירת הקובץ", absEx:"⬇ קובץ לדוגמה", absFolder:"📁 לקרוא מתיקייה", absExFile:"שעות התחייבות - דוגמה", absSetBtn:"{p} · לפי שעה", absSetTip:"מהקבצים שלך, שעה־שעה — לחיצה כדי לראות את השבוע ולשנות", cmOk:"שעות ההתחייבות נטענו ({d} ימים) — החוסרים מעכשיו לפי שעה", cmOkWait:"שעות ההתחייבות נטענו ({d} ימים) — חוסרים לפי שעה יתחילו כשבקובץ ההיסטוריה יהיו שעות לוגין", fcX_commit:"שעות התחייבות", fcX_commit_d:"חוסרים לפי שעה במקום אחוז אחד — גוררים את קובץ שעות ההתחייבות (תאריך · שעה · סה״כ שעות) לכל מקום בעמוד.", ceCum:"מצטבר יומי {a}–{b}:",
+  mxCum:"מצטבר יומי ({a}–{b}): {v} · {n} שיחות", mxHour:"שעה {a}–{b}: {n} שיחות · {v}", mxAbs:"לא מגיעים בשעה הזו: {p}%", mAbsMix:"3 שבועות · 50/30/20", mAbsFast:"3 שבועות + השינוי של הימים האחרונים", fmAbs:"מודל חוסרים", lgKAbs:"חוסרים", lgDayAbs:"יום {d}: החוסרים של היום, שבוע אחר שבוע", lgM_mix3_h:"3 הפעמים האחרונות של אותו יום בשבוע: חצי מהמשקל לשבוע האחרון, ואז 30% ו־20%.", lgM_mix3_g:"יציב — שבוע חריג אחד מזיז אותו רק חצי.", lgM_mix3_b:"איטי — שינוי אמיתי נכנס במלואו רק אחרי 3 שבועות.", lgM_fast_h:"אותם 3 שבועות, בתוספת מה שהשתנה ב־5 הימים האחרונים, בכל ימות השבוע.", lgM_fast_g:"שינוי חד נכנס תוך ימים.", lgM_fast_b:"כמה ימים חריגים יכולים למשוך אותו רחוק מדי.", absTest2:"נבדק על העבר שלך ({n} ימים): {m} — סטייה {e}%. לחיצה מציגה את המודלים ומאפשרת לשחק איתם.", absBtnL:"⏱ חוסרים וזמן לא זמין, לפי שעה", absTitle:"⏱ לפי שעה: מי לא מגיע, ומי לא זמין", hrHour:"שעה", hrUndone:"חזר למה שהיה.", hrPAllMeasured:"כל השעות האלה בעבר — חוסרים של ימים שעברו מגיעים מהקבצים. הדביקו את הימים הבאים.", hrPSkip:"{n} שעות עבר נשארו כמו שהיו (חוסרים של עבר מגיעים מהקבצים)", hrPFrac:"0.12 = 12%", hrPHalf:"חצאי שעות → שעות", hrPScreen:"השבוע שעל המסך", hrPDates:"{a} – {b}", hrPWeek:"לכל שבוע (לפי יום בשבוע)", hrPasted:"נקראו {d} ימים × {h} שעות", hrPasteErr:"אין טבלת מספרים במה שהודבק — העתיקו את התאים מאקסל (ימים × שעות, או יום · שעה · %).", hrPastePh:"📋 הדביקו כאן טבלה מאקסל (Ctrl+V) — ימים ושעות בכל צורה", hrCopied:"הועתק — אפשר להדביק באקסל (ולהדביק חזרה כאן אחרי שינוי)", hrCopyT:"השבוע שעל המסך כטבלה — מדביקים באקסל, משנים, ומדביקים חזרה כאן", hrCopy:"📋 העתקה לאקסל", hrTplGone:"הטבלה השבועית הוסרה — כל השעות חזרו לאחוז מההגדרות.", hrTplClear:"✕ הטבלה השבועית", hrClearWk:"↺ ניקוי השבוע", hrLegFlat:"אפור = {p} מההגדרות", hrLegTp:"כל שבוע", unavSetOffTip:"היום אחוז אחד לכל השעות — לחיצה כדי לקבוע לפי שעה (הקלדה או הדבקה מאקסל)", unavSetTip:"הטבלה שלך, שעה־שעה — לחיצה כדי לראות את השבוע ולשנות", unavIntro:"הפסקות, AUX והדרכות בתוך המשמרת — שעה־שעה. מקלידים מספר, או מדביקים טבלה מאקסל: לפי תאריכים, או לפי ימי שבוע לכל שבוע.", hrKUnav:"זמן לא זמין", hrKAbs:"חוסרים", mxUnav:"לא זמינים בשעה הזו: {p}%", absIntro:"מהקבצים שלך: השעות שתוכננו מול השעות שהיו בלוגין, שעה־שעה. הימים הבאים לפי המודל שהיה הכי קרוב על העבר שלך — לחיצה על מספר קובעת ערך משלך.", absDayL:"יומי", absLegAct:"נמדד", absLegFc:"תחזית", absLegEd:"שלך", absClear:"↺ חזרה לתחזית", absNone:"אין שעות התחייבות לשבוע הזה.", absTest:"נבדק על {n} הימים האחרונים שלך: סטייה של {a} נק׳ עם השינוי של הימים האחרונים, {b} עם 3 השבועות לבד — נבחר הקרוב יותר.", absTestMix:"נבדק על {n} הימים האחרונים שלך: 3 השבועות לבד היו קרובים יותר (סטייה של {b} נק׳ מול {a}) — הם בשימוש.", fdPick:"קריאת הקבצים לבד — בוחרים איפה כל סוג נשמר", fdOn:"נקראים לבד: {k}", fdChange:"לחיצה כדי לשנות", fdTip:"בוחרים פעם אחת איפה נשמר כל סוג קובץ (היסטוריה, שעות התחייבות, סידור, אילוצים, קורסים). מאז הקובץ הכי חדש מכל סוג נטען לבד. שום דבר לא יוצא מהמחשב.", fdOff:"הפסקת הקריאה מכל התיקיות", fdTitle:"📁 איפה הקבצים שלך נשמרים?", fdIntro:"לכל סוג קובץ בוחרים את התיקייה שבה הוא נשמר. גם תתי־התיקיות שלה נבדקות — תיקייה חדשה כל שבוע זה בסדר. מאז הקובץ הכי חדש נטען לבד.", fdK_fc:"קובץ היסטוריה (שיחות)", fdK_commit:"שעות התחייבות", fdK_sidur:"סידור עבודה", fdK_cons:"אילוצים", fdK_courses:"קורסים", fdH_fc:"דוחות התורים / 360", fdH_commit:"מאגר שעות ההתחייבות", fdH_sidur:"תיקיית הסידורים — שבועות בתתי־תיקיות זה בסדר", fdH_cons:"קובצי האילוצים של המנהלים", fdH_courses:"גאנט הקורסים", fdChoose:"בחירת תיקייה", fdChange2:"החלפה", fdStop:"הפסקת הקריאה של הסוג הזה", fdNewest:"הכי חדש: {f} · {d}", fdNoneIn:"עדיין אין בתיקייה הזו קובץ כזה", fdPerm:"לחיצה בכל מקום בעמוד כדי לאשר קריאה", fdLooking:"מחפשת…", teamT:"💾 אותן הגדרות לכל הצוות?", teamBtn:"💾 שמירת ההגדרות האלה לצוות", teamTake:"לקחת את של הצוות", teamNone:"שומרים את ההגדרות כקובץ ליד האפליקציה (wfm-config.js, איפה ש־index.html נמצא). כל מי שפותח את האפליקציה משם מתחיל איתן — ושומר את השינויים שלו.", teamIs:"בשימוש ההגדרות של הצוות מ־{d} (wfm-config.js ליד האפליקציה). שמירה חוזרת מחליפה אותן; עד אז כל אחד שומר את השינויים שלו.", teamSaved:"נשמר — שימו את wfm-config.js ליד index.html (התיקייה שממנה האפליקציה נפתחת)", tbNet:"לוגין נטו", tbGross:"לוגין ברוטו", tbTipNet:"פריון, תעסוקה וחוסרים נספרים על לוגין נטו: ברוטו פחות משוב ותדריך.", tbTipGross:"פריון, תעסוקה וחוסרים נספרים על לוגין ברוטו: כל הזמן שהנציג בלוגין, כולל משוב ותדריך.", tbSwitch:"לחיצה: מעבר ל{o}.", tbOnly:"בקובץ שלך יש רק את זה.", tbNow:"מעכשיו על {b}: פריון, תעסוקה וחוסרים", absSetOff:"לפי שעה…", absSetOffTip:"היום אחוז אחד לכל השעות — האפליקציה יכולה למדוד שעה־שעה. לחיצה מראה איך", absOffA:"היום האפליקציה משתמשת באחוז אחד לכל השעות ({p}%). כדי למדוד שעה־שעה חסר לה קובץ אחד — שעות ההתחייבות: תאריך · שעה · סה״כ שעות (שיבוץ + קורסים במענה).", absOffB:"שעות ההתחייבות נטענו. בקובץ ההיסטוריה עדיין אין שעות לוגין — טענו קובץ עם עמודת שעות לוגין נטו (או ברוטו).", absOffC:"שעות ההתחייבות ({a}–{b}) וקובץ ההיסטוריה ({c}–{d}) עוד לא חופפים במספיק ימים (צריך 3).", absOffD:"קודם קובץ ההיסטוריה (שיחות + שעות לוגין), בעמוד הבית — ואחריו שעות ההתחייבות.", absPick:"📂 בחירת הקובץ", absEx:"⬇ קובץ לדוגמה", absFolder:"📁 לקרוא מתיקייה", absExFile:"שעות התחייבות - דוגמה", absSetBtn:"{p} · לפי שעה", absSetTip:"מהקבצים שלך, שעה־שעה — לחיצה כדי לראות את השבוע ולשנות", cmOk:"שעות ההתחייבות נטענו ({d} ימים) — החוסרים מעכשיו לפי שעה", cmOkWait:"שעות ההתחייבות נטענו ({d} ימים) — חוסרים לפי שעה יתחילו כשבקובץ ההיסטוריה יהיו שעות לוגין", fcX_commit:"שעות התחייבות", fcX_commit_d:"חוסרים לפי שעה במקום אחוז אחד — גוררים את קובץ שעות ההתחייבות (תאריך · שעה · סה״כ שעות) לכל מקום בעמוד.", ceCum:"מצטבר יומי {a}–{b}:",
   ceSched:"משובצים", ceNeed:"נדרשים", ceAfter:"אחרי השינוי", ceDayTotal:"· סה״כ יומי",
   ceHintVolFc:"תחזית המודל לחצי השעה הזו — שנו אם אתם יודעים משהו שהמודל לא יודע.",
   ceHintVolAct:"נמדד בקובץ שלכם — ערכו רק כדי לתקן נתון שגוי.",
@@ -7380,13 +7395,18 @@ function commitHeader(g){
     if(d>=0&&h>=0&&(tot>=0||sch>=0)&&f(/שיחות|נכנסות|calls|volume/)<0) return {r,d,h,tot,sch,crs}; }
   return null; }
 function ingestCommit(grids){
-  const C=state.commit=state.commit||new Map(), days=new Set(); let rows=0;
+  const C=state.commit=state.commit||new Map(), all=new Map(); // what the whole file holds (a later sheet replaces an hour, like before)
   for(const g of grids){ const H=commitHeader(g); if(!H) continue; const m=new Map();
     for(let r=H.r+1;r<g.length;r++){ const row=g[r]||[], ds=normDateAny(row[H.d]), tm=normTimeAny(row[H.h]); if(!ds||!tm) continue;
       const v=H.tot>=0?toNum(row[H.tot]):(toNum(row[H.sch])||0)+(H.crs>=0?toNum(row[H.crs])||0:0); if(!isFinite(v)||v<0||v>5000) continue;
-      const k=ds+"|"+tm.slice(0,2)+":00"; m.set(k,(m.get(k)||0)+v); }
-    for(const [k,v] of m){ C.set(k,Math.round(v*100)/100); days.add(k.slice(0,10)); rows++; } }
-  if(!rows) return null;
+      const k=ds+"|"+tm.slice(0,2)+":00"; m.set(k,(m.get(k)||0)+v); } // half hours add up to their hour
+    for(const [k,v] of m) all.set(k,v); }
+  if(!all.size) return null;
+  // a newer file REPLACES every day it holds — all of that day's hours: an hour emptied in the update must not keep the
+  // old value (it did: the update looked as if it never loaded). Days the file doesn't hold stay as they were.
+  const days=new Set([...all.keys()].map(k=>k.slice(0,10)));
+  for(const k of [...C.keys()]) if(days.has(k.slice(0,10))&&!all.has(k)) C.delete(k);
+  for(const [k,v] of all) C.set(k,Math.round(v*100)/100); const rows=all.size;
   state._cmVer=(state._cmVer||0)+1; absChanged();
   return {type:"commit",days:days.size,rows}; }
 function classifyGrid(map,hint){
@@ -7578,7 +7598,7 @@ document.getElementById("auditClose").addEventListener("click",hideAuditPop);
 document.addEventListener("click",e=>{
   if(!e.target.closest||( !e.target.closest("#auditPop")&&!e.target.closest(".linklike"))) hideAuditPop();
 });
-function ingestFail(hint,err){
+function ingestFail(hint,err){ if(typeof FD!=="undefined"&&FD.loading) FD.err=(err&&(err.code||err.message))||"read"; // a folder file that failed: tried again, and said
   const p=portalEls(hint||"forecast");
   let msg;
   if(err&&err.code==="type") msg=t("dropErrType");
@@ -9048,7 +9068,15 @@ function renderBaseChip(){ const el=document.getElementById("baseChip"); if(!el)
   const both=h.n&&h.g; el.textContent="⏱ "+t(b==="gross"?"tbGross":"tbNet"); el.disabled=!both;
   el.title=t(b==="gross"?"tbTipGross":"tbTipNet")+"\n"+(both?t("tbSwitch",{o:t(b==="gross"?"tbNet":"tbGross")}):t("tbOnly")); }
 const PERSIST_CM="wfmSimCommit", ABS_W=[0.5,0.3,0.2];
-function saveCommit(){ try{ const C=state.commit; if(C&&C.size) localStorage.setItem(PERSIST_CM,JSON.stringify([...C])); else localStorage.removeItem(PERSIST_CM); }catch(e){} }
+/* 📁 WHICH folder file the saved data came from, per kind ("path|modified") — written only once that data is really saved.
+   The folder reloads a kind whenever this differs from its newest file, so a save that didn't fit (or an older copy)
+   can never pass for the new file. SRC_MEM = what is in memory now (set by the folder just before it loads). */
+var PERSIST_SRC="wfmSimSrc", SRC={}, SRC_MEM={}, SAVE_FULL=false; try{ SRC=JSON.parse(localStorage.getItem(PERSIST_SRC)||"{}")||{}; }catch(e){}
+function srcSaved(kinds,ok){ for(const k of kinds){ if(ok){ if(SRC_MEM[k]) SRC[k]=SRC_MEM[k]; } else delete SRC[k]; }
+  if(!ok&&!SAVE_FULL){ SAVE_FULL=true; setTimeout(()=>showToast("💾 "+t(typeof fdOn==="function"&&fdOn().length?"saveFullFd":"saveFull"),false),0); } // said once
+  try{ localStorage.setItem(PERSIST_SRC,JSON.stringify(SRC)); }catch(e){} }
+function saveCommit(){ try{ const C=state.commit; if(C&&C.size) localStorage.setItem(PERSIST_CM,JSON.stringify([...C])); else localStorage.removeItem(PERSIST_CM); srcSaved(["commit"],true); }
+  catch(e){ try{ localStorage.removeItem(PERSIST_CM); }catch(_){} srcSaved(["commit"],false); } } // full: no older copy left behind
 try{ const a=JSON.parse(localStorage.getItem(PERSIST_CM)||"null"); if(Array.isArray(a)) state.commit=new Map(a); }catch(e){}
 function commitAt(ds,tm){ const C=state.commit; if(!C||!C.size) return null; const v=C.get(ds+"|"+tm.slice(0,2)+":00"); return v>0?v:null; }
 function absHist(){ const C=state.commit, key=[state._serVer,state.days.size,state.maxDate,state._cmVer||0,C?C.size:0,state.exceptions.size,state._tbVer||0].join("|");
@@ -9078,19 +9106,91 @@ function absDay(ds){ const H=absHist(), S0=state.settings, key=[state._abH.k,S0.
     same.forEach(d=>Object.keys(H.get(d).h).forEach(k=>hrs.add(k)));
     for(const k of hrs){ let a=0,w=0; same.forEach((d,i)=>{ const x=H.get(d), o=x.h[k]; if(o){ a+=ABS_W[i]*((1-o.L/o.C)-(1-x.L/x.C)); w+=ABS_W[i]; } }); if(w) out[k]=Math.max(0,Math.min(0.9,lvl+a/w)); } }
   state._abD.m.set(ds,out); return out; }
-function absAt(ds,tm){ if(!absOn()) return null; const k=tm.slice(0,2)+":00";
-  if(state.maxDate&&ds<=state.maxDate){ const x=absHist().get(ds), o=x&&x.h[k]; return o?Math.max(0,1-o.L/o.C):null; } // history: what happened
-  const ed=(state.settings.absEdit||{})[ds+"|"+k]; if(ed!=null&&isFinite(+ed)) return Math.max(0,Math.min(0.9,+ed/100)); // typed
-  const p=absDay(ds); return p&&p[k]!=null?p[k]:null; }
-function effShareAt(ds,tm,S,kappa){ const a=absAt(ds,tm); return Math.max(0.05,(a==null?availShare(S):availShare({...S,absence:a*100}))*(kappa??(state.calib||1))); }
+/* ✎ THE USER'S OWN per-hour values — typed in the window or pasted from Excel — for no-shows ("abs") and unavailable time
+   ("unav"): settings[K+"Edit"] {"ds|HH:00": %} = for a date · settings[K+"Tpl"] {"di|HH:00": %} = every week (a weekday
+   table). A date wins over the weekly table. A share (0–0.9), or null = nothing typed for that hour. */
+const HR_KINDS=["abs","unav"];
+function hrUser(K,ds,tm){ const S=state.settings, k=tm.slice(0,2)+":00", E=S[K+"Edit"], T=S[K+"Tpl"];
+  const e=E&&E[ds+"|"+k]; if(e!=null&&isFinite(+e)) return Math.max(0,Math.min(90,+e))/100;
+  const p=T&&T[fromISO(ds).getDay()+"|"+k]; return p!=null&&isFinite(+p)?Math.max(0,Math.min(90,+p))/100:null; }
+/* 📋 A PASTED TABLE → per-hour values, whatever layout Excel hands over: hours down and days across or the other way round,
+   with or without headers; days as dates ("05/07/2026", "ראשון 05/07/2026") or weekday names (ראשון / א׳ / יום א / Sun);
+   half hours (each hour = the mean of its halves) or hours ("08:00", "08:00–09:00", 8 9 10…); values "12%", "12", "12,5" or
+   shares "0.12" (every value ≤ 1); or a long list (day · hour · value). scr = the window ({dates, hours}): a table without
+   days fills the days on screen in order, one without hours starts at the first hour on screen.
+   → {cells:[{ds|di, h, v}], mode: date | week | screen, half, frac, nd, nh} · {err: empty | nonum} */
+function parseHourPaste(text,scr){
+  const p2=n=>String(n).padStart(2,"0"), lines=String(text||"").replace(/\r/g,"").replace(/[‎‏⁦-⁩]/g,"").split("\n").filter(l=>l.trim());
+  if(!lines.length) return {err:"empty"};
+  const sep=lines.some(l=>l.includes("\t"))?"\t":lines.some(l=>l.includes(";"))?";":lines.some(l=>/,/.test(l)&&!/^\s*-?\d+,\d+\s*%?\s*$/.test(l))?",":null;
+  let G=lines.map(l=>(sep?l.split(sep):l.trim().split(/\s{2,}|\s(?=\d)/)).map(c=>c.trim().replace(/^"(.*)"$/,"$1").trim()));
+  const W=Math.max(...G.map(r=>r.length)); G=G.map(r=>{ const x=r.slice(); while(x.length<W) x.push(""); return x; });
+  const keep=[...Array(W).keys()].filter(j=>G.some(r=>r[j]!=="")); G=G.map(r=>keep.map(j=>r[j]));
+  const num=c=>{ let s=String(c).trim(); const pc=/%$/.test(s); s=s.replace(/%$/,"").trim(); if(/^-?\d+,\d+$/.test(s)) s=s.replace(",",".");
+    return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?{v:+s,pc}:null; };
+  const time=c=>{ const m=String(c).trim().match(/^(\d{1,2})(?:[:.](\d{2}))?(?:\s*[-–—]\s*\d{1,2}(?:[:.]\d{2})?)?$/); if(!m) return null;
+    const h=+m[1], mi=m[2]?+m[2]:0; return h>23||(mi!==0&&mi!==30)?null:p2(h)+":"+(mi?"30":"00"); };
+  const y0=scr&&scr.dates&&scr.dates[0]?scr.dates[0].slice(0,4):String(new Date().getFullYear());
+  const dayOf=c=>{ const s=String(c).trim(); let m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return {ds:`${m[1]}-${p2(m[2])}-${p2(m[3])}`};
+    m=s.match(/(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?(?!\d)/); if(m&&(m[3]||/\//.test(s))&&+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31){ const y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):y0; return {ds:`${y}-${p2(m[2])}-${p2(m[1])}`}; }
+    const w=s.toLowerCase().replace(/^יום\s*/,"").replace(/['׳"״.]/g,"").trim(), he=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"], en=["sun","mon","tue","wed","thu","fri","sat"];
+    let i=he.indexOf(w); if(i<0&&w.length===1) i="אבגדהוש".indexOf(w); if(i<0&&/^[a-z]{3,9}$/.test(w)) i=en.findIndex(e=>w.startsWith(e)); return i>=0?{di:i}:null; };
+  const most=(a,f)=>{ const x=a.filter(c=>c!==""); return x.length>0&&x.filter(f).length>=x.length*0.8; };
+  const isTimeCol=a=>{ const x=a.filter(c=>c!==""); if(x.length<2) return false; if(x.filter(c=>/[:\-–]/.test(c)&&time(c)).length>=x.length*0.8) return true;
+    const n=x.map(c=>/^\d{1,2}$/.test(c)?+c:NaN); return x.length>=3&&n.every((v,i)=>v>=0&&v<=23&&(i===0||v===n[i-1]+1)); };
+  const cells=[]; let mode="screen", half=false, anyPc=false, vals=[];
+  const push=(day,h,x)=>{ if(!x||!h) return; anyPc=anyPc||x.pc; vals.push(x.v); cells.push({...day,h,x:x.v}); };
+  // a LONG list: one column of days, one of hours, one of values
+  const cols=G[0].map((_,j)=>G.map(r=>r[j])), body=c=>c.slice(1);
+  const dc=cols.findIndex(c=>most(body(c),dayOf)), tc=cols.findIndex((c,j)=>j!==dc&&most(body(c),x=>/[:\-–]/.test(x)&&time(x)));
+  const vc=dc>=0&&tc>=0&&G.length>3?cols.map((c,j)=>j).filter(j=>j!==dc&&j!==tc&&most(body(cols[j]),num)).pop():undefined;
+  if(vc!=null){ for(const r of G){ const d=dayOf(r[dc]), h=time(r[tc]); if(d&&h){ if(h.endsWith(":30")) half=true; push(d,h,num(r[vc])); } } }
+  else { // a TABLE: turn it so the hours run down and the days across
+    const T=M=>M[0].map((_,j)=>M.map(r=>r[j])), score=M=>(isTimeCol(M.slice(1).map(r=>r[0]))||isTimeCol(M.map(r=>r[0]))?2:0)+(most(M[0].slice(1),dayOf)||most(M[0],dayOf)?1:0);
+    let M=G; const a=score(G), b=G[0].length>1?score(T(G)):0; if(b>a) M=T(G); else if(!a&&!b&&G.length<=7&&G[0].length>G.length) M=T(G); // bare: the long side = the hours
+    const hdr=M.length>1&&(M[0].length>1?!M[0].slice(1).some(c=>num(c)):!num(M[0][0]))?1:0, c0=M.slice(hdr).map(r=>r[0]); // a header row = no numbers in it
+    const lc=M[0].length>1&&(isTimeCol(c0)||c0.every(c=>c===""||!num(c)))?1:0; // a label column = hours, or no numbers at all
+    const tl=lc?M.slice(hdr).map(r=>time(r[0])):null, dl=hdr?M[0].slice(lc).map(dayOf):null, V=M.slice(hdr).map(r=>r.slice(lc));
+    const hrs=(scr&&scr.hours&&scr.hours.length?scr.hours:["08:00"]), h0=+hrs[0].slice(0,2);
+    half=tl?tl.some(h=>h&&h.endsWith(":30")):V.length===hrs.length*2&&V.length>hrs.length;
+    const hAt=i=>tl&&tl[i]?tl[i]:half?p2(h0+Math.floor(i/2))+":"+(i%2?"30":"00"):p2(h0+i)+":00";
+    const dated=dl&&dl.some(d=>d&&d.ds), named=dl&&!dated&&dl.some(d=>d&&d.di!=null);
+    mode=dated?"date":named?"week":"screen";
+    V.forEach((row,i)=>row.forEach((c,j)=>{ const d=dl&&dl[j]?dl[j]:mode==="screen"&&scr&&scr.dates&&scr.dates[j]?{ds:scr.dates[j]}:null; if(d) push(d,hAt(i),num(c)); })); }
+  if(!cells.length) return {err:"nonum"};
+  const frac=!anyPc&&vals.every(v=>v<=1)&&vals.some(v=>v>0), by=new Map();
+  for(const c of cells){ const k=(c.ds||"w"+c.di)+"|"+c.h.slice(0,2)+":00", o=by.get(k)||{ds:c.ds,di:c.di,h:c.h.slice(0,2)+":00",a:0,n:0}; o.a+=frac?c.x*100:c.x; o.n++; by.set(k,o); }
+  const out=[...by.values()].map(o=>({...(o.ds?{ds:o.ds}:{di:o.di}),h:o.h,v:Math.round(o.a/o.n*10)/10})).filter(o=>o.v>=0&&o.v<=90);
+  if(!out.length) return {err:"nonum"};
+  if(vc!=null) mode=out.some(o=>o.ds)?"date":"week";
+  return {cells:out,mode,half,frac,nd:new Set(out.map(o=>o.ds||o.di)).size,nh:new Set(out.map(o=>o.h)).size}; }
+/* ☕ unavailable time by the hour (breaks, aux, training inside the shift — זמן לא זמין): only what the user gave; no file
+   measures it yet. It applies to history and forecast days alike (the same base on both sides, DESGIN 23) — never
+   folded into no-shows. null = Settings' one %. */
+function unavAt(ds,tm){ return hrUser("unav",ds,tm); }
+function absAt(ds,tm){ const k=tm.slice(0,2)+":00", on=absOn();
+  if(state.maxDate&&ds<=state.maxDate){ if(!on) return null; const x=absHist().get(ds), o=x&&x.h[k]; return o?Math.max(0,1-o.L/o.C):null; } // history: what happened (else Settings' %)
+  const u=hrUser("abs",ds,tm); if(u!=null) return u; // typed / pasted — with or without the committed hours
+  if(!on) return null; const p=absDay(ds); return p&&p[k]!=null?p[k]:null; }
+/* the ONE way per-hour no-shows and unavailable time reach the queue math: the hour's availability, or null = Settings' */
+function hrAvail(ds,tm,S,aH){ const u=unavAt(ds,tm); if(aH==null&&u==null) return null;
+  return availShare({...S,...(aH!=null?{absence:aH*100}:{}),...(u!=null?{shrinkage:u*100}:{})}); }
+function effShareAt(ds,tm,S,kappa){ const av=hrAvail(ds,tm,S,absAt(ds,tm)); return Math.max(0.05,(av??availShare(S))*(kappa??(state.calib||1))); }
 /* a history half hour's reps into the queue math, before κ: the committed hours × who came × available — else the file's own */
-function histEff(ds,tm,r,S){ const a=absAt(ds,tm), c=a!=null?commitAt(ds,tm):null; return c!=null?c*availShare({...S,absence:a*100}):(r.agents||0)*availShare(S); }
+function histEff(ds,tm,r,S){ const a=absAt(ds,tm), c=a!=null?commitAt(ds,tm):null, av=hrAvail(ds,tm,S,a)??availShare(S); return c!=null?c*av:(r.agents||0)*av; }
+/* the user's values for the coming week in one number (weighted by the committed hours when known) — what Settings shows */
+function hrLevel(K){ const wk=state.maxDate?absFirstFc():sundayOf(iso(new Date())); let a=0,w=0;
+  for(const ds of weekDates(wk)) for(const tm of TIMES) if(tm.endsWith(":00")){ const v=hrUser(K,ds,tm); if(v==null) continue; const c=commitAt(ds,tm)||1; a+=v*c; w+=c; }
+  return w?a/w:null; }
+/* Settings' unavailable % stays the user's: it is the value of every hour the table leaves empty (a partial table must
+   never move the other hours). An older build moved it to the table's level — put the user's own back. */
+function unavMirror(){ const S=state.settings; if(S.shrinkUser!=null){ S.shrinkage=S.shrinkUser; delete S.shrinkUser; } }
 /* next week's level in one number — each weekday's forecast, weighted by its committed hours (what Settings shows) */
 function absLevel(){ if(!absOn()) return null; let a=0,w=0;
   for(let di=0;di<6;di++){ const S=absSeries(di); if(!S.v.length) continue; const M=Models.abs[modelFor("abs",1)]||Models.abs.mix3, c=S.C[S.C.length-1]; a+=Math.max(0,M.fn(S.v,1,absCtx(di)))*c; w+=c; }
   return w?Math.max(0,Math.min(0.9,a/w/100)):null; }
 /* the committed hours / the login / a typed value changed: one refit, one redraw */
-function absMirror(){ const S=state.settings, lv=absLevel();
+function absMirror(){ const S=state.settings, lv=absLevel(); unavMirror(); // the MEASURED level only: a partial typed table never moves the other hours
   if(lv!=null){ if(S.absenceUser==null) S.absenceUser=+S.absence||0; S.absence=Math.round(lv*1000)/10; }
   else if(S.absenceUser!=null){ S.absence=S.absenceUser; delete S.absenceUser; } }
 function absChanged(){ saveCommit(); state._abH=state._abS=state._abD=null;
@@ -9125,7 +9225,7 @@ function computeDay(ds){
     const rec=sd.src.get(tm);
     if(!rec){ rows.push({tm,nodata:true}); continue; }
     // ⏱ no-shows by the hour (absAt): what happened on a history day — on the committed hours — the forecast ahead
-    const aH=absAt(ds,tm), cmB=aH!=null&&!sd.forecast?commitAt(ds,tm):null, effRow=aH==null?effShare:Math.max(0.05,availShare({...S,absence:aH*100})*kappa);
+    const aH=absAt(ds,tm), cmB=aH!=null&&!sd.forecast?commitAt(ds,tm):null, avH=hrAvail(ds,tm,S,aH), effRow=avH==null?effShare:Math.max(0.05,avH*kappa); // ☕ + unavailable time by the hour
     const sched=cmB!=null?Math.round(cmB):capacityFor(ds,dayIdx,tm,rec)+injectionAgents(dayIdx,tm)+traineeAt(ds,dayIdx,tm); // 🎓 this week's trainees, at their share
     // effective agents into the queue math = scheduled × (1−no-shows) × (1−unavailable) × κ
     const agents=Math.max(0,Math.round(sched*effRow));
@@ -9150,7 +9250,7 @@ function computeDay(ds){
         if(S.tsfT===30) perf.tsf=c01(perf.tsf+b.t30);
       }
     }
-    rows.push({tm,rec,sched,agents,req,perf,abs:aH,eff:effRow});
+    rows.push({tm,rec,sched,agents,req,perf,abs:aH,unav:unavAt(ds,tm),eff:effRow});
   }
   let saved=0,drops=0;
   if(P.enabled&&state.policyApplied){ // dips only after the optimizer engine has run (item 3)
@@ -9255,6 +9355,12 @@ function ensureEmptyState(pageId){
 function renderSkillScope(){
   renderScopeMenu("skillScopeWrap","skillScopeBtn","skillScopeMenu","skillScopeHint",
     sc=>"🎧 "+(!sc||!sc.length?t("skillScopeAll"):(sc.length===1?sc[0]:t("skillScopeN",{n:sc.length}))));
+  // a label is never cut mid-word: the chosen skills by their short names when they fit, else their count; a narrow
+  // row keeps "🎧 n" (the full list is the hover)
+  const b=document.getElementById("skillScopeBtn"), sc=state.capSkills; if(!b||!(state.skillList||[]).length) return;
+  const sh=(sc||[]).map(s=>String(s).replace(/^(נציג|נציגת|rep)\s+/i,"")), nm=sh.join(" + "), esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const full=!sc||!sc.length?t("skillScopeAll2"):nm.length<=18?nm:t("skillScopeN2",{n:sc.length});
+  b.innerHTML=`🎧 <span class="scL">${esc(full)}</span><span class="scN">${!sc||!sc.length?"":sc.length}</span>`;
 }
 function capScopeChanged(){
   memo.clear(); state.fcCache.clear(); saveData();
@@ -9466,7 +9572,7 @@ function renderMatrixBody(){
         cu.last={tm,vol:row.rec.volume,acc:v*row.rec.volume};
         const trn=traineeAt(ds,di,tm), trO=(state.trainees||{})[sundayOf(ds)];
         td.title=[cu.vol>0?t("mxCum",{a:cu.from,b:addHalf(tm),v:pct(cu.acc/cu.vol),n:Math.round(cu.vol).toLocaleString()}):"",
-          hV>0?t("mxHour",{a:h0.tm,b:addHalf(tm),n:Math.round(hV).toLocaleString(),v:pct((h0.acc+v*row.rec.volume)/hV)}):"", row.abs!=null?t("mxAbs",{p:Math.round(row.abs*100)}):"", verd,
+          hV>0?t("mxHour",{a:h0.tm,b:addHalf(tm),n:Math.round(hV).toLocaleString(),v:pct((h0.acc+v*row.rec.volume)/hV)}):"", row.abs!=null?t("mxAbs",{p:Math.round(row.abs*100)}):"", row.unav!=null?t("mxUnav",{p:Math.round(row.unav*100)}):"", verd,
           trn>0?"🎓 "+t("trnCell",{t:trn,n:traineeN(ds,di),p:trO.pct}):"", offPrim&&(short||over)?t("mxVerdMetric",{p:primName()}):""].filter(Boolean).join("\n");
         td.addEventListener("click",e=>{ if(e.target.closest(".whoLnk")){ e.stopPropagation(); openWho(ds,tm); return; } openEditor(e,ds,tm,di); }); // 👥 the reps number = who
       }
@@ -9700,7 +9806,7 @@ function trendDayStat(ds){
   for(const [tm,rec] of sd.src){
     if(state.exceptions.has(ds+"|"+tm)) continue;
     // ⏱ no-shows by the hour + a history half hour on the committed hours — exactly as the matrix (computeDay)
-    const aH=absAt(ds,tm), cmB=aH!=null&&!fc?commitAt(ds,tm):null, effRow=aH==null?effShareG:Math.max(0.05,availShare({...S,absence:aH*100})*(state.calib||1));
+    const aH=absAt(ds,tm), cmB=aH!=null&&!fc?commitAt(ds,tm):null, avH=hrAvail(ds,tm,S,aH), effRow=avH==null?effShareG:Math.max(0.05,avH*(state.calib||1));
     const sched=cmB!=null?Math.round(cmB):capacityFor(ds,dayIdx,tm,rec)+injectionAgents(dayIdx,tm)+traineeAt(ds,dayIdx,tm); // 🎓 same as the matrix
     // same effective-agent basis as the matrix (availability × κ) — the two views must agree
     const agents=Math.max(0,Math.round(sched*effRow));
@@ -12370,62 +12476,114 @@ document.getElementById("evBtn").addEventListener("click",()=>openEvents());
 /* ---- ⏱ "How many don't come, by hour?" — the week on a grid: measured days, forecast days (lighter), your own values (✎).
    Opens from the matrix ⋯ (the week on screen) and from Settings' no-shows field (the first forecast week); a click on
    a forecast number types your own for that hour (empty = back to the forecast). The ONE place to see and change it. ---- */
-let absWk=null;
+let absWk=null, hrK="abs"; // the window's week and tab: "abs" no-shows · "unav" unavailable time
 function absFirstFc(){ return sundayOf(addDays(state.maxDate,1)); }
-function absSyncUI(){ const on=absOn(), inp=document.getElementById("setAbsence"), b=document.getElementById("setAbsBtn"), m=document.getElementById("mxAbs");
-  if(inp) inp.hidden=on; { const row=document.getElementById("absModelRow"); if(row) row.style.display=on?"":"none"; }
-  if(b){ const lv=on?absLevel():null; b.textContent="⏱ "+(on?t("absSetBtn",{p:lv==null?"":(lv*100).toFixed(1)+"%"}):t("absSetOff")); b.title=t(on?"absSetTip":"absSetOffTip"); } // always there: the way in
+function hrWk0(){ return state.maxDate?absFirstFc():sundayOf(iso(new Date())); }
+const hrEsc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+/* Settings: each % box gives way to "⏱ x% · by hour" while its hourly table is in use — the way in is always there */
+function absSyncUI(){ const S=state.settings, on=absOn(), aU=hrLevel("abs"), uU=hrLevel("unav");
+  const ai=document.getElementById("setAbsence"), ab=document.getElementById("setAbsBtn"), si=document.getElementById("setShrink"), sb=document.getElementById("setUnavBtn");
+  { const row=document.getElementById("absModelRow"); if(row) row.style.display=on?"":"none"; }
+  if(ai){ ai.hidden=on; if(document.activeElement!==ai) ai.value=S.absence; } if(si&&document.activeElement!==si) si.value=S.shrinkage; // the % = every hour the table leaves empty
+  if(ab){ const lv=on?absLevel():aU; ab.textContent="⏱ "+(lv!=null?t("absSetBtn",{p:(lv*100).toFixed(1)+"%"}):t("absSetOff")); ab.title=t(lv!=null?"absSetTip":"absSetOffTip"); }
+  if(sb){ sb.textContent="⏱ "+(uU!=null?t("absSetBtn",{p:(uU*100).toFixed(1)+"%"}):t("absSetOff")); sb.title=t(uU!=null?"unavSetTip":"unavSetOffTip"); }
   if(absWk&&!absPanel.hidden&&document.getElementById("modalBg").classList.contains("show")) renderAbs(); } // the open window follows a file that just arrived
 /* what the hour-by-hour no-shows still need: ok | hist (no history file) | commit (no committed hours) | login (the history has no login hours) | overlap */
 function absWhy(){ if(absOn()) return "ok"; if(!state.days.size) return "hist"; if(!state.commit||!state.commit.size) return "commit";
   for(const dm of state.days.values()) for(const r of dm.values()) if(r.login>0) return "overlap"; return "login"; }
-function renderAbs(){ const box=document.getElementById("absGrid"); if(!box||!absWk) return; const why=absWhy();
-  absPanel.querySelector(".absNav").style.display=why==="ok"?"":"none"; document.getElementById("mCore").textContent=why==="ok"?t("absIntro"):"";
-  if(why!=="ok"){ // not measured yet: ONE thing to say — what is missing — and the action right here (DESGIN rule 7)
-    const ck=state.commit&&state.commit.size?[...state.commit.keys()].map(k=>k.slice(0,10)).sort():[], S=state.settings;
-    const msg=t(why==="hist"?"absOffD":why==="commit"?"absOffA":why==="login"?"absOffB":"absOffC",{p:+(S.absence||0),a:ck.length?fmtDs(ck[0]):"",b:ck.length?fmtDs(ck[ck.length-1]):"",c:state.minDate?fmtDs(state.minDate):"",d:state.maxDate?fmtDs(state.maxDate):""});
-    box.innerHTML=`<p class="absOff">${msg}</p><div class="absAct">`+(why==="hist"?"":`<button type="button" class="btn navy" id="absPick">${t("absPick")}</button>`)
-      +(why==="commit"?`<button type="button" class="btn ghost" id="absEx">${t("absEx")}</button>`+(window.showDirectoryPicker?`<button type="button" class="linklike" id="absFd">${t("absFolder")}</button>`:""):"")+"</div>"; return; }
-  const E=state.settings.absEdit||{}, dn=t("days"), hrs=TIMES.filter(tm=>tm.endsWith(":00")), dates=weekDates(absWk).filter(d=>fromISO(d).getDay()<6&&hrs.some(tm=>absAt(d,tm)!=null)); // a day with nothing to show takes no column
-  const V=dates.map(ds=>hrs.map(tm=>absAt(ds,tm))), rows=hrs.map((_,i)=>i).filter(i=>V.some(c=>c[i]!=null)), fc=ds=>ds>state.maxDate, pT=v=>v==null?"":Math.round(v*100)+"%";
-  const bg=(v,light)=>v==null?"":`background:rgba(217,119,6,${(Math.min(0.45,v)/0.45*(light?0.28:0.6)).toFixed(2)})`;
-  // the day in one number: its hours weighted by the committed hours (sums — never a mean of percents)
-  const dayV=j=>{ let a=0,w=0; hrs.forEach((tm,i)=>{ const v=V[j][i]; if(v==null) return; const c=commitAt(dates[j],tm)||1; a+=v*c; w+=c; }); return w?a/w:null; };
-  box.innerHTML=!rows.length?`<p class="mini">${t("absNone")}</p>`:`<table class="absT"><thead><tr><th></th>${dates.map(ds=>`<th>${dn[fromISO(ds).getDay()]} ${fmtDs(ds)}<span class="dtag ${fc(ds)?"fc":"act"}">${t(fc(ds)?"dTagFc":"dTagAct")}</span></th>`).join("")}</tr>`
+/* the days and hours the window shows (Friday only while it is open) — also what a bare pasted block fills */
+function hrShown(){ const S=state.settings, fri=+S.friEnd||13;
+  return {dates:weekDates(absWk).filter(d=>{ const di=fromISO(d).getDay(); return di<5||(di===5&&fri>+S.dayStart); }),hours:TIMES.filter(tm=>tm.endsWith(":00"))}; }
+function hrNote(html,bad){ const n=document.getElementById("hrNote"); n.hidden=!html; n.innerHTML=html||""; n.classList.toggle("bad",!!bad); }
+function renderAbs(){ const box=document.getElementById("absGrid"); if(!box||!absWk) return; const K=hrK, S=state.settings, why=K==="abs"?absWhy():"ok";
+  absPanel.querySelectorAll("#hrKind button").forEach(b=>b.classList.toggle("active",b.dataset.k===K));
+  const flat=(K==="abs"?+S.absence:+S.shrinkage)/100, pT=v=>v==null?"":Math.round(v*1000)/10+"%";
+  document.getElementById("mCore").textContent=K==="unav"?t("unavIntro"):why==="ok"?t("absIntro"):"";
+  let head="";
+  if(why!=="ok"){ // no-shows not measured yet: what is missing + the action right here (DESGIN 7, 25) — and the table below, to type or paste your own
+    const ck=state.commit&&state.commit.size?[...state.commit.keys()].map(k=>k.slice(0,10)).sort():[];
+    const msg=t(why==="hist"?"absOffD":why==="commit"?"absOffA":why==="login"?"absOffB":"absOffC",{p:+(S.absenceUser??S.absence??0),a:ck.length?fmtDs(ck[0]):"",b:ck.length?fmtDs(ck[ck.length-1]):"",c:state.minDate?fmtDs(state.minDate):"",d:state.maxDate?fmtDs(state.maxDate):""});
+    head=`<p class="absOff">${msg}</p><div class="absAct">`+(why==="hist"?"":`<button type="button" class="btn navy" id="absPick">${t("absPick")}</button>`)
+      +(why==="commit"?`<button type="button" class="btn ghost" id="absEx">${t("absEx")}</button>`+(window.showDirectoryPicker?`<button type="button" class="linklike" id="absFd">${t("absFolder")}</button>`:""):"")+"</div>"; }
+  const E=S[K+"Edit"]||{}, Tp=S[K+"Tpl"]||{}, dn=t("days"), {dates,hours:hrs}=hrShown(), fri=+S.friEnd||13, fc=ds=>!state.maxDate||ds>state.maxDate;
+  const open=(ds,tm)=>fromISO(ds).getDay()!==5||+tm.slice(0,2)<fri, edit=ds=>K==="unav"||fc(ds); // no-shows of a measured day = what happened
+  const src=(ds,tm)=>K==="abs"&&!fc(ds)?"act":E[ds+"|"+tm]!=null?"ed":Tp[fromISO(ds).getDay()+"|"+tm]!=null?"tp":"fc";
+  const V=dates.map(ds=>hrs.map(tm=>open(ds,tm)?(K==="abs"?absAt(ds,tm):unavAt(ds,tm)):null));
+  const bg=(v,light)=>`background:rgba(217,119,6,${(Math.min(0.45,v)/0.45*(light?0.28:0.6)).toFixed(2)})`;
+  // the day in one number: its hours weighted by the committed hours (sums — never a mean of percents); an empty hour = Settings' %
+  const dayV=j=>{ let a=0,w=0; hrs.forEach((tm,i)=>{ if(!open(dates[j],tm)) return; const c=commitAt(dates[j],tm)||1; a+=(V[j][i]??flat)*c; w+=c; }); return w?a/w:null; };
+  const cell=(ds,tm,v)=>{ if(!open(ds,tm)) return `<td class="closed"></td>`; const s=src(ds,tm);
+    return `<td class="${v==null?"flat":s}"${edit(ds)?` data-k="${ds}|${tm}" tabindex="0"`:""} style="${v==null?"":bg(v,s==="fc")}">${pT(v??flat)}${v!=null&&s==="ed"?" ✎":""}</td>`; };
+  box.innerHTML=head+`<table class="absT"><thead><tr><th></th>${dates.map(ds=>`<th>${dn[fromISO(ds).getDay()]} ${fmtDs(ds)}<span class="dtag ${fc(ds)?"fc":"act"}">${t(fc(ds)?"dTagFc":"dTagAct")}</span></th>`).join("")}</tr>`
     +`<tr class="absDayR"><th>${t("absDayL")}</th>${dates.map((ds,j)=>`<td>${pT(dayV(j))}</td>`).join("")}</tr></thead><tbody>`
-    +rows.map(i=>`<tr><th>${hrs[i]}–${addHalf(addHalf(hrs[i]))}</th>${dates.map((ds,j)=>{ const v=V[j][i], k=ds+"|"+hrs[i], ed=fc(ds)&&E[k]!=null;
-      return `<td class="${fc(ds)?"fc":""}${ed?" ed":""}"${fc(ds)&&(v!=null||ed)?` data-k="${k}" tabindex="0"`:""} style="${bg(v,fc(ds)&&!ed)}">${pT(v)}${ed?" ✎":""}</td>`; }).join("")}</tr>`).join("")+"</tbody></table>";
+    +hrs.map((tm,i)=>`<tr><th>${tm}–${addHalf(addHalf(tm))}</th>${dates.map((ds,j)=>cell(ds,tm,V[j][i])).join("")}</tr>`).join("")+"</tbody></table>";
   document.getElementById("absWkL").textContent=wkOptTxt(absWk);
-  const H=[...absHist().keys()].sort(), lo=sundayOf(H[0]), hi=addDays(absFirstFc(),28);
+  const H=K==="abs"&&why==="ok"?[...absHist().keys()].sort():[], lo=H.length?sundayOf(H[0]):K==="unav"&&state.minDate?sundayOf(state.minDate):hrWk0(), hi=addDays(hrWk0(),7*12);
   document.getElementById("absPrev").disabled=absWk<=lo; document.getElementById("absNext").disabled=absWk>=hi;
-  const use=modelFor("abs",1), rk=rankModels("abs",0).find(x=>x.mid===use), nm=t((Models.abs[use]||Models.abs.mix3).label), tip=rk?t("absTest2",{n:rk.r.n,m:nm,e:rk.r.mape.toFixed(1)}):nm;
-  document.getElementById("absLeg").innerHTML=`<span><i class="absKey"></i> ${t("absLegAct")}</span><button type="button" class="linklike" id="absMdl" title="${tip.replace(/"/g,"&quot;")}"><i class="absKey fc"></i> ${t("absLegFc")}</button><span>✎ ${t("absLegEd")}</span>`;
-  document.getElementById("absClear").hidden=!dates.some(ds=>hrs.some(tm=>E[ds+"|"+tm]!=null)); }
-function openAbs(wk){
+  const leg=[];
+  if(K==="abs"&&why==="ok"){ const use=modelFor("abs",1), rk=rankModels("abs",0).find(x=>x.mid===use), nm=t((Models.abs[use]||Models.abs.mix3).label), tip=rk?t("absTest2",{n:rk.r.n,m:nm,e:rk.r.mape.toFixed(1)}):nm;
+    leg.push(`<span><i class="absKey"></i> ${t("absLegAct")}</span>`,`<button type="button" class="linklike" id="absMdl" title="${hrEsc(tip)}"><i class="absKey fc"></i> ${t("absLegFc")}</button>`); }
+  leg.push(`<span>✎ ${t("absLegEd")}</span>`); if(Object.keys(Tp).length) leg.push(`<span>↻ ${t("hrLegTp")}</span>`); leg.push(`<span class="flatK">${t("hrLegFlat",{p:pT(flat)})}</span>`);
+  document.getElementById("absLeg").innerHTML=leg.join("");
+  const cl=document.getElementById("absClear"); cl.textContent=t(K==="abs"&&why==="ok"?"absClear":"hrClearWk"); cl.hidden=!dates.some(ds=>hrs.some(tm=>E[ds+"|"+tm]!=null));
+  document.getElementById("hrTplClear").hidden=!Object.keys(Tp).length; }
+function openAbs(wk,K){ if(K) hrK=K;
   document.getElementById("mTitle").textContent=t("absTitle"); document.getElementById("mMsg").textContent="";
   const mL=document.getElementById("mList"); mL.innerHTML=""; mL.parentNode.insertBefore(absPanel,mL); absPanel.hidden=false;
   document.getElementById("mExport").style.display="none"; document.getElementById("modalBg").classList.add("show");
-  absWk=absOn()&&wk?wk:state.maxDate?absFirstFc():sundayOf(iso(new Date())); renderAbs(); }
+  absWk=wk||hrWk0(); hrNote(""); renderAbs(); }
+/* 📋 a pasted table → the tab's values: by date, or every week (weekday names) — then ✓ what was read + ↶ */
+function hrPaste(text){ const K=hrK, S=state.settings, r=parseHourPaste(text,hrShown());
+  if(r.err){ hrNote(hrEsc(t("hrPasteErr")),true); return; }
+  state._hrUndo={K,E:S[K+"Edit"]||null,T:S[K+"Tpl"]||null}; // the objects themselves: the paste works on copies
+  const E={...(S[K+"Edit"]||{})}, T={...(S[K+"Tpl"]||{})}, past=K==="abs"; let n=0, skip=0; // no-shows of a past day come from the files
+  if(r.mode==="week"){ const wkd=new Set(r.cells.map(c=>c.di+"|"+c.h)); // a new weekly table replaces what was typed for those hours ahead
+    for(const k of Object.keys(E)) if((!state.maxDate||k.slice(0,10)>state.maxDate)&&wkd.has(fromISO(k.slice(0,10)).getDay()+"|"+k.slice(11))) delete E[k]; }
+  for(const c of r.cells){ if(c.ds!=null){ if(past&&state.maxDate&&c.ds<=state.maxDate){ skip++; continue; } E[c.ds+"|"+c.h]=c.v; } else T[c.di+"|"+c.h]=c.v; n++; }
+  if(!n){ state._hrUndo=null; hrNote(hrEsc(t("hrPAllMeasured")),true); return; }
+  S[K+"Edit"]=E; S[K+"Tpl"]=T;
+  const ds=r.cells.filter(c=>c.ds&&(!past||!state.maxDate||c.ds>state.maxDate)).map(c=>c.ds).sort(); if(ds.length&&!weekDates(absWk).includes(ds[0])) absWk=sundayOf(ds[0]); // show what was pasted
+  absChanged();
+  const how=[r.mode==="week"?t("hrPWeek"):r.mode==="date"?t("hrPDates",{a:fmtDs(ds[0]),b:fmtDs(ds[ds.length-1])}):t("hrPScreen")];
+  if(r.half) how.push(t("hrPHalf")); if(r.frac) how.push(t("hrPFrac")); if(skip) how.push(t("hrPSkip",{n:skip}));
+  renderAbs(); hrNote(`<span>✓ ${hrEsc(t("hrPasted",{d:r.nd,h:r.nh}))} · ${hrEsc(how.join(" · "))}</span><button type="button" class="linklike" id="hrUndo">↶ ${hrEsc(t("hpUndo"))}</button>`); }
 const absPanel=document.getElementById("absPanel");
+document.getElementById("hrKind").addEventListener("click",e=>{ const b=e.target.closest("button[data-k]"); if(!b||b.dataset.k===hrK) return; hrK=b.dataset.k; hrNote(""); renderAbs(); });
 document.getElementById("absPrev").addEventListener("click",()=>{ absWk=addDays(absWk,-7); renderAbs(); });
 document.getElementById("absNext").addEventListener("click",()=>{ absWk=addDays(absWk,7); renderAbs(); });
-document.getElementById("absClear").addEventListener("click",()=>{ const E=state.settings.absEdit||{}; for(const ds of weekDates(absWk)) for(const k of Object.keys(E)) if(k.startsWith(ds+"|")) delete E[k]; absChanged(); renderAbs(); });
+document.getElementById("absClear").addEventListener("click",()=>{ const E=state.settings[hrK+"Edit"]||{}; for(const ds of weekDates(absWk)) for(const k of Object.keys(E)) if(k.startsWith(ds+"|")) delete E[k]; absChanged(); renderAbs(); });
+document.getElementById("hrTplClear").addEventListener("click",()=>{ const S=state.settings; state._hrUndo={K:hrK,E:S[hrK+"Edit"]||null,T:S[hrK+"Tpl"]||null}; delete S[hrK+"Tpl"]; absChanged(); renderAbs();
+  hrNote(`<span>${hrEsc(t("hrTplGone"))}</span><button type="button" class="linklike" id="hrUndo">↶ ${hrEsc(t("hpUndo"))}</button>`); });
+document.getElementById("hrNote").addEventListener("click",e=>{ if(!e.target.closest("#hrUndo")) return; const U=state._hrUndo, S=state.settings; if(!U) return;
+  if(U.E) S[U.K+"Edit"]=U.E; else delete S[U.K+"Edit"]; if(U.T) S[U.K+"Tpl"]=U.T; else delete S[U.K+"Tpl"]; state._hrUndo=null; absChanged(); renderAbs(); hrNote(hrEsc(t("hrUndone"))); });
+{ const pz=document.getElementById("hrPaste"); // the paste line — and Ctrl+V anywhere in the open window
+  pz.addEventListener("paste",e=>{ e.preventDefault(); hrPaste((e.clipboardData||window.clipboardData).getData("text")); pz.blur(); });
+  pz.addEventListener("keydown",e=>{ if(!(e.ctrlKey||e.metaKey)&&e.key.length===1) e.preventDefault(); }); // a paste line, not a text box
+  document.addEventListener("paste",e=>{ if(absPanel.hidden||!document.getElementById("modalBg").classList.contains("show")||e.target===pz) return;
+    if(e.target.closest&&e.target.closest("input,textarea,[contenteditable]")) return; e.preventDefault(); hrPaste(e.clipboardData.getData("text")); }); }
+/* 📋 the week on screen, as Excel takes it: a header of "day dd/mm/yyyy", the hours down, "12%" (an empty hour = Settings' %) — and it pastes back */
+document.getElementById("hrCopy").addEventListener("click",()=>{ const K=hrK, S=state.settings, {dates,hours}=hrShown(), dn=t("days"), fri=+S.friEnd||13, flat=+(K==="abs"?S.absence:S.shrinkage)||0;
+  const v=(ds,tm)=>{ if(fromISO(ds).getDay()===5&&+tm.slice(0,2)>=fri) return ""; const x=K==="abs"?absAt(ds,tm):unavAt(ds,tm); return (x==null?flat:Math.round(x*1000)/10)+"%"; };
+  const txt=[[t("hrHour"),...dates.map(ds=>dn[fromISO(ds).getDay()]+" "+fmtDx(ds))],...hours.map(tm=>[tm,...dates.map(ds=>v(ds,tm))])].map(r=>r.join("\t")).join("\n");
+  const done=()=>showToast("📋 "+t("hrCopied"),true), old=()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){} ta.remove(); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,old); else old(); });
 document.getElementById("absFile").addEventListener("change",e=>{ const fl=e.target.files[0]; e.target.value=""; if(fl) ingestFile(fl); }); // any kind: the app tells them apart
 document.getElementById("absGrid").addEventListener("click",e=>{
   if(e.target.closest("#absPick")){ document.getElementById("absFile").click(); return; }
   if(e.target.closest("#absFd")){ document.getElementById("modalBg").classList.remove("show"); document.getElementById("fdPick").click(); return; }
-  if(e.target.closest("#absEx")){ const wk=state.maxDate?absFirstFc():sundayOf(iso(new Date())), rows=[["תאריך","שעה","שעות שיבוץ","קורסים במענה","סה״כ שעות"]]; // the layout the app reads, with next week's dates
+  if(e.target.closest("#absEx")){ const wk=hrWk0(), rows=[["תאריך","שעה","שעות שיבוץ","קורסים במענה","סה״כ שעות"]]; // the layout the app reads, with next week's dates
     for(const ds of weekDates(wk).filter(d=>fromISO(d).getDay()<5)) for(let h=8;h<18;h++) rows.push([fmtDx(ds),pad(h)+":00",36,4,40]);
     downloadFile(t("absExFile")+".csv",rows.map(r=>r.join(",")).join("\n")); return; }
   const td=e.target.closest("td[data-k]"); if(!td||td.querySelector("input")) return;
-  const k=td.dataset.k, E=state.settings.absEdit=state.settings.absEdit||{}, cur=E[k]!=null?E[k]:parseInt(td.textContent)||0;
-  td.innerHTML=`<input type="number" min="0" max="90" step="1" value="${cur}">`; const inp=td.firstChild; inp.focus(); inp.select(); let done=false;
-  const commit=save=>{ if(done) return; done=true; if(save){ const v=inp.value.trim(); if(v===""||!isFinite(+v)) delete E[k]; else E[k]=Math.max(0,Math.min(90,Math.round(+v)));
-      for(const x of Object.keys(E)) if(x.slice(0,10)<=state.maxDate) delete E[x]; absChanged(); } renderAbs(); }; // a typed value for a day the file now holds has done its job
+  const K=hrK, k=td.dataset.k, E=state.settings[K+"Edit"]=state.settings[K+"Edit"]||{}, cur=E[k]!=null?E[k]:parseFloat(td.textContent)||0;
+  td.innerHTML=`<input type="number" min="0" max="90" step="0.5" value="${cur}">`; const inp=td.firstChild; inp.focus(); inp.select(); let done=false;
+  const commit=save=>{ if(done) return; done=true; if(save){ const v=inp.value.trim(); if(v===""||!isFinite(+v)) delete E[k]; else E[k]=Math.max(0,Math.min(90,Math.round(+v*10)/10));
+      if(K==="abs"&&absOn()) for(const x of Object.keys(E)) if(state.maxDate&&x.slice(0,10)<=state.maxDate) delete E[x]; absChanged(); } renderAbs(); }; // a typed no-shows value for a day the file now measures has done its job
   inp.addEventListener("keydown",ev=>{ if(ev.key==="Enter") commit(true); else if(ev.key==="Escape"){ ev.stopPropagation(); commit(false); } });
   inp.addEventListener("blur",()=>commit(inp.value!==String(cur))); });
 document.getElementById("absGrid").addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.matches("td[data-k]")) e.target.click(); });
-document.getElementById("setAbsBtn").addEventListener("click",()=>openAbs());
+document.getElementById("setAbsBtn").addEventListener("click",()=>openAbs(null,"abs"));
+document.getElementById("setUnavBtn").addEventListener("click",()=>openAbs(null,"unav"));
 document.getElementById("teamSave").addEventListener("click",teamSave);
 function teamSync(){ const el=document.getElementById("teamNow"); if(!el) return; const T=window.WFM_TEAM, at=T&&T.at?new Date(T.at):null;
   el.textContent=at&&!isNaN(at)?t("teamIs",{d:fmtDs(iso(at))+" "+at.toTimeString().slice(0,5)}):t("teamNone"); }
@@ -12446,7 +12604,7 @@ document.getElementById("absLeg").addEventListener("click",e=>{ if(!e.target.clo
    kind in its folder (last modified — a browser cannot read a file's creation date): told apart by its content (fdKindOf,
    the app's own readers; constraints / courses = anything else in their folder), through the same loader a drop uses.
    settings.fdSeen {kind: "path|modified"} = already loaded. Kinds, in loading order: fc (history) · commit · sidur · cons · courses. */
-var FD={dirs:{},busy:false,kc:new Map(),last:{},perm:false}; const FD_KINDS=["fc","commit","sidur","cons","courses"], FD_ICON={fc:"📞",commit:"⏱",sidur:"📅",cons:"🔒",courses:"🎓"};
+var FD={dirs:{},busy:false,kc:new Map(),last:{},perm:false,st:{},sess:{},err:null,loading:null,at:0}; /* st[kind] = {s: ok | perm | none | err, x: the file} */ const FD_KINDS=["fc","commit","sidur","cons","courses"], FD_ICON={fc:"📞",commit:"⏱",sidur:"📅",cons:"🔒",courses:"🎓"};
 const FD_RX={cons:/אילוצ|constraint/i,courses:/קורס|גאנט|course|gantt/i};
 function fdDb(){ return new Promise((res,rej)=>{ const r=indexedDB.open("wfmSim",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 async function fdGet(k){ const db=await fdDb(); return new Promise(res=>{ const q=db.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }); }
@@ -12478,9 +12636,16 @@ async function fdNewest(K){ const d=FD.dirs[K]; if(!d) return null; try{ if((awa
 function fdLoad(K,file){ ({fc:()=>ingestFile(file,"forecast"),commit:()=>ingestFile(file),sidur:()=>ingestFile(file,"roster"),cons:()=>ingestConstraintsFile(file),courses:()=>ingestCourseFile(file)})[K]();
   return new Promise(res=>{ const iv=setInterval(()=>{ if(_busyCount===0){ clearInterval(iv); setTimeout(res,60); } },100); }); } // one file at a time: the history before what leans on it
 async function fdScan(){ if(!fdOn().length) return 0; if(FD.busy){ FD.again=true; return 0; } FD.busy=true; FD.again=false; let n=0; const S=state.settings, seen=S.fdSeen=S.fdSeen||{}; // asked while busy → once more right after
-  try{ for(const K of FD_KINDS){ if(!FD.dirs[K]) continue; const x=await fdNewest(K); if(!x||x.perm) continue; FD.last[K]=x;
-      const key=x.path+"|"+x.lm; if(seen[K]!==key){ await fdLoad(K,x.file); seen[K]=key; n++; } } // the newest of its kind — loaded once
-    if(n) saveState(); }catch(e){}finally{ FD.busy=false; fdSync(); } if(FD.again) n+=await fdScan(); return n; }
+  try{ for(const K of FD_KINDS){ if(!FD.dirs[K]) continue; const x=await fdNewest(K); FD.st[K]=!x?{s:"none"}:x.perm?{s:"perm"}:FD.st[K]; if(!x||x.perm) continue; FD.last[K]=x;
+      const key=x.path+"|"+x.lm, saved=K==="courses"||SRC[K]===key; // courses live with the settings (always saved)
+      // the newest of its kind — loaded when it is new, or when what is SAVED isn't it (a save that didn't fit, an older
+      // copy); once per session at most, and a file that failed to read is tried again on the next look
+      if((seen[K]!==key||!saved)&&FD.sess[K]!==key){ FD.err=null; FD.loading=K; SRC_MEM[K]=key;
+        try{ await fdLoad(K,x.file); }finally{ FD.loading=null; }
+        if(FD.err){ delete SRC_MEM[K]; FD.st[K]={s:"err",x,why:FD.err}; continue; } // tried again next time; the header says so
+        FD.sess[K]=key; seen[K]=key; n++; }
+      FD.st[K]={s:"ok",x}; }
+    if(n) saveState(); }catch(e){}finally{ FD.busy=false; FD.at=Date.now(); fdSync(); } if(FD.again) n+=await fdScan(); return n; }
 /* "Where are your files saved?" — one line per kind: where it is read from, its newest file, one 📂 to choose / change */
 function fdGuide(){ const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   document.getElementById("fdRows").innerHTML=FD_KINDS.map(K=>`<div class="frow fdK" data-k="${K}"><label>${FD_ICON[K]} ${t("fdK_"+K)}<span class="mini fdHint">${t("fdH_"+K)}</span></label>`
@@ -14174,7 +14339,10 @@ function saveData(){
       un:state.unallocRows, schedSkills:state.schedSkills, ironDraft:state.ironDraft||null, emptyUn:state._emptyUn||null, emptyVac:state._emptyVac||null,
       week:state.week, wfFilter:state.wfFilter, cons:state.weeklyConstraints,
       schedOut:state._schedOut, schedExt:state.appliedExtensions, schedLocks:[...(state.schedLocks||[])], schedLockTL:[...(state.schedLockTL||[])], schedDeclined:state.schedDeclined||{}, agWhatIf:[...state.agWhatIf], trainees:state.trainees||{}, brkAdj:state.brkAdj||{}, brkPresent:state.brkPresent||{} }));
-  }catch(e){} // quota exceeded on huge files → data simply stays transient
+    srcSaved(["fc","sidur","cons"],true);
+  }catch(e){ // the browser is full: never leave an OLDER copy behind to come back on the next open (it did — the update
+    // seemed lost); the folder reads the newest file again next time
+    try{ localStorage.removeItem(PERSIST_DATA); }catch(_){} srcSaved(["fc","sidur","cons"],false); }
   inputsSave(); // ✎ what the user typed is saved apart — it survives even when the data above doesn't fit
 }
 function loadData(){

@@ -304,6 +304,19 @@ workforce filter lists legitimately show only "(all)" for this file.
 - UI: matrix hover line `mxAbs`; the window `openAbs(wk)` ("How many don't come, by hour?": week grid, measured /
   forecast lighter / ✎ typed, ↺) from the matrix ⋯ `#mxAbs` and Settings `#setAbsBtn` (replaces the input while on);
   Home chip `fcX_commit`. Test: `tests/browser/hourly-absence.js`.
+- ✎ The user's own per-hour values, both kinds: `hrUser(K,ds,tm)` (K = "abs" | "unav"; `settings[K+"Edit"]` {"ds|HH:00": %}
+  wins over `settings[K+"Tpl"]` {"di|HH:00": %} = every week). `unavAt` = unavailable time (history + forecast alike);
+  `absAt` = measured on history (only with the committed hours), else typed / pasted, else the model. `hrAvail` = THE one
+  way both reach the math (computeDay, trendDayStat, effShareAt, histEff). A partial table never moves Settings' %
+  (it stays the value of the empty hours); `absMirror` follows only the MEASURED level. Window `openAbs(wk,K)` (tab
+  `hrK`, `#hrKind`), `renderAbs`, `hrPaste` (parser `parseHourPaste(text,{dates,hours})` — pure, unit-tested; past
+  no-shows are skipped), 📋 `#hrCopy` (TSV that pastes back), ↶ `state._hrUndo`. Tests: `tests/unit/hour-paste.test.js`,
+  `tests/browser/hour-paste.js`.
+- 💾 What was SAVED, per kind: `SRC` / `wfmSimSrc` ("path|modified" of the folder file the stored data came from) — written
+  only when `saveData` / `saveCommit` succeed; a failed save removes the old copy (`srcSaved(kinds,false)`). `fdScan`
+  reloads when the newest file ≠ seen OR ≠ saved, once per session (`FD.sess`); a file that failed to read
+  (`ingestFail` → `FD.err`) is retried; `FD.st[kind]` = ok | perm | none | err (for a header status — not drawn yet).
+  `ingestCommit`: a newer file replaces whole DAYS.
 - 📁 A folder PER KIND (`FD.dirs`, `FD_KINDS` fc · commit · sidur · cons · courses; IndexedDB `wfmSim`/`kv`/"dir:<kind>"):
   Home `#fdRow` → `fdGuide()` "Where are your files saved?" — one line + one 📂 per kind (picker `id` per kind).
   `fdNewest(K)` = the newest file of that kind in its folder, 5 deep (`fdWalk`; told apart by content, `fdKindOf` /
