@@ -304,6 +304,25 @@ workforce filter lists legitimately show only "(all)" for this file.
 - UI: matrix hover line `mxAbs`; the window `openAbs(wk)` ("How many don't come, by hour?": week grid, measured /
   forecast lighter / ✎ typed, ↺) from the matrix ⋯ `#mxAbs` and Settings `#setAbsBtn` (replaces the input while on);
   Home chip `fcX_commit`. Test: `tests/browser/hourly-absence.js`.
+- ⏱ The ⏱ header chip (`#baseChip`) opens `openTb()` "Which hours are we counting?": `tbLadder(wk)` = Σ committed (`state.commit`),
+  Σ `loginG`, Σ `loginN` of a file week; gaps named (tbGapCG / tbGapGN / tbGapCN); the rung in use marked; the net ⇄ gross
+  `.tbSeg` → `setTimeBase`. "ברוטו" = gross LOGIN only — the hours to schedule are "committed" (thWork / repGross). Labels
+  that name their login are in `TB_KEYS` (now also thUtil, shColOcc, shLine) — add a new one there. Test: hourly-absence.js.
+- 📁 `#fdChip` (in `fdSync`): only while `FD.st[kind]` is err (✕ red) / perm / none (⚠ amber); perm → `fdAllow()` (one click
+  allows all), else the guide; the guide rows show `FD.st` with a sign + "⟳ Check now" (`#fdCheck`). Test: folder-status.js.
+- ✎ The user's own per-hour values, both kinds: `hrUser(K,ds,tm)` (K = "abs" | "unav"; `settings[K+"Edit"]` {"ds|HH:00": %}
+  wins over `settings[K+"Tpl"]` {"di|HH:00": %} = every week). `unavAt` = unavailable time (history + forecast alike);
+  `absAt` = measured on history (only with the committed hours), else typed / pasted, else the model. `hrAvail` = THE one
+  way both reach the math (computeDay, trendDayStat, effShareAt, histEff). A partial table never moves Settings' %
+  (it stays the value of the empty hours); `absMirror` follows only the MEASURED level. Window `openAbs(wk,K)` (tab
+  `hrK`, `#hrKind`), `renderAbs`, `hrPaste` (parser `parseHourPaste(text,{dates,hours})` — pure, unit-tested; past
+  no-shows are skipped), 📋 `#hrCopy` (TSV that pastes back), ↶ `state._hrUndo`. Tests: `tests/unit/hour-paste.test.js`,
+  `tests/browser/hour-paste.js`.
+- 💾 What was SAVED, per kind: `SRC` / `wfmSimSrc` ("path|modified" of the folder file the stored data came from) — written
+  only when `saveData` / `saveCommit` succeed; a failed save removes the old copy (`srcSaved(kinds,false)`). `fdScan`
+  reloads when the newest file ≠ seen OR ≠ saved, once per session (`FD.sess`); a file that failed to read
+  (`ingestFail` → `FD.err`) is retried; `FD.st[kind]` = ok | perm | none | err (for a header status — not drawn yet).
+  `ingestCommit`: a newer file replaces whole DAYS.
 - 📁 A folder PER KIND (`FD.dirs`, `FD_KINDS` fc · commit · sidur · cons · courses; IndexedDB `wfmSim`/`kv`/"dir:<kind>"):
   Home `#fdRow` → `fdGuide()` "Where are your files saved?" — one line + one 📂 per kind (picker `id` per kind).
   `fdNewest(K)` = the newest file of that kind in its folder, 5 deep (`fdWalk`; told apart by content, `fdKindOf` /
@@ -314,6 +333,13 @@ workforce filter lists legitimately show only "(all)" for this file.
   cells changed (`simDays` / `edits` / `cellOrig` — never saved before), bulk changes, exceptions, trainees, break
   adjustments. After a new history file only the days it doesn't hold come back (`afterForecastLoad`).
 - 🎧 The answering skills' first default = line 1 + clinics (`/קו\s*1|מרפא|clinic/`), then the user's choice is kept.
+- 💾 Team card (Settings `#teamCard`, `teamSync`): words = "this computer" vs "the team" only. `teamApply` = a THREE-WAY merge
+  (base `wfmTeamBase` = the team settings last taken): a newer file updates only keys the person never changed; `teamDiff` =
+  the TEAM file's keys that differ (labels `TEAM_LBL`, personal keys `TEAM_SKIP` never travel), `#teamTake` + ↶, `teamSave`
+  writes into the app folder picked once (`dir:app` in IndexedDB, checked to hold index.html). Courses are read by ONE
+  function `crsLoad` (browser and team file alike). Test: `tests/browser/team-settings.js`.
+- ⏸ Unavailable time has its own folder kind (`FD_KINDS` "unav", `fdIs`: anything in its folder that isn't another kind) →
+  `hrFile(file,K)` (first sheet → `hrPaste(text,K,file)`; a file REPLACES the table / its days, a paste adds).
 - 💾 The team's settings file `wfm-config.js` NEXT TO index.html (`<script src>` before the app script →
   `window.WFM_TEAM` {app, v, at, settings, policy, cohorts}): `teamApply` in `loadState` — a browser with nothing saved
   starts from it; a newer `at` is taken once (`localStorage.wfmTeamAt`); afterwards each person's own changes stay.

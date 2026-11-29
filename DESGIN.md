@@ -135,6 +135,9 @@ them is not done.
     - **Never divide by a number that already contains the answer.** A source's "scheduled" may be an expected arrival
       (already net of a forecast of no-shows) — using it as the base of no-shows is circular. The base is the committed
       hours.
+    - **One word, one rung.** "ברוטו / gross" is ONLY gross login. The hours to schedule (no-shows and unavailable time
+      included) are the COMMITTED hours — never "gross hours". The ⏱ chip opens the ladder of a file week (committed →
+      gross → net, each gap named) so a difference between two pages can be read, not guessed.
     - A new feature that touches hours, productivity, occupancy, no-shows or courses states its rung in the code
       comment and, where the user reads it, in the label or its hover.
     - **The time in use is always on screen, like the sidur week.** The header chip "⏱ net login / gross login" says on
@@ -279,7 +282,7 @@ Deliberately **not** adopted:
   one emoji = one meaning app-wide (🎧 skills · 📅 sidur week · ⏱ time base / now · ↩ returning calls · 📈 fast lane
   · 📣 events · 🎓 trainees · 👥 who's on · ☕ breaks · 🧪 accuracy · 🧮 how it's computed · 🤖 automatic · 📊 interval
   split · 📋 copy · ⬇ download · 📂 open a file · 📁 folder · 💾 save · 🖨 print · ✎ edits · ↶ undo · 💲 shadow price
-  · 🛠 my model · ⚙ fine-tune · 🎯 target · 🔍 what changed · 🕘 opening hours · ☎ callers / the queue · ✉ feedback).
+  · 🛠 my model · ⚙ fine-tune · 🎯 target · 🔍 what changed · 🕘 opening hours · ☎ callers / the queue · ✉ feedback · ⏸ unavailable time).
   A new emoji for an existing concept is a bug.
 - **Mobile rules** (44px touch targets, thumb zone, bottom nav): this is a desktop tool. It keeps 24px targets and
   stays usable at 1024px wide.

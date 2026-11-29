@@ -4,6 +4,55 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### ⏱ Which hours are we counting? · 📁 folders that speak only when needed
+
+*As a planner, I want to see which hours a number stands on, so that two numbers that differ between pages make sense.*
+Given a history file with login hours, When I click the ⏱ chip in the header, Then one week's hours ladder shows —
+committed hours → gross login → net login — each gap named (no-shows + disconnections · feedback + briefing), the rung
+productivity, occupancy and no-shows are counted on marked ⏱, and the net ⇄ gross switch right there.
+
+- "ברוטו" meant two different things: gross login (the ⏱ chip) and "hours to schedule (gross)" in Date Trends and the
+  executive report — which are the COMMITTED hours. The column is now "Hours to schedule (committed)"; "ברוטו" is only
+  ever gross login.
+- Occupancy (Date Trends, the monthly summary) and the summary's productivity now say which login they are on, and
+  switch with the chip like productivity already did. The Home file list says "login hours" (a file may hold either).
+
+*As a planner, I want my files read by themselves and told only when something needs me, so that I never wonder if
+the numbers are from the newest file.* Given folders chosen, When reading needs my OK, Then one ⚠ chip in the header
+says so and one click on it reads them all; When all is read, Then nothing shows.
+
+- The 📁 header chip appears only while a folder needs you: ⚠ allow reading (one click allows every folder) · ⚠ no file
+  of its kind in its folder · ✕ a file couldn't be read (red; tried again on the next look). It goes away by itself.
+- "Where are your files saved?" gives every kind a status with its sign (✓ the newest file + date · ⚠ Allow · ✕ · —)
+  and "⟳ Check now"; the folder buttons no longer compete as filled buttons.
+
+### ⏱ No-shows + unavailable time by the hour — typed or pasted from Excel · an update that really loads
+
+*As a planner, I want to paste my hour-by-hour table from Excel, so that the forecast uses it without retyping.*
+Given a forecast file, When I paste a weekday × hour table of unavailable time, Then only those hours answer with fewer
+of their reps, the rest keep Settings' %, copy → paste back is the same table, and ↶ puts it back.
+
+- Fixed: an updated committed-hours file kept the old value of every hour it left empty — a newer file now replaces
+  whole days. Fixed: when the browser was full the save failed silently, so the next open brought back the OLD copy and
+  the folder thought the new file was in — the old copy is removed, and the folder reads the file again (`wfmSimSrc`).
+- The window "⏱ By the hour" has two tabs: No-shows · Unavailable time (new — its own number, never folded into
+  no-shows). Type a cell, or paste any table: hours down or across, with or without headers, dates or weekday names
+  (every week), half hours or hours, 12% / 12 / 0.12. "📋 Copy for Excel" copies the week and pastes back.
+- Settings: "⏱ by hour…" next to unavailable time too; the % stays yours for every hour the table leaves empty.
+- The matrix hover says the hour's unavailable time; the 🎧 button never cuts its label ("קו 1 + מרפאות", narrow: "🎧 2").
+- No-shows and unavailable time work the same way: each tab can be pasted, read 📂 from a file (a file is the whole
+  table — it replaces; a paste adds) or 📁 from its folder — unavailable time has its own folder in "Where are your
+  files saved?" and is read by itself when a newer file appears.
+
+*As a planner sharing the app with my team, I want to see whether this computer matches the team, so that nobody has to
+understand folders or browsers.* Given the team's settings file, When I open Settings, Then one line says "only on this
+computer" / "✓ same as the team's" / "≠ n differ", with the differences team → this computer and one action.
+
+- A newer team file now updates only what you never changed yourself; your own changes stay and show as differences
+  (it used to overwrite everything, silently). "Take the team's" + ↶.
+- "Share with the team": choose the app's folder once (checked — the app must be in it), then sharing is one click.
+- Fixed: a course in a team file was read as 20 days on the first open and 15 working days after a reload — one reader.
+
 ### ⚙ Settings by the questions you ask · 👥 "Who should be on?" for a full floor
 
 *As a planner, I want Settings to read like the questions I answer, so that I set a value without hunting for it.*
