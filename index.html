@@ -1146,8 +1146,8 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <!-- the answer first: the picture and its buttons — the knobs after, folded (one click, remembered) -->
         <img id="shImg" alt="" style="width:100%;border:1px solid var(--border);border-radius:8px;display:block">
         <div class="toolbar" style="margin:10px 0 0">
+          <!-- one primary action (the picture); the text twin for WhatsApp; a PNG downloads by itself only if copying fails -->
           <button class="btn navy" id="shCopyImg" type="button" data-i18n="shCopyImg">📋 Copy image</button>
-          <button class="btn ghost" id="shPng" type="button" data-i18n="shPng">⬇ PNG</button>
           <button class="btn ghost" id="shCopyTxt" type="button" data-i18n="shCopyTxt">📋 Copy as text</button>
         </div>
         <details class="shOptsD" id="shOptsD"><summary id="shOptsSum"></summary>
@@ -1155,7 +1155,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <div class="shOpts">
           <label class="mini"><span data-i18n="shBack">Months back</span> <input type="number" id="shBack" min="1" max="12"></label>
           <label class="mini"><span data-i18n="shAhead">Months ahead</span> <input type="number" id="shAhead" min="0" max="6"></label>
-          <label class="chk mini"><input type="checkbox" class="sw" id="shIns"> <span data-i18n="shInsL">Insights</span></label>
           <div id="shMetrics" class="skChips" style="margin:0"></div>
           <input type="text" id="shNote" maxlength="140" data-i18n-ph="shNotePh" placeholder="Add a line for the reader (optional)">
         </div></details>
@@ -2397,12 +2396,12 @@ en:{
   thPeriod:"Period", thDaysMet:"Days on target", tipDaysMet:"Working days whose {m} reached your {t}% target, out of the days in the period.",
   grpTag_act:"actual", grpTag_fc:"forecast", grpTag_mix:"actual + forecast", trDrill:"Click to see this period's days",
   wkLbl:"Week {w} · {a}–{b}", trShare:"📤 Share summary", trBackTip:"Back to the grouped view (Backspace)",
-  shBack:"Months back", shDragTip:"Click to show · drag to reorder", shAhead:"Months ahead", shInsL:"Insights", shNotePh:"Add a line for the reader (optional)", shColGross:"Hours to schedule", shColAht:"AHT",
+  shBack:"Months back", shColProd:"Productivity (calls / hour)", shPngDone:"This browser doesn't let a page copy a picture — it was downloaded as PNG instead.", shDragTip:"Click to show · drag to reorder", shAhead:"Months ahead", shInsL:"Insights", shNotePh:"Add a line for the reader (optional)", shColGross:"Hours to schedule", shColAht:"AHT",
   shWinT:"📤 Monthly summary", shThrough:"measured through {d}", shFcStart:"forecast", shMixNote:"* measured through {d}, forecast after", insRiskAll:"Forecast {m}–{z}: {v}–{w} — below the {t}% target.", insRiskSome:"Forecast: {k} of the next {n} months below the {t}% target — the lowest {m} ({v}).", insCourse1:"On the way: +{n} reps from \"{c}\" on {d} — already in the forecast.", insCourses:"On the way: +{n} reps from {k} courses by {d} — already in the forecast.", shOptsSum:"{b} months back · {a} ahead · {n} columns", shIntro:"How we did and where we're heading — ready to send, the courses ahead included.",
   shCopyImg:"📋 Copy image", shPng:"⬇ PNG", shCopyTxt:"📋 Copy as text", shCopied:"Image copied — paste it in WhatsApp / email", shCopiedTxt:"Summary text copied",
   shCopyFail:"This browser blocked the clipboard — use ⬇ PNG instead",
-  shHead:"Call center — monthly summary", shSub:"{m} target {t}% · {a} – {b}", shFoot:"WFM Simulator · {d}",
-  shColMonth:"Month", shColStatus:"Data", shColOcc:"Occupancy (net)", shColVol:"Calls",
+  shHead:"Call center — monthly summary", shSub:"{m} target {t}%", shFoot:"WFM Simulator · {d}",
+  shColMonth:"Month", shColStatus:"Data", shColOcc:"Occupancy", shColVol:"Calls",
   shLine:"{m} ({s}): {P} {v} · {a}/{n} days on target · occupancy {o} · productivity {p} (on net login)",
   insMoM:"{P} in {m}: {v} ({d} pts vs {p}).", insOne:"{P} in {m}: {v}.", insBest:"Strongest month: {m} — {a}/{n} days on target.",
   insRisk:"Forecast: {m} at {v} — below the {t}% target.", insOk:"Forecast: on target in the next {n} month(s).",
@@ -3019,12 +3018,12 @@ he:{
   thPeriod:"תקופה", thDaysMet:"ימים ביעד", tipDaysMet:"ימי עבודה שבהם {m} הגיע ליעד {t}%, מתוך ימי התקופה.",
   grpTag_act:"בפועל", grpTag_fc:"תחזית", grpTag_mix:"בפועל + תחזית", trDrill:"לחיצה מציגה את ימי התקופה",
   wkLbl:"שבוע {w} · {a}–{b}", trShare:"📤 שיתוף סיכום", trBackTip:"חזרה לתצוגה המקובצת (Backspace)",
-  shBack:"חודשים אחורה", shDragTip:"לחיצה להצגה · גרירה לשינוי הסדר", shAhead:"חודשים קדימה", shInsL:"תובנות", shNotePh:"שורה אישית לקורא (לא חובה)", shColGross:"שעות לשיבוץ", shColAht:"משך שיחה",
+  shBack:"חודשים אחורה", shColProd:"פריון (שיחות לשעה)", shPngDone:"הדפדפן הזה לא מאפשר להעתיק תמונה — היא ירדה כקובץ PNG במקום.", shDragTip:"לחיצה להצגה · גרירה לשינוי הסדר", shAhead:"חודשים קדימה", shInsL:"תובנות", shNotePh:"שורה אישית לקורא (לא חובה)", shColGross:"שעות לשיבוץ", shColAht:"משך שיחה",
   shWinT:"📤 סיכום חודשי", shThrough:"בפועל עד {d}", shFcStart:"תחזית", shMixNote:"* בפועל עד {d}, משם תחזית", insRiskAll:"צפי ל{m}–{z}: {v}–{w} — מתחת ליעד {t}%.", insRiskSome:"צפי: {k} מתוך {n} החודשים הבאים מתחת ליעד {t}% — הנמוך {m} ({v}).", insCourse1:"בדרך: +{n} נציגים מ\"{c}\" ב־{d} — כבר בצפי.", insCourses:"בדרך: +{n} נציגים מ־{k} קורסים עד {d} — כבר בצפי.", shOptsSum:"{b} חודשים אחורה · {a} קדימה · {n} עמודות", shIntro:"איך עמדנו ולאן הולכים — מוכן לשליחה, כולל הקורסים שבדרך.",
   shCopyImg:"📋 העתקת תמונה", shPng:"⬇ PNG", shCopyTxt:"📋 העתקה כטקסט", shCopied:"התמונה הועתקה — הדביקו בוואטסאפ / במייל", shCopiedTxt:"טקסט הסיכום הועתק",
   shCopyFail:"הדפדפן חסם את ההעתקה — השתמשו ב־⬇ PNG",
-  shHead:"מוקד — סיכום חודשי", shSub:"יעד {m} {t}% · {a} – {b}", shFoot:"סימולטור WFM · {d}",
-  shColMonth:"חודש", shColStatus:"נתונים", shColOcc:"תעסוקה (נטו)", shColVol:"שיחות",
+  shHead:"מוקד — סיכום חודשי", shSub:"יעד {m} {t}%", shFoot:"סימולטור WFM · {d}",
+  shColMonth:"חודש", shColStatus:"נתונים", shColOcc:"תעסוקה", shColVol:"שיחות",
   shLine:"{m} ({s}): {P} {v} · {a}/{n} ימים ביעד · תעסוקה {o} · פריון {p} (על לוגין נטו)",
   insMoM:"{P} ב{m}: {v} ({d} נק׳ מול {p}).", insOne:"{P} ב{m}: {v}.", insBest:"החודש החזק: {m} — {a}/{n} ימים ביעד.",
   insRisk:"צפי: {m} ב־{v} — מתחת ליעד {t}%.", insOk:"צפי: עמידה ביעד ב־{n} החודשים הקרובים.",
@@ -12006,7 +12005,7 @@ document.getElementById("trHelpBtn").addEventListener("click",()=>{ state._trHel
 const SHARE_METRICS=[
   {k:"dm",   l:()=>t("thDaysMet"),  v:g=>g.met+"/"+g.n, tone:g=>{ const r=g.n?g.met/g.n:0; return r>=0.8?"g":r>=0.5?"a":"r"; }},
   {k:"occ",  l:()=>t("shColOcc"),   v:g=>pct(g.occ)},
-  {k:"prod", l:()=>t("thNetProd"),  v:g=>g.prod.toFixed(1)}, // the Date Trends name, with its unit — the reader can't hover
+  {k:"prod", l:()=>t("shColProd"),  v:g=>g.prod.toFixed(1)}, // its unit in the name (the reader can't hover); the login is in the sub-line, once
   {k:"vol",  l:()=>t("shColVol"),   v:g=>Math.round(g.vol).toLocaleString()},
   {k:"gross",l:()=>t("shColGross"), v:g=>Math.round(g.gross).toLocaleString()},
   {k:"aht",  l:()=>t("shColAht"),   v:g=>fmtSec(g.aht)},
@@ -12014,7 +12013,8 @@ const SHARE_METRICS=[
 function shareOpts(){
   const o=state.settings.shareOpts||{};
   const keys=SHARE_METRICS.map(x=>x.k), ord=(Array.isArray(o.order)?o.order:[]).filter(k=>keys.includes(k));
-  return {back:o.back||3,ahead:o.ahead!=null?o.ahead:2,m:Array.isArray(o.m)?o.m:["dm","occ","prod","vol"],ins:o.ins!==false,note:o.note||"",open:!!o.open,
+  // the bar already says on target or not: "days on target" is there to add, not by default (≤ 4 numbers a row, DESGIN 30)
+  return {back:o.back||3,ahead:o.ahead!=null?o.ahead:2,m:Array.isArray(o.m)?o.m:["vol","occ","prod"],ins:true,note:o.note||"",open:!!o.open,
     order:ord.concat(keys.filter(k=>!ord.includes(k)))}; // new registry entries join at the end
 }
 /* the metrics the summary shows, in the user's order */
@@ -12027,20 +12027,10 @@ function shareMonths(o){
   while(cur<=to){ if(state.days.has(cur)||(cur>state.maxDate&&fromISO(cur).getDay()<=5)){ const r=trendDayStat(cur); if(r) rows.push(r); } cur=addDays(cur,1); }
   return groupTrendRows(rows,"month");
 }
+/* what the reader can't see in the table — never a sentence that restates a row or a bar (cognitive load: no redundancy;
+   the month-on-month change, the best month and the forecast range were all in the rows already). Today: the courses. */
 function shareInsights(M){
-  const S=state.settings, tg=S.target/100, pv=g=>S.primaryMetric==="ar"?g.ar:g.tsf, P=primName(), out=[];
-  const act=M.filter(g=>g.tag==="act"), fc=M.filter(g=>g.tag==="fc"); // a mixed month is neither: mostly measured, partly forecast
-  if(act.length>=2){ const a=act[act.length-1], b=act[act.length-2], dd=(pv(a)-pv(b))*100;
-    out.push(t("insMoM",{m:a.label,v:pct(pv(a)),d:(dd>=0?"+":"")+dd.toFixed(1),p:b.label,P})); }
-  else if(act.length===1) out.push(t("insOne",{m:act[0].label,v:pct(pv(act[0])),P}));
-  // the strongest month — only when one month did reach the target on some days (0/26 is no "strong month")
-  if(act.length>1){ const best=act.slice().sort((x,y)=>y.met/y.n-x.met/x.n)[0]; if(best.met>0) out.push(t("insBest",{m:best.label,a:best.met,n:best.n})); }
-  // the forecast months — said about THEM (the future), as a range when they all miss
-  if(fc.length){ const low=fc.filter(g=>pv(g)<tg);
-    if(!low.length) out.push(t("insOk",{n:fc.length,P}));
-    else if(low.length===fc.length){ const vs=fc.map(pv), lo=Math.min(...vs), hi=Math.max(...vs);
-      out.push(t(fc.length>1?"insRiskAll":"insRisk",{m:fc[0].label,z:fc[fc.length-1].label,v:pct(lo),w:pct(hi),t:S.target,P})); }
-    else{ const w=low.slice().sort((x,y)=>pv(x)-pv(y))[0]; out.push(t("insRiskSome",{k:low.length,n:fc.length,m:w.label,v:pct(pv(w)),t:S.target})); } }
+  const out=[];
   // the courses that join inside the months ahead are already IN the forecast (projected headcount) — one line, all of them
   const ahead=M.filter(g=>g.tag!=="act");
   if(ahead.length){ const a0=ahead[0].from, z=ahead[ahead.length-1].to;
@@ -12049,6 +12039,10 @@ function shareInsights(M){
       out.push(cs.length===1?t("insCourse1",{c:cs[0].name,d:fmtDs(last),n}):t("insCourses",{k:cs.length,d:fmtDs(last),n})); } }
   return out;
 }
+/* the line under the title: only what the rows don't say — the target, the login everything is counted on (ONCE, not in
+   every column), and the last measured day. The months are the rows themselves. */
+function shareSub(){ const S=state.settings, b=timeBase();
+  return [t("shSub",{m:primName(),t:S.target}),b?t(b==="gross"?"tbGross":"tbNet"):null,state.maxDate?t("shThrough",{d:fmtDs(state.maxDate)}):null].filter(Boolean).join(" · "); }
 /* a canvas drops the bidi isolates (the dates came out "2026-נוב׳-06"): an LTR embedding keeps the day on the left */
 const cvDir=s=>String(s).replace(/⁦/g,"‪").replace(/⁩/g,"‬");
 /* the shared picture: how we did · where we're heading. No status words — the time zones are the rows' look (forecast lighter,
@@ -12074,7 +12068,7 @@ function shareCanvas(M,ins,o){
   const edge=rtl?W-pad:pad; x.textAlign=rtl?"right":"left";
   x.fillStyle="#fff"; x.font="bold 22px "+F; x.fillText(t("shHead"),edge,36);
   x.font="13px "+F; x.fillStyle="#bcd9f2";
-  x.fillText(cvDir(t("shSub",{m:primName(),t:S.target,a:M.length?M[0].label:"",b:M.length?M[M.length-1].label:""})+(state.maxDate?" · "+t("shThrough",{d:fmtDs(state.maxDate)}):"")),edge,60);
+  x.fillText(cvDir(shareSub()),edge,60);
   let y=92;
   if(noteL.length){ x.font="italic 15px "+F; x.fillStyle="#0d2a4d"; noteL.forEach(l=>{ x.fillText(l,edge,y+14); y+=20; }); y+=8; }
   let cx=rtl?W-pad:pad; cols.forEach(cl=>{ if(rtl){ cl.x=cx-cl.w; cx-=cl.w; } else { cl.x=cx; cx+=cl.w; } });
@@ -12112,7 +12106,7 @@ function shareCanvas(M,ins,o){
    the forecast months under their own line */
 function shareText(M,ins,o){
   const S=state.settings, tg=S.target/100, pv=g=>S.primaryMetric==="ar"?g.ar:g.tsf, mets=shareMets(o), dot=v=>v>=tg?"🟢":v>=tg-0.05?"🟡":"🔴";
-  const sub=t("shSub",{m:primName(),t:S.target,a:M.length?M[0].label:"",b:M.length?M[M.length-1].label:""})+(state.maxDate?" · "+t("shThrough",{d:fmtDs(state.maxDate)}):"");
+  const sub=shareSub();
   const out=["*"+t("shHead")+"*",sub].concat(o.note?[o.note]:[]).concat([""]); let fcOn=false;
   M.forEach(g=>{ if(g.tag==="fc"&&!fcOn){ fcOn=true; out.push("— "+t("shFcStart")+" —"); }
     out.push(dot(pv(g))+" "+g.label+(g.tag==="mix"?" *":"")+" — "+[pct(pv(g)),...mets.map(m=>m.l()+" "+m.v(g))].join(" · ")); });
@@ -12138,14 +12132,14 @@ function renderShareChips(){
 function openShare(){
   if(!state.days.size){ showToast("⚠ "+t("emptyState"),false); return; }
   const o=shareOpts();
-  $sh("shBack").value=o.back; $sh("shAhead").value=o.ahead; $sh("shIns").checked=o.ins; $sh("shNote").value=o.note;
+  $sh("shBack").value=o.back; $sh("shAhead").value=o.ahead; $sh("shNote").value=o.note;
   $sh("shNote").placeholder=t("shNotePh");
   const box=$sh("shMetrics"); box.innerHTML="";
   renderShareChips();
   drawShare();
   document.getElementById("mTitle").textContent=t("shWinT");
   { const d=$sh("shOptsD"); d.open=!!shareOpts().open; d.ontoggle=()=>{ state.settings.shareOpts={...shareOpts(),open:d.open}; saveState(); }; }
-  document.getElementById("mCore").textContent=t("shIntro");
+  document.getElementById("mCore").textContent=""; // the picture says it (DESGIN 16)
   document.getElementById("mMsg").textContent="";
   const mL=document.getElementById("mList"); mL.innerHTML="";
   mL.parentNode.insertBefore(shPanel,mL); shPanel.hidden=false;
@@ -12154,15 +12148,12 @@ function openShare(){
 }
 $sh("shBack").addEventListener("change",e=>setShareOpt("back",Math.max(1,Math.min(12,+e.target.value||3))));
 $sh("shAhead").addEventListener("change",e=>setShareOpt("ahead",Math.max(0,Math.min(6,+e.target.value||0))));
-$sh("shIns").addEventListener("change",e=>setShareOpt("ins",e.target.checked));
 { let tmr; $sh("shNote").addEventListener("input",e=>{ clearTimeout(tmr); tmr=setTimeout(()=>setShareOpt("note",e.target.value.trim()),250); }); }
 document.getElementById("trShareBtn").addEventListener("click",openShare);
 document.getElementById("trDashBtn").addEventListener("click",()=>{ state.settings.trDash=state.settings.trDash===false; saveState(); renderTrends(); });
-$sh("shPng").addEventListener("click",()=>{ const a=document.createElement("a");
-  a.href=state._share.cv.toDataURL("image/png"); a.download="wfm_monthly_summary.png"; a.click(); });
-$sh("shCopyImg").addEventListener("click",()=>{
+$sh("shCopyImg").addEventListener("click",()=>{ // copy the picture; where the browser won't, it downloads as PNG instead (no dead click)
   state._share.cv.toBlob(async b=>{ try{ await navigator.clipboard.write([new ClipboardItem({"image/png":b})]); showToast("📋 "+t("shCopied"),true); }
-    catch(e){ showToast("⚠ "+t("shCopyFail"),false); } }); });
+    catch(e){ const a=document.createElement("a"); a.href=state._share.cv.toDataURL("image/png"); a.download="wfm_monthly_summary.png"; a.click(); showToast("⬇ "+t("shPngDone"),true); } }); });
 $sh("shCopyTxt").addEventListener("click",async()=>{
   try{ await navigator.clipboard.writeText(state._share.txt); showToast("📋 "+t("shCopiedTxt"),true); }catch(e){ showToast("⚠ "+t("shCopyFail"),false); } });
 document.getElementById("exportTrends").addEventListener("click",()=>{
