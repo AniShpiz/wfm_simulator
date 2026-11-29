@@ -4,6 +4,57 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### ⚙ Settings by the questions you ask · 👥 "Who should be on?" for a full floor
+
+*As a planner, I want Settings to read like the questions I answer, so that I set a value without hunting for it.*
+Given the Settings page, When it opens, Then six cards in three columns ask: 🎯 What counts as good service? ·
+🕘 When are you open? · ☎ How do callers behave? · 🎧 Who answers — and how much of their time? · 💾 Same settings for
+the whole team? · 📈 What does the forecast take into account? · ✉ Something look wrong?
+
+- Every value sits in one column at the card's end, with its unit printed next to the number (90 %, 8:00 – 18:00,
+  30 sec, 102 reps); the labels lost their "(%)" and "(hour)".
+- The main metric and "do callers hang up?" are one-click switches (were drop-down lists).
+- The notes under the fields became the hover of what they explain; the reset folds quietly at the bottom of the
+  feedback card (no red frame on a healthy page — it turns red inside, when used).
+
+*As a shift manager, I want to tick who isn't on the floor quickly, so that I see what it costs this half hour and can
+tell their team managers.* Given 63 reps should be on, When I tick a whole team or find a rep by name, Then the gap
+line stays in sight while I scroll, and it turns red with ▼ only when the half hour drops under the target.
+
+- The window is wider (3 columns); each rep shows their shift as a small bar across the day with this half hour
+  marked, so who is about to leave or just arrived shows without reading times.
+- One tick for a whole team (a team in training, a meeting); the team's header counts who is missing ("−6").
+- A name search on a long list; the key for the bar, the search and the gap + copy stay pinned on top.
+- "Answer rate stays 100.0%" when the missing reps change nothing (was "100.0% ← 100.0%" in red).
+
+### 🎨 Design rules 26–35 · every page readable by everyone, and measured
+
+*As a shift manager glancing at the floor, I want every number and label to read at once, so that I never squint at
+a faded gray or guess a color.* Given any page, loaded or empty, in Hebrew or English, When it opens, Then every piece
+of text stands at least 4.5:1 against what is behind it (`tests/browser/design-rules.js`: 52 kinds of element failed
+before, 0 now).
+
+- Secondary gray text is darker (`--muted` #5a6b80); links and the "i" use a new deeper blue (`--link`), since the
+  sky blue is a fill, not a text color. Hard-coded grays in the charts follow.
+- The skill colors (the same color per skill on every page) are deeper where they were too light, so a selected
+  chip's white text reads; each skill keeps its hue.
+- Forecast rows in Date Trends and the past half hours in the matrix stay lighter, but their numbers now stay
+  readable (the tier text colors and the past-cell fade were tuned for it); amber is a shade deeper.
+- The matrix's small "scheduled / needed · calls" line is a touch bigger and less faded.
+- Recruitment's "whole workforce / scheduled only" is now the same two-option switch as everywhere else (it was two
+  links, the unchosen one faded).
+- A What-If lever at 0% says why on its name too, not only on the slider.
+- Keyboard: every control the Tab key reaches shows the focus ring. Every switch's label shows the hand cursor.
+- "Reduce motion" in Windows now stills the app's pulses, flashes and slides; a loading ring keeps turning, slowly.
+- Digits line up in every table, KPI and pill (tabular figures), so a changing number no longer jitters.
+- DESGIN.md: rules 26–35 (quiet normal / loud abnormal, readable by everyone, keyboard + hand, numbers like
+  instruments, about four things at a time, depth levels and a click budget, before → after then ↶, fast, a user story
+  first, measured), personas and the week's journey, and a design-token table with each color's contrast. Distilled
+  from public HMI (ISA-101), UI/UX, cognitive-load, user-story and journey-mapping skills; what was deliberately not
+  adopted is listed with the reason.
+- `tests/browser/design-rules.js`: contrast, text floor, button names, the hand cursor, NaN on screen, ≤ 4 KPI tiles,
+  one filled button per card and reduced motion: 8 pages, empty + loaded, EN/HE.
+
 ### 💾 The team's settings next to the app · a launcher that always opens the same browser
 
 - Settings › "💾 Same settings for the whole team?": saves every setting and the courses as `wfm-config.js`, next to

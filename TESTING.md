@@ -27,7 +27,14 @@ node tests/browser/report-format.js      # Executive report Gantt: dd/mm, three-
 node tests/browser/report-plan.js        # Report "are the courses enough?": the add table only when needed, the Gantt condition
 node tests/browser/this-week-sidur.js   # this week's kept sidur + iron/Friday memories under alternating uploads
 node tests/browser/matrix-time.js       # the matrix's past · now · ahead marks follow a moving clock
+node tests/browser/design-rules.js      # DESGIN rules 26–35 on every page (empty + loaded, EN/HE); --list = every offender
+node tests/browser/settings-who.js      # Settings: .seg sets + survives reload, units at the number · 👥 team tick, search, red only under target
 ```
+
+`design-rules.js` measures what the eye misses: text contrast ≥ 4.5:1 against the real background (faded rows and
+overlays included; disabled controls and their names exempt), no text under 9px, every button named, the hand cursor
+on every clickable, no NaN / undefined on screen, ≤ 4 KPI tiles per row, one filled button per card, and that
+`prefers-reduced-motion` stills pulses and transitions. Run it after any CSS, color or new-control change.
 
 They need `puppeteer-core` (kept **outside** the repo — the app stays
 zero-dependency) and Edge at `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`:
