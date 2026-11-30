@@ -36,6 +36,7 @@ Companion docs (read the one matching your task before editing):
 - `DATA_PRIVACY.md`: local-processing guarantees
 - `CONTRIBUTING.md`: constraints and branching
 - `DESGIN.md` (sic): product design principles — the bar (rules 1–35), personas + the week's journey, design tokens
+- `HOLIDAY_FORECAST_SPEC.md`: the plan for holiday forecasting (Hanukkah factor, eves, the week after) — the bar, evidence, `holGate`, tests
 - `CHANGELOG.md`: unreleased changes log — update it with your change
 
 ## Non-negotiable rules
@@ -247,6 +248,19 @@ workforce filter lists legitimately show only "(all)" for this file.
   the file's own forecast (`rec.fcFile` ← the "חיזוי נכנסות" column, `map.fcFile`) vs what came. `anWeekTag` under "Daily" = the
   week's model. `#anChip` 🔬 → `anPanel`: calls + handle time per horizon (model · WAPE · bias · tested · best other), the
   day's shape (`profBacktest`), the file's own forecast over 4 / 12 weeks vs the app next week.
+- 🕎 Hanukkah = level `vac` (Kislev 25 → Tevet 2, Tevet 3 after a 29-day Kislev): a WORKING holiday. Its factor is learned only
+  from past Hanukkahs in the file:
+  - per day kind (`holKeys`: vac|F · vac|W · vac), against the same weekday ±5 weeks (`locBase` in `rebuildLearningSeries`);
+  - shrunk toward `holidayFactor.chm` by the number of past Hanukkah years: (Y·f + f_chm) ÷ (Y + 1);
+  - none in the file → 1 (the regular forecast).
+
+  Hanukkah keeps teaching the regular series (`isFactored` excludes vac). `holOdd(ds)` (vac is not odd) is used by
+  `evUsual` / `evSurges` / the no-shows. `holFactorAt(ds)` = THE factor a day multiplies by (forecastDay + the fast lane);
+  eve / chm / closed read their level as before. The holidays table shows days in a row with the same name and level as
+  ONE row. `state.holidayFactorN` = past days per group. Test: `tests/unit/holidays-hanukkah.test.js`.
+- 📏 Holidays: `node tests/browser/holiday-bench.js <history file> [other.html …]` (HB_APP · HB_ONLY · HB_LEADS · HB_FROM):
+  cuts a real file before each holiday stretch and prints, per day, actual · each build · the file's own forecast column,
+  plus WAPE and bias. The plan and the owner's proof bar: `HOLIDAY_FORECAST_SPEC.md`.
 - 📏 Before claiming a forecast change is better, run `node tests/browser/forecast-bench.js` (this build vs git main,
   or vs any html given as an argument): 12 generated centers × 3 cut dates, scored on the weeks AFTER the cut.
 - 🤖 `autoPickModels()` (after each forecast load): every volume / AHT / MPT model is ranked by `rankModels` (= the
