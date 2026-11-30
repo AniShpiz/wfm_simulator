@@ -4,6 +4,32 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### ⏱ No-shows: what to give, and why (NOSHOWS_INPUT_SPEC.md)
+
+*As a planner, I want to see that no-shows are the gap between the committed hours and the login, load the committed
+hours where the window says they are missing, and paste the no-shows of the last days the files don't hold yet, so that
+the model learns from the newest real value.* Given the history file and no committed hours, When I open ⏱ No-shows by
+hour, Then one line says what is missing and ONE filled button loads it; When I paste a past day, Then it is measured
+"✎ yours", the model learns from it, and ↶ takes it back.
+
+- **The ladder first (DESGIN 16, 23).** The no-shows tab opens on the week as bars: the whole bar = committed hours, navy =
+  reached login (the ⏱ login in use; lighter = forecast), hatched = didn't reach login = no-shows; hours, sums. Without any
+  committed hours: one row — "1,700h reached net login — out of ? committed hours".
+- **The window by where the user stands (rule 25).** No history → load it · no committed hours → "📂 Load committed hours"
+  (the one filled button) + ⬇ an example + 📁 its folder · healthy → silence, and the window says what no-shows ARE.
+- **Two inputs, two names (rule 10).** "📂 Committed hours" (the denominator — measured from then on) and "📂 No-shows from a
+  file" / the paste line ("past days teach the model, days ahead are yours"). The committed-hours file still loads from
+  anywhere it is dropped.
+- **A pasted PAST day teaches the model** (the owner: the login reaches yesterday at best, the user's count is the newest
+  real value): `settings.absObs` {"ds|HH:00": %} → `absHist` as measured days (each hour on its committed hours when known);
+  the model runs from 3 such days even before the committed-hours file. A day the files measure always wins; pasting over
+  one is refused in plain words. A day ahead = your own number, as before. Before → after in the note ("no-shows next week
+  9% → 22.5%") + ↶; loading the committed hours in the window says the same, with ↶.
+- **Settings › 🤖 the model per horizon.** When the horizons pick different models, the list says "🤖 Automatic — by how far
+  ahead" and the line under it names each: "Week 1: … · weeks 2–4: … · weeks 6–13: …". (On the owner's file Settings said
+  "4-week weighted" while weeks 2–13 already used ensemble 5 / Prophet.)
+- Test: `tests/browser/noshows-input.js` (EN + HE); `hourly-absence.js` / `hour-paste.js` updated.
+
 ### 🕯 The missing eves + the quiet weeks before a holiday (B and C of HOLIDAY_FORECAST_SPEC.md)
 
 *As a planner, I want Erev Rosh Hashana and Erev Sukkot forecast as the short days they are, and the week after Pesach
