@@ -43,28 +43,33 @@ const FILEFC = new Map(); if (/\.csv$/i.test(FILE)) { const L = fs.readFileSync(
   const usable = S.filter(s => Date.parse(s.from) - Date.parse(base.min) >= 42 * dayMs && add(s.to, 7) <= base.max && s.from >= FROM && (!ONLY || ONLY.test(s.names)));
   console.log(`${path.basename(FILE)}: ${base.min} … ${base.max} · holiday stretches ${S.length}, measured ${usable.length} · builds: ${LBL.join(", ")}${FILEFC.size ? " + the file's own forecast" : ""}`);
   const fmt = v => (v == null ? "—" : Math.round(v).toString()).padStart(6), pc = v => v == null ? "    —" : ((v > 0 ? "+" : "") + Math.round(v) + "%").padStart(5);
-  const SUM = [];
+  const SUM = [], T0 = Date.now(), N = usable.length * LEADS.length * APPS.length; let done = 0;
+  const mm = x => Math.floor(x / 60) + ":" + String(Math.round(x % 60)).padStart(2, "0");
+  const bar = () => { const s = (Date.now() - T0) / 1e3, k = Math.round(done / N * 30); // 📊 progress on stderr: [███░░░] runs · elapsed · left
+    process.stderr.write(`\r[${"█".repeat(k)}${"░".repeat(30 - k)}] ${done}/${N} runs · ${mm(s)} · ~${mm(done ? s / done * (N - done) : 0)} left ` + (done === N ? "\n" : "")); };
+  bar();
   for (const s of usable) {
     console.log(`\n■ ${s.from} … ${s.to}  ${s.names}`);
     for (const lead of LEADS) { const cut = add(s.from, -lead), days = []; for (let d = cut; d <= add(s.to, 7); d = add(d, 1)) if (A.get(d) > 0 || hol.has(d)) days.push(d);
-      const res = []; for (const app of APPS) res.push(await run(app, cut));
+      const res = []; for (const app of APPS) { res.push(await run(app, cut)); done++; bar(); }
       const cols = res.map((r, i) => ({ n: LBL[i], F: r.F })).concat(FILEFC.size ? [{ n: "file", F: Object.fromEntries(days.map(d => [d, FILEFC.get(d)])) }] : []);
       console.log(`  cut ${cut} (${lead === 7 ? "a week ahead" : lead === 1 ? "the day before" : lead + " days ahead"})   factors: ${res.map((r, i) => LBL[i] + " " + JSON.stringify(r.hf)).join(" | ")}`);
       console.log("    date        d  level     actual" + cols.map(c => ("  " + c.n).padEnd(8) + "   err").join(""));
-      const T = cols.map(() => ({ eh: 0, ah: 0, ea: 0, aa: 0, fh: 0 }));
+      const T = cols.map(() => ({ eh: 0, ah: 0, ea: 0, aa: 0, fh: 0, eb: 0, ab: 0 }));
       for (const d of days) { const a = A.get(d) || 0, h = hol.get(d), wd = "SMTWTFS"[new Date(d).getUTCDay()], inH = d >= s.from && d <= s.to;
         let row = `    ${d}  ${wd}  ${(h ? h[1] : inH ? "·" : d > s.to ? "after" : "before").padEnd(7)} ${fmt(a)}`;
         cols.forEach((c, i) => { const f = c.F[d]; row += `  ${fmt(f)} ${pc(f != null && a ? (f / a - 1) * 100 : null)}`;
+          if (f != null && (a > 0 || f > 0) && d < s.from && d >= cut) { T[i].eb += Math.abs(f - a); T[i].ab += a; }
           if (f != null && (a > 0 || f > 0) && d >= s.from) { if (inH) { T[i].eh += Math.abs(f - a); T[i].ah += a; T[i].fh += f; } else if (d > s.to) { T[i].ea += Math.abs(f - a); T[i].aa += a; } } });
         console.log(row); }
       const e = (x, y) => y ? x / y * 100 : NaN;
       console.log("    error — holiday days: " + cols.map((c, i) => `${c.n} ${e(T[i].eh, T[i].ah).toFixed(1)}%`).join(" · ") + "   |   the week after: " + cols.map((c, i) => `${c.n} ${e(T[i].ea, T[i].aa).toFixed(1)}%`).join(" · "));
-      SUM.push({ s, lead, cols: cols.map(c => c.n), T }); process.stderr.write("."); }
+      SUM.push({ s, lead, cols: cols.map(c => c.n), T }); }
   }
   await b.close();
   console.log("\n=== summary (error % on the holiday days · the week after) ===");
   for (const lead of LEADS) { console.log(`cut ${lead} day(s) ahead:`); const tot = {};
     for (const x of SUM.filter(x => x.lead === lead)) { console.log(`  ${x.s.from}  ${x.s.names.slice(0, 40).padEnd(40)} ` + x.cols.map((n, i) => `${n} ${(x.T[i].eh / x.T[i].ah * 100 || 0).toFixed(1).padStart(5)} (bias ${((x.T[i].fh / x.T[i].ah - 1) * 100).toFixed(1)}) · ${(x.T[i].ea / x.T[i].aa * 100 || 0).toFixed(1).padStart(5)}`).join("   "));
-      x.cols.forEach((n, i) => { const t = tot[n] = tot[n] || { eh: 0, ah: 0, ea: 0, aa: 0, fh: 0 }; for (const k in t) t[k] += x.T[i][k]; }); }
-    console.log("  ALL" + "".padEnd(49) + Object.entries(tot).map(([n, t]) => `${n} ${(t.eh / t.ah * 100).toFixed(1).padStart(5)} (bias ${((t.fh / t.ah - 1) * 100).toFixed(1)}) · ${(t.ea / t.aa * 100).toFixed(1).padStart(5)}`).join("   ")); }
+      x.cols.forEach((n, i) => { const t = tot[n] = tot[n] || { eh: 0, ah: 0, ea: 0, aa: 0, fh: 0, eb: 0, ab: 0 }; for (const k in t) t[k] += x.T[i][k]; }); }
+    console.log("  ALL" + "".padEnd(49) + Object.entries(tot).map(([n, t]) => `${n} ${(t.eh / t.ah * 100).toFixed(1).padStart(5)} (bias ${((t.fh / t.ah - 1) * 100).toFixed(1)}) · ${(t.ea / t.aa * 100).toFixed(1).padStart(5)} · before ${(t.eb / t.ab * 100).toFixed(1)}`).join("   ")); }
 })();

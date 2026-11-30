@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 🕯 The missing eves + the quiet weeks before a holiday (B and C of HOLIDAY_FORECAST_SPEC.md)
+
+*As a planner, I want Erev Rosh Hashana and Erev Sukkot forecast as the short days they are, and the week after Pesach
+and the Tishri holidays at its real level, so that I neither staff a full day for a quarter of the calls nor open the
+week after a holiday short.* Given the history file, When I open the week of an eve, or the week after a holiday, Then
+the eve is forecast at its learned share and the week after stands on the level the quiet run-up didn't drag down.
+
+- **B · the eves.** 29 Elul (ערב ראש השנה) and 14 Tishri (ערב סוכות) are eves in the calendar (they were forecast as full
+  days: 2024 +614%, 2025 +402%). An eve learns per Friday / weekday (`eve|F` ≈ 70% of a Friday, `eve|W` ≈ 23%); with
+  fewer than 2 past Friday eves a Friday eve = a regular Friday (no guess).
+- **C · the run-up.** The 2 weeks before Pesach and the Tishri holidays run quieter in every year of the file (≈ 85% /
+  90%). Those days learn their own share (`state.preFactor`, only when every past year ≥ 2 ran under 97%) and teach the
+  regular series at their normal level; a future run-up day = × the share. A holiday day of such a season stands on the
+  level as the season left it (the series with its run-up put back) × its own factor — the holiday days keep B's level.
+- **Fixed on the way:** the Friday-eve default had been placed between Hanukkah's `if` and its `else` — a file with no
+  past Hanukkah would have forecast Hanukkah at Chol HaMoed's share.
+- **Proof** (the owner's 2023–2026 file):
+  - `rolling-bench.js` (37 cuts, every 4 weeks, the next 14 days), WAPE vs main: regular 10.3 → 9.7 · holiday days 23.0
+    → 9.6 · the run-up 14.0 → 9.5 · the week after 14.0 → 12.2 · all 11.5 → 9.9.
+  - `holiday-bench.js` (27 holiday stretches, a week ahead): holiday days 23.2 → 14.7 · the week after 16.7 → 14.7 ·
+    the 2 weeks before 11.8 → 10.4 (the file's own forecast: 25.2 · 12.6 · 14.1). No stretch worse than main by > 10 pt
+    (the most: Erev Yom Kippur 2026, 21.7 → 27.4).
+  - The model test itself: every volume model's error drops at every horizon (next week 5.7 → 5.1, 2–4 weeks 7.1 → 6.3).
+- `holiday-bench.js` / `rolling-bench.js` show a progress bar (runs · elapsed · left).
+
 ### 🕎 Hanukkah learns its own share (A of HOLIDAY_FORECAST_SPEC.md)
 
 *As a planner, I want Hanukkah week forecast from what Hanukkah did in past years, so that I staff it neither like a

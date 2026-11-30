@@ -7750,8 +7750,10 @@ function hebMonthName(dateObj){
         when forecasting a future date of the same level.
    Purim/Tu BiShvat etc. omitted (normal work). */
 const HEB_HOLIDAYS={
-  // Tishri — Rosh Hashana, Yom Kippur, Sukkot, Simchat Torah
-  "Tishri":{1:"closed",2:"closed",9:"eve",10:"closed",15:"closed",16:"chm",17:"chm",18:"chm",19:"chm",20:"chm",21:"eve",22:"closed"},
+  // Elul 29 — Erev Rosh Hashana (on a weekday ≈ 14–18% of a usual day on the 2023–2026 file)
+  "Elul":{29:"eve"},
+  // Tishri — Rosh Hashana, Yom Kippur, Erev Sukkot (14: ≈ 25–28% on a weekday), Sukkot, Simchat Torah
+  "Tishri":{1:"closed",2:"closed",9:"eve",10:"closed",14:"eve",15:"closed",16:"chm",17:"chm",18:"chm",19:"chm",20:"chm",21:"eve",22:"closed"},
   // Nisan — Pesach (+ Chol HaMoed 16–20)
   "Nisan":{14:"eve",15:"closed",16:"chm",17:"chm",18:"chm",19:"chm",20:"eve",21:"closed"},
   // Sivan — Shavuot
@@ -7771,15 +7773,18 @@ const HOLIDAY_EXCLUDE=lvl=>lvl==="closed";       // fully removed from learning
 const HOLIDAY_FACTORED=lvl=>lvl==="eve"||lvl==="chm"||lvl==="vac"; // learned factor (vac: only from past years, else 1)
 /* the groups a holiday day teaches / reads, most specific first. Only Hanukkah (vac) is split by day kind — Friday or a
    weekday (its Friday ≈ 82% of a Friday, its weekdays ≈ 88% on the 2023–2026 file); eve / chm / closed = their level, as before */
-function holKeys(ds,lvl){ return lvl==="vac"?[lvl+"|"+(fromISO(ds).getDay()===5?"F":"W"),lvl]:[lvl]; }
+function holKeys(ds,lvl){ return lvl==="vac"||lvl==="eve"?[lvl+"|"+(fromISO(ds).getDay()===5?"F":"W"),lvl]:[lvl]; } // an eve on a Friday ≈ 85% of a Friday, on a weekday ≈ 24%
 /* a day the models set aside as a holiday — Hanukkah (vac) is NOT one: a working day for everything but its own factor */
 function holOdd(ds){ const l=state.holidayDates&&state.holidayDates.get(ds); return !!l&&l!=="vac"; }
 /* THE factor a day's total is multiplied by: closed 0 · eve / chm = their learned level · vac = its own group · else 1 */
-function holFactorAt(ds){ const lvl=state.holidayDates&&state.holidayDates.get(ds); if(!lvl) return 1; if(lvl==="closed") return 0; if(!HOLIDAY_FACTORED(lvl)) return 1;
-  const F=state.holidayFactor||{}; for(const k of holKeys(ds,lvl)) if(F[k]!=null) return F[k]; return 1; }
+/* 🕯 a run-up day's share (1 when the holiday kind has no steady run-up); preAt(ds,1) = a day of the holiday itself */
+function preAt(ds,hol){ const k=state[hol?"preHol":"preDates"]&&state[hol?"preHol":"preDates"].get(ds); return k&&state.preFactor&&state.preFactor[k]||1; }
+function holFactorAt(ds){ const lvl=state.holidayDates&&state.holidayDates.get(ds); if(!lvl) return preAt(ds); if(lvl==="closed") return 0; if(!HOLIDAY_FACTORED(lvl)) return 1;
+  const F=state.holidayFactor||{}; for(const k of holKeys(ds,lvl)) if(F[k]!=null) return F[k]*preAt(ds,1); return 1; } // × the quiet season: the factor was learned on a level the run-up had lowered
 /* display names for the holidays table (month|day keys match HEB_HOLIDAYS) */
 const HOL_NAMES={
-  "Tishri":{1:"ראש השנה",2:"ראש השנה — יום ב'",9:"ערב יום כיפור",10:"יום כיפור",
+  "Elul":{29:"ערב ראש השנה"},
+  "Tishri":{1:"ראש השנה",2:"ראש השנה — יום ב'",9:"ערב יום כיפור",10:"יום כיפור",14:"ערב סוכות",
     15:"סוכות",16:'חוה"מ סוכות',17:'חוה"מ סוכות',18:'חוה"מ סוכות',19:'חוה"מ סוכות',
     20:'חוה"מ סוכות',21:"הושענא רבה",22:"שמחת תורה"},
   "Nisan":{14:"ערב פסח",15:"פסח",16:'חוה"מ פסח',17:'חוה"מ פסח',18:'חוה"מ פסח',
@@ -7789,7 +7794,7 @@ const HOL_NAMES={
   "Av":{9:"תשעה באב"},
   "Kislev":{25:"חנוכה",26:"חנוכה",27:"חנוכה",28:"חנוכה",29:"חנוכה",30:"חנוכה"},"Tevet":{1:"חנוכה",2:"חנוכה",3:"חנוכה"}
 };
-const HOL_MONTH_ORDER=["Tishri","Kislev","Tevet","Nisan","Iyar","Sivan","Av"];
+const HOL_MONTH_ORDER=["Elul","Tishri","Kislev","Tevet","Nisan","Iyar","Sivan","Av"];
 function holidayLevel(dateObj){
   const mn=hebMonthName(dateObj), p=hebParts(dateObj);
   if(!p||!mn) return null;
@@ -8052,10 +8057,32 @@ function rebuildLearningSeries(){
   // sensible defaults until enough history accrues per level
   if(holFactor.eve==null) holFactor.eve=0.55;
   if(holFactor.chm==null) holFactor.chm=0.65;
+  if(holFactor["eve|F"]==null) holFactor["eve|F"]=1; // 🕯 an eve on a Friday with < 2 past Friday eves → a regular Friday, no guess (the weekday share ≈ 24% would cut a Friday to a quarter)
   if(holFactor.vac==null) holFactor.vac=1; // no past Hanukkah in the file → no guess: the regular forecast
   else { const Y=vacYears.size; for(const k in holFactor) if(k==="vac"||k.startsWith("vac|")) holFactor[k]=(Y*holFactor[k]+holFactor.chm)/(Y+1); } // few years → toward Chol HaMoed
   state.holidayFactorN=Object.fromEntries(Object.entries(holFactorObs).map(([k,a])=>[k,a.length]));
   state.holidayFactor=holFactor;
+  /* 🕯 THE RUN-UP TO A HOLIDAY (HOLIDAY_FORECAST_SPEC.md · C). The 2 weeks before Pesach and before the Tishri holidays run
+     quieter (the 2023–2026 file: Pesach 62–91% of the weeks 5–8 before, Tishri 87–97%, every year), and those weeks taught
+     every model a low level → the week after the holiday opened 10–20% short. A holiday kind's run-up share is learned
+     from its past years (each working day ÷ its weekday 5–8 weeks earlier, billing-normalized); it is used only when EVERY
+     past year (≥ 2) ran under 97% — a holiday without a steady run-up (Shavuot, Hanukkah…) is left as it was.
+     Used: those days teach the regular series at their normal level (÷ the share), and a future run-up day = × the share. */
+  state.preDates=new Map(); state.preHol=new Map(); state.preFactor={}; state.preInfo={};
+  { const fam=d=>{ const n=holidayName(d)||""; return /פסח/.test(n)?"pes":/ראש השנה|כיפור|סוכות|הושענא|שמחת תורה/.test(n)?"tis":null; };
+    const hd=[...state.holidayDates].filter(([,l])=>l!=="vac").map(([d])=>d).sort(), S=[];
+    for(const d of hd){ const x=S[S.length-1]; if(x&&(fromISO(d)-fromISO(x.to))/864e5<=8) x.to=d; else S.push({from:d,to:d}); } // days ≤ 8 apart = one stretch (Rosh Hashana → Simchat Torah)
+    for(const x of S) for(let d=x.from;d<=x.to;d=addDays(d,1)){ const k=fam(d); if(k){ x.k=k; break; } }
+    const far=d=>{ const v=[]; for(let w=5;w<=8;w++){ const p=addDays(d,-7*w), y=!holLvl(p)&&dayTot.get(p); if(y) v.push(y/domOf(p)); } return v.length>=2?median(v):null; };
+    const obs={};
+    for(const x of S){ if(!x.k) continue; const days=[];
+      for(let d=addDays(x.from,-14);d<x.from;d=addDays(d,1)) if(fromISO(d).getDay()<=5&&!holLvl(d)) days.push(d);
+      days.forEach(d=>state.preDates.set(d,x.k));
+      for(let d=x.from;d<=x.to;d=addDays(d,1)) if(holLvl(d)) state.preHol.set(d,x.k); // the holiday's own days sit in the same quiet season — their factors were learned against it
+      if(x.from>state.maxDate) continue; let sum=0,n=0;
+      for(const d of days){ const y=dayTot.get(d), b=far(d); if(y&&b){ sum+=y/domOf(d)/b; n++; } }
+      if(n>=4) (obs[x.k]=obs[x.k]||[]).push(sum/n); }
+    for(const k in obs){ const r=obs[k]; state.preInfo[k]={r,n:r.length,on:r.length>=2&&r.every(v=>v<0.97)}; if(state.preInfo[k].on) state.preFactor[k]=median(r); } }
   /* per-slot learning series on calendar-NORMALIZED volumes. Excluded dates
      (painted / closed-holiday / anomaly) and FACTORED holiday days are all kept
      out of the normal series — factored days teach only their own level factor. */
@@ -8063,7 +8090,7 @@ function rebuildLearningSeries(){
   for(const ds of keys){
     const di=fromISO(ds).getDay(); if(di>5) continue;
     if(!teachesNormal(ds)) continue;
-    let f=domOf(ds);
+    let f=domOf(ds)*preAt(ds); // 🕯 a run-up day teaches the level it would have had
     // ↩ its comeback calls out, spread like its own calls (measured with ↩ off too — the switch's hover says what it would change)
     { const cu=state.settings.cuOn!==false&&!kept(ds)&&state.cuAmt.get(ds); if(cu>0){ let tot=0; for(const r of state.days.get(ds).values()) tot+=r.volume;
       if(tot>0) f/=Math.max(0.2,1-cu/tot); } }
@@ -8492,7 +8519,11 @@ function forecastDay(ds){
   // volCal: day-level pace calibration measured by the daily backtest (100±1% goal)
   // 📣 planned event: this day's share of the known extra calls (never on a closed day)
   const evo=hf>0?(evMap().get(ds)||{}):{}; // the exact form = calls · a kind = its wave, a share of the day
-  const baseDay=Math.max(0,dailyNorm*cf*hf*(state.settings.volCal||1));
+  /* 🕯 a holiday day of a quiet season (Pesach, Tishri) stands on the level AS THE SEASON LEFT IT — the series with its
+     run-up days put back as they were, × the holiday's own factor (= the forecast before the run-up was learned). The
+     run-up-corrected level is for the regular days around it (the run-up × its share, the week after). */
+  const sB=preAt(ds,1), ldB=sB!==1&&hf>0?(state.learnDates||{})[di]||[]:null;
+  const baseDay=Math.max(0,(ldB?ForecastEngines.volume(dailySeries.map((v,w)=>v*(w<ldB.length?preAt(ldB[w]):1)),weeksAhead,{weekday:di,interval:"day",allSeries:state.series})*hf/sB:dailyNorm*hf)*cf*(state.settings.volCal||1));
   // ⚡ fast lane: a sudden shift in the last days + callbacks of yesterday's extra abandons (fastFor)
   const fx=hf>0?fastFor(ds,di,((state.domFactorPre||state.domFactor||[])[+ds.slice(8,10)]||1)*hf*(state.settings.volCal||1),baseDay):null;
   const cuX=hf>0?catchUpAt(ds)+retryAt(ds):0; // ↩ calls coming back: of a lost day + of yesterday's extra abandons (one switch)

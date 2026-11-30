@@ -1,6 +1,9 @@
 # HOLIDAY_FORECAST_SPEC.md — three holiday improvements, each measured before it ships
 
-Status: **A built** (branch `feat/hanukkah-factor`, 2026-11-30; A2 = with the shrinkage — 3 Hanukkahs a week ahead 12.9% → 6.6%, bias −12.8% → 0.0%); B and C are plans; PR #54 shipped Hanukkah as Chol
+Status: **A shipped** (PR #55; 3 Hanukkahs a week ahead 12.9% → 6.6%). **B + C1 built** (branch `feat/holidays-bc`,
+2026-11-30 — numbers in CHANGELOG: the week after 14.0% → 12.2%, holiday days 23.0% → 9.6% on the rolling bench). The
+gate is the simple form (a kind's run-up on only when every past year ran under 97%); C2 (the rebound) and C3 are
+still plans. PR #54 shipped Hanukkah as Chol
 HaMoed (step 0). Read this before touching `HEB_HOLIDAYS`, `holidayFactor`, `rebuildLearningSeries` or `forecastDay`'s
 holiday lines.
 

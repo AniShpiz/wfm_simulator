@@ -258,6 +258,15 @@ workforce filter lists legitimately show only "(all)" for this file.
   `evUsual` / `evSurges` / the no-shows. `holFactorAt(ds)` = THE factor a day multiplies by (forecastDay + the fast lane);
   eve / chm / closed read their level as before. The holidays table shows days in a row with the same name and level as
   ONE row. `state.holidayFactorN` = past days per group. Test: `tests/unit/holidays-hanukkah.test.js`.
+- 🕯 Eves: 29 Elul (Erev Rosh Hashana) + 14 Tishri (Erev Sukkot) are `eve` in `HEB_HOLIDAYS`; `holKeys` splits eve too
+  (eve|F · eve|W · eve); `eve|F` with < 2 past Friday eves = 1 (a regular Friday).
+- 🕯 The run-up (`rebuildLearningSeries`, after the holiday factors): stretches = holiday days ≤ 8 apart; a kind (`pes` /
+  `tis`, by `holidayName`) whose EVERY past run-up (14 days before, working days, ÷ the weekday 5–8 weeks earlier) ran
+  under 97% (≥ 2 years) gets `state.preFactor[k]` (median). `state.preDates` = run-up days → kind, `state.preHol` = the
+  stretch's own holiday days → kind. `preAt(ds)` = a run-up day's share (they teach the series ÷ it; `holFactorAt` × it
+  for a regular day); `preAt(ds,1)` = the season of a holiday day: `holFactorAt` = F × it, and `forecastDay` builds such a
+  day from the series with its run-up put back (`learnDates` × `preAt`) × F — the holiday keeps the level the season left.
+  Bench: `tests/browser/rolling-bench.js <file> <build.html…>` (regular · holiday · run-up · after; a progress bar).
 - 📏 Holidays: `node tests/browser/holiday-bench.js <history file> [other.html …]` (HB_APP · HB_ONLY · HB_LEADS · HB_FROM):
   cuts a real file before each holiday stretch and prints, per day, actual · each build · the file's own forecast column,
   plus WAPE and bias. The plan and the owner's proof bar: `HOLIDAY_FORECAST_SPEC.md`.
