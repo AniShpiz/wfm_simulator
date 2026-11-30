@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 🔬 Analyst mode (the owner only)
+
+*As the owner, I want to see how good each forecast is and what built it, so that I can tell a real change from a model
+quirk.* Given a history file, When I double-click the app's name, Then each day shows its WAPE and bias (a past day: the
+file's own forecast vs what came), its hover says how the number was built, and 🔬 opens the accuracy per horizon.
+Reads only — no forecast number moves (checked day by day against the build without it).
+
+### 💾 A big history file no longer wipes the sidur on refresh · 🕎 Hanukkah = Chol HaMoed
+
+*As a planner, I want what I loaded to be there after a refresh, so that I load each file once.* Given 4 years of an hourly
+360 export + a sidur, When I refresh, Then both come back exactly as they were.
+
+- Root cause: the browser keeps ≈ 5.2M characters for the whole app; the file was saved as an object per half hour with
+  every field name spelled out (an hourly file twice — each hour is split in two) = 5.6M → the save failed, and the
+  sidur, iron and constraints (same save) went with it. Now saved compact (names once, an hour once): the same file = 1.0M.
+  Nothing changes on screen; saves from before still open.
+- If a save is still too big, everything but the history file is saved — the sidur never goes down with it.
+- Hanukkah (25 Kislev → 2/3 Tevet) is in the holidays table as Chol HaMoed — the existing Chol HaMoed factor applies.
+
 ### 📤 The monthly summary — simple, nothing said twice
 
 *As a planner, I want to send the month's summary in one click, so that management reads where we stand without

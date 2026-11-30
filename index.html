@@ -612,6 +612,10 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.9em} .whoLnk:hover{back
 .whoBar b{position:absolute;top:-3px;bottom:-3px;background:var(--navy);border-radius:2px;min-width:3px}
 .whoSh{font-size:.74rem;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .whoRep:has(input:checked){background:#fdecec} .whoRep:has(input:checked) .whoNm{text-decoration:line-through;color:var(--crimson)} .whoRep:has(input:checked) .whoBar i{background:#e0a0a0}
+.anTag{display:inline-block;margin:0 4px;font:600 10px/1.3 ui-monospace,Consolas,monospace;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;cursor:help} /* 🔬 analyst mode */
+.anTag.anBlk{display:block;margin:1px 0 0;text-align:center}
+#mList li.anWrap{display:block} .anT{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:4px 0 12px} .anT th,.anT td{padding:4px 8px;border-bottom:1px solid #e3e8ef;text-align:start} .anT td.n{direction:ltr;unicode-bidi:isolate;text-align:end;font-family:ui-monospace,Consolas,monospace}
+.anH{font-weight:700;margin:10px 0 2px}
 .evPill.retPill{color:#1d5f99;border-color:#3f8fd8;background:repeating-linear-gradient(45deg,#eaf4fd 0 3px,#cfe6fb 3px 5px);cursor:help} /* ↩ the effect = the charts' hatched blue */
 .legend i.lg-cause{width:0!important;height:0!important;border-radius:0!important;background:none!important;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid #3f8fd8} .trRetKey{justify-content:flex-start;margin:2px 0 0;font-size:.68rem} .trRetKey i{width:10px;height:10px}
 .legend i.lg-fresh{background:#2c7fb8} .legend i.lg-ret{background:repeating-linear-gradient(45deg,#cfe6fb 0 2px,#3f8fd8 2px 3.5px)} #mList details.btMore{margin-top:4px} #mList details.btMore summary{cursor:pointer;color:var(--muted)}
@@ -951,6 +955,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
   <!-- 📅 the loaded sidur — the same chip, in the same place, on every page (it sets the iron behind every number) -->
   <button type="button" class="sidurChip" id="sidurChip" hidden></button>
   <button type="button" class="sidurChip baseChip" id="baseChip" hidden></button>
+  <button type="button" class="sidurChip anChip" id="anChip" hidden data-i18n-title="anChipTip">🔬</button>
   <button type="button" class="sidurChip fdChip" id="fdChip" hidden></button>
   <nav>
     <button id="tab-home" class="active" data-i18n="tabHome">Home</button>
@@ -2127,6 +2132,14 @@ en:{
   holTableMsg:"Set how YOUR center runs on each holiday: regular working day, half day (modeled at the learned eve factor), Chol-HaMoed level, or closed (excluded from learning). Overrides apply to every year and recompute the forecast instantly.",
   holLvlWork:"Regular working day", holLvlEve:"Half day (eve)", holLvlChm:"Chol HaMoed", holLvlClosed:"Closed",
   holOverridden:"(changed by you)",
+  restoreErr:"Part of what was saved could not be read back ({m}) — load the file again",
+  anOnT:"Analyst mode on — a double-click on the app's name turns it off", anOffT:"Analyst mode off", anChipTip:"🔬 Analyst mode — click for the panel",
+  anFcTip:"{m}, {w} week(s) ahead: WAPE {e} · bias {b} — tested on the file's past ({n} days)", anBModel:"model", anBBill:"billing day", anBuild:"Built",
+  anFile:"file", anFileTip:"The file's own forecast {f} vs {a} that came", anWeekTip:"This week ({w} week(s) ahead) — calls: {v} · handle time: {a} · day shape: {p}",
+  anNoData:"Load a history file first", anPanelT:"🔬 Analyst — how good is each forecast?", anPanelSub:"Tested on the file's past (through {d}). It only reads — nothing here changes the forecast.",
+  anCalls:"Calls — daily totals", anAht:"Handle time — per half hour, weighted by calls", anShape:"The day's shape — % of calls in the wrong half hour", anFileH:"The file's own forecast vs what came",
+  anColH:"Horizon", anColM:"Model in use", anColB:"Bias", anColN:"Tested", anColAlt:"Best other", anColE:"Error", anSame:"— the best", anInUse:"(in use)",
+  anH0:"Next week", anH1:"2–4 weeks", anH2:"6–13 weeks", anL4:"Last 4 weeks", anL12:"Last 12 weeks", anAppNext:"The app, next week", anOff:"Turn analyst mode off",
   btDaily:"Daily totals (the real forecast)",
   btApplyCal:"⚙ Apply {c}% calibration", btCalDone:"Calibration set to {c}% — forecasts recentered.",
   btCalActive:"active calibration: {c}%", btCalReset:"reset calibration", btFastNote:"a sudden shift in demand is handled by '📈 Follow sudden changes in demand'", fmAdvT:"⚙ Models & checks", fmCu:"↩ Calls come back after a lost day", tipCu:"After a closed day or a day far under normal (elections, an outage), part of its calls come back over the next working days, fading — learned from your own history. Those days stop teaching the normal week.", cuNow:"↩ Calls of a lost day coming back in the next days: {n}.", cuBtT:"↩ Calls coming back after a lost day", cuBtRes:"after {n} lost days in your history, the next days' error: without {a}% · with {b}%", cuBtGuard:"on your history it does worse ({n} lost days: without {a}% · with {b}%) — so it steps aside by itself", cuBtRes1:"after the one lost day in your history, the next days' error: without {a}% · with {b}%", cuBtNone:"no lost day in your history to check it on yet (starts at half / half)", cuBtPar:"comes back {c}% of the lost calls, {q}% of them the first day",   cuBtn:"↩ Returning calls", cuBtnTip:"Calls that didn't come on {d} come back over the next days: {l}. Switch off only if they won't come back to you (e.g. they moved to another channel).", cuBtnTipOff:"Off: shown without the calls of {d} coming back. Switch on when callers do call again after a day like that.", cuBtnTipAb:"Callers who abandoned on {d} call again over the next days: {l}. Switch off only if they won't come back to you (e.g. they moved to another channel).", cuBtnAutoAb:"Abandoned callers who call again: tested on your history ({n} days) — the forecast is more accurate without them ({a}% vs {b}%), so they step aside by themselves.", cuBtnIdle:"When a day goes unanswered (an outage, a closure), part of its callers call again over the next days — on, the forecast adds them. Right now no such day comes before the days on screen.", cuLearnOn:"The {n} extra calls of {d} (callers coming back after {c}) aren't learned as a normal day — the weeks ahead don't repeat them.", cuLearnOff:"Off: the {n} extra calls of {d} (callers coming back after {c}) are learned as a normal day — the weeks ahead repeat them.", cuBtnIdleOff:"Off: after a day that goes unanswered (an outage, a closure), the forecast won't add the callers who call again. Switch on unless they move to another channel.", cuPill:"↩ +{n}", cuPillTip:"{n} calls that didn't come on {d}", cuChip:"↩ +{n} returning calls", cuChipTip:"Calls that didn't come on {d} come back in the next days: {l}.\nClick — without them (the regular model).", cuChipOff:"↩ without returning calls", cuChipOffTip:"Click — add back the calls of {d}.", cuLine:"↩ Calls that didn't come on {d} come back in the next days: {l}.", cuLineOff:"↩ Shown without the calls of {d} coming back.", cuWithout:"without them", cuBack:"add them back",
@@ -2749,6 +2762,14 @@ he:{
   holTableMsg:"קבעו איך המוקד שלכם עובד בכל חג: יום עבודה רגיל, חצי יום (ממודל לפי מקדם הערב הנלמד), רמת חול-המועד, או סגור (מוחרג מהלמידה). השינוי חל על כל שנה ומעדכן את התחזית מיידית.",
   holLvlWork:"יום עבודה רגיל", holLvlEve:"חצי יום (ערב חג)", holLvlChm:"חול המועד", holLvlClosed:"סגור",
   holOverridden:"(שונה על ידכם)",
+  restoreErr:"חלק ממה שנשמר לא נקרא בחזרה ({m}) — טענו את הקובץ שוב",
+  anOnT:"מצב אנליסט פועל — לחיצה כפולה על שם האפליקציה מכבה", anOffT:"מצב אנליסט כבוי", anChipTip:"🔬 מצב אנליסט — לחיצה פותחת את הלוח",
+  anFcTip:"{m}, {w} שבועות קדימה: WAPE {e} · הטיה {b} — נבדק על העבר של הקובץ ({n} ימים)", anBModel:"מודל", anBBill:"יום גבייה", anBuild:"נבנה",
+  anFile:"קובץ", anFileTip:"התחזית של הקובץ {f} מול {a} שהגיעו", anWeekTip:"השבוע הזה ({w} שבועות קדימה) — שיחות: {v} · משך שיחה: {a} · צורת היום: {p}",
+  anNoData:"קודם טוענים קובץ היסטוריה", anPanelT:"🔬 אנליסט — כמה טובה כל תחזית?", anPanelSub:"נבדק על העבר של הקובץ (עד {d}). רק קורא — שום דבר כאן לא משנה את התחזית.",
+  anCalls:"שיחות — סך יומי", anAht:"משך שיחה — לפי חצי שעה, משוקלל בשיחות", anShape:"צורת היום — % מהשיחות בחצי השעה הלא נכונה", anFileH:"התחזית של הקובץ מול מה שהגיע",
+  anColH:"טווח", anColM:"המודל בשימוש", anColB:"הטיה", anColN:"נבדקו", anColAlt:"הטוב מבין האחרים", anColE:"שגיאה", anSame:"— הוא הטוב", anInUse:"(בשימוש)",
+  anH0:"שבוע הבא", anH1:"2–4 שבועות", anH2:"6–13 שבועות", anL4:"4 שבועות אחרונים", anL12:"12 שבועות אחרונים", anAppNext:"האפליקציה, שבוע הבא", anOff:"כיבוי מצב אנליסט",
   btDaily:"סך יומי (התחזית עצמה)",
   btApplyCal:"⚙ החלת כיול {c}%", btCalDone:"הכיול נקבע ל-{c}% — התחזיות מוּרכזו מחדש.",
   btCalActive:"כיול פעיל: {c}%", btCalReset:"איפוס כיול", btFastNote:"שינוי פתאומי בביקוש מטופל ע״י ״📈 התחזית עוקבת אחרי שינוי פתאומי בביקוש״", fmAdvT:"⚙ מודלים ובדיקות", fmCu:"↩ שיחות חוזרות אחרי יום שאבד", tipCu:"אחרי יום סגור או יום נמוך מאוד (בחירות, תקלה), חלק מהשיחות שלו חוזרות בימי העבודה הבאים ודועכות — לפי ההיסטוריה שלכם. הימים האלה כבר לא מלמדים את השבוע הרגיל.", cuNow:"↩ שיחות של יום שאבד חוזרות בימים הקרובים: {n}.", cuBtT:"↩ שיחות חוזרות אחרי יום חריג", cuBtRes:"נבדק על {n} ימים חריגים בהיסטוריה שלכם — הטעות בימים שאחריהם: בלי {a}% · עם {b}%", cuBtGuard:"בהיסטוריה שלכם זה מחמיר ({n} ימים חריגים: בלי {a}% · עם {b}%) — ולכן הוא לא מופעל, אוטומטית", cuBtRes1:"נבדק על יום חריג אחד בהיסטוריה שלכם — הטעות בימים שאחריו: בלי {a}% · עם {b}%", cuBtNone:"עדיין אין בהיסטוריה יום חריג לבדוק עליו (מתחיל מחצי / חצי)", cuBtPar:"חוזרות {c}% מהשיחות שאבדו, {q}% מהן ביום הראשון",   cuBtn:"↩ שיחות חוזרות", cuBtnTip:"שיחות שלא הגיעו ב־{d} חוזרות בימים הבאים: {l}. כבו רק אם הן לא יחזרו אליכם (למשל עברו לערוץ אחר).", cuBtnTipOff:"כבוי: מוצג בלי השיחות של {d} שחוזרות. הדליקו כשמתקשרים באמת חוזרים אחרי יום כזה.", cuBtnTipAb:"מתקשרים שנטשו ב־{d} חוזרים בימים הבאים: {l}. כבו רק אם הם לא יחזרו אליכם (למשל עברו לערוץ אחר).", cuBtnAutoAb:"נוטשים שחוזרים: נבדק על ההיסטוריה שלכם ({n} ימים) — התחזית מדויקת יותר בלעדיהם ({a}% מול {b}%), ולכן הם לא נוספים, לבד.", cuBtnIdle:"כשיום לא נענה (תקלה, סגירה), חלק מהמתקשרים חוזרים בימים שאחריו — דולק, התחזית מוסיפה אותם. כרגע אין יום כזה לפני הימים שעל המסך.", cuLearnOn:"{n} השיחות העודפות של {d} (מתקשרים שחזרו אחרי {c}) לא נלמדות כיום רגיל — השבועות הבאים לא חוזרים עליהן.", cuLearnOff:"כבוי: {n} השיחות העודפות של {d} (מתקשרים שחזרו אחרי {c}) נלמדות כיום רגיל — השבועות הבאים חוזרים עליהן.", cuBtnIdleOff:"כבוי: אחרי יום שלא נענה (תקלה, סגירה), התחזית לא תוסיף את מי שמתקשר שוב. הדליקו אלא אם הם עוברים לערוץ אחר.", cuPill:"↩ ‎+{n}", cuPillTip:"{n} שיחות שלא הגיעו ב־{d}", cuChip:"↩ ‎+{n} שיחות חוזרות", cuChipTip:"שיחות שלא הגיעו ב־{d} חוזרות בימים הבאים: {l}.\nלחיצה — בלי (המודל הרגיל).", cuChipOff:"↩ בלי שיחות חוזרות", cuChipOffTip:"לחיצה — להחזיר את השיחות של {d}.", cuLine:"↩ שיחות שלא הגיעו ב־{d} חוזרות בימים הבאים: {l}.", cuLineOff:"↩ מוצג בלי השיחות של {d} שחוזרות.", cuWithout:"בלי", cuBack:"להחזיר",
@@ -4040,7 +4061,8 @@ function findHeader(grid){
       if(tot) map.aht=tot.c;
     }
     // several calls columns (a 360 export has "חיזוי נכנסות" before "שיחות נכנסות"): the measured one, not the forecast
-    if(all.volume&&all.volume.length>1){ const real=all.volume.find(x=>!/חיזוי|תחזית|צפי|forecast/.test(x.h)); if(real) map.volume=real.c; }
+    if(all.volume&&all.volume.length>1){ const real=all.volume.find(x=>!/חיזוי|תחזית|צפי|forecast/.test(x.h)); if(real) map.volume=real.c;
+      const fc=real&&all.volume.find(x=>x.c!==real.c&&/חיזוי|תחזית|צפי|forecast/.test(x.h)); if(fc) map.fcFile=fc.c; } // 🔬 the file's own forecast rides along (analyst mode)
     // when several login-hours columns exist, prefer NET over gross
     if(all.login&&all.login.length>1){
       const net=all.login.find(x=>/נטו|net/.test(x.h));
@@ -4177,6 +4199,7 @@ function buildForecastGrid(grid,hd){
     if(map.mpt!=null){ const mp=toDurationSec(row[map.mpt]); if(isFinite(mp)&&mp>0){ acc.mptW+=mp*vol; acc.mptN+=vol; } }
     if(map.login!=null){ const lg=toNum(row[map.login]); if(isFinite(lg)&&lg>=0) acc.login+=lg; } // actual net login hours
     if(map.loginG!=null){ const lg=toNum(row[map.loginG]); if(isFinite(lg)&&lg>=0) acc.loginG=(acc.loginG||0)+lg; } // gross, when the file has both
+    if(map.fcFile!=null){ const f=toNum(row[map.fcFile]); if(isFinite(f)&&f>=0) acc.fcFile=(acc.fcFile||0)+f; }
     if(map.answered!=null){ const an=toNum(row[map.answered]); if(isFinite(an)&&an>=0) acc.answered=(acc.answered||0)+an; }
     if(map.ans30!=null){ const a3=toNum(row[map.ans30]); if(isFinite(a3)&&a3>=0) acc.ans30=(acc.ans30||0)+a3; } // measured answered-within-30s count
     if(map.occup!=null){ const oc=toNum(row[map.occup])*occScale; // the column's own scale (0.79 or 79 → 79%)
@@ -4202,6 +4225,7 @@ function buildForecastGrid(grid,hd){
       if(a.mptN>0) rec.mpt=Math.round(a.mptW/a.mptN);
       if(a.login>0) rec.login=Math.round(a.login*100)/100;
       if(a.loginG>0) rec.loginG=Math.round(a.loginG*100)/100;
+      if(a.fcFile>0) rec.fcFile=a.fcFile;
       if(a.answered>0) rec.answered=Math.round(a.answered);
       // physical invariant: answered-within-30s can never exceed answered
       if(a.ans30>0) rec.ans30=Math.min(Math.round(a.ans30),rec.answered||Math.round(a.ans30));
@@ -4211,7 +4235,7 @@ function buildForecastGrid(grid,hd){
       if(hasEx) rec.extras=ex;
       if(hourly){ // split the hour across two half-hour blocks — exact halves, no rounding leak
         const half={...rec,volume:a.vol/2};
-        if(rec.login) half.login=rec.login/2; if(rec.loginG) half.loginG=rec.loginG/2;
+        if(rec.login) half.login=rec.login/2; if(rec.loginG) half.loginG=rec.loginG/2; if(rec.fcFile) half.fcFile=rec.fcFile/2;
         if(rec.answered) half.answered=rec.answered/2;
         if(rec.ans30) half.ans30=rec.ans30/2;
         if(rec.extras) half.extras={...rec.extras};
@@ -7736,7 +7760,10 @@ const HEB_HOLIDAYS={
   // TABLE DEFAULT (regular working day, user-confirmed) — not a stored override.
   "Av":{9:"work"},
   // Iyar — Independence Day (5th, closed) + eve/Memorial (4th, partial)
-  "Iyar":{4:"eve",5:"closed"}
+  "Iyar":{4:"eve",5:"closed"},
+  // Kislev 25 → Tevet 2 (Tevet 3 after a 29-day Kislev) — Hanukkah, as Chol HaMoed (its learned factor)
+  "Kislev":{25:"chm",26:"chm",27:"chm",28:"chm",29:"chm",30:"chm"},
+  "Tevet":{1:"chm",2:"chm",3:"chm"}
 };
 const HOLIDAY_EXCLUDE=lvl=>lvl==="closed";       // fully removed from learning
 const HOLIDAY_FACTORED=lvl=>lvl==="eve"||lvl==="chm"; // learned reduced factor
@@ -7749,13 +7776,15 @@ const HOL_NAMES={
     19:'חוה"מ פסח',20:"ערב שביעי של פסח",21:"שביעי של פסח"},
   "Iyar":{4:"יום הזיכרון",5:"יום העצמאות"},
   "Sivan":{5:"ערב שבועות",6:"שבועות"},
-  "Av":{9:"תשעה באב"}
+  "Av":{9:"תשעה באב"},
+  "Kislev":{25:"חנוכה",26:"חנוכה",27:"חנוכה",28:"חנוכה",29:"חנוכה",30:"חנוכה"},"Tevet":{1:"חנוכה",2:"חנוכה",3:"חנוכה"}
 };
-const HOL_MONTH_ORDER=["Tishri","Nisan","Iyar","Sivan","Av"];
+const HOL_MONTH_ORDER=["Tishri","Kislev","Tevet","Nisan","Iyar","Sivan","Av"];
 function holidayLevel(dateObj){
   const mn=hebMonthName(dateObj), p=hebParts(dateObj);
   if(!p||!mn) return null;
   const day=+p.day;
+  if(mn==="Tevet"&&day===3){ const q=hebParts(new Date(dateObj.getTime()-3*864e5)); if(!q||+q.day!==29) return null; } /* Hanukkah's 8th day only after a 29-day Kislev */
   // user override wins; "work" (default or override) means a regular day → no level
   const ov=(state.settings.holOverride||{})[mn+"|"+day];
   const tbl=HEB_HOLIDAYS[mn];
@@ -8449,6 +8478,7 @@ function forecastDay(ds){
   const cuX=hf>0?catchUpAt(ds)+retryAt(ds):0; // ↩ calls coming back: of a lost day + of yesterday's extra abandons (one switch)
   const lvl=fx?fx.day:baseDay, evX=(evo.extra||0)+(evo.pct||0)*lvl;
   const dayForecast=lvl+evX+cuX;
+  (state._why=state._why||new Map()).set(ds,{n:dailyNorm,cf,hf,base:baseDay,lvl,fast:!!fx,ev:evX,cu:cuX,wk:weeksAhead,tot:dayForecast}); // 🔬 how this day was built (read only by analyst mode)
 
   /* HOLIDAY-EVE = FRIDAY: a holiday eve is a short, morning-heavy day just like a
      Friday. So for eve targets we borrow FRIDAY's interval-share profile (and its
@@ -9482,7 +9512,7 @@ function renderMatrixBody(){
   /* thin daily-summary strip between the headers and the first interval:
      per day — total demand + volume-weighted AR/TSF per the active metric toggle */
   { const sr=document.createElement("tr"); sr.className="msum";
-    const sth=document.createElement("th"); sth.textContent=t("mxSum"); sr.appendChild(sth);
+    const sth=document.createElement("th"); sth.textContent=t("mxSum"); { const an=anWeekTag(dates); if(an) sth.appendChild(an); } sr.appendChild(sth);
     comp.forEach((c,di)=>{
       const td=document.createElement("td");
       const ds=dates[di]; td.dataset.ds=ds; // ⏱ mxTimeMarks
@@ -9512,6 +9542,7 @@ function renderMatrixBody(){
         td.innerHTML=`<span class="v" style="color:${tc==="tier-exc"||tc==="tier-good"?"var(--emerald)":tc==="tier-near"||tc==="tier-warn"?"var(--amber)":"var(--crimson)"}">${pct(m)}</span> <span class="sub">${Math.round(full).toLocaleString()}</span>`
           +(cz>=1?`<span class="retCauseTag"></span>`:"");
         if(ret) td.appendChild(retPill(ds,ret)); // ↩ the same tag as Date Trends
+        { const an=anTag(ds); if(an){ an.classList.add("anBlk"); td.appendChild(an); } } // 🔬 analyst mode only — its own line under the day
         td.title=[offGrid>0?t("mxOffGrid",{n:offGrid}):"", // the day's calls and % are on screen — only what isn't
           ret>=1?t(sdd&&sdd.forecast?"trRetTipFc":"trRetTip")+": "+Math.round(ret).toLocaleString():"", cz>=1?t("retCauseTip",{n:Math.round(cz).toLocaleString()}):""].filter(Boolean).join("\n");
       } else td.textContent="—";
@@ -9933,6 +9964,59 @@ function retSrc(ds){ for(let d=addDays(ds,-1),g=0;g<14;g++,d=addDays(d,-1)){ if(
 function retPill(ds,n){ const s=document.createElement("span"); s.className="evPill retPill"; const fc=state.maxDate&&ds>state.maxDate, N=Math.round(n).toLocaleString();
   s.textContent=t(fc?"cuPill":"cuPillIn",{n:N});
   const src=retSrc(ds); s.title=(fc?t("trRetTipFc")+": "+N:t("cuPillInTip",{n:N}))+(src?" · "+t("cuPillTip",{n:N,d:src}):""); return s; }
+/* 🔬 ANALYST MODE — the owner's own lens, never a user's: a double-click on the app's name (or Ctrl+Alt+A, #analyst), kept
+   in this browser only (localStorage wfmAnalyst — not a setting, never travels with the team file). It only READS: no
+   forecast number changes. Beside each day: a forecast day = the WAPE + bias the volume model in use scored at that horizon
+   on the file's past (rankModels), the hover = the model's name + how the day was built (state._why, written by forecastDay);
+   a measured day = the file's own forecast ("חיזוי נכנסות", rec.fcFile) vs what came. The matrix's daily row header = the
+   week's models. The 🔬 chip opens anPanel: accuracy per horizon (calls · handle time), the day's shape, the file's own. */
+function anOn(){ try{ return localStorage.getItem("wfmAnalyst")==="1"; }catch(e){ return false; } }
+function anToggle(){ try{ localStorage.setItem("wfmAnalyst",anOn()?"0":"1"); }catch(e){} showToast("🔬 "+t(anOn()?"anOnT":"anOffT"),true); renderAll(); }
+const anP=v=>v==null||!isFinite(v)?"—":(Math.round(v*10)/10).toFixed(1)+"%", anS=v=>v==null||!isFinite(v)?"—":(v>0?"+":"")+(Math.round(v*10)/10).toFixed(1)+"%";
+function anWk(ds){ return Math.max(1,Math.round((fromISO(sundayOf(ds))-fromISO(sundayOf(state.maxDate)))/(7*864e5))); }
+function anMdl(kind,wk){ const mid=modelFor(kind,wk), M=Models[kind]&&Models[kind][mid], R=rankModels(kind,hzOf(wk)), r=(R.find(x=>x.mid===mid)||{}).r||null;
+  return {mid,name:M?t(M.label):mid,r,bias:r&&r.pace!=null?r.pace-100:null,best:R[0]||null}; }
+const anName=(kind,mid)=>{ const M=Models[kind]&&Models[kind][mid]; return M?t(M.label):mid; };
+function anFileDay(ds){ const d=state.days.get(ds); if(!d) return null; let a=0,f=0; for(const r of d.values()){ a+=r.volume||0; f+=r.fcFile||0; } return f>0&&a>0?{a,f}:null; }
+function anDay(ds){ if(!anOn()||!state.maxDate) return null;
+  if(ds>state.maxDate){ const wk=anWk(ds), v=anMdl("volume",wk), w=state._why&&state._why.get(ds), N=x=>Math.round(x).toLocaleString();
+    const tip=[t("anFcTip",{w:wk,m:v.name,n:v.r?v.r.n:0,e:anP(v.r&&v.r.mape),b:anS(v.bias)})];
+    if(w){ const p=[t("anBModel")+" "+N(w.n)]; if(Math.abs(w.cf-1)>0.005) p.push("× "+t("anBBill")+" "+w.cf.toFixed(2)); if(w.hf!==1) p.push("× 🕎 "+w.hf.toFixed(2));
+      if(w.fast) p.push("→ 📈 "+N(w.lvl)); if(w.ev) p.push("+ 📣 "+N(w.ev)); if(w.cu) p.push("+ ↩ "+N(w.cu)); tip.push(t("anBuild")+": "+p.join(" ")+" = "+N(w.tot)); }
+    return {txt:"WAPE "+anP(v.r&&v.r.mape)+" · "+anS(v.bias)+(w&&w.hf!==1&&w.hf>0?" · 🕎"+Math.round(w.hf*100)+"%":""),tip:tip.join("\n")}; }
+  const x=anFileDay(ds); if(!x) return null;
+  return {txt:t("anFile")+" "+anS((x.f/x.a-1)*100),tip:t("anFileTip",{f:Math.round(x.f).toLocaleString(),a:Math.round(x.a).toLocaleString()})}; }
+function anTag(ds){ const x=anDay(ds); if(!x) return null; const s=document.createElement("span"); s.className="anTag"; s.textContent=x.txt; s.title=x.tip; return s; }
+/* the week's models, under "Daily" in the matrix — the forecast week on screen */
+function anWeekTag(dates){ if(!anOn()||!state.maxDate) return null; const ds=(dates||[]).find(d=>d>state.maxDate); if(!ds) return null;
+  const wk=anWk(ds), v=anMdl("volume",wk), a=anMdl("aht",wk), s=document.createElement("span"); s.className="anTag anBlk"; s.textContent="🤖 "+v.mid;
+  s.title=t("anWeekTip",{w:wk,v:v.name,a:a.name,p:typeof profLab==="function"?profLab(profMode()):profMode()}); return s; }
+function anChipSync(){ const el=document.getElementById("anChip"); if(el) el.hidden=!anOn(); }
+/* the panel: how good is each forecast, per horizon — the model in use, its error and lean, the best other one */
+function anPanel(){ if(!state.series){ showToast("🔬 "+t("anNoData"),false); return; } const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  document.getElementById("mTitle").textContent=t("anPanelT"); document.getElementById("mCore").textContent=t("anPanelSub",{d:state.maxDate?fmtD(state.maxDate):"—"});
+  document.getElementById("mMsg").textContent=""; document.getElementById("mExport").style.display="none";
+  const mL=document.getElementById("mList"); mL.innerHTML=""; const li=document.createElement("li"); li.className="anWrap"; const H=[];
+  const tbl=(head,rows)=>"<table class='anT'><tr>"+head.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr>"+rows.map(r=>"<tr>"+r.map((c,i)=>"<td"+(i>1?" class='n'":"")+">"+esc(String(c))+"</td>").join("")+"</tr>").join("")+"</table>";
+  for(const kind of ["volume","aht"]){ const rows=[0,1,2].map(b=>{ const wk=HZ[b][0], m=anMdl(kind,wk), alt=m.best&&m.best.mid!==m.mid?anName(kind,m.best.mid)+" "+anP(m.best.r.mape):t("anSame");
+      return [t(["anH0","anH1","anH2"][b]),m.name,anP(m.r&&m.r.mape),anS(m.bias),m.r?m.r.n:0,alt]; });
+    H.push("<div class='anH'>"+esc(t(kind==="volume"?"anCalls":"anAht"))+"</div>"+tbl([t("anColH"),t("anColM"),"WAPE",t("anColB"),t("anColN"),t("anColAlt")],rows)); }
+  { const pb=typeof profBacktest==="function"?profBacktest():null; if(pb){ const use=profMode();
+      H.push("<div class='anH'>"+esc(t("anShape"))+"</div>"+tbl([t("anColM"),t("anColE")],["adaptive","w12","smart"].filter(m=>pb[m]!=null).map(m=>[(typeof profLab==="function"?profLab(m):m)+(m===use?" "+t("anInUse"):""),anP(pb[m])]))); } }
+  { const ks=[...state.days.keys()].sort(), last=ks[ks.length-1], rows=[];
+    for(const [L,lab] of [[28,"anL4"],[84,"anL12"]]){ const from=addDays(last,-L+1); let e=0,a=0,f=0,n=0;
+      for(const ds of ks){ if(ds<from) continue; const x=anFileDay(ds); if(!x) continue; e+=Math.abs(x.f-x.a); a+=x.a; f+=x.f; n++; }
+      if(n) rows.push([t(lab),"",anP(e/a*100),anS((f/a-1)*100),n]); }
+    if(rows.length){ const v=anMdl("volume",1); rows.push([t("anAppNext"),v.name,anP(v.r&&v.r.mape),anS(v.bias),v.r?v.r.n:0]);
+      H.push("<div class='anH'>"+esc(t("anFileH"))+"</div>"+tbl([t("anColH"),t("anColM"),"WAPE",t("anColB"),t("anColN")],rows)); } }
+  li.innerHTML=H.join(""); const off=document.createElement("button"); off.type="button"; off.className="btn ghost"; off.textContent=t("anOff");
+  off.addEventListener("click",()=>{ document.getElementById("modalBg").classList.remove("show"); anToggle(); }); li.appendChild(off); mL.appendChild(li);
+  document.getElementById("modalBg").classList.add("show"); }
+document.getElementById("anChip").addEventListener("click",anPanel);
+/* the way in: a double-click on the app's name — Ctrl+Shift+A is the browser's own tab search and never reaches the page */
+document.querySelector(".brand").addEventListener("dblclick",e=>{ e.preventDefault(); const g=window.getSelection&&getSelection(); if(g) g.removeAllRanges(); anToggle(); });
+document.addEventListener("keydown",e=>{ if(e.ctrlKey&&e.altKey&&!e.shiftKey&&e.code==="KeyA"){ e.preventDefault(); anToggle(); } });
+if(/[#&]analyst\b/.test(location.hash)) try{ localStorage.setItem("wfmAnalyst","1"); }catch(e){}
 function trRet(a,b){ let s=0; for(let d=a;d<=b;d=addDays(d,1)) s+=retShown(d); return s; } // ↩ the returning calls of a range (marked days)
 function trCause(a,b){ let s=0; for(let d=a;d<=b;d=addDays(d,1)) s+=retCause(d); return s; }
 function trPoints(list,G){
@@ -10169,6 +10253,7 @@ function renderTrends(){
     { const ep=evPill(ds); if(ep) dth.appendChild(ep); } // 📣 planned event
     { const c=retCause(ds); if(c>=1){ const s=document.createElement("span"); s.className="retCauseTag"; s.title=t("retCauseTip",{n:Math.round(c).toLocaleString()}); dth.appendChild(s); } }
     { const n=retShown(ds,d.vol); if(n) dth.appendChild(retPill(ds,n)); } // ↩ the effect — history days too
+    { const an=anTag(ds); if(an) dth.appendChild(an); } // 🔬 analyst mode only
     tr.appendChild(dth);
     const dayTd=document.createElement("td"); dayTd.textContent=dayNames[dayIdx]??""; tr.appendChild(dayTd);
     const volTd=plain(Math.round(d.vol).toLocaleString());
@@ -11499,7 +11584,7 @@ document.getElementById("sidurChip").addEventListener("click",e=>{ const k=e.tar
   if(k&&[...sel.options].some(o=>o.value===k)){ if(sel.value!==k){ sel.value=k; sel.dispatchEvent(new Event("change")); } document.getElementById("tab-matrix").click(); return; }
   document.getElementById("tab-home").click(); });
 function renderAll(){
-  keepNowSidur(); renderSetSkills(); renderSidurChip(); renderBaseChip(); absSyncUI(); fdSync(); teamSync();
+  keepNowSidur(); renderSetSkills(); renderSidurChip(); renderBaseChip(); anChipSync(); absSyncUI(); fdSync(); teamSync();
   dirtyPages.add("matrix"); dirtyPages.add("trends"); dirtyPages.add("recruit");
   dirtyPages.add("workforce"); dirtyPages.add("scheduler"); dirtyPages.add("breaks");
   renderDirty(); saveState(); warmPlan();
@@ -11528,9 +11613,14 @@ function inputsLoad(onlyAhead){ let o=null; try{ o=JSON.parse(localStorage.getIt
   for(const [k,r] of o.cellOrig||[]) if(ok(k.slice(0,10))&&!state.cellOrig.has(k)) state.cellOrig.set(k,{...r});
   if(onlyAhead&&n){ state.fcCache.clear(); memo.clear(); renderAll(); } }
 function saveState(){
-  try{ localStorage.setItem(PERSIST,JSON.stringify({
+  const put=()=>localStorage.setItem(PERSIST,JSON.stringify({
     settings:state.settings,policy:state.policy,cohorts:state.cohorts,
-    injections:state.injections,metric:state.metric,lang})); }catch(e){}
+    injections:state.injections,metric:state.metric,lang}));
+  try{ put(); }catch(e){ /* the browser is full: the settings, the language and the courses win over the history file —
+    it gives its room (the folder reads it again), then the settings are saved */
+    try{ const d=JSON.parse(localStorage.getItem(PERSIST_DATA)||"null"); if(d&&d.days&&(d.days.d?Object.keys(d.days.d).length:Object.keys(d.days).length)){
+        d.days={v:2,F:[],X:[],d:{}}; localStorage.setItem(PERSIST_DATA,JSON.stringify(d)); srcSaved(["fc"],false); }
+      put(); }catch(_){} }
 }
 /* 💾 THE TEAM SETTINGS FILE — "wfm-config.js" next to index.html (the network folder): window.WFM_TEAM = {app, v, at,
    settings, policy, cohorts}. A <script src> reads it on every open — on a network folder, from a local copy, with
@@ -14446,11 +14536,34 @@ document.getElementById("qaCopy").addEventListener("click",()=>{
 
 /* ---------------- Dataset persistence (item 11): uploads survive refresh ---------------- */
 const PERSIST_DATA="wfmSimData";
+/* 💾 the history file, saved COMPACT: the field names once (F, extras X), each half hour a row of values — the same numbers,
+   ~3× smaller than an object per half hour (4 years of a 360 export = 5.6M characters → ~1.8M; the browser holds ≈ 5.2M
+   for everything). `login` is not stored when the record knows its base (_tb): applyTimeBase sets it again on load. */
+function daysPack(){ const F=[], X=[], fi={}, xi={}, d={}, H=[];
+  for(const [ds,m] of state.days){ const rows=[];
+    /* an hourly file: each hour was split into two equal halves on reading — such a day keeps the :00 row only (H) */
+    const hourly=m.size>1&&[...m.keys()].every(tm=>{ const a=tm.endsWith(":30")?m.get(tm.slice(0,3)+"00"):m.get(addHalf(tm)); return a&&JSON.stringify(a)===JSON.stringify(m.get(tm)); });
+    if(hourly) H.push(ds);
+    for(const [tm,r] of m){ if(hourly&&tm.endsWith(":30")) continue; const row=[tm];
+      for(const k in r){ const v=r[k]; if(k==="extras"||(k==="login"&&r._tb!==undefined)) continue; if(fi[k]==null){ fi[k]=F.length; F.push(k); } row[1+fi[k]]=v; }
+      if(r.extras){ const ex=[]; for(const k in r.extras){ if(xi[k]==null){ xi[k]=X.length; X.push(k); } ex[xi[k]]=r.extras[k]; } row.xi=ex; }
+      rows.push(row); }
+    d[ds]=rows; }
+  for(const rows of Object.values(d)) for(let i=0;i<rows.length;i++){ const r=rows[i], o=[]; for(let j=0;j<=F.length;j++) o[j]=r[j]===undefined?null:r[j]; while(o.length>1&&o[o.length-1]===null) o.pop(); if(r.xi) o.push(r.xi.map(v=>v===undefined?null:v)); rows[i]=o; }
+  return {v:2,F,X,d,H}; }
+function daysUnpack(p){ const out={}, H=new Set(p.H||[]);
+  for(const ds in p.d){ const o={};
+    for(const row of p.d[ds]){ const r={}; let n=row.length; const last=row[n-1]; if(Array.isArray(last)){ n--; const ex={}; last.forEach((v,j)=>{ if(v!==null) ex[p.X[j]]=v; }); r.extras=ex; }
+      for(let j=1;j<n;j++) if(row[j]!==null) r[p.F[j-1]]=row[j]; o[row[0]]=r;
+      if(H.has(ds)) o[addHalf(row[0])]={...r,extras:r.extras?{...r.extras}:undefined}; } // the hour's second half = its own copy
+    for(const tm in o) if(o[tm].extras===undefined) delete o[tm].extras;
+    out[ds]=o; }
+  return out; }
 function saveData(){
+  let payload=null;
   try{
-    const days={};
-    for(const [ds,m] of state.days) days[ds]=Object.fromEntries(m);
-    localStorage.setItem(PERSIST_DATA,JSON.stringify({
+    const days=daysPack();
+    localStorage.setItem(PERSIST_DATA,JSON.stringify(payload={
       days, roster:state.roster, rosterNamed:state.rosterNamed,
       cap:Object.fromEntries(state.rosterCap), capW:Object.fromEntries(state.rosterCapWeekly),
       extraCols:state.extraCols, extraFmt:state.extraFmt, weekly:!!state._rosterWeekly,
@@ -14466,17 +14579,22 @@ function saveData(){
     srcSaved(["fc","sidur","cons"],true);
   }catch(e){ // the browser is full: never leave an OLDER copy behind to come back on the next open (it did — the update
     // seemed lost); the folder reads the newest file again next time
-    try{ localStorage.removeItem(PERSIST_DATA); }catch(_){} srcSaved(["fc","sidur","cons"],false); }
+    try{ localStorage.removeItem(PERSIST_DATA); }catch(_){}
+    // …but the sidur, the iron, the constraints and the rest never go down with a big history file: saved without the days
+    let rest=false; if(payload) try{ localStorage.setItem(PERSIST_DATA,JSON.stringify({...payload,days:{v:2,F:[],X:[],d:{}}})); rest=true; }
+      catch(_){ try{ localStorage.removeItem(PERSIST_DATA); }catch(__){} }
+    srcSaved(["fc"],false); srcSaved(["sidur","cons"],rest); }
   inputsSave(); // ✎ what the user typed is saved apart — it survives even when the data above doesn't fit
 }
 function loadData(){
   try{
     const s=JSON.parse(localStorage.getItem(PERSIST_DATA)||"null");
     if(!s) return false;
-    const hasDays=s.days&&Object.keys(s.days).length;
+    const D=s.days&&s.days.v===2?daysUnpack(s.days):(s.days||{}); // 💾 compact (v2) or a save from before (an object per half hour)
+    const hasDays=Object.keys(D).length;
     const hasRoster=(s.schedRows&&s.schedRows.length)||s.iron||(s.cap&&Object.keys(s.cap).length)||(s.meta&&Object.keys(s.meta).length);
     if(!hasDays&&!hasRoster) return false; // a sidur-only workspace is still a workspace
-    state.days=new Map(Object.entries(s.days).map(([ds,o])=>[ds,new Map(Object.entries(o))])); applyTimeBase(); // ⏱ the login in use (a save from before = net)
+    state.days=new Map(Object.entries(D).map(([ds,o])=>[ds,new Map(Object.entries(o))])); applyTimeBase(); // ⏱ the login in use (a save from before = net)
     state.roster=s.roster||[]; state.rosterNamed=!!s.rosterNamed;
     state.rosterCap=new Map(Object.entries(s.cap||{}));
     state.rosterCapWeekly=new Map(Object.entries(s.capW||{}));
@@ -14573,9 +14691,11 @@ buildDayWins();
 // sample data loads only via the explicit button on the Home page
 fdInit(); // 📁 the data folder, if one was picked on this computer
 try{ setNowSidur(JSON.parse(localStorage.getItem(PERSIST_NOW)||"null")); }catch(e){} // 📅 this week's kept sidur (renderAll drops it once the week is over)
-if(loadData()){ recordFriHist(); if(state.iron&&(!state.iron.wk||!(state.settings.ironHist||[]).length)) recordIronHist(sidurWeek()); // a sidur / iron saved before their memories (or the week) existed joins them once
+/* a saved piece that fails to come back must never stop the page from opening — the language, the pages and the rest still
+   come up (setLang is the last line below); the error is written to the console and said once */
+try{ if(loadData()){ recordFriHist(); if(state.iron&&(!state.iron.wk||!(state.settings.ironHist||[]).length)) recordIronHist(sidurWeek()); // a sidur / iron saved before their memories (or the week) existed joins them once
   if(state.days.size) afterForecastLoad(); else { applyDataWeek(); updatePortalStatus(); renderAll(); } }
-else renderAll();
+else renderAll(); }catch(e){ console.error("restore",e); setTimeout(()=>showToast("⚠ "+t("restoreErr",{m:String(e&&e.message||e).slice(0,120)}),false),0); try{ renderAll(); }catch(_){} }
 setInterval(mxTimeMarks,60000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) mxTimeMarks(); }); // ⏱ the matrix's now moves by itself
 document.getElementById("polEnable").checked=state.policy.enabled;
 document.getElementById("polFields").disabled=!state.policy.enabled;

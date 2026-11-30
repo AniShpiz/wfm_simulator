@@ -239,6 +239,14 @@ workforce filter lists legitimately show only "(all)" for this file.
   `profFacts()` = the lead lines, `profInsText()` = the same as text. Drag = zoom (`state._profZ`, ✕ `#profZoomX`);
   a selection is a date or "p:<pattern>". `fmAdvSumUpd()` = the fold's one-line value (`#fmAdvSum`).
   Test: `tests/browser/intraday-history.js`.
+- 🔬 Analyst mode (the owner's lens, never a user's): a double-click on the app's name (`.brand`), Ctrl+Alt+A or `#analyst`
+  (Ctrl+Shift+A is the browser's tab search — never arrives); `localStorage.wfmAnalyst`, not a setting (never travels with the
+  team file). READ ONLY — no forecast number changes. `anTag(ds)` beside each day (matrix daily row `.anBlk`, Trends date cell):
+  a forecast day = WAPE + bias of the volume model in use at that horizon (`anMdl` = `modelFor` × `rankModels`), its hover = the
+  model + how the day was built (`state._why`, written by `forecastDay`: model × billing × 🕎 → 📈 + 📣 + ↩); a measured day =
+  the file's own forecast (`rec.fcFile` ← the "חיזוי נכנסות" column, `map.fcFile`) vs what came. `anWeekTag` under "Daily" = the
+  week's model. `#anChip` 🔬 → `anPanel`: calls + handle time per horizon (model · WAPE · bias · tested · best other), the
+  day's shape (`profBacktest`), the file's own forecast over 4 / 12 weeks vs the app next week.
 - 📏 Before claiming a forecast change is better, run `node tests/browser/forecast-bench.js` (this build vs git main,
   or vs any html given as an argument): 12 generated centers × 3 cut dates, scored on the weeks AFTER the cut.
 - 🤖 `autoPickModels()` (after each forecast load): every volume / AHT / MPT model is ranked by `rankModels` (= the
@@ -514,6 +522,12 @@ workforce filter lists legitimately show only "(all)" for this file.
 ## Persistence and reset behavior
 
 - `saveState`/`loadState` persist settings/policy/courses/injections/language.
+- 💾 `saveData` writes the history file COMPACT (`daysPack` → {v:2, F field names, X extras names, d: a row of values per
+  half hour, H = hourly days kept one row per hour}; `login` is not stored when `_tb` is — `applyTimeBase` sets it); `loadData`
+  reads it (`daysUnpack`) or a save from before. localStorage holds ≈ 5.2M characters for everything: an object per half hour
+  made a 4-year 360 export 5.6M → it never saved and the sidur went down with it (one key); compact = 1.0M. Still too big →
+  everything is saved WITHOUT the days (the sidur, iron, constraints survive; the folder reads the file again).
+  Test: `tests/unit/data-pack.test.js`.
 - `saveData`/`loadData` persist uploaded datasets and derived operational structures.
 - 📅 `wfmSimNow` = THIS WEEK's sidur, kept for the matrix while another week is loaded (`keepNowSidur` in `renderAll`:
   copies the loaded sidur's days of today's week — cap, cap by skill, shifts; drops it once the week is over). Read only
