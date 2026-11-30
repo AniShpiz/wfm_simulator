@@ -49,11 +49,11 @@ const NEXT = "2026-07-05"; // the first forecast day (a Sunday)
   ok(!before.on && before.hs === 36 && before.abs === 9, `without the committed hours nothing changes: the flat ${before.abs}% and the file's own "scheduled" (${before.hs})`);
   // ---- never a dead click: the way in is always there, and without the data the window says what is missing + takes the file ----
   r = await p.evaluate(() => { const q = x => document.querySelector(x); document.getElementById("tab-matrix").click(); const mn = q("#mxAbs"), vis = getComputedStyle(mn).display !== "none" && !mn.hidden;
-    mn.click(); const open = q("#modalBg").classList.contains("show") && !q("#absPanel").hidden, txt = q("#mCore").textContent, block = !!q("#absGrid .absOff"), btn = [...document.querySelectorAll("#absPanel .hrIO button")].map(b => b.id);
-    const nav = q("#absPanel .absNav").style.display, set = q("#setAbsBtn"), setTxt = set.hidden ? "" : set.textContent, inp = !q("#setAbsence").hidden; q("#modalBg").classList.remove("show");
-    return { vis, open, txt, block, btn, nav, setTxt, inp, row: q("#absModelRow").style.display }; });
-  ok(r.vis && r.open && !r.block && /committed hours \+ login/.test(r.txt) && r.btn.includes("hrFileBtn") && r.nav !== "none",
-    `before any committed hours: the matrix ⋯ entry opens the window — no "what is missing" block, one quiet line ("${r.txt.slice(0, 48)}…"), the week to type or paste, 📂 takes the committed-hours file too`);
+    mn.click(); const open = q("#modalBg").classList.contains("show") && !q("#absPanel").hidden, txt = q("#mCore").textContent, pick = q("#absGrid #absPick"), btn = [...document.querySelectorAll("#absPanel .hrIO button")].map(b => b.id);
+    const miss = document.querySelectorAll("#absGrid .alMiss").length, nav = q("#absPanel .absNav").style.display, set = q("#setAbsBtn"), setTxt = set.hidden ? "" : set.textContent, inp = !q("#setAbsence").hidden; q("#modalBg").classList.remove("show");
+    return { vis, open, txt, pick: pick && pick.className + "|" + pick.textContent, miss, btn, nav, setTxt, inp, row: q("#absModelRow").style.display }; });
+  ok(r.vis && r.open && /committed hours/.test(r.txt) && /btn navy\|📂 Load committed hours/.test(r.pick) && r.miss === 1 && r.btn.includes("hrFileBtn") && r.nav !== "none",
+    `before any committed hours: the matrix ⋯ entry opens the window — one line says what is missing ("${r.txt.slice(0, 48)}…"), the ONE filled button loads them, the ladder: one row for the week, the login known, the committed hours "?", the week to type or paste stays`);
   if (SHOTS) { await p.evaluate(() => { setLang("he"); document.getElementById("mxAbs").click(); }); await p.screenshot({ path: path.join(SHOTS, "abs-empty.png") }); await p.evaluate(() => { document.getElementById("modalBg").classList.remove("show"); setLang("en"); }); }
   ok(/by hour…/.test(r.setTxt) && r.inp && r.row === "none", `Settings keeps the % box and adds the way in next to it ("${r.setTxt}"); no model list yet`);
 

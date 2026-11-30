@@ -225,7 +225,8 @@ workforce filter lists legitimately show only "(all)" for this file.
   `rankModels(kind,b)` = bucket b's ranking by `backtestModel(kind,mid,h)` (volume = the weekday DAILY TOTALS,
   Σ|F−A|÷ΣA; AHT / MPT per half hour weighted by calls; memo per kind in `state._rkC`), `hzBest(kind)` = the winner
   per bucket (needs `HZ_MIN` = 12 tests, else inherits / null), `modelFor(kind,h)` = what `ForecastEngines` calls
-  (hand-picked → that model at every horizon). `settings.model*` holds the next-week winner (what Settings shows).
+  (hand-picked → that model at every horizon). `settings.model*` holds the next-week winner; when the horizons differ
+  the 🤖 option reads "by how far ahead" and `.mdlHz` under each list names the model per horizon (`populateModelSelects`).
   Never add a control for this. Added volume models: `theta`, `sqrtses`, `comb`. New models are ADDED to the
   registry — never change an existing one. Test: `tests/browser/forecast-horizons.js`.
 - 📋 `profTsv(g)` (g = 30 | 60) = the split in use as Excel takes it; the two `#profCopy` chips above the 📊 table copy it.
@@ -325,7 +326,17 @@ workforce filter lists legitimately show only "(all)" for this file.
   the play window's "No-shows" tab); each hour = the level + its distance from the day in the last 3 same weekdays.
   `settings.absEdit` {"ds|HH:00": %} wins. null → Settings' flat %. An hour with login above its committed hours = no value.
 - `absWhy()` = ok | hist | commit | login | overlap: the window always opens (matrix ⋯ `#mxAbs`, Settings `#setAbsBtn`
-  "by hour…") and, without the data, says what is missing + 📂 the file picker (`#absFile`) · ⬇ an example · 📁 the folder.
+  "by hour…") and, without the data, says what is missing (`absOffA`–`D` in `#mCore`) + ONE filled `#absPick` (the
+  committed hours; the history file when that is missing) · ⬇ `#absEx` · 📁 `#absFd` (→ `fdGuide`). NOSHOWS_INPUT_SPEC.md.
+- ⏱ The ladder (`renderAbs`, no-shows tab, `.absLad`): per day committed hours (whole bar) vs login (navy, `.fc` lighter =
+  forecast), hatched = no-shows; hours via `hU`, sums. No committed hours at all → one row "Xh reached net login — out of ?".
+  Two inputs: `#absCmBtn` (committed hours, shown when healthy) · `#hrFileBtn` (text per tab: `hrFileAbs`) + the paste line
+  (placeholder per tab: `hrPastePhAbs`).
+- ✎ Pasted PAST days = real values: `settings.absObs` {"ds|HH:00": %} for days ≤ `absPastTo()` (yesterday); `absHist` adds
+  them as `obs` days (each hour on `commitAt` when known, else 1) — a day the files measure wins; `absOn()` = ≥ 3 days of
+  either (no longer needs the committed hours). `absAt` reads an `obs` day after `maxDate` too. `hrPaste` routes: files'
+  day → skip (`hrPAllMeasured`), past → `absObs`, ahead → `absEdit`; `state._hrUndo.O` / `.C` (the committed hours before a
+  load in the open window) for ↶; `state._obsVer` keys `absHist`. Test: `tests/browser/noshows-input.js`.
 - ⏱ THE TIME BASE: a record keeps `loginN` (net) and `loginG` (gross); `rec.login` = the one in use, set only by
   `applyTimeBase()` (`timeBase()`, `settings.timeBase`; a file with only gross = gross). `TB_GROSS` + `TB_KEYS` make
   the labels that name the login follow it (`t`). Header chip `#baseChip` (`renderBaseChip`), `setTimeBase(b)`.
