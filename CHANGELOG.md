@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 🕎 Hanukkah learns its own share (A of HOLIDAY_FORECAST_SPEC.md)
+
+*As a planner, I want Hanukkah week forecast from what Hanukkah did in past years, so that I staff it neither like a
+regular week nor like Chol HaMoed.* Given a history file with past Hanukkahs, When I open Hanukkah week, Then each day =
+the regular forecast × Hanukkah's own learned share, and every other day forecasts as it did before Hanukkah was added.
+
+- Level "vac" (a working holiday that learns), one row in the holidays table. Learned per Friday / weekday against the
+  weeks around each day. Shrunk toward the Chol HaMoed factor by the number of past Hanukkahs: (Y·f + f_chm) ÷ (Y + 1).
+  None in the file → the regular forecast. Hanukkah days keep teaching the regular series.
+- Proof (the owner's 2023–2026 file, `tests/browser/holiday-bench.js`, 3 Hanukkahs):
+  - A week ahead: WAPE 12.9% → 6.6%, bias −12.8% → 0.0% (the file's own: 19.4%, +19.4%).
+  - Two weeks ahead: WAPE 11.7% → 5.9%.
+  - Better in every year at both horizons.
+  - 1 of 42 days worse than as Chol HaMoed by > 10 pt: Friday 15-Dec-2023, the year with no past Hanukkah to learn from.
+- The scope, checked day by day against the build before Hanukkah was added: only Hanukkah days differ. Against PR #54:
+  the regular days, Sukkot and Pesach return to their values from before #54 (Hanukkah no longer sits in the Chol HaMoed pool).
+- `holiday-bench.js` is in the repo again; it compares any number of builds and prints the bias.
+
 ### 🔬 Analyst mode (the owner only)
 
 *As the owner, I want to see how good each forecast is and what built it, so that I can tell a real change from a model

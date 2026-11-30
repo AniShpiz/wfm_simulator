@@ -1923,7 +1923,7 @@ en:{
   btProfL:"Spread over the day",
   reviewExclBtn:"📅 Review excluded days", reviewExclTitle:"Excluded days — holidays & anomalies",
   reviewExclMsg:"Days the model leaves out of learning: holidays, and unusually low days (war, outage). Bring any day back to learning with one click.",
-  hol_closed:"Holiday (closed)", hol_eve:"Holiday eve / partial", hol_chm:"Chol HaMoed",
+  hol_closed:"Holiday (closed)", hol_eve:"Holiday eve / partial", hol_chm:"Chol HaMoed", hol_vac:"Working holiday (learns from past years)",
   exclNote:"— excluded from learning", facNote:"— modeled at ≈{p}% of normal",
   anomWord:"Anomaly", anomNote:"— {p}% of normal (auto-flagged)",
   unExclude:"Keep in learning", reExclude:"Re-exclude", noExcl:"No holidays or anomalies in the loaded range.",
@@ -2130,7 +2130,7 @@ en:{
   conNoMatch:"no similar name found — check the spelling",
   holTableBtn:"🕎 Holidays & festivals table", holTableTitle:"Holidays & Festivals — working-day classification",
   holTableMsg:"Set how YOUR center runs on each holiday: regular working day, half day (modeled at the learned eve factor), Chol-HaMoed level, or closed (excluded from learning). Overrides apply to every year and recompute the forecast instantly.",
-  holLvlWork:"Regular working day", holLvlEve:"Half day (eve)", holLvlChm:"Chol HaMoed", holLvlClosed:"Closed",
+  holLvlWork:"Regular working day", holLvlEve:"Half day (eve)", holLvlChm:"Chol HaMoed", holLvlVac:"Working — learns from past years", holLvlClosed:"Closed", facNoteVac:"— no past year in the file yet: forecast as a regular day",
   holOverridden:"(changed by you)",
   restoreErr:"Part of what was saved could not be read back ({m}) — load the file again",
   anOnT:"Analyst mode on — a double-click on the app's name turns it off", anOffT:"Analyst mode off", anChipTip:"🔬 Analyst mode — click for the panel",
@@ -2553,7 +2553,7 @@ he:{
   btProfL:"פיזור על פני היום",
   reviewExclBtn:"📅 סקירת ימים שהוחרגו", reviewExclTitle:"ימים שהוחרגו — חגים וחריגות",
   reviewExclMsg:"ימים שהמודל משאיר מחוץ ללמידה: חגים, וימים נמוכים באופן חריג (מלחמה, תקלה). כל יום אפשר להחזיר ללמידה בלחיצה.",
-  hol_closed:"חג (סגור)", hol_eve:"ערב חג / יום חלקי", hol_chm:"חול המועד",
+  hol_closed:"חג (סגור)", hol_eve:"ערב חג / יום חלקי", hol_chm:"חול המועד", hol_vac:"חג שעובדים בו (לומד מהשנים הקודמות)",
   exclNote:"— הוחרג מהלמידה", facNote:"— ממודל כ-≈{p}% מיום רגיל",
   anomWord:"חריגה", anomNote:"— {p}% מהרגיל (סומן אוטומטית)",
   unExclude:"השאר בלמידה", reExclude:"החרג מחדש", noExcl:"אין חגים או חריגות בטווח הטעון.",
@@ -2760,7 +2760,7 @@ he:{
   conNoMatch:"לא נמצא שם דומה — בדקו את האיות",
   holTableBtn:"🕎 טבלת חגים ומועדים", holTableTitle:"חגים ומועדים — סיווג ימי עבודה",
   holTableMsg:"קבעו איך המוקד שלכם עובד בכל חג: יום עבודה רגיל, חצי יום (ממודל לפי מקדם הערב הנלמד), רמת חול-המועד, או סגור (מוחרג מהלמידה). השינוי חל על כל שנה ומעדכן את התחזית מיידית.",
-  holLvlWork:"יום עבודה רגיל", holLvlEve:"חצי יום (ערב חג)", holLvlChm:"חול המועד", holLvlClosed:"סגור",
+  holLvlWork:"יום עבודה רגיל", holLvlEve:"חצי יום (ערב חג)", holLvlChm:"חול המועד", holLvlVac:"עובדים — לומד מהשנים הקודמות", holLvlClosed:"סגור", facNoteVac:"— אין עדיין שנה קודמת בקובץ: חיזוי כיום רגיל",
   holOverridden:"(שונה על ידכם)",
   restoreErr:"חלק ממה שנשמר לא נקרא בחזרה ({m}) — טענו את הקובץ שוב",
   anOnT:"מצב אנליסט פועל — לחיצה כפולה על שם האפליקציה מכבה", anOffT:"מצב אנליסט כבוי", anChipTip:"🔬 מצב אנליסט — לחיצה פותחת את הלוח",
@@ -7761,12 +7761,22 @@ const HEB_HOLIDAYS={
   "Av":{9:"work"},
   // Iyar — Independence Day (5th, closed) + eve/Memorial (4th, partial)
   "Iyar":{4:"eve",5:"closed"},
-  // Kislev 25 → Tevet 2 (Tevet 3 after a 29-day Kislev) — Hanukkah, as Chol HaMoed (its learned factor)
-  "Kislev":{25:"chm",26:"chm",27:"chm",28:"chm",29:"chm",30:"chm"},
-  "Tevet":{1:"chm",2:"chm",3:"chm"}
+  /* Kislev 25 → Tevet 2 (Tevet 3 after a 29-day Kislev) — Hanukkah: a WORKING holiday ("vac") whose share is learned
+     from the past Hanukkahs in the file, per Friday / weekday, against the weeks around each day. None in the file →
+     the regular forecast. Hanukkah days keep teaching the regular series, so no other day moves. */
+  "Kislev":{25:"vac",26:"vac",27:"vac",28:"vac",29:"vac",30:"vac"},
+  "Tevet":{1:"vac",2:"vac",3:"vac"}
 };
 const HOLIDAY_EXCLUDE=lvl=>lvl==="closed";       // fully removed from learning
-const HOLIDAY_FACTORED=lvl=>lvl==="eve"||lvl==="chm"; // learned reduced factor
+const HOLIDAY_FACTORED=lvl=>lvl==="eve"||lvl==="chm"||lvl==="vac"; // learned factor (vac: only from past years, else 1)
+/* the groups a holiday day teaches / reads, most specific first. Only Hanukkah (vac) is split by day kind — Friday or a
+   weekday (its Friday ≈ 82% of a Friday, its weekdays ≈ 88% on the 2023–2026 file); eve / chm / closed = their level, as before */
+function holKeys(ds,lvl){ return lvl==="vac"?[lvl+"|"+(fromISO(ds).getDay()===5?"F":"W"),lvl]:[lvl]; }
+/* a day the models set aside as a holiday — Hanukkah (vac) is NOT one: a working day for everything but its own factor */
+function holOdd(ds){ const l=state.holidayDates&&state.holidayDates.get(ds); return !!l&&l!=="vac"; }
+/* THE factor a day's total is multiplied by: closed 0 · eve / chm = their learned level · vac = its own group · else 1 */
+function holFactorAt(ds){ const lvl=state.holidayDates&&state.holidayDates.get(ds); if(!lvl) return 1; if(lvl==="closed") return 0; if(!HOLIDAY_FACTORED(lvl)) return 1;
+  const F=state.holidayFactor||{}; for(const k of holKeys(ds,lvl)) if(F[k]!=null) return F[k]; return 1; }
 /* display names for the holidays table (month|day keys match HEB_HOLIDAYS) */
 const HOL_NAMES={
   "Tishri":{1:"ראש השנה",2:"ראש השנה — יום ב'",9:"ערב יום כיפור",10:"יום כיפור",
@@ -7901,7 +7911,7 @@ function rebuildLearningSeries(){
   const kept=ds=>state.exceptions.has(ds+"|__keep");
   const holLvl=ds=>state.holidayDates.get(ds)||null;
   const isHolidayExcluded=ds=>{ if(kept(ds)) return false; const l=holLvl(ds); return l&&HOLIDAY_EXCLUDE(l); };
-  const isFactored=ds=>{ if(kept(ds)) return false; const l=holLvl(ds); return l&&HOLIDAY_FACTORED(l); };
+  const isFactored=ds=>{ if(kept(ds)) return false; const l=holLvl(ds); return l&&l!=="vac"&&HOLIDAY_FACTORED(l); }; // 🕎 Hanukkah keeps teaching the regular series
   // fully excluded from ALL learning: painted, closed-holidays, detected anomalies
   const isExcluded=ds=>state.exceptions.has(ds)||isHolidayExcluded(ds)||(state.anomalyDates.has(ds)&&!kept(ds))
     ||(evMap().has(ds)&&!kept(ds)); // (↩ comeback days stay in — without their comeback calls, state.cuAmt) // a planned event's surge must not teach the normal baseline
@@ -7955,7 +7965,7 @@ function rebuildLearningSeries(){
   state._wkBase=weekdayBase; state.cuEvents=[]; state.cuParam=null; state.cuCheck={n:0};
   {
     const isClosed=ds=>state.holidayDates.get(ds)==="closed"&&!kept(ds);
-    const exp=ds=>{ const b=weekdayBase[fromISO(ds).getDay()]; if(!b) return 0; const l=holLvl(ds); return b*domOf(ds)*(l&&HOLIDAY_FACTORED(l)?(state.holidayFactor&&state.holidayFactor[l])||1:1); };
+    const exp=ds=>{ const b=weekdayBase[fromISO(ds).getDay()]; if(!b) return 0; const l=holLvl(ds); return b*domOf(ds)*(l&&l!=="vac"&&HOLIDAY_FACTORED(l)?(state.holidayFactor&&state.holidayFactor[l])||1:1); };
     const act=ds=>{ const m=state.days.get(ds); if(!m) return 0; let v=0; for(const r of m.values()) v+=r.volume; return v; };
     const nextWork=ds=>{ let d=ds; for(let g=0;g<14;g++){ d=addDays(d,1); if(fromISO(d).getDay()<=5&&!isClosed(d)) return d; } return null; };
     const lostDay=new Map();
@@ -8021,20 +8031,30 @@ function rebuildLearningSeries(){
         const check=obs.length&&sa>0?{n:obs.length,without:e0/sa*100,with:e1/sa*100}:{n:0}, guard=check.n>=3&&check.with>check.without;
         state.rtParam={p:guard?0:best.p,q:best.q,r0,n:obs.length,check,guard,known:known!=null,X}; } }
   }
-  const holFactorObs={};
+  const holFactorObs={}, vacYears=new Set();
+  /* 🕎 vac (Hanukkah): its calls ÷ a USUAL day around it (the same weekday ±5 weeks, regular days, billing-normalized) —
+     not the whole file's median: Hanukkah sits on a winter level of its own, and the forecast it multiplies already
+     carries that level. eve / chm: the file's weekday median, exactly as before. */
+  const locBase=ds=>{ const v=[]; for(let w=-5;w<=5;w++){ if(!w) continue; const d=addDays(ds,7*w), x=!holLvl(d)&&dayTot.get(d); if(x) v.push(x/domOf(d)); } return v.length>=3?median(v):null; };
   for(const ds of keys){
     const di=fromISO(ds).getDay(); if(di>5) continue;
-    if(!isFactored(ds)||!weekdayBase[di]) continue;
+    const vac=holLvl(ds)==="vac"&&!kept(ds);
+    if((!isFactored(ds)&&!vac)||!weekdayBase[di]) continue;
     let tot=0; for(const r of state.days.get(ds).values()) tot+=r.volume;
     if(tot<=0) continue; // a "half" day that's actually closed → let exclusion handle it elsewhere
-    const ratio=(tot/domOf(ds))/weekdayBase[di];
-    if(ratio>0.02&&ratio<1.5){ const lvl=holLvl(ds); (holFactorObs[lvl]=holFactorObs[lvl]||[]).push(ratio); }
+    const b=vac?locBase(ds):weekdayBase[di]; if(!b) continue;
+    const ratio=(tot/domOf(ds))/b;
+    if(ratio>0.02&&ratio<1.5){ for(const k of holKeys(ds,holLvl(ds))) (holFactorObs[k]=holFactorObs[k]||[]).push(ratio);
+      if(vac) vacYears.add(+ds.slice(0,4)-(ds.slice(5,7)==="01"?1:0)); } // a Hanukkah that runs into January counts in its December
   }
   const holFactor={};
-  for(const lvl in holFactorObs) if(holFactorObs[lvl].length>=2) holFactor[lvl]=median(holFactorObs[lvl]);
+  for(const k in holFactorObs) if(holFactorObs[k].length>=2) holFactor[k]=median(holFactorObs[k]);
   // sensible defaults until enough history accrues per level
   if(holFactor.eve==null) holFactor.eve=0.55;
   if(holFactor.chm==null) holFactor.chm=0.65;
+  if(holFactor.vac==null) holFactor.vac=1; // no past Hanukkah in the file → no guess: the regular forecast
+  else { const Y=vacYears.size; for(const k in holFactor) if(k==="vac"||k.startsWith("vac|")) holFactor[k]=(Y*holFactor[k]+holFactor.chm)/(Y+1); } // few years → toward Chol HaMoed
+  state.holidayFactorN=Object.fromEntries(Object.entries(holFactorObs).map(([k,a])=>[k,a.length]));
   state.holidayFactor=holFactor;
   /* per-slot learning series on calendar-NORMALIZED volumes. Excluded dates
      (painted / closed-holiday / anomaly) and FACTORED holiday days are all kept
@@ -8364,7 +8384,7 @@ function evSkip(){ const s=new Set(); for(const ev of state.settings.demandEvent
   if(ev.kind!=null) evWorkDays(ev.start,5).forEach(d=>s.add(d)); else eventDays(ev).forEach(x=>s.add(x.ds)); } return s; }
 /* a usual day for ds: the median of the same weekday ±5 weeks (no holiday, no event, not painted out), on ds's billing day */
 function evUsual(ds,skip){ const T=evDayTot(), dom=d=>(state.domFactor||[])[+d.slice(8,10)]||1, v=[];
-  for(let w=-5;w<=5;w++){ if(!w) continue; const d=addDays(ds,7*w), x=T.get(d); if(!x||state.holidayDates.get(d)||state.exceptions.has(d)||skip.has(d)) continue; v.push(x/dom(d)); }
+  for(let w=-5;w<=5;w++){ if(!w) continue; const d=addDays(ds,7*w), x=T.get(d); if(!x||holOdd(d)||state.exceptions.has(d)||skip.has(d)) continue; v.push(x/dom(d)); }
   if(v.length<3) return null; v.sort((a,b)=>a-b); return v[v.length>>1]*dom(ds); }
 /* the kind's wave: fx[i] = the rise on the i-th working day from a date · n = past dates it was measured on · src learn |
    saved | guess · meas = each past date's own rise that day */
@@ -8398,7 +8418,7 @@ function evSurges(){ const S=state.settings; if(!state.maxDate||!state.days.size
   const key=[state._serVer,state.days.size,state.maxDate,evMap()&&state._evKey,(S.evDismiss||[]).join(),S.cuOn].join("|");
   if(state._evsC&&state._evsC.k===key) return state._evsC.v;
   const T=evDayTot(), E=evMap(), skip=evSkip(), no=new Set(S.evDismiss||[]), from=addDays(state.maxDate,-120), all=[];
-  for(const [ds,x] of T){ if(ds<from||fromISO(ds).getDay()>5||state.holidayDates.get(ds)||state.exceptions.has(ds)||skip.has(ds)) continue;
+  for(const [ds,x] of T){ if(ds<from||fromISO(ds).getDay()>5||holOdd(ds)||state.exceptions.has(ds)||skip.has(ds)) continue;
     const u=evUsual(ds,skip); if(u) all.push({ds,r:x/u-1,x,u}); }
   const med=a=>a.length?a.slice().sort((p,q)=>p-q)[a.length>>1]:0, rs=all.map(a=>a.r), m0=med(rs), gate=Math.max(0.15,m0+4*1.4826*med(rs.map(r=>Math.abs(r-m0))));
   const hit=new Set(all.filter(a=>a.r>=gate).map(a=>a.ds));
@@ -8468,7 +8488,7 @@ function forecastDay(ds){
   // CLOSED → the office is shut, so the whole day's demand is zero (a normal-day
   // projection here would wrongly staff a holiday). EVE / Chol-HaMoed → damp by the
   // learned partial factor (the model already handles these half days).
-  const hf=(tgtLvl==="closed")?0:((tgtLvl&&state.holidayFactor&&state.holidayFactor[tgtLvl])||1);
+  const hf=holFactorAt(ds); // closed 0 · eve / Chol HaMoed = their learned level (as before) · Hanukkah = its own group (holKeys)
   // volCal: day-level pace calibration measured by the daily backtest (100±1% goal)
   // 📣 planned event: this day's share of the known extra calls (never on a closed day)
   const evo=hf>0?(evMap().get(ds)||{}):{}; // the exact form = calls · a kind = its wave, a share of the day
@@ -8597,7 +8617,7 @@ function fastState(){
   const base=all.length-W; let num=0,den=0;
   const days=win.map((x,i)=>{ const p1=all[base+i-1], p2=all[base+i-2];
     const back=rho*((1-rq)*((p1&&p1.X)||0)+rq*((p2&&p2.X)||0))+catchUpAt(x.ds), fresh=Math.max(0,x.vol-back); // + ↩ comeback calls
-    const hf=x.lvl&&state.holidayFactor?(state.holidayFactor[x.lvl]||1):1, pd=preDaily(x.di,from,x.ds);
+    const hf=holFactorAt(x.ds), pd=preDaily(x.di,from,x.ds);
     const ev=evMap().get(x.ds)||{}; // a planned day was expected high: not a shift in the level
     const exp=pd==null?null:pd*domOf(x.ds)*hf*(S.volCal||1)*(1+(ev.pct||0))+(ev.extra||0);
     return {ds:x.ds,di:x.di,act:x.vol,back,fresh,exp,ratio:exp>0?fresh/exp:null,X:x.X}; });
@@ -9129,7 +9149,7 @@ function absHist(){ const C=state.commit, key=[state._serVer,state.days.size,sta
   if(C&&C.size) for(const [ds,dm] of state.days){ if(state.maxDate&&ds>state.maxDate) continue; const h={}; let L=0,Cm=0;
     for(const [tm,r] of dm){ const c=C.get(ds+"|"+tm.slice(0,2)+":00"); if(!(c>0)||!(r.login>0)) continue; const k=tm.slice(0,2)+":00"; (h[k]||(h[k]={L:0,C:c})).L+=r.login; }
     for(const k in h){ if(h[k].L>h[k].C*1.02){ delete h[k]; continue; } L+=h[k].L; Cm+=h[k].C; } // login above the committed hours = a broken denominator
-    if(Cm>0) v.set(ds,{h,L,C:Cm,di:fromISO(ds).getDay(),odd:!!state.holidayDates.get(ds)||state.exceptions.has(ds)}); } // odd = not a day to learn from
+    if(Cm>0) v.set(ds,{h,L,C:Cm,di:fromISO(ds).getDay(),odd:holOdd(ds)||state.exceptions.has(ds)}); } // odd = not a day to learn from
   state._abH={k:key,v}; return v; }
 function absOn(){ return !!(state.commit&&state.commit.size&&state.days.size&&absHist().size>=3); }
 /* one weekday's day-level no-shows, week by week: d = the dates, v = % (from that day's sums), C = its committed hours */
@@ -13235,7 +13255,7 @@ document.getElementById("reviewExclBtn").addEventListener("click",()=>{
     if(ds<state.minDate||ds>state.maxDate) continue; // only dates we actually have data for
     const excl=HOLIDAY_EXCLUDE(lvl);
     const fac=state.holidayFactor&&state.holidayFactor[lvl];
-    rows.push({ds,tag:"🕎 "+lvlName(lvl),note:excl?t("exclNote"):t("facNote",{p:fac?Math.round(fac*100):"—"})});
+    rows.push({ds,tag:"🕎 "+lvlName(lvl),note:excl?t("exclNote"):lvl==="vac"&&!(state.holidayFactorN||{}).vac?t("facNoteVac"):t("facNote",{p:Math.round(holFactorAt(ds)*100)})});
   }
   for(const [ds,info] of state.anomalyDates)
     rows.push({ds,tag:"⚠ "+t("anomWord"),note:t("anomNote",{p:Math.round((info.ratio||0)*100)})});
@@ -13261,7 +13281,7 @@ document.getElementById("reviewExclBtn").addEventListener("click",()=>{
   document.getElementById("modalBg").classList.add("show");
 });
 /* ---- Holidays & festivals table: reclassify any holiday (working/half/chm/closed) ---- */
-const HOL_LEVELS=[["work","holLvlWork"],["eve","holLvlEve"],["chm","holLvlChm"],["closed","holLvlClosed"]];
+const HOL_LEVELS=[["work","holLvlWork"],["eve","holLvlEve"],["chm","holLvlChm"],["vac","holLvlVac"],["closed","holLvlClosed"]];
 document.getElementById("holTableBtn").addEventListener("click",()=>{
   document.getElementById("mTitle").textContent=t("holTableTitle");
   document.getElementById("mCore").textContent=t("holTableMsg");
@@ -13271,26 +13291,28 @@ document.getElementById("holTableBtn").addEventListener("click",()=>{
   const ov=state.settings.holOverride||(state.settings.holOverride={});
   renderCustomHol(mL);
   { const hd=document.createElement("li"); hd.className="holSec"; hd.textContent=t("holAutoSec"); mL.appendChild(hd); }
-  for(const mn of HOL_MONTH_ORDER){
-    for(const day of Object.keys(HEB_HOLIDAYS[mn]||{}).map(Number).sort((a,b)=>a-b)){
-      const key=mn+"|"+day, def=HEB_HOLIDAYS[mn][day];
-      const cur=ov[key]||def;
+  /* days in a row with the same name, default and current level = ONE row (Hanukkah's 8 days, Chol HaMoed's 5) */
+  const ents=[]; for(const mn of HOL_MONTH_ORDER) for(const day of Object.keys(HEB_HOLIDAYS[mn]||{}).map(Number).sort((a,b)=>a-b)){
+    const key=mn+"|"+day, def=HEB_HOLIDAYS[mn][day], cur=ov[key]||def, name=(HOL_NAMES[mn]&&HOL_NAMES[mn][day])||(mn+" "+day), l=ents[ents.length-1];
+    if(l&&l.name===name&&l.def===def&&l.cur===cur) l.keys.push(key); else ents.push({keys:[key],def,cur,name}); }
+  for(const en of ents){ const {keys,def,cur}=en;
+    {
       const li=document.createElement("li"); li.className="insight";
       li.style.cssText="display:flex;align-items:center;gap:10px;flex-wrap:wrap";
       const nm=document.createElement("b");
-      nm.textContent=(HOL_NAMES[mn]&&HOL_NAMES[mn][day])||(mn+" "+day);
+      nm.textContent=en.name;
       li.appendChild(nm);
       const sel=document.createElement("select"); sel.style.fontSize=".8rem";
       HOL_LEVELS.forEach(([v,k])=>{ const o=document.createElement("option");
         o.value=v; o.textContent=t(k); if(v===cur) o.selected=true; sel.appendChild(o); });
       sel.addEventListener("change",()=>{
-        if(sel.value===def) delete ov[key]; else ov[key]=sel.value;
+        for(const key of keys){ if(sel.value===def) delete ov[key]; else ov[key]=sel.value; }
         saveState(); state.fcCache.clear(); memo.clear();
         rebuildLearningSeries(); renderAll();
         showToast("✅ "+nm.textContent+" — "+t(HOL_LEVELS.find(x=>x[0]===sel.value)[1]),true);
       });
       li.appendChild(sel);
-      if(ov[key]){ const tag=document.createElement("span"); tag.className="mini";
+      if(keys.some(k=>ov[k])){ const tag=document.createElement("span"); tag.className="mini";
         tag.textContent=t("holOverridden"); li.appendChild(tag); }
       mL.appendChild(li);
     }
