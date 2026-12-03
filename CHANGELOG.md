@@ -22,6 +22,9 @@ and the cells share one quiet shade — only cells ≥ 18 points under stay loud
   fills its track (`--sw-on`).
 - **The journey.** Home with data: the drop boxes become status cards, the hero one line, and ONE next step "Open the weekly
   matrix". Date Trends: "Forecast" / "Actual" as one heading row where the zone starts (rule 22), the CSV keeps the mark.
+- **More room for the matrix.** Its key shows only the marks on the grid now (`.mxLeg`, one `:has()` rule per key), in short
+  words ("תת־איוש", "עודף לפי המודל · מתחת ליעד"); each full sentence and "click a cell to edit" moved to the hover. Two lines → one;
+  the grid takes the height.
 - Measured (HE, 8 pages): font sizes per view 7–17 → 5–11; targets < 24px 128 → 12; numbers without tabular digits 55 → 0.
 
 ### ⏱ No-shows: what to give, and why (NOSHOWS_INPUT_SPEC.md)
