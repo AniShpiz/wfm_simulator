@@ -84,12 +84,12 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--magenta);o
 .seg.hcBasis{display:flex;width:fit-content;margin:6px auto 0} .seg.hcBasis button{font-size:.72rem;padding:3px 10px}
 /* the switch IS a .seg without words: the same recessed track, the same navy thumb — off = a gray thumb at the
    start, on = the navy thumb at the end. One size everywhere (never stretched by a form row). */
-input.sw,.frow input.sw{-webkit-appearance:none;appearance:none;flex:none;width:36px;min-width:36px;height:20px;margin:0;border-radius:999px;cursor:pointer;vertical-align:middle;
+input.sw,.frow input.sw{-webkit-appearance:none;appearance:none;flex:none;width:42px;min-width:42px;height:24px;margin:0;border-radius:999px;cursor:pointer;vertical-align:middle;
   border:1px solid var(--border);box-shadow:inset 0 1px 2px rgba(13,42,77,.08);
-  background:radial-gradient(circle at 9px 50%,#a9b6c6 6px,transparent 6.5px),#e7edf4;transition:background .15s}
-input.sw:checked{background:radial-gradient(circle at calc(100% - 9px) 50%,var(--navy) 6.5px,transparent 7px),var(--sw-on);border-color:var(--sw-onB)}
-[dir=rtl] input.sw{background:radial-gradient(circle at calc(100% - 9px) 50%,#a9b6c6 6px,transparent 6.5px),#e7edf4}
-[dir=rtl] input.sw:checked{background:radial-gradient(circle at 9px 50%,var(--navy) 6.5px,transparent 7px),var(--sw-on);border-color:var(--sw-onB)}
+  background:radial-gradient(circle at 11px 50%,#a9b6c6 7px,transparent 7.5px),#e7edf4;transition:background .15s}
+input.sw:checked{background:radial-gradient(circle at calc(100% - 11px) 50%,var(--navy) 7.5px,transparent 8px),var(--sw-on);border-color:var(--sw-onB)}
+[dir=rtl] input.sw{background:radial-gradient(circle at calc(100% - 11px) 50%,#a9b6c6 7px,transparent 7.5px),#e7edf4}
+[dir=rtl] input.sw:checked{background:radial-gradient(circle at 11px 50%,var(--navy) 7.5px,transparent 8px),var(--sw-on);border-color:var(--sw-onB)}
 input.sw:disabled{opacity:.45;cursor:default}
 /* a mode BUTTON that toggles (e.g. holiday paint mode) carries the same switch */
 .btn.sw{display:inline-flex;align-items:center;gap:8px} .btn.sw[hidden]{display:none}
@@ -166,7 +166,7 @@ td .v{font-weight:700;font-size:.8rem;direction:ltr;unicode-bidi:isolate}
 td .sub{font-size:.62rem;opacity:.9;direction:ltr;unicode-bidi:isolate}
 td.tier-exc{background:#fff;color:#084f2e;font-weight:600} /* on target = quiet (DESGIN 26): white, the green lives in the text */
 td.tier-good{background:#fff;color:#0c5c36}
-td.tier-flood{background:#fdf6ea;color:#85400c} /* an alarm flood's moderate cells: one quiet shade, the daily row says it (ISA-101) */
+td.tier-flood{background:#fdf6ea;color:#85400c} td.tier-flood .v{font-weight:400} /* in proportion: bold stays for the far-off cells */ /* an alarm flood's moderate cells: one quiet shade, the daily row says it (ISA-101) */
 td.tier-near{background:#eef3c6;color:#4c5616}
 td.tier-warn{background:var(--amber-bg);color:var(--amber)}
 td.tier-poor{background:#fbe1c8;color:#85400c} /* tier text stays ≥ 4.5:1 even faded on a forecast row (tr.fcast .88) */
@@ -277,6 +277,8 @@ ul.plain li{padding:7px 10px;border:1px solid var(--border);border-radius:7px;ma
 li.alert{border-inline-start:4px solid var(--amber);background:var(--amber-bg)}
 li.ok{border-inline-start:4px solid var(--emerald);background:var(--emerald-bg)}
 li.insight{border-inline-start:4px solid var(--sky);background:var(--sky-soft)}
+/* the trajectory card: ONE boxed line = the decision; the profile + the fold are plain rows under it (cook r06 — three strips read as three alerts) */
+#trajList li.insight{border:none;background:none;padding:3px 10px;margin-bottom:2px} #trajList li.ok{background:var(--card)}
 .pill{font-size:.72rem;border-radius:999px;padding:2px 9px;background:var(--sky-soft);color:var(--navy);white-space:nowrap;unicode-bidi:plaintext}
 /* week-vs-today chip: one glance tells past / current / future; clickable when not "now" */
 .wkctx{font-size:.72rem;padding:3px 10px;font-weight:600}
@@ -578,8 +580,8 @@ td.gapCell.closed{background:#d6f3e2!important;color:#0f6a3f;font-weight:700}
 .tlLine .tlFrom{color:var(--muted);text-decoration:line-through;direction:ltr}.tlLine .tlTo{font-weight:700;direction:ltr}
 
 .stepN{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;flex:none}
-.runRow{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 4px}
-.runRow .gateNote{margin:0;text-align:center}
+.runRow{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:14px 0 4px}
+.runRow .gateNote{margin:0;text-align:start}
 #exDays button{line-height:1.15}
 .exDt{display:block;font-size:.72rem;font-weight:400;opacity:.65} /* the sidur week, day by day — which dates this forecast is for */
 .ouWrap{display:flex;align-items:stretch}
