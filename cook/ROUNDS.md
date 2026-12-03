@@ -42,6 +42,13 @@
 - Critics r05 (median A/B): home 57·69·60·72·65 · matrix 78·70·55·61·75 · trends 71·67·62·54·70 · workforce 71·73·67·66·74 ·
   scheduler 50·71·56·74·68 · breaks 66·71·70·64·69 · recruit 63·68·63·56·68 · settings 71·73·73·67·69 · narrow 75·64·54·58·72.
 - Gates every round: design-rules 9/9 · unit 126/126 · page-error sweep clean · r07 also forecast-logic 15/15 · smoke · share-summary.
+- Critics r07 (median A/B; A and B differ > 10 on several pages — a third critic was NOT run, logged instead):
+  home 63·74·76·78·73 · matrix 80·75·60·62·77 · trends 74·72·68·60·73 · workforce 75·75·70·70·74 · scheduler 56·73·76·76·70 ·
+  breaks 68·73·74·68·73 · recruit 69·69·66·58·70 · settings 76·76·81·71·74 · narrow 76·71·60·60·74.
+  vs r00: salience matrix 43→60 · trends 53→68 · breaks 59→74 · recruit 55→66 · home 72→76; load recruit 52→58 · trends 53→60.
+  **Bar 85 not met on any page** — no calibration from the owner yet (cook: the owner's estimate is the truth; send one).
+- Stopped 21:02 (cap 21:45): context budget, not the clock — reported plainly.
+- Not a bug: the blue ring on "⚙ Models & checks" = `askPulse` caught mid-animation (0.6s after open; it runs twice, then stops).
 - Next focus (critics agree): **Scheduler shows no before-state** (layout ~50: show the week's shortage by day above the run) ·
   Home's empty lower 70% (the week's status: answer rate vs target, the shortage, the sidur's age) · matrix cell density
   (% only under 1200px, counts on hover) · Trends: charts + chip row above the table (fold) · Recruitment's "—" tile says why ·
