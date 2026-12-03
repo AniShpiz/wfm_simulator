@@ -340,6 +340,7 @@ td.gbCell{padding:3px 10px;min-width:128px}
 .goalBar.ok .gbT>i{background:#2f9e66} .goalBar.ok .gbV{color:var(--emerald)}
 .goalBar.near .gbT>i{background:#d6a020} .goalBar.near .gbV{color:var(--amber)}
 .goalBar.bad .gbT>i{background:#cf5a46} .goalBar.bad .gbV{color:var(--crimson)}
+.goalBar.fl .gbT>i{background:#c9a77a} .goalBar.fl .gbV{color:#85400c} /* a flood's moderate day: quiet, the summary row is loud */
 tr.fcast .goalBar .gbT>i{opacity:.55}
 .kpi.kpiGo{cursor:pointer;transition:border-color .15s,box-shadow .15s} .kpi.kpiGo:hover,.kpi.kpiGo:focus-visible{border-color:var(--sky);box-shadow:0 2px 8px rgba(13,42,77,.1)}
 .kpi .n{font-size:1.25rem;font-weight:700;color:var(--navy);direction:ltr;unicode-bidi:isolate}
@@ -384,6 +385,8 @@ td .edmark{font-size:.62rem;margin-inline-start:3px;opacity:.75}
 .applymini{padding:3px 10px;font-size:.72rem;white-space:nowrap}
 
 td .overm{display:inline-block;width:6px;height:6px;background:#8a63d2;border-radius:1px;margin-inline-start:3px}
+/* soft over: more bodies than the model sizes for, yet the shown service is UNDER the target — hollow, never a verdict that argues with the % (cook r04) */
+td .overm.soft{background:transparent;box-shadow:inset 0 0 0 1.5px #8a63d2}
 /* holiday/exception override cells */
 td.exc{background:repeating-linear-gradient(-45deg,#efe9fb 0 8px,#e4dbf7 8px 16px);color:#6b5a92;cursor:pointer}
 tr.sumrow td,tr.sumrow th{font-weight:700;background:var(--sky-soft);border-bottom:2px solid var(--navy)}
@@ -1100,12 +1103,13 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <!-- three words, not seven swatches: on target · close · below (darker = look first).
              The live cut-offs live in the hover of the gradient, not on screen. -->
         <span style="display:inline-flex;align-items:center;gap:5px" data-i18n-title="tipScale">
-          <i style="background:var(--emerald-bg)"></i><span data-i18n="legOn">on target</span>
+          <i style="background:#fff;box-shadow:inset 0 0 0 1px var(--border)"></i><span data-i18n="legOn">on target</span>
           <i style="background:#eef3c6;margin-inline-start:6px"></i><span data-i18n="legNear">close</span>
           <i class="lgGrad" id="mxScale"></i><span data-i18n="legBelow">below — darker = look first</span>
           </span>
         <span><i style="background:#c22;border-radius:50%"></i><span data-i18n="legShort">understaffed — fewer scheduled than the target needs</span></span>
         <span><i style="background:transparent;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c22"></i><span data-i18n="legShortSoft">fewer than the model sizes for — yet service is on target</span></span>
+        <span><i style="background:transparent;border-radius:1px;box-shadow:inset 0 0 0 1.5px #8a63d2"></i><span data-i18n="legOverSoft">more than the model sizes for — yet service is under the target</span></span>
         <span><i style="background:#8a63d2"></i><span data-i18n="legOver">overstaffed — more than the target needs (answer rate won't be 100% — that's normal)</span></span>
         <!-- ⏱ time on the cells — each only while its mark is on screen (the week that holds today) -->
         <span id="mxNowLeg" style="display:none"><i class="lg-now"></i><span data-i18n="mxNowLeg">now</span></span>
@@ -1952,6 +1956,7 @@ en:{
   editsBadge:"{n} manual edit(s) · Ctrl+Z undoes",
   legScale:"service level vs your target: above → critical",
   legShort:"understaffed — fewer scheduled than the target needs",
+  legOverSoft:"more than the model sizes for — yet service is under the target",
   legOver:"overstaffed — more than the target needs (answer rate won't be 100% — that's normal)",
   stateUnder:"Understaffing", stateOver:"Overstaffing", stateBalanced:"Balanced",
   
@@ -2582,6 +2587,7 @@ he:{
   editsBadge:"{n} עריכות ידניות · Ctrl+Z לביטול",
   legScale:"רמת השירות מול היעד שלכם: מעל ← קריטי",
   legShort:"תת-איוש — פחות משובצים מהנדרש ליעד",
+  legOverSoft:"יותר ממה שהמודל מחשב — ועדיין השירות מתחת ליעד",
   legOver:"איוש יתר — יותר מהנדרש ליעד (אחוז המענה לא יהיה 100% — וזה תקין)",
   stateUnder:"תת-איוש", stateOver:"איוש יתר", stateBalanced:"מאוזן",
   
@@ -9680,7 +9686,7 @@ function renderMatrixBody(){
         let mv="";
         if(state._optView){ state._optView=false; const base=capacityFor(ds,fromISO(ds).getDay(),tm,row.rec)+injectionAgents(fromISO(ds).getDay(),tm)+traineeAt(ds,fromISO(ds).getDay(),tm); state._optView=true;
           const dlt=row.sched-base; if(dlt) mv=`<span class="mvd ${dlt>0?"up":"dn"}" title="${t("exCellTip",{b:base,a:row.sched})}">${dlt>0?"▲":"▼"}${Math.abs(dlt)}</span>`; }
-        td.innerHTML=`<div class="v">${pct(v)}${mv}${row.dropped?'<span class="decay">▼</span>':''}${short?`<span class="short${soft?" soft":""}"></span>`:''}${over?'<span class="overm"></span>':''}${edited?'<span class="edmark">✎</span>':''}</div>
+        td.innerHTML=`<div class="v">${pct(v)}${mv}${row.dropped?'<span class="decay">▼</span>':''}${short?`<span class="short${soft?" soft":""}"></span>`:''}${over?`<span class="overm${v*100<state.settings.target?" soft":""}"></span>`:''}${edited?'<span class="edmark">✎</span>':''}</div>
           <div class="sub">${state.iron||sidurRowsOn(ds).length?`<span class="whoLnk" title="${t("whoTip")}">${row.sched}</span>`:row.sched}/${row.reqEff} • ${Math.round(row.rec.volume)}</div>`;
         // edited cells carry their own tiny undo — one click back to the original value
         if(edited&&(state.cellOrig.has(ds+"|"+tm)||wiOn)){
@@ -10279,11 +10285,17 @@ function renderTrends(){
   const tinted=(v,cls)=>{ const td=document.createElement("td"); td.className=cls;
     td.innerHTML=`<span class="v">${pct(v)}</span>`; return td; };
   // only the metric the target is set on gets the target colors; the other one is plain information
-  const isAr=S.primaryMetric==="ar", tintIf=(v,on)=>on?tinted(v,tier(v)):plain(pct(v));
+  const isAr=S.primaryMetric==="ar";
+  /* an alarm flood (≥ 3 of 4 days under the target — ISA-101): the summary row says it once, loud; the moderate days share
+     ONE quiet shade and only the far-off ones (≥ 18 points under) keep the alarm color — like the matrix (cook r04) */
+  const gT=S.target/100, pv=rowsData.map(r=>isAr?r.ar:r.tsf).filter(v=>v!=null&&isFinite(v)),
+    trFlood=pv.length>=8&&pv.filter(v=>v<gT-0.03).length>=0.75*pv.length,
+    fl=v=>trFlood&&v<gT-0.03&&v>=gT-0.18;
+  const tintIf=(v,on)=>on?tinted(v,fl(v)?"tier-flood":tier(v)):plain(pct(v));
   /* the target bar: fills toward the target (the navy tick), the number = points from it. One glance: how close */
   const gTgt=S.target/100, gPos=v=>Math.max(0,Math.min(1,v))*100;
-  const goalCell=v=>{ const td=document.createElement("td"); td.className="gbCell";
-    const d=(v-gTgt)*100, cls=d>=0?"ok":d>=-4?"near":"bad";
+  const goalCell=(v,sum)=>{ const td=document.createElement("td"); td.className="gbCell";
+    const d=(v-gTgt)*100, cls=d>=0?"ok":d>=-4?"near":!sum&&fl(v)?"fl":"bad";
     td.title=primName()+" "+pct(v)+" · "+t("goalTgt",{t:S.target});
     td.innerHTML=`<div class="goalBar ${cls}"><span class="gbT"><i style="width:${gPos(v).toFixed(1)}%"></i><b style="inset-inline-start:${gPos(gTgt).toFixed(1)}%"></b></span><span class="gbV">${d>=0?"✓":"−"+Math.abs(d).toFixed(1)+"%"}</span></div>`;
     return td; };
@@ -10379,7 +10391,7 @@ function renderTrends(){
     sr.appendChild(sc(T.occDen>0?pct(Math.min(1,T.occNum/T.occDen)):t("noData")));
     sr.appendChild(sc(pct(T.tsfW/T.vol)));
     if(show60) sr.appendChild(sc(pct(T.tsf60W/T.vol)));
-    sr.appendChild(goalCell(isAr?T.arW/T.vol:T.tsfW/T.vol));
+    sr.appendChild(goalCell(isAr?T.arW/T.vol:T.tsfW/T.vol,1));
     tbody.appendChild(sr);
   }
   // week / month rows — click one to open its days
