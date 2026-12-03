@@ -469,7 +469,7 @@ label.flash{animation:flashbg 1.6s}
 /* item 6: tooltips inside table headers open downward + last column hugs the edge */
 /* item 9: roster priority tiers */
 tr.r-bad td{background:var(--crimson-bg)}
-tr.r-warn td{background:var(--amber-bg)}
+tr.r-warn td{background:var(--card)} /* a to-do list: every row is "to check" — the count in the title says it; a fill on all = noise (cook r05) */
 tr.r-ok td{background:var(--emerald-bg)}
 /* item 13: audit-log popover — square speech bubble, no dim */
 #auditPop{position:fixed;z-index:220;background:#fff;border:1.5px solid var(--navy);width:min(430px,92vw);max-height:300px;display:none;box-shadow:0 10px 30px rgba(13,42,77,.3);font-size:.8rem}
@@ -509,6 +509,7 @@ tr.r-ok td{background:var(--emerald-bg)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .dropzone.busy{opacity:.6;pointer-events:none}
 .dropzone.loaded .pre{display:none}
+.homeNext{text-align:center;margin:14px 0 4px} .homeNext[hidden]{display:none} .homeNext .btn{padding:9px 22px}
 /* loaded = a status card, not a "drop here" invitation (cook r02): solid, white, quiet — dropping still works (.hover) */
 .dropzone.loaded:not(.hover):not(.error){border:1px solid var(--border);background:var(--card);box-shadow:0 1px 3px rgba(13,42,77,.06)}
 #page-home:has(.dropzone.loaded) .hero{padding:10px 16px} #page-home:has(.dropzone.loaded) .hero h1{font-size:1rem} #page-home:has(.dropzone.loaded) .hero p{display:none}
@@ -701,7 +702,7 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.9em} .whoLnk:hover{back
 .brkTile.alt{cursor:pointer;border:1.5px solid var(--navy);box-shadow:0 1px 3px rgba(13,42,77,.14)} .brkTile.alt:hover{background:#eef3fa}
 .brkBig{font-size:1.2rem;font-weight:700;white-space:nowrap} .brkTile.ok .brkBig{color:var(--emerald)} .brkTile.bad .brkBig{color:var(--crimson)} .brkTile.warn .brkBig{color:#b7791f}
 .brkCov{display:flex;flex-wrap:wrap;gap:2px;max-width:316px;margin-top:2px} .brkCov i{width:7px;height:10px;border-radius:2px;background:#33557f;box-sizing:border-box}
-.brkCov i.no{background:var(--crimson)} .brkCov i.sp{background:none;border:1px solid #33557f}
+/* everyone placed = the ✓ number says it; the strip speaks only when someone is missing (DESGIN 7, cook r05) */ .brkCov:not(:has(i.no)){display:none} .brkCov i.no{background:var(--crimson)} .brkCov i.sp{background:none;border:1px solid #33557f}
 .brkBar{position:relative;height:10px;border-radius:5px;background:#e7edf4;overflow:hidden;margin-top:4px;min-width:150px} .brkBar b{position:absolute;top:0;bottom:0;inset-inline-start:0;border-radius:5px}
 .brkBar b.g{background:#c3cfdd;z-index:0} .brkBar b.a{z-index:1;opacity:.92} .brkBar b.a{background:var(--navy)} .brkBar u{position:absolute;top:0;bottom:0;width:2px;background:var(--crimson)}
 .brkLeg{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted,#5a6b80);margin:0 0 6px} .brkLeg .brkSeats{margin-inline-start:8px}
@@ -1020,6 +1021,8 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       </div>
     </div>
     <!-- 📁 the data folder: picked once on this computer, then read by itself (shown only where the browser can) -->
+    <!-- the files are in → ONE next step of the week (stage ②: next week's demand) — Peak-End: the first stage ends on a clear way forward -->
+    <p class="homeNext" id="homeNext" hidden><button type="button" class="btn" data-goto="matrix" data-i18n="homeNext">Open the weekly matrix</button></p>
     <p class="fdRow" id="fdRow" hidden><button type="button" class="linklike" id="fdPick"></button><button type="button" class="xbtn" id="fdOff" hidden>✕</button></p>
   </section>
 
@@ -1872,6 +1875,7 @@ en:{
   fcX_agents:"staffing", fcX_agents_d:"A baseline staffing curve for weeks without a sidur.",
   dropHint:"Nothing leaves your browser.",
   loadSample:"Load sample data",
+  homeNext:"Open the weekly matrix",
   fcLoaded:"Loaded {n} interval records across {d} days.",
   fcRange:"Forecast data: {a} → {b} · {d} days · {n} intervals", issSkip:"{k} rows skipped", issImp:"{n} AR>100%", issAht:"{n} odd AHT", issFar:"{n} far dates", issView:"view", roWeek:"Sidur: week {w} · {a}–{b}", roWeeks:"Sidur: weeks {w}–{x} · {a}–{b}",
   roReps:"{e} reps", roTemplate:"Weekly sidur template (no dates) · {n} blocks", roReplace:"Drop another file to replace",
@@ -2503,6 +2507,7 @@ he:{
   fcX_agents:"איוש / שיבוץ", fcX_agents_d:"עקומת איוש בסיס לשבועות שאין להם סידור.",
   dropHint:"שום נתון לא יוצא מהדפדפן.",
   loadSample:"טעינת נתוני דוגמה",
+  homeNext:"פתיחת המטריצה השבועית",
   fcLoaded:"נטענו {n} רשומות אינטרוול על פני {d} ימים.",
   fcRange:"נתוני תחזית: {a} ← {b} · {d} ימים · {n} אינטרוולים", issSkip:"{k} שורות דולגו", issImp:"{n} מענה>100%", issAht:"{n} משך שיחה חריג", issFar:"{n} תאריכים רחוקים", issView:"הצגה", roWeek:"סידור: שבוע {w} · {a}–{b}", roWeeks:"סידור: שבועות {w}–{x} · {a}–{b}",
   roReps:"{e} נציגים", roTemplate:"תבנית סידור שבועית (ללא תאריכים) · {n} בלוקים", roReplace:"גררו קובץ אחר כדי להחליף",
@@ -8292,6 +8297,7 @@ function updatePortalStatus(){
     fs.style.display="block";
   }
   document.getElementById("dzForecast").classList.toggle("loaded",!!state.days.size);
+  document.getElementById("homeNext").hidden=!state.days.size;
   renderFcExtras();
   const rs=document.getElementById("roStatus");
   const hasRo=!!(state.rosterCap.size||state.rosterCapWeekly.size||state.rosterMeta.size); // a sidur with no hours is still loaded
