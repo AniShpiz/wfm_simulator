@@ -448,6 +448,7 @@ tr.sumrow td,tr.sumrow th{font-weight:700;background:var(--sky-soft);border-bott
 .trHelp{width:20px;height:20px;border-radius:50%;border:1px solid var(--border);font-size:.8rem;font-weight:700;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .trHelp.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 #trendsTable tr.grp{cursor:pointer}
+#trendsTable tr.zoneHd th{background:var(--bg);color:var(--muted);font-size:.72rem;font-weight:700;text-align:start;padding:3px 10px;position:static}
 #trendsTable tr.grp:hover > *{filter:brightness(.97)}
 #trendsTable .grpTag{font-size:.62rem;font-weight:600;border-radius:9px;padding:0 6px;margin-inline-start:6px;white-space:nowrap}
 .grpTag.act{background:#e7f0fa;color:#2c5f8a}.grpTag.fc{background:#efe8fb;color:#6b46c1}.grpTag.mix{background:#fff3df;color:#8a5a00}
@@ -1024,7 +1025,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
     </div>
     <!-- 📁 the data folder: picked once on this computer, then read by itself (shown only where the browser can) -->
     <!-- the files are in → ONE next step of the week (stage ②: next week's demand) — Peak-End: the first stage ends on a clear way forward -->
-    <p class="homeNext" id="homeNext" hidden><button type="button" class="btn" data-goto="matrix" data-i18n="homeNext">Open the weekly matrix</button></p>
+    <p class="homeNext" id="homeNext" hidden><button type="button" class="btn navy" data-goto="matrix" data-i18n="homeNext">Open the weekly matrix</button></p>
     <p class="fdRow" id="fdRow" hidden><button type="button" class="linklike" id="fdPick"></button><button type="button" class="xbtn" id="fdOff" hidden>✕</button></p>
   </section>
 
@@ -10332,7 +10333,7 @@ function renderTrends(){
     if(d.zero){
       const tr=document.createElement("tr"); tr.className="fcast";
       const dth=document.createElement("th");
-      dateCell(dth,ds,(d.forecast?t("forecastTag"):"")+(state.simDays.has(ds)?" ✎":""));
+      dateCell(dth,ds,state.simDays.has(ds)?" ✎":""); if(d.forecast) tr.dataset.fc="1"; /* the time zone = a heading row (DESGIN 22), not a suffix on every date */
       if(d.holLvl) dth.appendChild(holPill(ds,d.holLvl));
       { const ep=evPill(ds); if(ep) dth.appendChild(ep); }
       tr.appendChild(dth);
@@ -10345,7 +10346,7 @@ function renderTrends(){
     const tr=document.createElement("tr"); tr.dataset.ds=ds;
     if(d.forecast) tr.className="fcast";
     const dth=document.createElement("th");
-    dateCell(dth,ds,(d.forecast?t("forecastTag"):"")+(state.simDays.has(ds)?" ✎":""));
+    dateCell(dth,ds,state.simDays.has(ds)?" ✎":""); if(d.forecast) tr.dataset.fc="1"; /* the time zone = a heading row (DESGIN 22), not a suffix on every date */
     if(state.simDays.has(ds)){ // edited day: mark + one-click restore, same as matrix cells
       const rb=document.createElement("button");
       rb.className="cellundo"; rb.textContent="↺"; rb.title=t("cellUndoTip");
@@ -10456,7 +10457,10 @@ function renderTrends(){
   const appendChunk=()=>{
     const end=Math.min(list.length,renderedRows+CHUNK);
     const frag=document.createDocumentFragment();
-    for(;renderedRows<end;renderedRows++) frag.appendChild(builder(list[renderedRows]));
+    for(;renderedRows<end;renderedRows++){ const it=list[renderedRows], pv=renderedRows?list[renderedRows-1]:null;
+      if(G==="day"&&(!pv||!!pv.forecast!==!!it.forecast)){ const zr=document.createElement("tr"); zr.className="zoneHd"; /* בפועל · תחזית once, where the zone starts */
+        const zh=document.createElement("th"); zh.colSpan=NCOL; zh.textContent=t(it.forecast?"wkGrpFc":"wkGrpAct"); zr.appendChild(zh); frag.appendChild(zr); }
+      frag.appendChild(builder(it)); }
     if(moreTr.parentNode===tbody) tbody.insertBefore(frag,moreTr);
     else tbody.appendChild(frag);
     const left=list.length-renderedRows;
@@ -12358,10 +12362,10 @@ $sh("shCopyTxt").addEventListener("click",async()=>{
   try{ await navigator.clipboard.writeText(state._share.txt); showToast("📋 "+t("shCopiedTxt"),true); }catch(e){ showToast("⚠ "+t("shCopyFail"),false); } });
 document.getElementById("exportTrends").addEventListener("click",()=>{
   const rows=[];
-  document.querySelectorAll("#trendsTable tr").forEach(tr=>{
+  document.querySelectorAll("#trendsTable tr:not(.zoneHd)").forEach(tr=>{
     const cells=[...tr.querySelectorAll("th,td")].map(c=>{
       const el=c.cloneNode(true); el.querySelectorAll(".info").forEach(x=>x.remove());
-      el.querySelectorAll(".trDate[data-ds]").forEach(x=>{ x.textContent=fmtDx(x.dataset.ds); }); // a file: the date Excel reads
+      el.querySelectorAll(".trDate[data-ds]").forEach(x=>{ x.textContent=fmtDx(x.dataset.ds)+(tr.dataset.fc?t("forecastTag"):""); }); // a file: the date Excel reads
       return csvQuote(el.textContent.trim());
     });
     rows.push(cells.join(","));
