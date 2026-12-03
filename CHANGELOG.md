@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 🎨 Design cook run (1h, cook/BRIEF.md · cook/ROUNDS.md · DESIGN_UPGRADE_PLAN.md)
+
+*As a shift manager, I want the loudest thing on screen to be the one that's most wrong, so that my eye goes there first.*
+Given a week where every half hour is under the target, When I open the matrix, Then the daily row says it once in red
+and the cells share one quiet shade — only cells ≥ 18 points under stay loud. Measured by `tests/browser/design-shots.js`.
+
+- **Alarm flood (ISA-101).** Matrix (`mxBands` → `flood`, `tier-flood`) and Date Trends (`trFlood`, `.goalBar.fl`): when ≥ 3 of 4
+  cells / days are under and the spread is too narrow to rank, the moderate ones share one quiet shade; the summary row stays loud.
+- **Quiet normal (rule 26).** On-target matrix cells are white (green in the text); break places are navy, not green; the healthy
+  breaks tile is white; the 66-square strip shows only when someone is missing a break; the validation to-do rows lose their fill;
+  Recruitment's trajectory keeps ONE boxed line (the decision).
+- **No mark that argues with the %.** "More than the model sizes for" on a cell under the target = a hollow ■ with its own key
+  (`legOverSoft`), the mirror of the hollow ● that already existed.
+- **The measured floor (rules 27–29).** `body{font-variant-numeric:tabular-nums}`; rem font sizes on a scale (.62 · .72 · .8 · .86 ·
+  .95rem), weights 800/900 → 700, 500 → 400; summary / link buttons / chips / `.btn` / `.seg` ≥ 24px; switches 42 × 24 and ON
+  fills its track (`--sw-on`).
+- **The journey.** Home with data: the drop boxes become status cards, the hero one line, and ONE next step "Open the weekly
+  matrix". Date Trends: "Forecast" / "Actual" as one heading row where the zone starts (rule 22), the CSV keeps the mark.
+- Measured (HE, 8 pages): font sizes per view 7–17 → 5–11; targets < 24px 128 → 12; numbers without tabular digits 55 → 0.
+
 ### ⏱ No-shows: what to give, and why (NOSHOWS_INPUT_SPEC.md)
 
 *As a planner, I want to see that no-shows are the gap between the committed hours and the login, load the committed

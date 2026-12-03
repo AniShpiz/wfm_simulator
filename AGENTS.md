@@ -38,6 +38,7 @@ Companion docs (read the one matching your task before editing):
 - `DESGIN.md` (sic): product design principles — the bar (rules 1–35), personas + the week's journey, design tokens
 - `HOLIDAY_FORECAST_SPEC.md`: the plan for holiday forecasting (Hanukkah factor, eves, the week after) — the bar, evidence, `holGate`, tests
 - `CHANGELOG.md`: unreleased changes log — update it with your change
+- `DESIGN_UPGRADE_PLAN.md`: the phased design-upgrade plan (measured baseline, tokens, Home status, salience) — read before a design phase
 
 ## Non-negotiable rules
 
