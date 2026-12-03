@@ -179,6 +179,12 @@ td .short{display:inline-block;width:6px;height:6px;border-radius:50%;background
 /* soft short: fewer bodies than the model sizes for, yet the shown service is on target */
 td .short.soft{background:transparent;box-shadow:inset 0 0 0 1.5px #c22}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--muted);margin-top:7px;padding-bottom:2px}
+/* the matrix key speaks only of what is on the grid now (rule 19 + room for the grid); each sentence is its hover */
+.mxLeg{margin-top:5px;row-gap:3px;cursor:help}
+#page-matrix:not(:has(#matrixTable :is(td.tier-exc,td.tier-good))) .lgOn,#page-matrix:not(:has(#matrixTable td.tier-near)) .lgNear,
+#page-matrix:not(:has(#matrixTable :is(td.tier-warn,td.tier-poor,td.tier-bad,td.tier-crit,td.tier-flood))) .lgBelow,
+#page-matrix:not(:has(#matrixTable .short:not(.soft))) .lgShort,#page-matrix:not(:has(#matrixTable .short.soft)) .lgShortSoft,
+#page-matrix:not(:has(#matrixTable .overm.soft)) .lgOverSoft,#page-matrix:not(:has(#matrixTable .overm:not(.soft))) .lgOver{display:none}
 .legend span i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
 
 /* ---------- Policy panel (horizontal, beneath matrix) ---------- */
@@ -1105,27 +1111,26 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       </div>
       <div class="banner good" id="decayBanner"></div>
       <div class="tablewrap"><table id="matrixTable"></table></div>
-      <div class="legend">
+      <div class="legend mxLeg" data-i18n-title="legEdit"><!-- the key = only the marks on the grid now, in short words; each sentence + "click a cell to edit" live in the hover (more room for the grid) -->
         <!-- three words, not seven swatches: on target · close · below (darker = look first).
              The live cut-offs live in the hover of the gradient, not on screen. -->
         <span style="display:inline-flex;align-items:center;gap:5px" data-i18n-title="tipScale">
-          <i style="background:#fff;box-shadow:inset 0 0 0 1px var(--border)"></i><span data-i18n="legOn">on target</span>
-          <i style="background:#eef3c6;margin-inline-start:6px"></i><span data-i18n="legNear">close</span>
-          <i class="lgGrad" id="mxScale"></i><span data-i18n="legBelow">below — darker = look first</span>
+          <span class="lgOn"><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--border)"></i><span data-i18n="legOn">on target</span></span>
+          <span class="lgNear"><i style="background:#eef3c6;margin-inline-start:6px"></i><span data-i18n="legNear">close</span></span>
+          <span class="lgBelow"><i class="lgGrad" id="mxScale"></i><span data-i18n="legBelow">below — darker = look first</span></span>
           </span>
-        <span><i style="background:#c22;border-radius:50%"></i><span data-i18n="legShort">understaffed — fewer scheduled than the target needs</span></span>
-        <span><i style="background:transparent;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c22"></i><span data-i18n="legShortSoft">fewer than the model sizes for — yet service is on target</span></span>
-        <span><i style="background:transparent;border-radius:1px;box-shadow:inset 0 0 0 1.5px #8a63d2"></i><span data-i18n="legOverSoft">more than the model sizes for — yet service is under the target</span></span>
-        <span><i style="background:#8a63d2"></i><span data-i18n="legOver">overstaffed — more than the target needs (answer rate won't be 100% — that's normal)</span></span>
+        <span class="lgShort" data-i18n-title="legShort"><i style="background:#c22;border-radius:50%"></i><span data-i18n="legShortS">understaffed</span></span>
+        <span class="lgShortSoft" data-i18n-title="legShortSoft"><i style="background:transparent;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c22"></i><span data-i18n="legShortSoftS">short on paper · on target</span></span>
+        <span class="lgOverSoft" data-i18n-title="legOverSoft"><i style="background:transparent;border-radius:1px;box-shadow:inset 0 0 0 1.5px #8a63d2"></i><span data-i18n="legOverSoftS">over on paper · under target</span></span>
+        <span class="lgOver" data-i18n-title="legOver"><i style="background:#8a63d2"></i><span data-i18n="legOverS">overstaffed</span></span>
         <!-- ⏱ time on the cells — each only while its mark is on screen (the week that holds today) -->
         <span id="mxNowLeg" style="display:none"><i class="lg-now"></i><span data-i18n="mxNowLeg">now</span></span>
         <span id="mxPastLeg" style="display:none"><i class="lg-past"></i><span data-i18n="mxPastLeg">already passed</span></span>
-        <span id="mxWhoLeg" style="display:none"><i class="lg-who">👥</i><span data-i18n="mxWhoLeg">click the reps number — who should be on</span></span>
+        <span id="mxWhoLeg" style="display:none" data-i18n-title="mxWhoLeg"><i class="lg-who">👥</i><span data-i18n="mxWhoLegS">who should be on</span></span>
         <!-- legDecay belongs to the hidden Policy Optimizer (see #polSection) -->
         <span style="display:none"><i style="background:var(--magenta)"></i><span data-i18n="legDecay">flex-policy dip applied</span></span>
         <!-- ↩ the returning-calls marks — only while they are on screen -->
         <span id="mxRetLeg" style="display:none"><i class="lg-ret"></i><span data-i18n="trRetL">↩ returning calls</span> <i class="lg-cause" style="margin-inline-start:8px"></i><span data-i18n="trCauseL">a day that sends calls back</span></span>
-        <span data-i18n="legEdit">Click any cell to edit values.</span>
       </div>
     </div>
     <!-- item 3: policy builder relocated to a horizontal panel beneath the matrix.
@@ -2053,6 +2058,7 @@ en:{
   legGood:"≥ 90% — meets target", legWarn:"80–89.9% — warning", legBad:"< 80% — breach",
   legShort:"understaffed (scheduled < required)", legShortSoft:"fewer than the model sizes for — yet service is on target", legDecay:"flex-policy dip applied",
   legEdit:"Click any cell to edit values.",
+  legShortS:"understaffed", legShortSoftS:"short on paper · on target", legOverSoftS:"over on paper · under target", legOverS:"overstaffed", mxWhoLegS:"who should be on",
   closed:"Closed", noData:"—",
   trendsTitle:"Date Trends — history & forward projection",
   
@@ -2685,6 +2691,7 @@ he:{
   legGood:"‏90% ומעלה — עומד ביעד", legWarn:"‏80–89.9% — אזור אזהרה", legBad:"מתחת ל־80% — חריגה",
   legShort:"תת־איוש (משובצים < נדרשים)", legShortSoft:"פחות ממה שהמודל מחשב — אך השירות ביעד", legDecay:"הופעלה ירידת מדיניות",
   legEdit:"לחצו על תא לעריכת ערכים.",
+  legShortS:"תת־איוש", legShortSoftS:"חסר לפי המודל · ביעד", legOverSoftS:"עודף לפי המודל · מתחת ליעד", legOverS:"איוש יתר", mxWhoLegS:"מי אמור לעבוד",
   closed:"סגור", noData:"—",
   trendsTitle:"מגמות תאריכים — היסטוריה ותחזית קדימה",
   
