@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### ✨ Apple-Grade Design Polish, Storage Durability Guard (Rule 41) & Live API Connectivity (`WFM_CONNECTORS`)
+
+*As a planner / WFM lead, I want every page of the simulator to feel calm, responsive and Apple-grade (2 font weights, zero overlapping labels, 1-row 1024px header, document-anchored footer, quiet tables), keep multi-year history safely inside browser storage, and connect any data input to a live API or custom adapter through the same parser, so that daily work is effortless today and ready for automated enterprise feeds.*
+Given all 8 pages in HE & EN at 1440×900 and 1024×768 with real multi-year history + sidur/iron + courses, When I navigate across every page, reload the browser, or ingest JSON via `WFM_CONNECTORS.ingest()`, Then `design-rules.js` reports 0 offenders, every page uses strictly 2 font weights (`400`/`700`), Trends emoji noise drops 5× (`53 → 11`), Workforce bar labels never collide with the need line, 3-year storage stays at 21% of quota (`1.09M / 5.2M`) with 100% reload survival, and all 7 data channels support opt-in REST/adapter sync with secrets isolated to `sessionStorage`.
+
+- **Apple-grade visual & layout craft across all 8 pages (DESGIN rules 26–35).**
+  - **2-weight typography discipline**: Added `b,strong{font-weight:700}` and consolidated all `font-weight:600` → `700` across CSS/JS, bringing all 8 pages from 3–4 weights (including browser-computed `900` on Recruitment) down to **strictly 2 weights (`400`/`700`)**; snapped ad-hoc font sizes and border radii onto clean tokens (`--r-xs:4px`, `--r-sm:8px`, `--r-md:12px`, `--r-pill:999px`, `--shadow-sm`, `--shadow-md`, `--bg:#f4f6f9`).
+  - **1-row responsive header down to 1024px**: Compacted header/nav spacing and ellipsized `.brand` subtitle below `1180px` (full title on hover), eliminating 2-row wrapping on 1024×768 laptops.
+  - **Document-anchored footer (`#footerBar` + `#stripe`)**: Replaced `position:fixed` + `padding-bottom:78px` with a flexbox page shell (`body.mxFit` keeps Matrix 100vh lock cleanly) — reclaiming 78px of viewport and eliminating mid-page slicing on scrollable pages and full-page screenshots.
+  - **Targeted page fixes**: Date Trends hides per-row `📈` until row hover/focus (`53 → 11` emoji) and moves `holPill` to CSS classes; Workforce fixes `.ibB .ouLbl` overlapping `.ibN` orange forecast line (`z-index:3` + halo) and folds `#wfValCard` by default (`2050 → 1909px`); Recruitment upgrades `#kpiHcSkills` chips to `.hcChip` (`min-height:24px`, fixing undersized button targets) and folds `#injCard` by default with live `#injSum` headcount summary (auto-opens when simulations exist).
+- **Browser storage budget & durability rule (`DESGIN.md` Rule 41 + Workspace Reset fix).**
+  - Audited 3-year real history (`2023_2026_nov.csv`, 1,189 days) + week-27 `.xls` + 10 courses: `1,089,433` chars (**21.0% of ~5.2M ceiling**), **100% reload survival**.
+  - Codified Rule 41 in `DESGIN.md` and `AGENTS.md` (no persisted caches, compact `daysPack` v2, layered keys, clean reset). Fixed `#confirmYes` workspace reset to also remove `PERSIST_IN` (`wfmSimInputs`), `PERSIST_SRC` (`wfmSimSrc`), and `sessionStorage.wfmSimApiSecrets`.
+- **Live API Connectivity Infrastructure (`window.WFM_CONNECTORS`, `API_CONNECTORS.md`).**
+  - Unified, opt-in API bridge wired into **every data input surface** across all 7 channels (`fc`, `sidur`, `commit`, `unav`, `cons`, `courses`, `fri`) — Home dropzones + hub, Auto-Scheduler constraints, Recruitment courses, Hourly modal, Friday rotation card, and Settings.
+  - Supports REST (`fetch` + timeout + Bearer/API-Key/Basic/Custom auth), nested JSON `dataPath`, `fieldMap`, CSV/XLSX binary responses, custom corporate adapters (`WFM_CONNECTORS.registerAdapter`), programmatic `WFM_CONNECTORS.ingest()`, per-channel JSON schemas, and config JSON export/import.
+  - Privacy & silence: zero network calls unless configured and synced; `apiConnectors` excluded from `wfm-config.js` (`TEAM_SKIP`); auth tokens live only in `sessionStorage`; `#apiChip` stays hidden unless a configured connector fails.
+- **Complete Page-by-Page User Stories & Tests.** Added full 8-page + API User Stories matrix to `DESGIN.md`; added `API_CONNECTORS.md`, `tests/unit/api-connectors.test.js`, and `tests/browser/api-connectors.js`; updated `DATA_PRIVACY.md` and `AGENTS.md`.
+
 ### 🎯 Recruitment reconciliation, Executive Brief & speed boost (DESGIN rules 36–40)
 
 *As a recruitment & training lead, I want every number across Recruitment, Date Trends, What-If and the executive report to agree from one model and export a concise management brief without deleting sections in Word, so that management sees one clear, fast, indisputable picture.*

@@ -27,6 +27,12 @@ No server backend is required for core functionality.
   from the files (the Friday memory and the iron history inside the settings are rep names, as in the browser's own
   save). It is written only when the user presses "Save these settings for the team", to the place they choose.
 
+- 🔌 **Live API Connectors (optional, opt-in only)**: Every data input (`fc`, `sidur`, `commit`, `unav`, `cons`, `courses`,
+  `fri`) supports optional REST API / custom adapter connectivity (`API_CONNECTORS.md`). Zero network requests are ever
+  made unless the user explicitly configures an endpoint and triggers Sync (or turns on auto-refresh). Connector metadata
+  stays local (never exported to `wfm-config.js`), and auth tokens/secrets are stored **only** in `sessionStorage`
+  (`wfmSimApiSecrets`), cleared automatically when the tab closes or on Workspace Reset.
+
 ## Local Storage
 
 The app stores workspace/data state in browser localStorage to improve continuity across refreshes.
