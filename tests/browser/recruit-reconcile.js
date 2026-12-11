@@ -1,0 +1,161 @@
+// 🎯 Cross-page reconciliation, active courses, ramp-up parity, Executive Brief vs Full Report, and silent validation strip.
+// Pinned "today" = Fri 11-Dec-2026 so fixtures are 100% deterministic.
+const puppeteer = require("puppeteer-core");
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.join(__dirname, "..", "..");
+const APP = path.join(ROOT, "index.html").replace(/\\/g, "/");
+const XLS = path.join(ROOT, "סידור עבודה מושלם שירות שבוע 27 עדכני.xls");
+const pad = n => String(n).padStart(2, "0");
+
+// Synthetic 25-month history ending 22-Nov-2026 (unlocks 12-month horizon through Nov-2027, gap to today = 19 days)
+const fcCSV = (() => {
+  const rows = ["תאריך,שעה,שיחות,אורך שיחה ממוצע,נציגים,שיחות נענות"];
+  const d = new Date(2024, 10, 1);
+  for (; d <= new Date(2026, 10, 22); d.setDate(d.getDate() + 1)) {
+    const di = d.getDay(); if (di === 6) continue;
+    for (let h = 8; h < (di === 5 ? 13 : 18); h++) for (const m of ["00", "30"]) {
+      const peak = (h >= 10 && h <= 14) ? 1.25 : 0.85;
+      const v = Math.round(95 * peak + (h % 3) * 8);
+      rows.push(`${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()},${h}:${m},${v},300,32,${Math.round(v * 0.86)}`);
+    }
+  }
+  return rows.join("\n");
+})();
+
+(async () => {
+  const b = await puppeteer.launch({ executablePath: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", headless: "new" });
+  const p = await b.newPage();
+  await p.setViewport({ width: 1400, height: 900 });
+  const errs = [], out = [];
+  const ok = (c, m) => out.push((c ? "ok   " : "not ok ") + m);
+  p.on("pageerror", e => errs.push("PAGEERROR: " + e.message));
+
+  await p.evaluateOnNewDocument(() => {
+    const FIX = new Date(2026, 11, 11, 11, 0).getTime(), D = Date; // 2026-12-11
+    class FD extends D { constructor(...a) { super(...(a.length ? a : [FIX])); } static now() { return FIX; } }
+    window.Date = FD;
+  });
+
+  await p.goto("file:///" + APP, { waitUntil: "load" });
+  await p.evaluate(() => localStorage.clear());
+  await p.reload({ waitUntil: "load" });
+  await p.evaluate(() => setLang("he"));
+
+  await p.evaluate(async csv => {
+    const f = new File([csv], "fc.csv");
+    ingestSuccess(ingestRows(await bytesToGrid(await f.arrayBuffer()), "forecast"), "forecast");
+  }, fcCSV);
+
+  const b64 = fs.readFileSync(XLS).toString("base64");
+  await p.evaluate(async b64 => {
+    const buf = Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
+    const res = await bytesToGrid(buf);
+    ingestSuccess(ingestRows(res, "roster"), "roster");
+  }, b64);
+
+  const r = await p.evaluate(() => {
+    state.settings.attrition = 4;
+    state.settings.capLens = "real";
+    state.settings.planTo = "2027-03-31";
+    // Mix of: (1) already graduated between maxDate & today (MUST NOT be double-counted!),
+    // (2) ACTIVE course started before today, graduating after today (MUST be counted in hirePlan!),
+    // (3) future course
+    state.cohorts = [
+      { name: "קורס שהסתיים", site: "ב\"ש", count: 12, start: "2026-11-16", duration: 12, yield: 85, skill: "", wd: true }, // floor ~03-Dec (<= today!)
+      { name: "קורס פעיל כעת", site: "בית", count: 10, start: "2026-12-07", duration: 12, yield: 85, skill: "", wd: true }, // active! floor ~23-Dec (> today!)
+      { name: "קורס עתידי", site: "ב\"ש", req: 12, start: "2027-01-11", duration: 12, yield: 85, skill: "", wd: true }
+    ];
+    cohortsChanged();
+    document.getElementById("tab-recruit").click();
+
+    const sh = scopeHc(), today = iso(new Date());
+    const hp = hirePlan(null);
+    const feb = hp.months.find(m => m.m === "2027-02");
+    const febMidDay = Math.round((fromISO("2027-02-15") - fromISO(today)) / 86400000);
+    const outFeb = hcAtDay(febMidDay, false, sh.hc, sh.skillF, today);
+    const lsFeb = lensScale("2027-02-15");
+
+    // Verify no double counting of already-graduated course:
+    // without the active/future courses, lensScale on 2026-12-12 must be ~1.0 (not inflated by the 12-rep course that ended 03-Dec!)
+    const lsTomorrow = lensScale("2026-12-12");
+
+    // Verify active course is counted in hirePlan: compare E0 in Feb with vs without active course
+    const E0WithActive = feb.E0;
+    const saved = JSON.stringify(state.cohorts);
+    state.cohorts = state.cohorts.filter(c => c.name !== "קורס פעיל כעת");
+    cohortsChanged();
+    const febNoActive = hirePlan(null).months.find(m => m.m === "2027-02");
+    const E0WithoutActive = febNoActive.E0;
+    state.cohorts = JSON.parse(saved);
+    cohortsChanged();
+
+    // Check Executive Brief vs Full Report
+    state.settings.repPreset = "brief"; state.settings.repSec = {};
+    const t0 = performance.now();
+    const brief = rcReportHtml();
+    const briefMs = Math.round(performance.now() - t0);
+    state.settings.repPreset = "full"; state.settings.repSec = {};
+    const full = rcReportHtml();
+    state.settings.repPreset = "brief";
+
+    // Check mon table ends at planTo's month (2027-03), NOT beyond it!
+    const monSec = brief.slice(brief.indexOf(">חודש אחרי חודש"), brief.indexOf("<h3", brief.indexOf(">חודש אחרי חודש") + 10));
+    const hasAprInMon = /אפריל 2027/.test(monSec);
+    const hasMarInMon = /מרץ 2027/.test(monSec);
+
+    // Check KPI reconciliation: shows today hc, month 1 need, and exact diff
+    const kpiSec = brief.slice(brief.indexOf(">המספרים"), brief.indexOf("<h3", brief.indexOf(">המספרים") + 10));
+    const mo0 = hp.months[0];
+    const gap0 = Math.ceil(mo0.N - mo0.H0 - 0.05);
+
+    // Check silent validation strip: clean when no overlaps, appears when overlap is added
+    const cleanValidN = document.getElementById("rcValid").children.length;
+    state.cohorts.push({ name: "קורס חופף ב\"ש", site: "ב\"ש", req: 8, start: "2027-01-12", duration: 12, yield: 85, skill: "", wd: true });
+    cohortsChanged();
+    document.getElementById("tab-recruit").click();
+    const ovlValidN = document.getElementById("rcValid").children.length;
+
+    return {
+      shHc: sh.hc,
+      lensFromVal: lensFrom(),
+      lsTomorrow: +lsTomorrow.toFixed(4),
+      lsFeb: +lsFeb.toFixed(4),
+      lsFebHc: +(sh.hc * lsFeb).toFixed(1),
+      hpFebE0: +E0WithActive.toFixed(1),
+      outFeb: +outFeb.toFixed(1),
+      activeGain: +(E0WithActive - E0WithoutActive).toFixed(1),
+      activeGradCount: hp.activeGrad.length,
+      briefHasHow: /class="how"/.test(brief),
+      briefHasShadow: /תוכנית עבודה לשיפור מדדים/.test(brief),
+      briefHasOut: /כמה נציגים יהיו לנו\?/.test(brief),
+      briefHasRules: /מגבלות קורסים/.test(brief),
+      briefHasExpAr: /צפוי/.test(brief.slice(brief.indexOf(">הקורסים מספיקים?"))),
+      fullHasHow: /class="how"/.test(full),
+      fullHasOut: /כמה נציגים יהיו לנו\?/.test(full),
+      hasMarInMon, hasAprInMon,
+      kpiHasBoth: kpiSec.includes(String(sh.hc)) && kpiSec.includes(String(mo0.N)) && (gap0 <= 0 ? kpiSec.includes("✓") : kpiSec.includes("−" + gap0)),
+      cleanValidN, ovlValidN, briefMs
+    };
+  });
+
+  ok(r.lensFromVal === "2026-12-11", "lensFrom anchors to today when Iron is loaded (" + r.lensFromVal + ")");
+  ok(r.lsTomorrow <= 1.005 && r.lsTomorrow >= 0.99, "already-graduated course is NOT double-counted in lensScale (" + r.lsTomorrow + ")");
+  ok(r.activeGradCount === 1 && r.activeGain >= 7 && r.activeGain <= 9, "active course (start < today < floor) IS counted in hirePlan (+" + r.activeGain + " eff reps)");
+  ok(Math.abs(r.hpFebE0 - r.outFeb) <= 1.5 && Math.abs(r.lsFebHc - r.outFeb) <= 0.5, `headcount parity across hirePlan (${r.hpFebE0}), Outlook (${r.outFeb}) and Trends lens (${r.lsFebHc})`);
+  ok(!r.briefHasHow && !r.briefHasShadow && !r.briefHasOut && !r.briefHasRules, "Executive Brief strips internal formulas, shadow price, redundant outlook & rules");
+  ok(r.fullHasHow && r.fullHasOut, "Full Analysis mode keeps all technical sections & notes");
+  ok(r.hasMarInMon && !r.hasAprInMon, "Month-by-month table stops cleanly at planTo's month (Mar 2027, no Apr 2027)");
+  ok(r.kpiHasBoth, "Report KPI section reconciles today's team, Month 1 needed, and exact gap");
+  ok(r.briefHasExpAr, "Report 'Are your courses enough?' table includes Expected AR column matching Month-by-month");
+  ok(r.cleanValidN === 0 && r.ovlValidN >= 1, `Validation strip is silent when healthy (${r.cleanValidN}) and flags real overlaps (${r.ovlValidN})`);
+  ok(r.briefMs < 600, `Executive Brief generates fast (${r.briefMs} ms < 600 ms)`);
+
+  console.log(out.join("\n"));
+  if (errs.length) console.log(errs.join("\n"));
+  const pass = out.every(x => x.startsWith("ok")) && !errs.length;
+  console.log(pass ? "ALL PASS" : "FAILURES");
+  await b.close();
+  process.exit(pass ? 0 : 1);
+})().catch(e => { console.error(e); process.exit(1); });
