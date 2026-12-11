@@ -214,6 +214,32 @@ and a planner at the end of a long day see the same thing. Rules 27–28 and par
     text floor, button names, the hand cursor and reduced motion on all 8 pages × EN/HE. It passes before a merge.
     A new exemption is written in the test, with its reason.
 
+### Rules 36–40 — Production & Executive Bar (from the owner's Apple-Grade Playbook, Dec 2026)
+
+Distilled from the owner's production engineering & product principles (`production_engineering_playbook.md` and the
+owner's insistence list), adapted for a zero-dependency desktop WFM simulator:
+
+36. **Single source of numerical truth across every page and export.** Two pages (or two sections of the executive
+    report) showing the same month, headcount, or service-level projection MUST read the **same underlying model** —
+    same anchor date (`lensFrom`), same active-course inclusion (`floor > today`), same 30-day ramp-up (`cohortRamp`),
+    same hourly availability (`scenEff`), same plan horizon (`planTo`). Never freeze one week for a multi-month curve
+    or scrape stale text from the DOM to build a report.
+37. **Zero-click executive output (nothing left to delete in Word).** Every exported management document defaults to
+    a concise **Executive Brief** — only the numbers and tables a manager acts on, with zero internal math formulas,
+    zero redundant sections, and every table reconciled to the same date horizon and time base (`⏱`). Deeper technical
+    breakdowns live one click away ("Full analysis").
+38. **Zero friction & zero-touch inference ("0 vs 1 click is a chasm").** Whatever the system can infer from context
+    (active courses, skill scope, login time base, plan end date, overlapping rules) it handles automatically without
+    asking the user. Silent when healthy (rule 7); when an actionable anomaly exists, surface one compact clickable
+    chip that jumps straight to the fix — never a stack of banners.
+39. **Spec-first truth tables, idempotency & regression proof.** Before touching complex multi-view math, write out
+    the edge-case truth table (e.g., active vs future vs historical courses, holiday-mix months, zero headcount,
+    before/after applying a plan). Actions must be **idempotent** (applying the plan's own recommendation leaves 0
+    remaining gap), and every real-world bug fix ships with a browser/unit regression test (`Repro Test`).
+40. **Bounded caches & zero-freeze hot paths (BEFORE → AFTER benchmarked).** Heavy loops (`ahtHier`, `forecastDay`,
+    `rankModels`, `hirePlan`, `rcReport`) use bounded caches (`WeakMap` / LRU / per-version memo), never wipe pure-math
+    caches (`memo`) on view/lens toggles, and prove performance gains with measured BEFORE → AFTER numbers on real data.
+
 ## Who uses it: personas and their week
 
 | Persona | Their question | Time zone | Where they work |

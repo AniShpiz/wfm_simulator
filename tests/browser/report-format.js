@@ -33,19 +33,23 @@ const APP = path.join(__dirname, "..", "..", "index.html").replace(/\\/g, "/");
     state.settings.repSec = { kpi: false, traj: false, mon: false, plan: false, gantt: true, wi: false, shadow: false, out: false, rules: false };
     cohortsChanged();
     const g = rcReportHtml();
-    state.settings.repSec = {}; // every section, for the whole-report check
-    return [g, rcReportHtml(), state.cohorts[4].name];
-  }).then(([g, all, nm]) => { globalThis.ALL = all; globalThis.NM = nm; return g; });
+    state.settings.repSec = {}; state.settings.repPreset = "brief"; // default Executive Brief: concise, no redundant out/rules/formulas
+    const brief = rcReportHtml();
+    state.settings.repPreset = "full"; // Full Analysis: includes outlook & course rules too
+    return [g, brief, rcReportHtml(), state.cohorts[4].name];
+  }).then(([g, brief, all, nm]) => { globalThis.BRIEF = brief; globalThis.ALL = all; globalThis.NM = nm; return g; });
   const MARKS = /[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/;
   // Word has no isolates (LRI\u2026PDI = boxes); it does keep the RLM, which holds "5:00 \u2192 4:09" and "4%" together
   const ISO = new RegExp("[" + String.fromCharCode(0x2066) + "-" + String.fromCharCode(0x2069) + "]");
   ok(!MARKS.test(NM), "a saved course name loses its hidden marks (" + NM + ")");
-  ok(!ISO.test(ALL), "no isolate marks anywhere in the full report");
+  ok(!ISO.test(ALL) && !ISO.test(BRIEF), "no isolate marks anywhere in brief or full report");
   const g = html.slice(html.indexOf('<table class="gantt"'), html.indexOf("</table>", html.indexOf('<table class="gantt"')));
   ok(!ISO.test(g), "no isolate marks in the Gantt (Word keeps the RLM)");
+  const H3B = [...BRIEF.matchAll(/<h3[^>]*>([^<]*)</g)].map(m => m[1]);
+  ok(H3B.join("|") === "המספרים|גאנט קורסים (גם ברשימה למטה)" && !/class="how"/.test(BRIEF), "Executive Brief omits redundant outlook/rules & internal formulas (" + H3B.join(" | ") + ")");
   const H3 = [...ALL.matchAll(/<h3[^>]*>([^<]*)</g)].map(m => m[1]);
-  // no forecast here: the plan / What-If / work plan sections stay out \u2014 the rest keeps the summary's order, the Gantt last
-  ok(H3.join("|") === "המספרים|כמה נציגים יהיו לנו?|מגבלות קורסים|גאנט קורסים (גם ברשימה למטה)", "sections in the summary's order (" + H3.join(" | ") + ")");
+  // no forecast here: the plan / What-If / work plan sections stay out \u2014 Full Analysis keeps the summary's order, the Gantt last
+  ok(H3.join("|") === "המספרים|כמה נציגים יהיו לנו?|מגבלות קורסים|גאנט קורסים (גם ברשימה למטה)", "Full Analysis sections in the summary's order (" + H3.join(" | ") + ")");
   ok(/<h3 style="page-break-before:always">גאנט/.test(ALL), "the Gantt starts its own page");
   const L = ALL.slice(ALL.indexOf('<table class="clist"'));
   ok(/>פתיחת קורס<.*>ימי הקורס<.*>דרישת גיוס<.*>נציגים בקורס<.*>פער \(דרישה פחות נציגים\)<.*>סטטוס זמן</.test(L), "the course list: start, days, target, reps in course, gap, status");

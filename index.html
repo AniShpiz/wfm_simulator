@@ -364,7 +364,13 @@ input[type=range]{accent-color:var(--navy);cursor:pointer}
    CSS order (not a DOM move) keeps the markup untouched; only the recruit page turns flex. */
 #page-recruit.active{display:flex;flex-direction:column}
 #page-recruit>.kpis{order:-6} #rcRepWrap{margin-inline-start:auto;font-weight:400;font-size:.8rem} #trajCard>summary h2::after{margin-inline-start:8px!important}
-.splitbtn .menu.rcRepM{min-width:290px} .rcRepM label{display:flex;align-items:center;gap:8px;font-size:.8rem;margin:0 0 6px;cursor:pointer}
+.splitbtn .menu.rcRepM{min-width:300px} .rcRepM label{display:flex;align-items:center;gap:8px;font-size:.8rem;margin:0 0 6px;cursor:pointer}
+.rcRepPre{display:flex;width:100%;margin:0 0 8px} .rcRepPre button{flex:1;min-height:26px;font-size:.78rem;padding:4px 8px}
+.rcValid{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px} .rcValid:empty{display:none}
+.rcVChip{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:3px 10px;border-radius:999px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:#eef3fa;color:var(--navy)}
+.rcVChip.warn{background:#fdf6e3;color:var(--amber,#744c00);border-color:#e6cfa0}
+.rcVChip:hover{filter:brightness(.97)}
+.hpCut{font-size:.8rem;font-weight:600;color:var(--emerald);background:#eef8f1;border:1px solid #b9e2c7;border-radius:8px;padding:4px 10px;margin:4px 0}
 .rcRepM .brkExpF{display:flex;gap:6px;margin-top:10px} .splitbtn .menu .rcRepM button,.rcRepM .brkExpF button{display:inline-block;width:auto;border:1px solid var(--border);border-radius:7px;padding:6px 11px}
 .splitbtn .menu.pad.rcRepM .brkExpF button:hover{background:var(--navy);color:#fff} #trajCard{order:-3} #whatIfCard{order:-2} #crsCard{order:-1}
 /* the courses feed the What-If above and the capacity outlook below — they sit between them */
@@ -1244,6 +1250,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <button class="linklike crsTpl" type="button" data-i18n="crsTpl">⬇ Excel template</button>
         </div>
         <div id="crsUndo"></div>
+        <div id="rcValid" class="rcValid"></div>
         <!-- first step, while there are no courses yet -->
         <div class="dropzone" id="dzCourses" style="margin-top:8px">
           <h3 data-i18n="crsTitle">Drop the course plan here</h3>
@@ -2485,7 +2492,7 @@ en:{
   trTipDay:"click = its row in the table", trTipOpen:"click = open its days", relNeed:"Needs at least 6 actual periods — pick days or a longer range.",
   relWeak:"Weakly", relMod:"Moderately", relStrong:"Strongly", relSent:"{s} related (r = {r}): every {dx} ({x}) ≈ {dy} ({y}).", relNone:"{x} and {y} barely move together here (r = {r}).",
   ibSum:"{p}% of the iron in the sidur",
-  cohDurS:"Course days", cohSite:"Location", hpOkMonths:"Yes — every month through {m}", hpShortN:"{n} months stay short", hpShortMo:"{m}: {x} short", hpDone:"Added {n} reps to the courses' recruiting targets.", hpUndo:"Undo", hpUndone:"The courses are back as they were", repBtn:"📄 Executive report", repPick:"What goes in", repKpi:"The numbers", repTraj:"The decision (trajectory)", repPlan:"Are your courses enough — month by month", repGantt:"Courses Gantt", repWi:"Reaching the target", repOut:"Headcount outlook", repRules:"Course limits", repTitle:"Recruitment & training — executive summary", repSub:"Made {d}", repEmpty:"Nothing picked.",repHist:"Historical",repNow:"Active now",repLvAht:"Handle time",repLvAttr:"Monthly attrition",repLvShrink:"Unavailable time",repLvAbs:"No-shows",repListNo:"Without improving the center",repListYes:"With the measures improved",repRec:"Recommended",repBasis:"Numbers by the courses as entered now ({n} reps in the courses ahead)",repBasisNoAdds:" — without the {n} recommended",repWiEnd:"{m} by {d}:",repWiCmp:"without → with the improvement",repWiGain:"Gain (pts)",repReachWith:"target {t}%: without — {a} · with — {b}",repReachOn:"reached {d}",repReachNo:"not reached",repSumTop:"In short: the next courses need an average of {a} more reps each",repSumAlso:", plus {c} ({n} reps)",repSumNew:"In short: {c} more ({n} reps)",repSumMiss:", after recruiting fell short {w} ({l})",repCrs1:"one new course",repCrsN:"{k} new courses",cohCountH:"The reps who came on the course's first day · empty = not typed: the plan counts {n} (the target)",cohCountFut:"Filled on the course's first day: how many reps came",repFullMo:"(full month)",repOkIfGantt:"Yes, every month through {m} — provided the recruiting Gantt is kept.",repCountOrig:"Original target",repLast1:"in the last course",repLastN:"in the last {w} courses",repNw:"two,three,four,five,six,seven,eight,nine,ten",repAnd:" and ",repGanttAlso:"(also listed below)",repNowS:"Active",repFut:"Future",repStart:"Course start",repReq:"Recruiting target",repGapReq:"Gap (target − reps)",repTimeSt:"Time status",repTotal:"Total",cohReqH:"What recruiting was asked for this course · empty = the location's class size ({n})", repMonth:"Month", repGap:"Short", repAdds:"What to add, by course (on top of what's entered)", repAdd:"Add",repChg:"Change in target", repFor:"For", repGanttKey:"ב\"ש blue · רחובות green · בית orange", repTgt:"target {t}%: reached {d}", repNoReach:"target {t}%: not reached within the horizon", repLevers:"The improvement, from today:", repDate:"Date", repToday:"Today", repHc:"Projected reps", repFile:"executive-summary", repWiNow:"with the courses as loaded", repHowKpi:"max deficit = needed − scheduled, worst day", repHowTraj:"the recruitment line comes from 'are your courses enough' · the profile = the weekly window with most of the shortfall", repHowPlan:"needed = the iron today × needed staffing ÷ staffing · expected = the month's average of today − leavers + courses", repHowOut:"today, less monthly attrition, plus course graduates", repMon:"Month by month (Date Trends)", repMix:"actual + forecast", repFc:"forecast", repAct:"actual", repGross:"Hours to schedule (committed)", repMet:"Days at {t}%", repScope:"Skills: {s}", repAll:"the whole center", hpTotal:"total {n}", hpGroup:"Not at the same time", hpGroupHint:"Locations with the same letter never run a course at the same time.", hpPairsT:"Not at the same time:", hpPairsHint:"Locations lit in the same row never run a course at the same time — a new course in one waits for the others'.", hpStillShort:"Still short, even with the additions:", hpWhyFullLate:"Why: the courses that graduate in time are full, and a new course can only start after the planned ones (one at a time per location) — the first one graduates {d}.", hpWhyLate:"Why: even a new course opened now graduates only {d}.", hpWhyFull:"Why: the courses that graduate in time are full.", hpWhyDo:"Shorter courses or bigger classes (⚙ Course rules) help.", hpRuleAdd:"+ another rule", hpRuleDup:"That rule is already there (or inside another rule) — not added twice", hpScen:"Scenario from the What-If: {l}", hpScenWas:"(instead of +{n} without it)", hpApplyScen:"✓ Update the ticked courses — by this scenario", hpProdChk:"Check by the history's productivity: ~{n} needed", repScen:"Provided that this is achieved — {l} — the courses need +{n} more reps (without the improvement: +{b}).", repScenSame:"Provided that this is achieved — {l} — the plan stays the same (+{b}).", repScenNote:"A scenario, not a forecast: it holds only if the improvement really happens. The plan above is the situation without it.", crsOverlapSite:"Runs at the same time as {n} — {s} runs up to {k} at once (⚙ Course rules)", crsOverlapRule:"Runs at the same time as {n} — your rule: {s} never at the same time", hpAtOnce:"At once", shTitle:"💲 Shadow price — what each improvement is worth", shStep:"One step", shNow:"The step adds: now", shEnd:"The step adds: by {d}", shHint:"One step at a time, everything else as is — less attrition pays over time, not today.", shAbsAht:"{d} min shorter ({p})", shAbsAttr:"{p} a month (≈ {n} fewer reps leaving a month)", shAbsShrink:"{p} of the shift (≈ {n} more reps answering)", shAbsAbs:"{p} don't come (≈ {n} more reps answering)", shLv_ahtCut:"{s}% shorter calls", shLv_attrCut:"{s}% less attrition", shLv_shrinkCut:"{s}% less unavailable time", shLv_absCut:"{s}% fewer no-shows", shGain:"→ {m} {n} pts now · {e} by {d}", shLever:"Lever", shAlone:"Enough alone, instead of recruiting?", shTarget:"yes, with a {v}% improvement", shNotAlone:"no, not even at the most", shNoNeed:"no extra recruiting needed", shZero:"0% today (Settings) — nothing to improve",  shPt:"pt", shTargetPt:"yes, with +{v} pts availability", repShadow:"Work plan to improve the measures", repHowShadow:"what one 'step' of each measure is worth", repUntil:"Until {d}", planToL:"Plan until", planToReco:"forecast end", dpToday:"Today", dpPrev:"Previous month", dpNext:"Next month", dpClear:"Clear", planToTip:"Both charts, the monthly plan and the executive report run to this date. Now: the forecast's end ({d}).", planToTipOwn:"Your date — both charts, the monthly plan and the executive report run to it. The forecast ends {d}.", planToRange:"Pick a date between 2 weeks and a year from today", wiUnreachBy:"not reached by {d}", wiGap:"{g} pts short", crsSelN:"{n} selected", crsSelAll:"Select all", crsSelNone:"Clear the selection", crsBulkApply:"Apply to them", crsBulkDelB:"Delete them", crsBulkYNeed:"A hire rate between 10 and 100", crsBulkYDone:"{n} courses set to {y}% hire rate", crsBulkDelDone:"Deleted {n} courses", hpClass:"Class size", hpDays:"Course days", hpNoOverlap:"ב\"ש and רחובות never at the same time (one course between them)", hpLenDone:"{s}: {n} upcoming courses set to {d} course days", crsDeleted:"Removed {n}", hpFor:"for {m}", hpBeyond:"{m}: no course can graduate in time", hpBeyondD:"{m}: no course can graduate in time — the earliest one graduates {d}", trajHireP:"Recruit {n} more reps — the months a course can still reach; {k} months stay short (no course graduates in time). By course in the training pipeline.", hpPickHint:"Click a month — its numbers", hpCalc:"needed {n} · expected {e} = {h} today − {l} leaving + {g} graduates (a new rep is at full speed within a month)", hpCalcAdd:"· with the additions +{a}", hpHow:"? How it is worked out", hpStep1:"Every month, by the forecast: the reps needed to hold the answer-rate target, against the reps you will have — today's, minus those who leave, plus course graduates.", hpStep2:"A short month: the recruiting target of the earliest course that graduates in time goes up, to its class size at most.", hpStep3:"Still short: one more course at the location that can graduate soonest (one course at a time per location, and not together with locations in one of your rules; holidays push it).", hpMoreCourses:" · {k} more courses", hpMoreCourse1:" · and one more course", hpNoFc:"Needs a forecast for the coming months — yours ends {d}.", hpTarget:"Target: {m} {t}% · by the forecast, month by month", hpLgPlan:"Expected with your courses", hpLgWith:"With the additions", hpLgNeed:"Needed", hpTipMo:"Needed {n} · expected {a}{b}", hpLateMo:"{m}: {x} short — the earliest course to add graduates {d}", hpFull:"(full)", hpOther:"Other", hpLimits:"⚙ Course rules", trnOther:"Other", crsTpl:"⬇ Excel template", crsTplFile:"courses-template.csv", crsSampleCap:"Columns in any order, any name · days, hire %, reps and recruiting target are optional", cohNew:"+ Course", cohDefY:"Hire % for new courses", crsDropLine:"or drop a course file anywhere on the page", cohYieldS:"Hire %", dropCourses:"📂 Drop the course plan anywhere — any layout",
+  cohDurS:"Course days", cohSite:"Location", hpOkMonths:"Yes — every month through {m}", hpShortN:"{n} months stay short", hpShortMo:"{m}: {x} short", hpDone:"Added {n} reps to the courses' recruiting targets.", hpUndo:"Undo", hpUndone:"The courses are back as they were", repBtn:"📄 Executive report", repPick:"What goes in", repKpi:"The numbers", repTraj:"The decision (trajectory)", repPlan:"Are your courses enough — month by month", repGantt:"Courses Gantt", repWi:"Reaching the target", repOut:"Headcount outlook", repRules:"Course limits", repTitle:"Recruitment & training — executive summary", repSub:"Made {d}", repEmpty:"Nothing picked.",repHist:"Historical",repNow:"Active now",repLvAht:"Handle time",repLvAttr:"Monthly attrition",repLvShrink:"Unavailable time",repLvAbs:"No-shows",repListNo:"Without improving the center",repListYes:"With the measures improved",repRec:"Recommended",repBasis:"Numbers by the courses as entered now ({n} reps in the courses ahead)",repBasisNoAdds:" — without the {n} recommended",repWiEnd:"{m} by {d}:",repWiCmp:"without → with the improvement",repWiGain:"Gain (pts)",repReachWith:"target {t}%: without — {a} · with — {b}",repReachOn:"reached {d}",repReachNo:"not reached",repSumTop:"In short: the next courses need an average of {a} more reps each",repSumAlso:", plus {c} ({n} reps)",repSumNew:"In short: {c} more ({n} reps)",repSumMiss:", after recruiting fell short {w} ({l})",repCrs1:"one new course",repCrsN:"{k} new courses",cohCountH:"The reps who came on the course's first day · empty = not typed: the plan counts {n} (the target)",cohCountFut:"Filled on the course's first day: how many reps came",repFullMo:"(full month)",repOkIfGantt:"Yes, every month through {m} — provided the recruiting Gantt is kept.",repCountOrig:"Original target",repLast1:"in the last course",repLastN:"in the last {w} courses",repNw:"two,three,four,five,six,seven,eight,nine,ten",repAnd:" and ",repGanttAlso:"(also listed below)",repNowS:"Active",repFut:"Future",repStart:"Course start",repReq:"Recruiting target",repGapReq:"Gap (target − reps)",repTimeSt:"Time status",repTotal:"Total",cohReqH:"What recruiting was asked for this course · empty = the location's class size ({n})", repMonth:"Month", repGap:"Short", repAdds:"What to add, by course (on top of what's entered)", repAdd:"Add",repChg:"Change in target", repFor:"For", repGanttKey:"ב\"ש blue · רחובות green · בית orange", repTgt:"target {t}%: reached {d}", repNoReach:"target {t}%: not reached within the horizon", repLevers:"The improvement, from today:", repDate:"Date", repToday:"Today", repHc:"Projected reps", repFile:"executive-summary", repWiNow:"with the courses as loaded", repHowKpi:"short today = this month's needed reps minus today's team", repPresetBrief:"🎯 Executive brief", repPresetFull:"📋 Full analysis", repKpiNeedMo:"Needed ({m})", repExpMetric:"Expected {m}", repTimeBase:"Hours basis: {b}", hpCutNote:"✓ Room to spare: recruiting can let go −{n} reps across {k} latest courses", hpCalcAr:"({m} {v}% vs {t}% target)", hpActGrad:"incl. {n} active course(s) in training", gapReconSub:"{m}: need {n} · today {h}", rcValOvl:"⚠ {n} courses overlap a location rule — review", rcValHor:"ℹ Forecast ends {d} — before plan date", rcValSite:"ℹ {n} upcoming course(s) have no location", repWord:"reps", repHowTraj:"the recruitment line comes from 'are your courses enough' · the profile = the weekly window with most of the shortfall", repHowPlan:"needed = the iron today × needed staffing ÷ staffing · expected = the month's average of today − leavers + courses", repHowOut:"today, less monthly attrition, plus course graduates", repMon:"Month by month (Date Trends)", repMix:"actual + forecast", repFc:"forecast", repAct:"actual", repGross:"Hours to schedule (committed)", repMet:"Days at {t}%", repScope:"Skills: {s}", repAll:"the whole center", hpTotal:"total {n}", hpGroup:"Not at the same time", hpGroupHint:"Locations with the same letter never run a course at the same time.", hpPairsT:"Not at the same time:", hpPairsHint:"Locations lit in the same row never run a course at the same time — a new course in one waits for the others'.", hpStillShort:"Still short, even with the additions:", hpWhyFullLate:"Why: the courses that graduate in time are full, and a new course can only start after the planned ones (one at a time per location) — the first one graduates {d}.", hpWhyLate:"Why: even a new course opened now graduates only {d}.", hpWhyFull:"Why: the courses that graduate in time are full.", hpWhyDo:"Shorter courses or bigger classes (⚙ Course rules) help.", hpRuleAdd:"+ another rule", hpRuleDup:"That rule is already there (or inside another rule) — not added twice", hpScen:"Scenario from the What-If: {l}", hpScenWas:"(instead of +{n} without it)", hpApplyScen:"✓ Update the ticked courses — by this scenario", hpProdChk:"Check by the history's productivity: ~{n} needed", repScen:"Provided that this is achieved — {l} — the courses need +{n} more reps (without the improvement: +{b}).", repScenSame:"Provided that this is achieved — {l} — the plan stays the same (+{b}).", repScenNote:"A scenario, not a forecast: it holds only if the improvement really happens. The plan above is the situation without it.", crsOverlapSite:"Runs at the same time as {n} — {s} runs up to {k} at once (⚙ Course rules)", crsOverlapRule:"Runs at the same time as {n} — your rule: {s} never at the same time", hpAtOnce:"At once", shTitle:"💲 Shadow price — what each improvement is worth", shStep:"One step", shNow:"The step adds: now", shEnd:"The step adds: by {d}", shHint:"One step at a time, everything else as is — less attrition pays over time, not today.", shAbsAht:"{d} min shorter ({p})", shAbsAttr:"{p} a month (≈ {n} fewer reps leaving a month)", shAbsShrink:"{p} of the shift (≈ {n} more reps answering)", shAbsAbs:"{p} don't come (≈ {n} more reps answering)", shLv_ahtCut:"{s}% shorter calls", shLv_attrCut:"{s}% less attrition", shLv_shrinkCut:"{s}% less unavailable time", shLv_absCut:"{s}% fewer no-shows", shGain:"→ {m} {n} pts now · {e} by {d}", shLever:"Lever", shAlone:"Enough alone, instead of recruiting?", shTarget:"yes, with a {v}% improvement", shNotAlone:"no, not even at the most", shNoNeed:"no extra recruiting needed", shZero:"0% today (Settings) — nothing to improve",  shPt:"pt", shTargetPt:"yes, with +{v} pts availability", repShadow:"Work plan to improve the measures", repHowShadow:"what one 'step' of each measure is worth", repUntil:"Until {d}", planToL:"Plan until", planToReco:"forecast end", dpToday:"Today", dpPrev:"Previous month", dpNext:"Next month", dpClear:"Clear", planToTip:"Both charts, the monthly plan and the executive report run to this date. Now: the forecast's end ({d}).", planToTipOwn:"Your date — both charts, the monthly plan and the executive report run to it. The forecast ends {d}.", planToRange:"Pick a date between 2 weeks and a year from today", wiUnreachBy:"not reached by {d}", wiGap:"{g} pts short", crsSelN:"{n} selected", crsSelAll:"Select all", crsSelNone:"Clear the selection", crsBulkApply:"Apply to them", crsBulkDelB:"Delete them", crsBulkYNeed:"A hire rate between 10 and 100", crsBulkYDone:"{n} courses set to {y}% hire rate", crsBulkDelDone:"Deleted {n} courses", hpClass:"Class size", hpDays:"Course days", hpNoOverlap:"ב\"ש and רחובות never at the same time (one course between them)", hpLenDone:"{s}: {n} upcoming courses set to {d} course days", crsDeleted:"Removed {n}", hpFor:"for {m}", hpBeyond:"{m}: no course can graduate in time", hpBeyondD:"{m}: no course can graduate in time — the earliest one graduates {d}", trajHireP:"Recruit {n} more reps — the months a course can still reach; {k} months stay short (no course graduates in time). By course in the training pipeline.", hpPickHint:"Click a month — its numbers", hpCalc:"needed {n} · expected {e} = {h} today − {l} leaving + {g} graduates (a new rep is at full speed within a month)", hpCalcAdd:"· with the additions +{a}", hpHow:"? How it is worked out", hpStep1:"Every month, by the forecast: the reps needed to hold the answer-rate target, against the reps you will have — today's, minus those who leave, plus course graduates.", hpStep2:"A short month: the recruiting target of the earliest course that graduates in time goes up, to its class size at most.", hpStep3:"Still short: one more course at the location that can graduate soonest (one course at a time per location, and not together with locations in one of your rules; holidays push it).", hpMoreCourses:" · {k} more courses", hpMoreCourse1:" · and one more course", hpNoFc:"Needs a forecast for the coming months — yours ends {d}.", hpTarget:"Target: {m} {t}% · by the forecast, month by month", hpLgPlan:"Expected with your courses", hpLgWith:"With the additions", hpLgNeed:"Needed", hpTipMo:"Needed {n} · expected {a}{b}", hpLateMo:"{m}: {x} short — the earliest course to add graduates {d}", hpFull:"(full)", hpOther:"Other", hpLimits:"⚙ Course rules", trnOther:"Other", crsTpl:"⬇ Excel template", crsTplFile:"courses-template.csv", crsSampleCap:"Columns in any order, any name · days, hire %, reps and recruiting target are optional", cohNew:"+ Course", cohDefY:"Hire % for new courses", crsDropLine:"or drop a course file anywhere on the page", cohYieldS:"Hire %", dropCourses:"📂 Drop the course plan anywhere — any layout",
   hpT:"How many to recruit", hpQ:"Are your courses enough?", tipHp:"Month by month: do your courses bring enough reps to hold the target? If not — how many more, into which course, and whether to open another.", hpBarAr:"Needed for {m} {t}% by {d}", hpBarHc:"Target headcount by {d}", hpBarHave:"Your courses bring by then", hpBarWith:"With the extra reps", hpModeHc:"Headcount", hpBy:"by", tipHpAttr:"Staff who leave each month — the same value as Advanced Settings → Workforce dynamics. It erodes today's headcount and course graduates.",
   hpUnreach:"Adding people alone won't reach {m} {t}% with today's demand and handle time.",
   hpGoalAr:"to reach {m} {t}% by {d}", hpGoalHc:"to reach {n} reps by {d}", hpRecruits:"more reps to recruit",
@@ -3118,7 +3125,7 @@ he:{
   trTipDay:"לחיצה = השורה בטבלה", trTipOpen:"לחיצה = פתיחת הימים", relNeed:"נדרשות לפחות 6 תקופות בפועל — בחרו ימים או טווח ארוך יותר.",
   relWeak:"קשר חלש", relMod:"קשר בינוני", relStrong:"קשר חזק", relSent:"{s} (r = {r}): כל {dx} ({x}) ≈ {dy} ({y}).", relNone:"{x} ו־{y} כמעט לא זזים יחד כאן (r = {r}).",
   ibSum:"{p}% מהברזל בסידור",
-  cohDurS:"ימי הקורס", cohSite:"מיקום", hpOkMonths:"כן — כל חודש עד {m}", hpShortN:"{n} חודשים נשארים חסרים", hpShortMo:"{m}: חסרים {x}", hpDone:"נוספו {n} נציגים לדרישת הגיוס של הקורסים.", hpUndo:"ביטול", hpUndone:"הקורסים חזרו למצבם הקודם", repBtn:"📄 דוח מנהלים", repPick:"מה ייכנס לדוח", repKpi:"המספרים", repTraj:"ההחלטה (תובנות מגמה)", repPlan:"הקורסים מספיקים — חודש אחרי חודש", repGantt:"גאנט קורסים", repWi:"הגעה ליעד", repOut:"תחזית מצבה", repRules:"מגבלות קורסים", repTitle:"גיוס והכשרה — סיכום מנהלים", repSub:"הופק {d}", repEmpty:"לא נבחר דבר.",repHist:"היסטורי",repNow:"פעיל כעת",repLvAht:"משך שיחה",repLvAttr:"עזיבה בחודש",repLvShrink:"זמן לא זמין",repLvAbs:"חוסרים",repListNo:"בלי שיפור במוקד",repListYes:"עם שיפור המדדים",repRec:"מומלץ",repBasis:"המספרים לפי הקורסים כפי שהם מוזנים עכשיו ({n} נציגים בקורסים הבאים)",repBasisNoAdds:" — בלי ה־{n} המומלצים",repWiEnd:"{m} עד {d}:",repWiCmp:"בלי שיפור → עם השיפור",repWiGain:"השיפור (נק׳)",repReachWith:"היעד {t}%: בלי שיפור — {a} · עם השיפור — {b}",repReachOn:"מושג ב־{d}",repReachNo:"לא מושג",repSumTop:"לסיכום, נדרשת תוספת ממוצעת של {a} נציגים לקורס",repSumAlso:" ועוד {c} ({n} נציגים)",repSumNew:"לסיכום, נדרשת תוספת של {c} ({n} נציגים)",repSumMiss:" לאחר אי עמידה בגיוס {w} ({l})",repCrs1:"קורס חדש אחד",repCrsN:"{k} קורסים חדשים",cohCountH:"כמה נציגים הגיעו ליום הראשון של הקורס · ריק = לא הוזן: התוכנית סופרת {n} (הדרישה)",cohCountFut:"יתמלא ביום הראשון של הקורס: כמה נציגים הגיעו",repFullMo:"(חודש מלא)",repOkIfGantt:"כן, כל חודש עד {m} בתנאי שנצמדים לגאנט גיוס.",repCountOrig:"דרישה מקורית",repLast1:"בקורס האחרון",repLastN:"ב{w} הקורסים האחרונים",repNw:"שני,שלושת,ארבעת,חמשת,ששת,שבעת,שמונת,תשעת,עשרת",repAnd:" ו",repGanttAlso:"(גם ברשימה למטה)",repNowS:"פעיל",repFut:"עתידי",repStart:"פתיחת קורס",repReq:"דרישת גיוס",repGapReq:"פער (דרישה פחות נציגים)",repTimeSt:"סטטוס זמן",repTotal:"סה״כ",cohReqH:"כמה נציגים דרשת שיגיעו לקורס · ריק = גודל הכיתה של המיקום ({n})", repMonth:"חודש", repGap:"חסר", repAdds:"מה להוסיף, לפי קורס (מעבר למה שכבר מוזן)", repAdd:"תוספת",repChg:"שינוי בדרישה", repFor:"בשביל", repGanttKey:"ב״ש כחול · רחובות ירוק · בית כתום", repTgt:"היעד {t}%: מושג ב־{d}", repNoReach:"היעד {t}%: לא מושג בטווח התחזית", repLevers:"השיפור, החל מהיום:", repDate:"תאריך", repToday:"היום", repHc:"נציגים צפויים", repFile:"סיכום-מנהלים", repWiNow:"עם הקורסים כפי שנטענו", repHowKpi:"פער מרבי = נדרשים פחות משובצים, ביום הגרוע", repHowTraj:"שורת הגיוס מתוך ״הקורסים מספיקים״ · הפרופיל = החלון השבועי עם רוב החוסר", repHowPlan:"נדרשים = הברזל היום × איוש נדרש ÷ איוש · צפוי = ממוצע החודש של היום, פחות עוזבים, ועוד קורסים", repHowOut:"המצבה היום, פחות עזיבה חודשית, ועוד בוגרי קורסים", repMon:"חודש אחרי חודש (מגמות ותאריכים)", repMix:"בפועל + תחזית", repFc:"תחזית", repAct:"בפועל", repGross:"שעות לשיבוץ (התחייבות)", repMet:"ימים ביעד {t}%", repScope:"מיומנויות: {s}", repAll:"כל המוקד", hpTotal:"סה״כ {n}", hpGroup:"לא במקביל", hpGroupHint:"מיקומים עם אותה אות — אף פעם לא מריצים קורס באותו זמן.", hpPairsT:"לא באותו זמן:", hpPairsHint:"מיקומים מסומנים באותה שורה — אף פעם לא מריצים קורס באותו זמן; קורס חדש באחד מהם יחכה לסיום הקורס באחרים.", hpStillShort:"חסרים גם אחרי התוספות:", hpWhyFullLate:"למה: הקורסים שמסיימים בזמן כבר מלאים, וקורס חדש ייפתח רק אחרי המתוכננים (קורס אחד בכל פעם במיקום) — הראשון יסיים ב־{d}.", hpWhyLate:"למה: גם קורס חדש שייפתח עכשיו יסיים רק ב־{d}.", hpWhyFull:"למה: הקורסים שמסיימים בזמן כבר מלאים.", hpWhyDo:"יעזרו: קורסים קצרים יותר או כיתות גדולות יותר (⚙ כללי קורסים).", hpRuleAdd:"+ כלל נוסף", hpRuleDup:"הכלל הזה כבר קיים (או כלול בכלל אחר) — לא נוסף פעמיים", hpScen:"תרחיש מהסימולטור: {l}", hpScenWas:"(במקום ‎+{n} בלי התרחיש)", hpApplyScen:"✓ לעדכן את הקורסים המסומנים — לפי התרחיש", hpProdChk:"בדיקה לפי פריון העבר: ~{n} נדרשים", repScen:"בתנאי שיושג: {l} — יידרשו ‎+{n} נציגים לקורסים (בלי השיפור: ‎+{b}).", repScenSame:"בתנאי שיושג: {l} — התוכנית נשארת אותה תוכנית (‎+{b}).", repScenNote:"זה תרחיש ולא תחזית: הוא נכון רק אם השיפור יקרה בפועל. התוכנית למעלה היא המצב בלעדיו.", crsOverlapSite:"רץ באותו זמן עם {n} — {s}: עד {k} במקביל (⚙ כללי קורסים)", crsOverlapRule:"רץ באותו זמן עם {n} — הכלל שלכם: {s} לא באותו זמן", hpAtOnce:"במקביל", shTitle:"💲 מחיר הצל — כמה שווה כל שיפור", shStep:"צעד אחד", shNow:"הצעד מוסיף: עכשיו", shEnd:"הצעד מוסיף: עד {d}", shHint:"צעד אחד בכל פעם, כל השאר כמו שהוא — פחות עזיבה משתלמת עם הזמן, לא היום.", shAbsAht:"{d} דק׳ פחות ({p})", shAbsAttr:"{p} בחודש (≈ {n} נציגים פחות עוזבים בחודש)", shAbsShrink:"{p} מהמשמרת (≈ {n} נציגים נוספים עונים)", shAbsAbs:"{p} לא מגיעים (≈ {n} נציגים נוספים עונים)", shLv_ahtCut:"קיצור של {s}% במשך השיחה", shLv_attrCut:"הפחתה של {s}% בעזיבה", shLv_shrinkCut:"הפחתה של {s}% בזמן הלא זמין", shLv_absCut:"הפחתה של {s}% בחוסרים", shGain:"← {m} {n} נק׳ עכשיו · {e} עד {d}", shLever:"מנוף", shAlone:"מספיק לבד, במקום לגייס?", shTarget:"כן, בשיפור של {v}%", shNotAlone:"לא, גם לא בשיפור המרבי", shNoNeed:"לא צריך גיוס נוסף", shZero:"היום 0% (בהגדרות) — אין מה לשפר",  shPt:"נק׳", shTargetPt:"כן, ב־‎+{v} נק׳ זמינות", repShadow:"תוכנית עבודה לשיפור מדדים", repHowShadow:"כמה שווה שיפור של ״צעד״ אחד בכל מדד", repUntil:"עד {d}", planToL:"תכנון עד", planToReco:"סוף התחזית", dpToday:"היום", dpPrev:"החודש הקודם", dpNext:"החודש הבא", dpClear:"ניקוי", planToTip:"שני הגרפים, התוכנית החודשית ודוח המנהלים רצים עד התאריך הזה. עכשיו: סוף התחזית ({d}).", planToTipOwn:"התאריך שבחרתם — שני הגרפים, התוכנית החודשית ודוח המנהלים רצים עד אליו. התחזית מסתיימת ב־{d}.", planToRange:"בחרו תאריך בין שבועיים לשנה מהיום", wiUnreachBy:"לא יושג עד {d}", wiGap:"חסרות {g} נק׳", crsSelN:"נבחרו {n}", crsSelAll:"בחירת הכול", crsSelNone:"ביטול הבחירה", crsBulkApply:"החל עליהם", crsBulkDelB:"מחיקתם", crsBulkYNeed:"אחוז הסמכה בין 10 ל־100", crsBulkYDone:"{n} קורסים עודכנו ל־{y}% הסמכה", crsBulkDelDone:"נמחקו {n} קורסים", hpClass:"גודל כיתה", hpDays:"ימי הקורס", hpNoOverlap:"ב״ש ורחובות לא במקביל (קורס אחד ביניהם בכל פעם)", hpLenDone:"{s}: {n} קורסים קרובים עודכנו ל־{d} ימי קורס", crsDeleted:"נמחק: {n}", hpFor:"בשביל {m}", hpBeyond:"{m}: אין קורס שיסיים בזמן", hpBeyondD:"{m}: אין קורס שיסיים בזמן — המוקדם ביותר מסיים ב־{d}", trajHireP:"לגייס עוד {n} נציגים — לחודשים שקורס עוד מגיע אליהם; {k} חודשים נשארים חסרים (אין קורס שמסיים בזמן). הפירוט לפי קורס בצנרת ההכשרה.", hpPickHint:"לחיצה על חודש — המספרים שלו", hpCalc:"נדרשים {n} · צפי {e} = {h} היום − {l} עוזבים + {g} בוגרים (נציג חדש מגיע לפריון מלא תוך חודש)", hpCalcAdd:"· עם התוספות +{a}", hpHow:"? איך זה מחושב", hpStep1:"כל חודש, לפי התחזית: כמה נציגים צריך כדי להחזיק את יעד המענה, מול כמה יהיו — היום, פחות מי שעוזב, ועוד בוגרי קורסים.", hpStep2:"חודש חסר: מעלים את דרישת הגיוס של הקורס המוקדם שמסיים בזמן, עד גודל הכיתה.", hpStep3:"עדיין חסר: קורס נוסף במיקום שיכול לסיים הכי מוקדם (קורס אחד בכל פעם במיקום, ולא יחד עם מיקומים מאותו כלל; חגים דוחים).", hpMoreCourses:" · {k} קורסים נוספים", hpMoreCourse1:" · ועוד קורס אחד", hpNoFc:"צריך תחזית לחודשים הקרובים — התחזית שלך מסתיימת ב־{d}.", hpTarget:"יעד: {m} {t}% · לפי התחזית, חודש אחרי חודש", hpLgPlan:"צפי לפי הקורסים", hpLgWith:"עם התוספות", hpLgNeed:"נדרשים", hpTipMo:"נדרשים {n} · צפי {a}{b}", hpLateMo:"{m}: חסרים {x} — הקורס הנוסף המוקדם ביותר מסיים ב־{d}", hpFull:"(מלא)", hpOther:"אחר", hpLimits:"⚙ כללי קורסים", trnOther:"אחר", crsTpl:"⬇ תבנית Excel", crsTplFile:"תבנית קורסים.csv", crsSampleCap:"עמודות בכל סדר ובכל שם · ימים, % הסמכה, נציגים ודרישת גיוס לא חובה", cohNew:"+ קורס", cohDefY:"% הסמכה לקורס חדש", crsDropLine:"או גררו קובץ קורסים לכל מקום בעמוד", cohYieldS:"% הסמכה", dropCourses:"📂 גררו את תוכנית הקורסים לכל מקום — בכל מבנה",
+  cohDurS:"ימי הקורס", cohSite:"מיקום", hpOkMonths:"כן — כל חודש עד {m}", hpShortN:"{n} חודשים נשארים חסרים", hpShortMo:"{m}: חסרים {x}", hpDone:"נוספו {n} נציגים לדרישת הגיוס של הקורסים.", hpUndo:"ביטול", hpUndone:"הקורסים חזרו למצבם הקודם", repBtn:"📄 דוח מנהלים", repPick:"מה ייכנס לדוח", repKpi:"המספרים", repTraj:"ההחלטה (תובנות מגמה)", repPlan:"הקורסים מספיקים — חודש אחרי חודש", repGantt:"גאנט קורסים", repWi:"הגעה ליעד", repOut:"תחזית מצבה", repRules:"מגבלות קורסים", repTitle:"גיוס והכשרה — סיכום מנהלים", repSub:"הופק {d}", repEmpty:"לא נבחר דבר.",repHist:"היסטורי",repNow:"פעיל כעת",repLvAht:"משך שיחה",repLvAttr:"עזיבה בחודש",repLvShrink:"זמן לא זמין",repLvAbs:"חוסרים",repListNo:"בלי שיפור במוקד",repListYes:"עם שיפור המדדים",repRec:"מומלץ",repBasis:"המספרים לפי הקורסים כפי שהם מוזנים עכשיו ({n} נציגים בקורסים הבאים)",repBasisNoAdds:" — בלי ה־{n} המומלצים",repWiEnd:"{m} עד {d}:",repWiCmp:"בלי שיפור → עם השיפור",repWiGain:"השיפור (נק׳)",repReachWith:"היעד {t}%: בלי שיפור — {a} · עם השיפור — {b}",repReachOn:"מושג ב־{d}",repReachNo:"לא מושג",repSumTop:"לסיכום, נדרשת תוספת ממוצעת של {a} נציגים לקורס",repSumAlso:" ועוד {c} ({n} נציגים)",repSumNew:"לסיכום, נדרשת תוספת של {c} ({n} נציגים)",repSumMiss:" לאחר אי עמידה בגיוס {w} ({l})",repCrs1:"קורס חדש אחד",repCrsN:"{k} קורסים חדשים",cohCountH:"כמה נציגים הגיעו ליום הראשון של הקורס · ריק = לא הוזן: התוכנית סופרת {n} (הדרישה)",cohCountFut:"יתמלא ביום הראשון של הקורס: כמה נציגים הגיעו",repFullMo:"(חודש מלא)",repOkIfGantt:"כן, כל חודש עד {m} בתנאי שנצמדים לגאנט גיוס.",repCountOrig:"דרישה מקורית",repLast1:"בקורס האחרון",repLastN:"ב{w} הקורסים האחרונים",repNw:"שני,שלושת,ארבעת,חמשת,ששת,שבעת,שמונת,תשעת,עשרת",repAnd:" ו",repGanttAlso:"(גם ברשימה למטה)",repNowS:"פעיל",repFut:"עתידי",repStart:"פתיחת קורס",repReq:"דרישת גיוס",repGapReq:"פער (דרישה פחות נציגים)",repTimeSt:"סטטוס זמן",repTotal:"סה״כ",cohReqH:"כמה נציגים דרשת שיגיעו לקורס · ריק = גודל הכיתה של המיקום ({n})", repMonth:"חודש", repGap:"חסר", repAdds:"מה להוסיף, לפי קורס (מעבר למה שכבר מוזן)", repAdd:"תוספת",repChg:"שינוי בדרישה", repFor:"בשביל", repGanttKey:"ב״ש כחול · רחובות ירוק · בית כתום", repTgt:"היעד {t}%: מושג ב־{d}", repNoReach:"היעד {t}%: לא מושג בטווח התחזית", repLevers:"השיפור, החל מהיום:", repDate:"תאריך", repToday:"היום", repHc:"נציגים צפויים", repFile:"סיכום-מנהלים", repWiNow:"עם הקורסים כפי שנטענו", repHowKpi:"חסרים היום = נדרשים החודש פחות הצוות היום", repPresetBrief:"🎯 תמצית למנהלים", repPresetFull:"📋 דוח מלא", repKpiNeedMo:"נדרשים ({m})", repExpMetric:"{m} צפוי", repTimeBase:"בסיס שעות: {b}", hpCutNote:"✓ יש מרווח: אפשר לצמצם −{n} נציגים מ־{k} הקורסים האחרונים", hpCalcAr:"({m} צפוי {v}% מול יעד {t}%)", hpActGrad:"כולל {n} קורסים פעילים בהכשרה", gapReconSub:"{m}: נדרש {n} · היום {h}", rcValOvl:"⚠ {n} קורסים חופפים בניגוד לכלל מיקום — לבדיקה", rcValHor:"ℹ התחזית מסתיימת ב־{d} — לפני תאריך התכנון", rcValSite:"ℹ ל־{n} קורסים עתידיים אין מיקום", repWord:"נציגים", repHowTraj:"שורת הגיוס מתוך ״הקורסים מספיקים״ · הפרופיל = החלון השבועי עם רוב החוסר", repHowPlan:"נדרשים = הברזל היום × איוש נדרש ÷ איוש · צפוי = ממוצע החודש של היום, פחות עוזבים, ועוד קורסים", repHowOut:"המצבה היום, פחות עזיבה חודשית, ועוד בוגרי קורסים", repMon:"חודש אחרי חודש (מגמות ותאריכים)", repMix:"בפועל + תחזית", repFc:"תחזית", repAct:"בפועל", repGross:"שעות לשיבוץ (התחייבות)", repMet:"ימים ביעד {t}%", repScope:"מיומנויות: {s}", repAll:"כל המוקד", hpTotal:"סה״כ {n}", hpGroup:"לא במקביל", hpGroupHint:"מיקומים עם אותה אות — אף פעם לא מריצים קורס באותו זמן.", hpPairsT:"לא באותו זמן:", hpPairsHint:"מיקומים מסומנים באותה שורה — אף פעם לא מריצים קורס באותו זמן; קורס חדש באחד מהם יחכה לסיום הקורס באחרים.", hpStillShort:"חסרים גם אחרי התוספות:", hpWhyFullLate:"למה: הקורסים שמסיימים בזמן כבר מלאים, וקורס חדש ייפתח רק אחרי המתוכננים (קורס אחד בכל פעם במיקום) — הראשון יסיים ב־{d}.", hpWhyLate:"למה: גם קורס חדש שייפתח עכשיו יסיים רק ב־{d}.", hpWhyFull:"למה: הקורסים שמסיימים בזמן כבר מלאים.", hpWhyDo:"יעזרו: קורסים קצרים יותר או כיתות גדולות יותר (⚙ כללי קורסים).", hpRuleAdd:"+ כלל נוסף", hpRuleDup:"הכלל הזה כבר קיים (או כלול בכלל אחר) — לא נוסף פעמיים", hpScen:"תרחיש מהסימולטור: {l}", hpScenWas:"(במקום ‎+{n} בלי התרחיש)", hpApplyScen:"✓ לעדכן את הקורסים המסומנים — לפי התרחיש", hpProdChk:"בדיקה לפי פריון העבר: ~{n} נדרשים", repScen:"בתנאי שיושג: {l} — יידרשו ‎+{n} נציגים לקורסים (בלי השיפור: ‎+{b}).", repScenSame:"בתנאי שיושג: {l} — התוכנית נשארת אותה תוכנית (‎+{b}).", repScenNote:"זה תרחיש ולא תחזית: הוא נכון רק אם השיפור יקרה בפועל. התוכנית למעלה היא המצב בלעדיו.", crsOverlapSite:"רץ באותו זמן עם {n} — {s}: עד {k} במקביל (⚙ כללי קורסים)", crsOverlapRule:"רץ באותו זמן עם {n} — הכלל שלכם: {s} לא באותו זמן", hpAtOnce:"במקביל", shTitle:"💲 מחיר הצל — כמה שווה כל שיפור", shStep:"צעד אחד", shNow:"הצעד מוסיף: עכשיו", shEnd:"הצעד מוסיף: עד {d}", shHint:"צעד אחד בכל פעם, כל השאר כמו שהוא — פחות עזיבה משתלמת עם הזמן, לא היום.", shAbsAht:"{d} דק׳ פחות ({p})", shAbsAttr:"{p} בחודש (≈ {n} נציגים פחות עוזבים בחודש)", shAbsShrink:"{p} מהמשמרת (≈ {n} נציגים נוספים עונים)", shAbsAbs:"{p} לא מגיעים (≈ {n} נציגים נוספים עונים)", shLv_ahtCut:"קיצור של {s}% במשך השיחה", shLv_attrCut:"הפחתה של {s}% בעזיבה", shLv_shrinkCut:"הפחתה של {s}% בזמן הלא זמין", shLv_absCut:"הפחתה של {s}% בחוסרים", shGain:"← {m} {n} נק׳ עכשיו · {e} עד {d}", shLever:"מנוף", shAlone:"מספיק לבד, במקום לגייס?", shTarget:"כן, בשיפור של {v}%", shNotAlone:"לא, גם לא בשיפור המרבי", shNoNeed:"לא צריך גיוס נוסף", shZero:"היום 0% (בהגדרות) — אין מה לשפר",  shPt:"נק׳", shTargetPt:"כן, ב־‎+{v} נק׳ זמינות", repShadow:"תוכנית עבודה לשיפור מדדים", repHowShadow:"כמה שווה שיפור של ״צעד״ אחד בכל מדד", repUntil:"עד {d}", planToL:"תכנון עד", planToReco:"סוף התחזית", dpToday:"היום", dpPrev:"החודש הקודם", dpNext:"החודש הבא", dpClear:"ניקוי", planToTip:"שני הגרפים, התוכנית החודשית ודוח המנהלים רצים עד התאריך הזה. עכשיו: סוף התחזית ({d}).", planToTipOwn:"התאריך שבחרתם — שני הגרפים, התוכנית החודשית ודוח המנהלים רצים עד אליו. התחזית מסתיימת ב־{d}.", planToRange:"בחרו תאריך בין שבועיים לשנה מהיום", wiUnreachBy:"לא יושג עד {d}", wiGap:"חסרות {g} נק׳", crsSelN:"נבחרו {n}", crsSelAll:"בחירת הכול", crsSelNone:"ביטול הבחירה", crsBulkApply:"החל עליהם", crsBulkDelB:"מחיקתם", crsBulkYNeed:"אחוז הסמכה בין 10 ל־100", crsBulkYDone:"{n} קורסים עודכנו ל־{y}% הסמכה", crsBulkDelDone:"נמחקו {n} קורסים", hpClass:"גודל כיתה", hpDays:"ימי הקורס", hpNoOverlap:"ב״ש ורחובות לא במקביל (קורס אחד ביניהם בכל פעם)", hpLenDone:"{s}: {n} קורסים קרובים עודכנו ל־{d} ימי קורס", crsDeleted:"נמחק: {n}", hpFor:"בשביל {m}", hpBeyond:"{m}: אין קורס שיסיים בזמן", hpBeyondD:"{m}: אין קורס שיסיים בזמן — המוקדם ביותר מסיים ב־{d}", trajHireP:"לגייס עוד {n} נציגים — לחודשים שקורס עוד מגיע אליהם; {k} חודשים נשארים חסרים (אין קורס שמסיים בזמן). הפירוט לפי קורס בצנרת ההכשרה.", hpPickHint:"לחיצה על חודש — המספרים שלו", hpCalc:"נדרשים {n} · צפי {e} = {h} היום − {l} עוזבים + {g} בוגרים (נציג חדש מגיע לפריון מלא תוך חודש)", hpCalcAdd:"· עם התוספות +{a}", hpHow:"? איך זה מחושב", hpStep1:"כל חודש, לפי התחזית: כמה נציגים צריך כדי להחזיק את יעד המענה, מול כמה יהיו — היום, פחות מי שעוזב, ועוד בוגרי קורסים.", hpStep2:"חודש חסר: מעלים את דרישת הגיוס של הקורס המוקדם שמסיים בזמן, עד גודל הכיתה.", hpStep3:"עדיין חסר: קורס נוסף במיקום שיכול לסיים הכי מוקדם (קורס אחד בכל פעם במיקום, ולא יחד עם מיקומים מאותו כלל; חגים דוחים).", hpMoreCourses:" · {k} קורסים נוספים", hpMoreCourse1:" · ועוד קורס אחד", hpNoFc:"צריך תחזית לחודשים הקרובים — התחזית שלך מסתיימת ב־{d}.", hpTarget:"יעד: {m} {t}% · לפי התחזית, חודש אחרי חודש", hpLgPlan:"צפי לפי הקורסים", hpLgWith:"עם התוספות", hpLgNeed:"נדרשים", hpTipMo:"נדרשים {n} · צפי {a}{b}", hpLateMo:"{m}: חסרים {x} — הקורס הנוסף המוקדם ביותר מסיים ב־{d}", hpFull:"(מלא)", hpOther:"אחר", hpLimits:"⚙ כללי קורסים", trnOther:"אחר", crsTpl:"⬇ תבנית Excel", crsTplFile:"תבנית קורסים.csv", crsSampleCap:"עמודות בכל סדר ובכל שם · ימים, % הסמכה, נציגים ודרישת גיוס לא חובה", cohNew:"+ קורס", cohDefY:"% הסמכה לקורס חדש", crsDropLine:"או גררו קובץ קורסים לכל מקום בעמוד", cohYieldS:"% הסמכה", dropCourses:"📂 גררו את תוכנית הקורסים לכל מקום — בכל מבנה",
   hpT:"כמה לגייס", hpQ:"הקורסים מספיקים?", tipHp:"חודש אחרי חודש: האם הקורסים מביאים מספיק נציגים כדי להחזיק את היעד? אם לא — כמה להוסיף, לאיזה קורס, והאם לפתוח עוד אחד.", hpBarAr:"נדרשים ל{m} {t}% עד {d}", hpBarHc:"יעד מצבה עד {d}", hpBarHave:"הקורסים שלך מביאים עד אז", hpBarWith:"עם הנציגים הנוספים", hpModeHc:"מצבה", hpBy:"עד", tipHpAttr:"כמה נציגים עוזבים בחודש — אותו ערך כמו בהגדרות מתקדמות ← דינמיקת כוח אדם. מקטין את המצבה של היום ואת בוגרי הקורסים.",
   hpUnreach:"הוספת אנשים לבדה לא תביא ל{m} {t}% בביקוש ובמשך השיחה של היום.",
   hpGoalAr:"כדי להגיע ל{m} {t}% עד {d}", hpGoalHc:"כדי להגיע ל־{n} נציגים עד {d}", hpRecruits:"נציגים נוספים לגייס",
@@ -3232,7 +3239,7 @@ function evalInterval(volume,ahtSec,agents,S,mptIv){
   if(volume<=0) return {tsf:1,tsf30:1,tsf60:1,ar:1,occ:0};
   // per-interval MPT from the file wins unless the user explicitly overrides it
   const mpt=(!S.mptOverride&&mptIv!=null&&isFinite(mptIv)&&mptIv>0)?mptIv:S.mpt;
-  const key=[volume,ahtSec,agents,S.mode,mpt,S.tsfT].join("|");
+  const key=`${volume}|${ahtSec}|${agents}|${S.mode}|${mpt}|${S.tsfT}`;
   const hit=memo.get(key);
   if(hit){ memo.delete(key); memo.set(key,hit); return hit; } // LRU refresh
   const lambda=volume/1800, mu=1/ahtSec;
@@ -3274,9 +3281,9 @@ function availShare(S){
    cache by every input it reads (volume rounded to 0.1 call) */
 const reqMemo=new Map();
 function requiredAgentsMemo(volume,ahtSec,targetPct,S,mptIv){
-  const k=[Math.round(volume*10),Math.round(ahtSec),targetPct,S.primaryMetric,S.tsfT,S.mode,S.mpt,S.mptOverride?1:0,mptIv==null?"":Math.round(mptIv)].join("|");
+  const v10=Math.round(volume*10), k=`${v10}|${Math.round(ahtSec)}|${targetPct}|${S.primaryMetric}|${S.tsfT}|${S.mode}|${S.mpt}|${S.mptOverride?1:0}|${mptIv==null?"":Math.round(mptIv)}`;
   let r=reqMemo.get(k);
-  if(r==null){ r=requiredAgents(Math.round(volume*10)/10,ahtSec,targetPct,S,mptIv); if(reqMemo.size>=30000) reqMemo.clear(); reqMemo.set(k,r); }
+  if(r==null){ r=requiredAgents(v10/10,ahtSec,targetPct,S,mptIv); if(reqMemo.size>=30000) reqMemo.clear(); reqMemo.set(k,r); }
   return r;
 }
 /* Staffing search against the Primary Target Metric (TSF or Answer Rate) */
@@ -3460,26 +3467,41 @@ function ahtEwmaVW(series,vols){
   return den?num/den:0;
 }
 function ahtHier(series,h,ctx){
-  const own=ahtEwmaVW(series,ahtVols(series,ctx));
-  const day=ctx&&ctx.allSeries&&ctx.allSeries[ctx.weekday]; if(!day||!day[ctx.interval]) return own;
-  const n=series.length, slots=Object.keys(day).sort();
-  // 1) day-level AHT per week, call-weighted across intervals → forecast it the same way
-  const dA=[],dV=[];
-  for(let w=0;w<n;w++){ let num=0,den=0;
-    for(const tm of slots){ const sl=day[tm], a=sl.ahts[w], v=sl.vols[w]; if(a>0&&v>0){ num+=a*v; den+=v; } }
-    dA.push(den?num/den:null); dV.push(den||null); }
-  const dayLevel=ahtEwmaVW(dA.map(x=>x||0),dV); if(!(dayLevel>0)) return own;
-  // 2) each interval's factor vs its day, recent + call-weighted, SHRUNK toward 1 by one typical week
-  const factor=tm=>{ const sl=day[tm]; let num=0,den=0; const vs=[];
-    for(let w=Math.max(0,n-12);w<n;w++){ const a=tm===ctx.interval?series[w]:sl.ahts[w], v=sl.vols[w];
+  const day=ctx&&ctx.allSeries&&ctx.allSeries[ctx.weekday], sl0=day&&day[ctx.interval];
+  if(!sl0) return ahtEwmaVW(series,ahtVols(series,ctx));
+  const n=series.length, exact=n<=sl0.ahts.length&&series[n-1]===sl0.ahts[n-1]&&(n<2||series[0]===sl0.ahts[0]);
+  // WeakMap cache per allSeries object: day-level AHT (dA/dV/dayLevel) and per-slot factors are identical across all 24 slots and all backtest horizons h
+  const wm=ahtHier._wm||(ahtHier._wm=new WeakMap());
+  let sc=wm.get(ctx.allSeries); if(!sc){ sc=new Map(); wm.set(ctx.allSeries,sc); }
+  const dk=ctx.weekday+"|"+n;
+  let D=exact?sc.get(dk):null;
+  if(!D){
+    const slots=Object.keys(day).sort(), dA=[], dV=[];
+    for(let w=0;w<n;w++){ let num=0,den=0;
+      for(const tm of slots){ const sl=day[tm], a=sl.ahts[w], v=sl.vols[w]; if(a>0&&v>0){ num+=a*v; den+=v; } }
+      dA.push(den?num/den:null); dV.push(den||null); }
+    const dayLevel=ahtEwmaVW(dA.map(x=>x||0),dV);
+    D={slots,dA,dV,dayLevel,fac:new Map(),res:new Map()};
+    if(exact) sc.set(dk,D);
+  }
+  if(exact&&D.res.has(ctx.interval)) return D.res.get(ctx.interval);
+  if(!(D.dayLevel>0)){ const own=ahtEwmaVW(series,ahtVols(series,ctx)); if(exact) D.res.set(ctx.interval,own); return own; }
+  const {slots,dA,dayLevel,fac}=D;
+  const factor=tm=>{
+    if(exact&&fac.has(tm)) return fac.get(tm);
+    const sl=day[tm]; let num=0,den=0; const vs=[];
+    for(let w=Math.max(0,n-12);w<n;w++){ const a=(!exact&&tm===ctx.interval)?series[w]:sl.ahts[w], v=sl.vols[w];
       if(a>0&&v>0&&dA[w]>0){ const wt=Math.pow(AHT_DECAY,n-1-w)*v; num+=wt*a/dA[w]; den+=wt; vs.push(v); } }
     vs.sort((x,y)=>x-y); const k=vs.length?vs[Math.floor(vs.length/2)]:1;
-    return {f:(num+k)/(den+k),v:vs.length?vs.reduce((x,y)=>x+y,0)/vs.length:0}; };
-  // 3) neighbour smoothing: self + 2 each side, weight = calls × distance decay (1, ½, ¼)
+    const out={f:(num+k)/(den+k),v:vs.length?vs.reduce((x,y)=>x+y,0)/vs.length:0};
+    if(exact) fac.set(tm,out); return out;
+  };
   const i0=slots.indexOf(ctx.interval); let num=0,den=0;
   for(let d=-2;d<=2;d++){ const tm=slots[i0+d]; if(!tm) continue; const r=factor(tm);
     const w=(r.v||1)*[0.25,0.5,1,0.5,0.25][d+2]; num+=w*r.f; den+=w; }
-  return den?dayLevel*num/den:own;
+  const val=den?dayLevel*num/den:ahtEwmaVW(series,ahtVols(series,ctx));
+  if(exact) D.res.set(ctx.interval,val);
+  return val;
 }
 Models.aht.ewmavw={label:"mAhtEwma",fn:(s,h,ctx)=>ahtEwmaVW(s,ahtVols(s,ctx))};
 Models.aht.hier  ={label:"mAhtHier",fn:(s,h,ctx)=>ahtHier(s,h,ctx)};
@@ -3723,14 +3745,24 @@ function fmtDs(ds){ if(!ds) return ""; const d=fromISO(ds); return "\u2066"+pad(
 function wkOptTxt(sun){ const d=fmtDs(sun).replace(/\u2066/g,"\u202a").replace(/\u2069/g,"\u202c");
   return t("weekOptS",{w:isoWeek(sun),a:d}); }
 function fmtDx(ds){ const d=fromISO(ds); return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear(); }
-function addDays(ds,n){ const d=fromISO(ds); d.setDate(d.getDate()+n); return iso(d); }
+function addDays(ds,n){
+  if(n===0) return ds;
+  const c=addDays._c||(addDays._c=new Map()), k=ds+"|"+n;
+  const hit=c.get(k); if(hit) return hit;
+  const d=fromISO(ds); d.setDate(d.getDate()+n); const r=iso(d);
+  if(c.size>6000) c.clear(); c.set(k,r); return r;
+}
 function addHalf(tm){ let[h,m]=tm.split(":").map(Number); m+=30; if(m>=60){m=0;h++;} return pad(h)+":"+pad(m); }
 function isoWeek(ds){ const d=fromISO(ds);
   const dt=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
   const day=dt.getUTCDay()||7; dt.setUTCDate(dt.getUTCDate()+4-day);
   const y0=new Date(Date.UTC(dt.getUTCFullYear(),0,1));
   return Math.ceil(((dt-y0)/86400000+1)/7); }
-function sundayOf(ds){ const d=fromISO(ds); d.setDate(d.getDate()-d.getDay()); return iso(d); }
+function sundayOf(ds){
+  const c=sundayOf._c||(sundayOf._c=new Map()), hit=c.get(ds); if(hit) return hit;
+  const d=fromISO(ds); d.setDate(d.getDate()-d.getDay()); const r=iso(d);
+  if(c.size>4000) c.clear(); c.set(ds,r); return r;
+}
 function weekDates(sun){ const out=[]; for(let i=0;i<6;i++) out.push(addDays(sun,i)); return out; }
 
 /* ---------------- Sample data ---------------- */
@@ -8536,98 +8568,99 @@ function forecastDay(ds){
           window per interval so no slot gets a zero/garbage weight.
      AHT and floor signals stay per-interval (they don't need a daily anchor).
      ================================================================ */
-  const slots=Object.keys(state.series[di]);
-  // per-week day totals (normalized space) — for the daily model
-  const nWeeks=Math.max(...slots.map(tm=>state.series[di][tm].vols.length));
-  const dayTotals=[];
-  for(let w=0;w<nWeeks;w++){
-    let tot=0,seen=false;
-    for(const tm of slots){ const v=state.series[di][tm].vols[w];
-      if(v!=null){ tot+=v; seen=true; } }
-    if(seen) dayTotals.push(tot);
+  // per-weekday static cache (keyed on _serVer + profile settings): avoids rebuilding dayTotals (24x180), profileShares and slot stats on every forecast day
+  const fcKey=[state._serVer,state.settings.profileMode||"auto",JSON.stringify(state.settings.profileEdits||0),state.settings.modelAht,state.settings.modelMpt,JSON.stringify(state.settings.modelUser||0),JSON.stringify(state.settings.myModel||0)].join("|");
+  let fcDiC=state._fcDiC; if(!fcDiC||fcDiC.k!==fcKey) fcDiC=state._fcDiC={k:fcKey,d:{},p:{},am:new Map()};
+  let dc=fcDiC.d[di];
+  if(!dc){
+    const slots=Object.keys(state.series[di]);
+    const nWeeks=Math.max(0,...slots.map(tm=>state.series[di][tm].vols.length));
+    const dayTotals=[];
+    for(let w=0;w<nWeeks;w++){
+      let tot=0,seen=false;
+      for(const tm of slots){ const v=state.series[di][tm].vols[w]; if(v!=null){ tot+=v; seen=true; } }
+      if(seen) dayTotals.push(tot);
+    }
+    const stat={};
+    for(const tm of slots){
+      const s0=state.series[di][tm];
+      const baseAg=s0.ags.length?s0.ags.reduce((a,b)=>a+b,0)/s0.ags.length:0;
+      const lg=movAvg4(s0.logins.filter(v=>v>0));
+      const anP=movAvg4(s0.answ.filter(v=>v>0)), vP=movAvg4(s0.vols.filter(v=>v>0));
+      const ar=anP>0&&vP>0?Math.min(1,anP/vP):0;
+      const mptsPos=s0.mpts.filter(v=>v>0);
+      stat[tm]={baseAg,lg,ar,mptsPos};
+    }
+    dc=fcDiC.d[di]={slots,dayTotals,stat};
   }
+  const slots=dc.slots, dayTotals=dc.dayTotals;
+  const hasSim=Object.keys(simAdj).length>0;
   // fold in user-edited future days (already normalized in simAdj) as extra recent weeks
   const simDayTot=[];
-  { const wSet={};
+  if(hasSim){ const wSet={};
     for(const tm in simAdj) simAdj[tm].v.forEach((v,i)=>{ wSet[i]=(wSet[i]||0)+v; });
     for(const k of Object.keys(wSet)) simDayTot.push(wSet[k]); }
-  const dailySeries=dayTotals.concat(simDayTot);
+  const dailySeries=hasSim?dayTotals.concat(simDayTot):dayTotals;
   const dailyNorm=ForecastEngines.volume(dailySeries,weeksAhead,{weekday:di,interval:"day",allSeries:state.series});
   const cf=domOf(ds); // re-apply this date's billing uplift to the daily total
-  /* if the TARGET date is itself a partial holiday (eve/Chol HaMoed), damp the day
-     total by the learned factor so a future holiday isn't forecast as a normal day */
   const tgtLvl=state.holidayDates.get(ds);
-  // CLOSED → the office is shut, so the whole day's demand is zero (a normal-day
-  // projection here would wrongly staff a holiday). EVE / Chol-HaMoed → damp by the
-  // learned partial factor (the model already handles these half days).
   const hf=holFactorAt(ds); // closed 0 · eve / Chol HaMoed = their learned level (as before) · Hanukkah = its own group (holKeys)
-  // volCal: day-level pace calibration measured by the daily backtest (100±1% goal)
-  // 📣 planned event: this day's share of the known extra calls (never on a closed day)
   const evo=hf>0?(evMap().get(ds)||{}):{}; // the exact form = calls · a kind = its wave, a share of the day
-  /* 🕯 a holiday day of a quiet season (Pesach, Tishri) stands on the level AS THE SEASON LEFT IT — the series with its
-     run-up days put back as they were, × the holiday's own factor (= the forecast before the run-up was learned). The
-     run-up-corrected level is for the regular days around it (the run-up × its share, the week after). */
   const sB=preAt(ds,1), ldB=sB!==1&&hf>0?(state.learnDates||{})[di]||[]:null;
   const baseDay=Math.max(0,(ldB?ForecastEngines.volume(dailySeries.map((v,w)=>v*(w<ldB.length?preAt(ldB[w]):1)),weeksAhead,{weekday:di,interval:"day",allSeries:state.series})*hf/sB:dailyNorm*hf)*cf*(state.settings.volCal||1));
-  // ⚡ fast lane: a sudden shift in the last days + callbacks of yesterday's extra abandons (fastFor)
   const fx=hf>0?fastFor(ds,di,((state.domFactorPre||state.domFactor||[])[+ds.slice(8,10)]||1)*hf*(state.settings.volCal||1),baseDay):null;
   const cuX=hf>0?catchUpAt(ds)+retryAt(ds):0; // ↩ calls coming back: of a lost day + of yesterday's extra abandons (one switch)
   const lvl=fx?fx.day:baseDay, evX=(evo.extra||0)+(evo.pct||0)*lvl;
   const dayForecast=lvl+evX+cuX;
   (state._why=state._why||new Map()).set(ds,{n:dailyNorm,cf,hf,base:baseDay,lvl,fast:!!fx,ev:evX,cu:cuX,wk:weeksAhead,tot:dayForecast}); // 🔬 how this day was built (read only by analyst mode)
 
-  /* HOLIDAY-EVE = FRIDAY: a holiday eve is a short, morning-heavy day just like a
-     Friday. So for eve targets we borrow FRIDAY's interval-share profile (and its
-     early close) instead of this weekday's full-day curve — capturing the SHAPE,
-     not just a flat scalar. Friday is weekday index 5. Chol HaMoed keeps its own
-     weekday's profile (it's a full working day, just lighter). */
   const useFriProfile=(tgtLvl==="eve")&&state.series[5]&&Object.keys(state.series[5]).length>=3;
   const profDi=useFriProfile?5:di;
-  const profSlots=Object.keys(state.series[profDi]);
-  // intraday profile = learned shares for the chosen window, with any user-pinned intervals applied
-  const shareRaw=applyProfileEdits(profDi,profileShares(profDi,profMode()))||{};
-  let shareSum=0; for(const tm of profSlots) shareSum+=shareRaw[tm]||0;
-  /* projected-headcount scale: grow/shrink the whole shift curve for this future date
-     by (projected headcount at that date ÷ current headcount) — same hcAtDay() the
-     Recruitment outlook uses, so the two pages never diverge. Course graduates raise it,
-     attrition lowers it. What-if injections are added later in capacityFor (not here). */
+  let prC=fcDiC.p[profDi];
+  if(!prC){
+    const profSlots=Object.keys(state.series[profDi]);
+    const shareRaw=applyProfileEdits(profDi,profileShares(profDi,profMode()))||{};
+    let shareSum=0; for(const tm of profSlots) shareSum+=shareRaw[tm]||0;
+    const stP={};
+    for(const tm of profSlots){
+      const sP=state.series[profDi][tm];
+      const baseAg=sP.ags.length?sP.ags.reduce((a,b)=>a+b,0)/sP.ags.length:0;
+      const lg=movAvg4(sP.logins.filter(v=>v>0));
+      const anP=movAvg4(sP.answ.filter(v=>v>0)), vP=movAvg4(sP.vols.filter(v=>v>0));
+      stP[tm]={baseAg,lg,ar:anP>0&&vP>0?Math.min(1,anP/vP):0};
+    }
+    prC=fcDiC.p[profDi]={shareRaw,shareSum,stP};
+  }
+  const {shareRaw,shareSum,stP}=prC;
   const hcScale=lensScale(ds); // 1 "as today"; projected ÷ today's headcount on the "realistic" lens
   const m=new Map();
   for(const tm of slots){
-    const s0=state.series[di][tm];
+    const s0=state.series[di][tm], st0=dc.stat[tm];
     const s=simAdj[tm]?{...s0,ahts:s0.ahts.concat(simAdj[tm].a)}:s0;
     const ctx={weekday:di,interval:tm,allSeries:state.series};
-    // eve borrows Friday's profile: intervals past Friday's close get 0 share (short day)
     const share=shareSum>0?((shareRaw[tm]||0)/shareSum):1/slots.length; // weights sum to 1
-    // baseline agents = the FLAT historical average staffing for this weekday+interval —
-    // the real intraday shift curve the user runs. NOT scaled by billing/holiday factors
-    // (staff don't multiply on a busy day). It IS scaled by projected headcount growth/
-    // shrink (course graduates − attrition) via hcScale below, so future weeks track the
-    // real staff you'll have. A loaded roster overrides this in capacityFor; the what-if
-    // simulator adds on top via injectionAgents (so it's not double-counted here).
-    // EVE days take their staffing/floor profile from FRIDAY too (short day, morning
-    // shifts) — otherwise a full weekday's login sits under a quarter-day's volume and
-    // פריון/תעסוקה crater on holiday eves (e.g. Tisha B'Av showing 1.9 calls/hr).
-    const sStaff=useFriProfile?state.series[profDi][tm]:s0; // undefined past Friday close
-    const baseAg=sStaff?sStaff.ags.reduce((a,b)=>a+b,0)/sStaff.ags.length:0;
+    const stS=useFriProfile?stP[tm]:st0;
+    const baseAg=stS?stS.baseAg:0;
+    let ahtVal, mpVal;
+    if(!simAdj[tm]){
+      const amk=di+"|"+tm+"|"+weeksAhead;
+      let am=fcDiC.am.get(amk);
+      if(!am){ am={a:Math.max(1,Math.round(ForecastEngines.aht(s0.ahts,weeksAhead,ctx))),m:Math.round(ForecastEngines.mpt(st0.mptsPos,weeksAhead,ctx))}; fcDiC.am.set(amk,am); }
+      ahtVal=am.a; mpVal=am.m;
+    }else{
+      ahtVal=Math.max(1,Math.round(ForecastEngines.aht(s.ahts,weeksAhead,ctx)));
+      mpVal=Math.round(ForecastEngines.mpt(st0.mptsPos,weeksAhead,ctx));
+    }
     const rec={
       volume:Math.round(dayForecast*share*100)/100,
-      aht:Math.max(1,Math.round(ForecastEngines.aht(s.ahts,weeksAhead,ctx))),
+      aht:ahtVal,
       agents:Math.round(baseAg*hcScale)
     };
-    // carry floor-data signals forward so productivity/occupancy/Erlang-A stay consistent.
-    // answered tracks the historical answer RATE applied to this interval's forecast volume —
-    // rec.volume already carries the billing uplift, so DON'T multiply by cf again (that
-    // double-counted it and pinned AR to ~100% on billing days).
-    if(sStaff){
-      const lg=movAvg4(sStaff.logins.filter(v=>v>0)); if(lg>0) rec.login=Math.round(lg*hcScale*100)/100;
-      const anProfile=movAvg4(sStaff.answ.filter(v=>v>0)), volProfile=movAvg4(sStaff.vols.filter(v=>v>0));
-      if(anProfile>0&&volProfile>0){
-        const answerRate=Math.min(1,anProfile/volProfile); // historical answered fraction
-        rec.answered=Math.round(answerRate*rec.volume);
-      }
+    if(stS){
+      if(stS.lg>0) rec.login=Math.round(stS.lg*hcScale*100)/100;
+      if(stS.ar>0) rec.answered=Math.round(stS.ar*rec.volume);
     }
-    const mp=ForecastEngines.mpt(s0.mpts.filter(v=>v>0),weeksAhead,ctx); if(mp>0) rec.mpt=Math.round(mp);
+    if(mpVal>0) rec.mpt=mpVal;
     m.set(tm,rec);
   }
   /* manual-edit propagation: a volume edit marked "apply forward" scales the
@@ -9022,21 +9055,24 @@ function capCounted(key,total){
    "as today"  — today's team as it is: the iron (no one leaves, no new graduates);
    "realistic" — the same team × (projected headcount ÷ today's): monthly attrition out, course graduates in —
                  the same hcAtDay() the Recruitment page uses. A week WITH a sidur always shows the sidur. */
-// the forecast's own "now": today — or, when the file ends before today, the day the data ends (else a forecast
-// that lies in the past is "0 days ahead" and the lens changes nothing)
-function lensFrom(){ const today=iso(new Date()), f=state.maxDate?addDays(state.maxDate,1):today; return f<today?f:today; } // the first forecast day, if before today
+// the forecast's own "now": today whenever we have today's team (Iron) or a live horizon extending past today —
+// courses that already graduated on or before today are ALREADY in today's team (anchoring to an older maxDate double-counted them!).
+// Only fall back to maxDate+1 for historical-only files whose entire forecast horizon lies in the past.
+function lensFrom(){ const today=iso(new Date()), f=state.maxDate?addDays(state.maxDate,1):today;
+  if(state.iron||!state.horizonISO||state.horizonISO>=today) return today;
+  return f<today?f:today; }
 function lensScale(ds){
-  const S=state.settings; if(S.capLens!=="real"||!(S.headcount>0)) return 1;
-  const key=[S.attrition,S.headcount,state._crsVer||0,state._holVer||0,state.maxDate,JSON.stringify(state.capSkills||[]),S.recruitBasis].join("|");
+  const S=state.settings; if(S.capLens!=="real") return 1;
+  const key=[S.attrition,S.headcount,state._crsVer||0,state._holVer||0,state.maxDate,state.horizonISO,state.iron?state.iron.emps.size:0,JSON.stringify(state.capSkills||[]),S.recruitBasis,iso(new Date())].join("|");
   let C=state._lensC; if(!C||C.key!==key) C=state._lensC={key,m:new Map()};
   const hit=C.m.get(ds); if(hit!=null) return hit;
   const v=lensScaleRaw(ds); C.m.set(ds,v); return v;
 }
 function lensScaleRaw(ds){
-  const S=state.settings;
-  const from=lensFrom(), daysAhead=Math.max(0,Math.round((fromISO(ds)-fromISO(from))/86400000));
-  const SH=scopeHc(), proj=hcAtDay(daysAhead,false,SH.hc,SH.skillF,from); // false: what-if sims are added in capacityFor
-  return proj>0&&SH.hc>0?proj/SH.hc:1;
+  const from=lensFrom(), SH=scopeHc(); if(!(SH.hc>0)) return 1;
+  if(ds<=from) return 1;
+  const proj=projHcAt(ds,SH.hc,SH.skillF,from,null,null,false); // false: what-if sims are added in capacityFor
+  return proj>0?proj/SH.hc:1;
 }
 /* today's team for a forecast half-hour = the reps whose IRON window covers it that weekday — Friday by that
    week's rotation, only the answering skills (🎧; untagged always count). Cached per week / skills / iron. */
@@ -9383,7 +9419,7 @@ function computeDay(ds){
     // effective agents into the queue math = scheduled × (1−no-shows) × (1−unavailable) × κ
     const agents=Math.max(0,Math.round(sched*effRow));
     // נדרשים displayed in SCHEDULED units so sched-vs-req compare like-for-like
-    const req=Math.round(requiredAgents(rec.volume,rec.aht,S.target,S,rec.mpt)/effRow);
+    const req=Math.round(requiredAgentsMemo(rec.volume,rec.aht,S.target,S,rec.mpt)/effRow);
     let perf=evalInterval(rec.volume,rec.aht,agents,S,rec.mpt);
     if(!sd.forecast){
       /* DATA INTEGRITY: historical cells show what actually happened — the file's
@@ -9417,7 +9453,7 @@ function computeDay(ds){
       const prevDropped=(i-1>=0)&&rows[i-1].dropped;
       if(spike&&!prevDropped&&drops<P.maxDrops&&(i-lastDrop)>=gapIv){
         // same scheduled-units conversion as req — the dip comparison must be like-for-like
-        const reqLow=Math.round(requiredAgents(r.rec.volume,r.rec.aht,P.floor,state.settings,r.rec.mpt)/(r.eff||effShare));
+        const reqLow=Math.round(requiredAgentsMemo(r.rec.volume,r.rec.aht,P.floor,state.settings,r.rec.mpt)/(r.eff||effShare));
         if(reqLow<r.req){ r.dropped=true; r.reqEff=reqLow; saved+=(r.req-reqLow)*0.5; drops++; lastDrop=i; }
       }
       if(!r.dropped) r.reqEff=r.req;
@@ -10613,13 +10649,45 @@ function cohortMatchesSkill(c,skillF){
   if(cs) return skillF.has(cs);
   return [...skillF].some(s=>/קו\s*1|kav\s*1|line\s*1/i.test(s)); // untagged course = kav-1
 }
+/* 30-day ramp-up after graduation (RECRUIT_PLAN_SPEC.md): 50% on floor day → 100% after 30 days */
+function cohortRamp(floorDate,atDate){
+  if(!floorDate||atDate<floorDate) return 0;
+  const d=Math.round((fromISO(atDate)-fromISO(floorDate))/86400000);
+  return d<0?0:Math.min(1,0.5+0.5*d/30);
+}
+/* ONE headcount projection app-wide (Matrix · Date Trends · Outlook · What-If · hirePlan · Executive Report):
+   today's team − linear monthly attrition + graduating courses (incl. active courses with floor > anchor) × 30-day ramp-up. */
+function projHcAt(atDate,base,skillF,from,attrPct,extra,withSims){
+  const S=state.settings, hc=(base>0)?base:S.headcount, d0=from||iso(new Date());
+  const attr=attrPct!=null?attrPct:(+S.attrition||0);
+  const d=Math.max(0,Math.round((fromISO(atDate)-fromISO(d0))/86400000));
+  const early=1-Math.min(0.9,attr*1.5/100);
+  const list=extra&&extra.length?state.cohorts.concat(extra):state.cohorts;
+  let grads=0;
+  for(const c of list){
+    if(!c.start) continue;
+    const fl=cohortFloorDate(c);
+    if(fl<=d0||fl>atDate) continue;
+    if(!cohortMatchesSkill(c,skillF)) continue;
+    const y=(+c.yield||S.defYield||85)/100;
+    grads+=crsReps(c)*y*early*cohortRamp(fl,atDate);
+  }
+  return Math.max(0,hc*(1-attr/100*(d/30))+grads+(withSims?simulationFTE():0));
+}
 function hcAtDay(d,withSims,base,skillF,from){
-  const S=state.settings;
-  const hc=(base>0)?base:S.headcount; // optional planning basis (recruit page); default untouched
-  const d0=from||iso(new Date()), limit=addDays(d0,d); // from: the day the count starts (default today)
-  const grads=state.cohorts.filter(c=>c.start&&cohortFloorDate(c)>d0&&cohortFloorDate(c)<=limit&&cohortMatchesSkill(c,skillF))
-    .reduce((a,c)=>a+cohortEffective(c),0); // graduates from day 0 on — earlier ones are already in today's team
-  return hc*(1-(+S.attrition||0)/100*(d/30))+grads+(withSims?simulationFTE():0);
+  const d0=from||iso(new Date());
+  return projHcAt(addDays(d0,d),base,skillF,d0,null,null,withSims);
+}
+/* ONE effective-availability helper for baseline AND What-If scenarios (DESGIN rule 23):
+   uses the exact hourly no-shows (absAt) & unavailable time (unavAt) of Matrix/Trends, then applies scenario cuts cleanly. */
+function scenEff(ds,tm,S0,sc){
+  const aH=absAt(ds,tm), uH=unavAt(ds,tm), cb=state.calib||1;
+  const ab0=aH!=null?aH*100:Math.min(90,Math.max(0,+S0.absence||0));
+  const sh0=uH!=null?uH*100:Math.min(90,Math.max(0,+S0.shrinkage||0));
+  const ab=sc?ab0*(1-(sc.absCut||0)/100):ab0;
+  const sh=sc?sh0*(1-(sc.shrinkCut||0)/100):sh0;
+  const av=Math.max(0.05,(1-Math.min(90,Math.max(0,ab))/100)*(1-Math.min(90,Math.max(0,sh))/100));
+  return Math.max(0.05,(av+(sc&&sc.availPts?+sc.availPts/100:0))*cb);
 }
 
 /* ---------------- Trajectory ---------------- */
@@ -10681,30 +10749,74 @@ function projMetric(scale,ahtMul,effShare){
   });
   return vol?acc/vol:null;
 }
-function whatIfCurve(wi,extra){
-  // wi holds IMPROVEMENT percentages (0 = no change). Attrition/shrinkage/absence are
-  // reductions OF the current setting; handle time is a % cut. Agents come only from the
-  // real pipeline (courses graduate; what-if profiles add per-interval in projMetric).
-  const S=state.settings, SH=scopeHc(), base=Math.max(1,SH.hc||1), calib=state.calib||1; // the answering skills' reps
-  const tgt=S.target/100, today=iso(new Date());
-  const curve=[]; let meetWeek=null;
-  // improvements apply IMMEDIATELY (they move the whole curve up/down as you drag);
-  // only headcount evolves over time — courses graduate on their dates, attrition erodes.
-  const shrink=S.shrinkage*(1-wi.shrinkCut/100);
-  const absence=S.absence*(1-wi.absCut/100);
-  const attr=S.attrition*(1-wi.attrCut/100);
-  const av=(1-shrink/100)*(1-absence/100), effShare=Math.max(0.05,(av+(+wi.availPts||0)/100)*calib); // availPts: points of availability (shadow price)
-  const ahtMul=1-wi.ahtCut/100;
-  const D=planDays(), W=Math.ceil(D/7);
-  for(let w=0;w<=W;w++){
-    const day=Math.min(D,w*7); // weekly points, the last one on the plan date
-    const grads=state.cohorts.concat(extra||[]).filter(c=>c.start&&cohortFloorDate(c)>today&&cohortFloorDate(c)<=addDays(today,day)&&cohortMatchesSkill(c,SH.skillF)).reduce((a,c)=>a+cohortEffective(c),0); // graduates from today on (earlier ones are in today's team)
-    const hc=base*(1-attr/100*(day/30))+grads;   // courses + reduced attrition; profiles handled in projMetric
-    const m=projMetric(hc/base,ahtMul,effShare);
-    curve.push({w,day,m,date:addDays(today,day)});
-    if(meetWeek==null&&m!=null&&m>=tgt) meetWeek=w;
+/* cached open forecast intervals for a given Sunday week (today's base team — never double-scaled by lensScale,
+   never skewed by a single week's vacation sidur — with exact hourly no-shows/unav & slotBias so What-If matches Trends) */
+function wiWeekIvs(sun){
+  if(!sun||!state.maxDate) return null;
+  const S=state.settings, wkKey=[state._serVer,state._holVer||0,state._obsVer||0,state.maxDate,state.horizonISO,state.iron?state.iron.emps.size+"|"+state.iron.wk:0,JSON.stringify(state.capSkills||[]),S.friEnd,S.dayStart,S.dayEnd,state.injections.length,JSON.stringify(S.absEdit||0),JSON.stringify(S.absTpl||0),JSON.stringify(S.unavEdit||0),JSON.stringify(S.unavTpl||0)].join("|");
+  let C=state._wiWkC; if(!C||C.k!==wkKey) C=state._wiWkC={k:wkKey,m:new Map()};
+  if(C.m.has(sun)) return C.m.get(sun);
+  const ivs=[];
+  for(const ds of weekDates(sun)){
+    const sd=sourceDay(ds); if(!sd||state.exceptions.has(ds)) continue;
+    const di=fromISO(ds).getDay(), fc=!!sd.forecast;
+    const ls=fc?lensScale(ds):1;
+    for(const [tm,rec] of sd.src){
+      if(di===5&&tm>=friLimit()||state.exceptions.has(ds+"|"+tm)||!(rec.volume>0)) continue;
+      // today's base team (iron, or file history stripped of lensScale) + explicit what-if staffing injections
+      const base=state.iron?ironCapAt(ds,di,tm):(fc&&ls>0?(rec.agents||0)/ls:(rec.agents||0));
+      const inj=injectionAgents(di,tm), aH=absAt(ds,tm), uH=unavAt(ds,tm);
+      const b=fc&&state.slotBias&&state.slotBias[di+"|"+tm];
+      ivs.push({v:rec.volume,a:rec.aht,m:rec.mpt,b:base,inj,aH,uH,bAr:b?b.ar:0,bT30:b?b.t30:0});
+    }
   }
-  // "now" is the curve's own week-0 point — the hero and the chart start can never disagree
+  const res=ivs.length?ivs:null;
+  C.m.set(sun,res); return res;
+}
+function wiEvalIvs(ivs,scale,wi){
+  if(!ivs||!ivs.length) return null;
+  const S=state.settings, cb=state.calib||1, useAr=S.primaryMetric==="ar", t30=S.tsfT===30;
+  const ahtMul=1-(wi.ahtCut||0)/100, shCut=1-(wi.shrinkCut||0)/100, abCut=1-(wi.absCut||0)/100, avPts=(+wi.availPts||0)/100;
+  const abDef=Math.min(90,Math.max(0,+S.absence||0)), shDef=Math.min(90,Math.max(0,+S.shrinkage||0));
+  let vol=0, acc=0;
+  for(const x of ivs){
+    const ab=(x.aH!=null?x.aH*100:abDef)*abCut, sh=(x.uH!=null?x.uH*100:shDef)*shCut;
+    const av=Math.max(0.05,(1-Math.min(90,Math.max(0,ab))/100)*(1-Math.min(90,Math.max(0,sh))/100));
+    const eff=Math.max(0.05,(av+avPts)*cb);
+    const sched=Math.round(x.b*scale)+x.inj;
+    const agents=Math.max(0,Math.round(sched*eff));
+    const p=evalInterval(x.v,Math.max(1,x.a*ahtMul),agents,S,x.m);
+    let pv=useAr?p.ar+x.bAr:(t30?p.tsf+x.bT30:p.tsf);
+    if(pv<0) pv=0; else if(pv>1) pv=1;
+    vol+=x.v; acc+=pv*x.v;
+  }
+  return vol?acc/vol:null;
+}
+function whatIfCurve(wi,extra){
+  // wi holds IMPROVEMENT percentages (0 = no change). Simulates each future week against THAT week's real forecast
+  // demand (falling back to wiSun only past the forecast horizon), using the SAME projHcAt (30-day ramp-up + active courses)
+  // and hourly availability (scenEff) as Matrix, Date Trends and hirePlan — zero cross-page contradiction.
+  const S=state.settings, SH=scopeHc(), base=Math.max(1,SH.hc||1);
+  const tgt=S.target/100, today=iso(new Date());
+  const attr=(+S.attrition||0)*(1-(wi.attrCut||0)/100);
+  const D=planDays(), W=Math.ceil(D/7), fallback=wiSun();
+  const curve=[];
+  for(let w=0;w<=W;w++){
+    const day=Math.min(D,w*7), dt=addDays(today,day);
+    const hc=projHcAt(dt,base,SH.skillF,today,attr,extra,false);
+    const sun=sundayOf(dt);
+    // use that date's own forecast week when inside the forecast horizon (and past maxDate), else the nearest forecast week
+    const useSun=(state.maxDate&&sun>state.maxDate&&(!state.horizonISO||sun<=state.horizonISO))?sun:fallback;
+    const ivs=wiWeekIvs(useSun)||wiWeekIvs(fallback);
+    const m=wiEvalIvs(ivs,hc/base,wi);
+    curve.push({w,day,m,hc,date:dt});
+  }
+  // sustained target crossing: a 1-week holiday lull (e.g. Pesach) must not falsely claim "target reached" if later months drop back under target
+  let meetWeek=null;
+  if(curve[W]&&curve[W].m!=null&&curve[W].m>=tgt){
+    meetWeek=W;
+    for(let w=W-1;w>=0;w--) if(curve[w].m!=null&&curve[w].m>=tgt) meetWeek=w; else break;
+  }
   return {curve,now:curve[0].m,end:curve[W].m,meetWeek,tgt,today,days:D};
 }
 // the four What-If levers as last set (settings.wiSliders, kept across a reload — the report's "with the improvement"
@@ -10772,7 +10884,7 @@ function shadowPrices(full){
   if(!c0||c0.now==null) return null;
   return WI_LEVERS.map(([k,lab,step,max,unit])=>{ const sc={...z,[k]:step}, c1=whatIfCurve(sc);
     const r={k,lab,step,unit,abs:shAbs(k,step),dNow:(c1.now-c0.now)*100,dEnd:(c1.end-c0.end)*100,need:null};
-    if(full&&t0>0){ const ok=v=>{ const p=hirePlan({...z,[k]:v}); return p&&p.total===0; };
+    if(full&&t0>0){ const ok=v=>{ const p=hirePlan({...z,[k]:v,_fast:1}); return p&&p.total===0; };
       if(ok(max)){ let lo=0,hi=max; while(hi-lo>step){ const m=Math.round((lo+hi)/2/step)*step||step; if(m>=hi) break; if(ok(m)) hi=m; else lo=m; } r.need=hi; } else r.need=-1; }
     return r; }); }
 function renderShadow(){ const box=document.getElementById("wiShadowBox"), d=document.getElementById("wiShadow"); if(!box||!d||!d.open) return;
@@ -10838,7 +10950,7 @@ function renderWhatIfOut(res){
       const dv=(vx-pl)/(w-pl-pr)*D, i=res.curve.reduce((b,c,k)=>Math.abs(c.day-dv)<Math.abs(res.curve[b].day-dv)?k:b,0), cu=res.curve[Math.min(N,i)]; if(!cu||cu.m==null){ hide(); return; }
       const x=X(i), y=Y(cu.m*100), v=cu.m*100, gap=tgtP-v;
       g.style.display=""; g.querySelector("line").setAttribute("x1",x); g.querySelector("line").setAttribute("x2",x); g.querySelector("circle").setAttribute("cx",x); g.querySelector("circle").setAttribute("cy",y);
-      tip.innerHTML=`<b>${fmtD(cu.date)}</b> · ${primName()} ${v.toFixed(1)}%<br>${t("wiTargetN",{t:Math.round(tgtP)})}: ${gap>0.05?`<span style="color:#b3271e">${t("wiGap",{g:gap.toFixed(1)})}</span>`:"✓"}`;
+      tip.innerHTML=`<b>${fmtD(cu.date)}</b> · ${primName()} ${v.toFixed(1)}%${cu.hc!=null?" · "+Math.round(cu.hc)+" "+t("repWord"):""}<br>${t("wiTargetN",{t:Math.round(tgtP)})}: ${gap>0.05?`<span style="color:#b3271e">${t("wiGap",{g:gap.toFixed(1)})}</span>`:"✓"}`;
       tip.style.display=""; const px=x/w*r.width; tip.style.left=Math.min(r.width-150,Math.max(0,px-75))+"px"; });
     svg.addEventListener("mouseleave",hide);
   }
@@ -10847,17 +10959,12 @@ function computeTrajectory(base,skillF){
   const S=state.settings;
   const hc=(base>0)?base:S.headcount;
   if(!state.days.size||hc<=0) return null;
-  const hc30=hcAtDay(30,false,hc,skillF);
-  // scale is relative to the CURRENT scheduled capacity — planning bases >
-  // scheduled read as "if my whole workforce were on the floor"
-  const den=+S.headcount>0?+S.headcount:hc; // Settings' headcount empty / 0 → today's team is the scale (÷0 = infinite agents froze the page)
-  const now=weightedTSF(hc/den), in30=weightedTSF(hc30/den);
+  const today=iso(new Date()), hc30=projHcAt(addDays(today,30),hc,skillF,today,null,null,false);
+  const ivs=wiWeekIvs(wiSun()), z={ahtCut:0,attrCut:0,shrinkCut:0,absCut:0};
+  const now=wiEvalIvs(ivs,1,z), in30=wiEvalIvs(ivs,hc30/hc,z);
   if(now===null||in30===null) return null;
-  // the fewest extra reps that reach the target (0…80): the service level only grows with reps → binary search
-  const ok=n=>weightedTSF((hc30+n)/den)>=S.target/100;
+  const ok=n=>wiEvalIvs(ivs,(hc30+n)/hc,z)>=S.target/100;
   let need=null; if(ok(0)) need=0; else if(ok(80)){ let lo=0,hi=80; while(hi-lo>1){ const m=(lo+hi)>>1; if(ok(m)) hi=m; else lo=m; } need=hi; }
-  // need===null → the target is unreachable within any sane hiring range;
-  // that's a target/demand conversation, not a "hire 80 people" recommendation
   return {delta:(in30-now)*100, need:need==null?-1:need, reachable:need!=null, in30, hc30, nowP:now};
 }
 
@@ -10942,10 +11049,11 @@ function renderOutlook(plan){
 /* WHERE the deficit lives: the contiguous 2–4h window carrying the biggest share
    of the selected week's understaffing → a concrete hiring profile, not a number */
 function hiringProfile(){
-  if(!state.week||!state.days.size) return null;
+  const wk=wiSun()||state.week; // always the upcoming forecast week — never a past browsed week (DESGIN rule 15)
+  if(!wk||!state.days.size) return null;
   const defByTm={}, dayHit={};
   let tot=0, daysN=0;
-  for(const ds of weekDates(state.week)){
+  for(const ds of weekDates(wk)){
     const c=computeDay(ds); if(!c) continue;
     daysN++;
     const di=fromISO(ds).getDay();
@@ -11018,7 +11126,7 @@ function renderRecruit(){
     const mL=m=>new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleDateString(lang==="he"?"he-IL":"en-GB",{month:"short",year:"numeric"});
     if(mo){ const gap=Math.ceil(mo.N-mo.H0-0.05), ok=p.months.find(m=>m.N-m.E0<=0.5);
       mdEl.innerHTML=`<span class="num" dir="ltr">${gap>0?"−"+gap:"✓"}</span>`;
-      sub.textContent=gap<=0?t("gapOkSub",{m:mL(mo.m)}):[t("gapSubMo",{m:mL(mo.m)}),ok?t("gapBySub",{m:mL(ok.m)}):"",p.total>0?t("gapMoreSub",{n:p.total}):""].filter(Boolean).join(" · "); }
+      sub.textContent=gap<=0?t("gapOkSub",{m:mL(mo.m)}):[t("gapReconSub",{m:mL(mo.m),n:mo.N,h:mo.H0}),ok?t("gapBySub",{m:mL(ok.m)}):"",p.total>0?t("gapMoreSub",{n:p.total}):""].filter(Boolean).join(" · "); }
     else{ mdEl.textContent=t("noData"); sub.textContent=""; }
   }
   // headcount split by skill (מיומנות): the total stays the hero number, the small
@@ -11140,7 +11248,7 @@ function renderRecruit(){
     li.appendChild(x); il.appendChild(li);
   });
 
-  renderCohortTable(); renderHirePlan(); // 🎯 RECRUIT_PLAN_SPEC.md
+  renderCohortTable(); renderHirePlan(); renderRcValid(); // 🎯 RECRUIT_PLAN_SPEC.md + silent-when-healthy validation strip
 
 }
 /* roster table — honest columns: contracted/Δ only when the file provides them.
@@ -14040,18 +14148,37 @@ function histProductivity(){ const key=state._serVer+"|"+state.maxDate; if(state
   for(const [ds,dm] of state.days){ if(!from||ds<from) continue; for(const r of dm.values()) if(r.answered>0&&r.agents>0&&r.aht>0){ w+=r.answered*r.aht; cap+=r.agents*1800; } }
   const v=cap>0?w/cap:null; state._prodC={k:key,v}; return v; }
 function hirePlanRaw(sc,kb){
-  // a day's rows (calls, need, today's team) don't depend on the scenario — read once per data state, shared by the plan
-  // and every lever check of the shadow price (each used to recompute all the forecast days: half the first open)
+  // a day's rows (calls, need, today's team, hourly availability, slotBias) don't depend on the scenario — read once per
+  // data state, shared by the plan and every lever check of the shadow price.
   const DC=state._hpDays&&kb&&state._hpDays.k===kb?state._hpDays:(state._hpDays={k:kb,m:new Map()});
   const dayRows=(ds,di)=>{ if(DC.m.has(ds)) return DC.m.get(ds); const c=computeDay(ds);
-    const r=c?c.rows.filter(r=>r.rec&&!r.closed&&!r.exc&&!r.nodata).map(r=>({rec:r.rec,reqEff:r.reqEff,base:state.iron?ironCapAt(ds,di,r.tm):(r.rec.agents||0)/lensScale(ds)})):null;
+    const ls=lensScale(ds);
+    const r=c?c.rows.filter(r=>r.rec&&!r.closed&&!r.exc&&!r.nodata).map(r=>{
+      const b=state.slotBias&&state.slotBias[di+"|"+r.tm];
+      return {rec:r.rec,reqEff:r.reqEff,base:state.iron?ironCapAt(ds,di,r.tm):(ls>0?(r.rec.agents||0)/ls:(r.rec.agents||0)),
+        aH:r.abs,uH:r.unav,bAr:b?b.ar:0,bT30:b?b.t30:0};
+    }):null;
     DC.m.set(ds,r); return r; };
   const SH=scopeHc(), S0=state.settings, S=sc?{...S0,attrition:(+S0.attrition||0)*(1-sc.attrCut/100)}:S0, H0=SH.hc; // the answering skills' reps
-  const ahtMul=sc?1-sc.ahtCut/100:1, eff2=sc?Math.max(0.05,(+sc.availPts||0)/100*(state.calib||1)+availShare({...S0,shrinkage:S0.shrinkage*(1-sc.shrinkCut/100),absence:S0.absence*(1-sc.absCut/100)})*(state.calib||1)):0;
+  const ahtMul=sc?1-sc.ahtCut/100:1, shCut=sc?1-(sc.shrinkCut||0)/100:1, abCut=sc?1-(sc.absCut||0)/100:1, avPts=sc&&sc.availPts?+sc.availPts/100:0;
+  const cb=state.calib||1, abDef=Math.min(90,Math.max(0,+S0.absence||0)), shDef=Math.min(90,Math.max(0,+S0.shrinkage||0));
+  const useAr=S0.primaryMetric==="ar", t30=S0.tsfT===30;
   const P=histProductivity(), tgt=S0.target/100;
   if(!state.days.size||!state.maxDate||!state.horizonISO||!(H0>0)) return null;
   const today=iso(new Date()), dd=(a,b)=>Math.round((fromISO(b)-fromISO(a))/86400000);
   const early=1-Math.min(0.9,S.attrition*1.5/100), ramp=x=>x<0?0:Math.min(1,0.5+0.5*x/30);
+  // evaluate a month's call-weighted primary metric at headcount H — identical math to Matrix & Date Trends
+  const evalMonth=(ivs,H)=>{
+    const k=H/H0; let vw=0,aw=0;
+    for(const x of ivs){
+      const ag=Math.max(0,Math.round(Math.round(x.b*k)*x.e));
+      const p=evalInterval(x.v,x.a,ag,S0,x.m);
+      let pv=useAr?p.ar+x.bAr:(t30?p.tsf+x.bT30:p.tsf);
+      if(pv<0) pv=0; else if(pv>1) pv=1;
+      vw+=x.v; aw+=pv*x.v;
+    }
+    return vw?aw/vw:0;
+  };
   const months=[]; // needs are measured against TODAY's team (the iron, or the file's history without the lens scale)
   {
     const until=planTo();
@@ -14059,42 +14186,55 @@ function hirePlanRaw(sc,kb){
       const d0=new Date(fromISO(today)); d0.setDate(1); d0.setMonth(d0.getMonth()+k);
       const m=iso(d0).slice(0,7), from=k?m+"-01":today, last=iso(new Date(d0.getFullYear(),d0.getMonth()+1,0));
       if(from>state.horizonISO||from>until) break;
-      let need=0,cap=0,needP=0;
+      let need=0,cap=0,needP=0,wRatio=0,wVol=0; const ivs=[];
       for(let ds=from;ds<=last&&ds<=state.horizonISO;ds=addDays(ds,1)){
         const di=fromISO(ds).getDay(); if(di>5||ds<=state.maxDate) continue;
         const rows=dayRows(ds,di); if(!rows) continue;
-        for(const r of rows){ const base=r.base;
-          // the scenario: the same Erlang need with its shorter calls and its availability
-          need+=sc?requiredAgentsMemo(r.rec.volume,Math.max(1,r.rec.aht*ahtMul),S0.target,S0,r.rec.mpt)/eff2:r.reqEff; cap+=base;
-          if(P) needP+=r.rec.volume*tgt*r.rec.aht*ahtMul/(P*1800); } // the check: the target's calls ÷ the history's productivity
+        let dNeed=0,dCap=0,dVol=0;
+        for(const r of rows){
+          const base=r.base, ab=(r.aH!=null?r.aH*100:abDef)*abCut, sh=(r.uH!=null?r.uH*100:shDef)*shCut;
+          const av=Math.max(0.05,(1-Math.min(90,Math.max(0,ab))/100)*(1-Math.min(90,Math.max(0,sh))/100));
+          const e=Math.max(0.05,(av+avPts)*cb), a=Math.max(1,Math.round(r.rec.aht*ahtMul));
+          if(!sc||!sc._fast) if(r.rec.volume>0) ivs.push({v:r.rec.volume,a,m:r.rec.mpt,b:base,e,bAr:r.bAr,bT30:r.bT30});
+          const rn=sc?requiredAgentsMemo(r.rec.volume,a,S0.target,S0,r.rec.mpt)/e:r.reqEff;
+          dNeed+=rn; dCap+=base; dVol+=r.rec.volume||0;
+          need+=rn; cap+=base;
+          if(P) needP+=r.rec.volume*tgt*a/(P*1800);
+        }
+        if(dCap>0&&dVol>0){ wRatio+=dVol*(dNeed/dCap); wVol+=dVol; }
       }
       const pts=[]; for(let d=from;d<=last;d=addDays(d,7)) pts.push(d); if(pts[pts.length-1]!==last) pts.push(last);
-      if(cap>0) months.push({m,mid:m+"-15"<from?from:m+"-15",pts,N:Math.ceil(H0*need/cap),Np:P?Math.ceil(H0*needP/cap):null});
+      // call-weighted daily staffing ratio: identical to Σneed/Σcap on regular months, and on holiday-mix months (e.g. Pesach)
+      // weights busy regular days by their calls instead of letting quiet Chol HaMoed days hide a real monthly AR shortfall (100% idempotent)
+      if(cap>0){ const ratio=wVol>0?Math.max(need/cap,wRatio/wVol):need/cap;
+        months.push({m,mid:m+"-15"<from?from:m+"-15",pts,N:Math.ceil(H0*ratio),Np:P?Math.ceil(H0*needP/cap):null,_ivs:ivs}); }
     }
   }
   if(!months.length) return {months:[],noFc:true};
   const yOf=c=>(+c.yield||S.defYield||85)/100;
-  const courses=state.cohorts.map((c,i)=>({i,c,site:courseSite(c),start:c.start,floor:cohortFloorDate(c),count:crsReps(c),y:yOf(c)}))
-    .filter(x=>x.start&&x.start>=today&&cohortMatchesSkill(x.c,SH.skillF)) // only courses that train the answering skills.sort((a,b)=>a.start<b.start?-1:1);
+  // ALL courses still graduating AFTER today (including currently ACTIVE courses whose start < today < floor!) count in expected headcount;
+  // only courses that haven't opened yet (start >= today) can have recruits added or cut.
+  const allGrad=state.cohorts.map((c,i)=>({i,c,site:courseSite(c),start:c.start,floor:cohortFloorDate(c),count:crsReps(c),y:yOf(c)}))
+    .filter(x=>x.start&&x.floor>today&&cohortMatchesSkill(x.c,SH.skillF)).sort((a,b)=>a.start<b.start?-1:1);
+  const courses=allGrad.filter(x=>x.start>=today);
+  const activeGrad=allGrad.filter(x=>x.start<today);
   const add=new Map(), addFor=new Map(), sug=[]; // addFor: the first month each addition is for
   const avg=(mo,f)=>mo.pts.reduce((a,p)=>a+f(p),0)/mo.pts.length;
   const per=(x,mo)=>{ const v=x.y*early*avg(mo,p=>ramp(dd(x.floor,p))); return isFinite(v)?v:0; }; // one trainee of course x, on the month's average
   const stay=mo=>avg(mo,p=>H0*(1-S.attrition/100*Math.max(0,dd(today,p))/30));
   const expected=(mo,withPlan)=>{ let e=stay(mo);
+    for(const x of activeGrad) e+=x.count*per(x,mo);
     for(const x of courses){ e+=x.count*per(x,mo); if(withPlan) e+=(add.get(x.i)||0)*per(x,mo); }
     if(withPlan) for(const s of sug) e+=s.count*per(s,mo);
     return e; };
-  // the next free slot of a location: the working day after its last course (planned or suggested) ends
-  const nextSlot=site=>{ const L=siteLane(site), k=siteAtOnce(site), dur=siteLen(site), all=courses.concat(sug).filter(x=>L.includes(x.site)).map(x=>({s:x.site,a:x.start,b:x.floor}));
+  // the next free slot of a location: includes activeGrad so a new suggested course never overlaps an active course at the same site
+  const nextSlot=site=>{ const L=siteLane(site), k=siteAtOnce(site), dur=siteLen(site), all=allGrad.concat(sug).filter(x=>L.includes(x.site)).map(x=>({s:x.site,a:x.start,b:x.floor}));
     const cand=[today].concat(all.map(x=>x.b).filter(d=>d>today)).sort();
     for(let s0 of cand){ let s=s0; while(!courseDayOK(s)) s=addDays(s,1); const e=cohortFloorDate({start:s,duration:dur});
       if(all.some(x=>x.s!==site&&x.a<e&&s<x.b)) continue; // a rule partner runs then
       if(crsPeak(all.filter(x=>x.s===site),s,e)<k) return s; }
     let s=cand[cand.length-1]; while(!courseDayOK(s)) s=addDays(s,1); return s; };
-  const siteList=[...new Set(SITES.map(s=>s[0]).concat(courses.map(x=>x.site).filter(Boolean)))];
-  /* TWO QUESTIONS (settings.hpMode): "date" (default) = enough to be on target in the PLAN DATE's month — the question the
-     target curve answers, so the two always agree; only that month sizes the additions (the earliest course first, as
-     ever) and the months on the way are shown, not demanded. "month" = enough in every month. */
+  const siteList=[...new Set(SITES.map(s=>s[0]).concat(allGrad.map(x=>x.site).filter(Boolean)))];
   const byDate=(S0.hpMode||"date")==="date", goalMo=months[months.length-1];
   for(const mo of months){
     mo.E0=expected(mo,false);
@@ -14119,11 +14259,11 @@ function hirePlanRaw(sc,kb){
     }
   }
   months.forEach(mo=>{ mo.E1=expected(mo,true); if(mo.E0==null) mo.E0=expected(mo,false);
-    mo.H0=H0; mo.leave=H0-stay(mo); });
+    mo.H0=H0; mo.leave=H0-stay(mo);
+    if(mo.ar0==null&&mo._ivs&&mo._ivs.length) mo.ar0=evalMonth(mo._ivs,mo.E0);
+    mo.ar1=mo._ivs&&mo._ivs.length?(Math.abs(mo.E1-mo.E0)<0.05?mo.ar0:evalMonth(mo._ivs,mo.E1)):null;
+    delete mo._ivs; });
   const total=[...add.values()].reduce((a,b)=>a+b,0)+sug.reduce((a,s)=>a+s.count,0);
-  // more than enough (an improvement can do that): what recruiting can let go, and every month still holds. The LATEST
-  // course first (the reverse of the fill order), never below the reps it already has, and only a course that graduates
-  // inside the plan's months — after them there is nothing to check it against. Separate from `add`: the plan stays the plan.
   const cut=new Map(), slack=months.map(mo=>mo.E1-mo.N);
   for(const x of courses.slice().sort((a,b)=>a.start>b.start?-1:1)){ if(add.get(x.i)) continue;
     const room=x.count-(+x.c.count>0?+x.c.count:0); if(room<=0) continue;
@@ -14131,7 +14271,7 @@ function hirePlanRaw(sc,kb){
     let r=room; eff.forEach((v,j)=>{ if(v>0.02&&(!byDate||j===months.length-1)) r=Math.min(r,Math.floor((slack[j]-0.05)/v)); });
     if(r>0){ cut.set(x.i,r); eff.forEach((v,j)=>{ slack[j]-=r*v; }); } }
   const cutTotal=[...cut.values()].reduce((a,b)=>a+b,0);
-  return {months,courses,add,addFor,sug,total,cut,cutTotal,byDate};
+  return {months,courses,activeGrad,add,addFor,sug,total,cut,cutTotal,byDate};
 }
 function renderHirePlan(){
   const box=document.getElementById("hirePlan"); if(!box) return;
@@ -14156,6 +14296,7 @@ function renderHirePlan(){
     ?`<div class="hpHero"><span class="hpN">+${p.total}</span> <span>${t("hpRecruits")}${p.sug.length===1?t("hpMoreCourse1"):p.sug.length?t("hpMoreCourses",{k:p.sug.length}):""}${p.byDate?" "+t("hpByDate",{m:mLbl(last.m)}):""}</span>${pb&&pb.total!==p.total?` <span class="hpWas">${t("hpScenWas",{n:pb.total})}</span>`:""}</div>`
     :short.length?`<div class="hpHero warn">${t("hpShortN",{n:short.length})}</div>`
     :`<div class="hpHero ok">✓ ${t(p.byDate?"hpOkDate":"hpOkMonths",{m:mLbl(last.m)})}</div>`;
+  if(p.cutTotal>0) html+=`<p class="hpCut">${t("hpCutNote",{n:p.cutTotal,k:p.cut.size})}</p>`;
   if(way.length) html+=`<p class="hpWay">${t("hpWay")} ${way.map(x=>`<bdi>${mLbl(x.m)}</bdi> <bdi dir="ltr">−${Math.ceil(x.N-x.E1)}</bdi>`).join(" · ")}</p>`;
   if(short.length){ const late=short.map(x=>x.late).filter(Boolean).sort()[0];
     const lastOf=m=>iso(new Date(+m.slice(0,4),+m.slice(5,7),0)), full=short.some(mo=>p.courses.some(x=>x.floor<=lastOf(mo.m))); // courses that graduate in time exist → they are full
@@ -14170,7 +14311,9 @@ function renderHirePlan(){
   const leg=(anyAdd?[["ir",t("hpLgPlan")],["sd",t("hpLgWith")]]:[["sd",t("hpLgPlan")]]).concat([["nd",t("hpLgNeed")]]);
   html+=`<div class="hpChart">${ironBars(cols,70)}</div><div class="legend rdyLeg">${leg.map(([k,l])=>`<span><i class="lg-${k}"></i>${l}</span>`).join("")}</div>`;
   const mo=p.months.find(x=>x.m===pick), prod=mo&&mo.Np?` <span class="hpProd">${t("hpProdChk",{n:mo.Np})}</span>`:"";
-  html+=mo?`<p class="hpMonth"><b>${mLbl(mo.m,true)}:</b> ${t("hpCalc",{n:mo.N,e:Math.round(mo.E0),h:mo.H0,l:Math.round(mo.leave),g:Math.round(mo.E0-mo.H0+mo.leave)})}${anyAdd&&mo.E1-mo.E0>0.5?" "+t("hpCalcAdd",{a:Math.round(mo.E1-mo.E0)}):""}${prod}</p>`
+  const arTxt=mo&&mo.ar0!=null?" "+t("hpCalcAr",{m:primName(),v:(mo.ar0*100).toFixed(1),t:S.target}):"";
+  const actTxt=p.activeGrad&&p.activeGrad.length?" · "+t("hpActGrad",{n:p.activeGrad.length}):"";
+  html+=mo?`<p class="hpMonth"><b>${mLbl(mo.m,true)}:</b> ${t("hpCalc",{n:mo.N,e:Math.round(mo.E0),h:mo.H0,l:Math.round(mo.leave),g:Math.round(mo.E0-mo.H0+mo.leave)})}${arTxt}${anyAdd&&mo.E1-mo.E0>0.5?" "+t("hpCalcAdd",{a:Math.round(mo.E1-mo.E0)}):""}${actTxt}${prod}</p>`
     :`<p class="mini hpHint">${t("hpPickHint")}</p>`;
   // months the courses can't reach in time — with the date they first can
   // the changes, each with its own tick — apply what you choose
@@ -14225,20 +14368,45 @@ function renderHirePlan(){
     r.addEventListener("mouseenter",()=>{ const x=tr(); if(x) x.classList.add("hl"); });
     r.addEventListener("mouseleave",()=>{ const x=tr(); if(x) x.classList.remove("hl"); }); });
 }
+/* ✓ Silent-when-healthy validation strip on Recruitment (DESGIN rules 7, 10): surfaces ONLY real actionable anomalies */
+function renderRcValid(){
+  const el=document.getElementById("rcValid"); if(!el) return; el.innerHTML="";
+  if(!state.cohorts.length&&!state.days.size) return;
+  const chips=[];
+  const ovl=courseOverlaps(), ovKeys=Object.keys(ovl);
+  if(ovKeys.length) chips.push({cls:"warn",txt:t("rcValOvl",{n:ovKeys.length}),act:()=>{
+    const tr=document.querySelector(`.cohT tr[data-i="${ovKeys[0]}"]`);
+    if(tr){ tr.scrollIntoView({behavior:"smooth",block:"center"}); tr.classList.add("hl"); setTimeout(()=>tr.classList.remove("hl"),1800); } }});
+  if(state.horizonISO&&planTo()>state.horizonISO) chips.push({cls:"",txt:t("rcValHor",{d:fmtD(state.horizonISO)}),act:()=>{
+    const w=document.getElementById("planToW"); if(w){ w.scrollIntoView({behavior:"smooth",block:"center"}); const b=w.querySelector(".dpBtn"); if(b) b.click(); } }});
+  const today=iso(new Date()), noSite=state.cohorts.map((c,i)=>({c,i})).filter(x=>x.c.start>=today&&!courseSite(x.c));
+  if(noSite.length) chips.push({cls:"",txt:t("rcValSite",{n:noSite.length}),act:()=>{
+    const tr=document.querySelector(`.cohT tr[data-i="${noSite[0].i}"]`);
+    if(tr){ tr.scrollIntoView({behavior:"smooth",block:"center"}); const sel=tr.querySelector(".cohSite"); if(sel) sel.focus(); } }});
+  for(const ch of chips){
+    const b=document.createElement("button"); b.type="button"; b.className="rcVChip"+(ch.cls?" "+ch.cls:"");
+    b.textContent=ch.txt; b.addEventListener("click",ch.act); el.appendChild(b);
+  }
+}
 /* ================================================================
-   📄 EXECUTIVE SUMMARY — the Recruitment page on paper, the sections you tick (remembered in settings.repSec):
-   the numbers · the decision · "are your courses enough?" month by month + what to add · the courses Gantt ·
-   reaching the target (What-If, with the levers as they stand) · the headcount outlook · the course rules.
+   📄 EXECUTIVE SUMMARY — the Recruitment page on paper, with two 1-click presets (Executive Brief / Full Analysis)
+   plus per-section checkboxes (remembered in settings.repSec / settings.repPreset).
    One HTML: RTL in Hebrew, tables only (Word and print both keep them) → PDF (print) or Word (.doc).
    ================================================================ */
 const REP_SECS=[["kpi","repKpi"],["traj","repTraj"],["mon","repMon"],["plan","repPlan"],["wi","repWi"],["shadow","repShadow"],["out","repOut"],["rules","repRules"],["gantt","repGantt"]];
-function repSecs(){ const s=state.settings.repSec||{}; return REP_SECS.map(x=>x[0]).filter(k=>k in s?s[k]!==false:k!=="traj"); } // the decision lines: only when ticked
-function renderRepMenu(){ const m=document.getElementById("rcRepMenu"); if(!m) return; const on=new Set(repSecs());
-  m.innerHTML=`<div class="brkExpH">${t("repPick")}</div>`+REP_SECS.map(([k,l])=>`<label><input type="checkbox" data-sec="${k}"${on.has(k)?" checked":""}> ${t(l)}</label>`).join("")
+const REP_BRIEF=new Set(["kpi","mon","plan","wi","gantt"]); // concise manager-ready brief: drops shadow/out/rules/traj & raw formulas
+function repPreset(){ return state.settings.repPreset==="full"?"full":"brief"; }
+function repSecs(){ const s=state.settings.repSec||{}, full=repPreset()==="full";
+  return REP_SECS.map(x=>x[0]).filter(k=>k in s?s[k]!==false:(full?k!=="traj":REP_BRIEF.has(k))); }
+function renderRepMenu(){ const m=document.getElementById("rcRepMenu"); if(!m) return; const on=new Set(repSecs()), pre=repPreset();
+  m.innerHTML=`<div class="seg rcRepPre"><button type="button" data-pre="brief" class="${pre==="brief"?"active":""}">${t("repPresetBrief")}</button><button type="button" data-pre="full" class="${pre==="full"?"active":""}">${t("repPresetFull")}</button></div>`
+    +`<div class="brkExpH">${t("repPick")}</div>`+REP_SECS.map(([k,l])=>`<label><input type="checkbox" data-sec="${k}"${on.has(k)?" checked":""}> ${t(l)}</label>`).join("")
     +`<div class="brkExpF"><button type="button" data-rep="pdf">🖨 PDF</button><button type="button" data-rep="word">📄 Word</button></div>`; }
 document.getElementById("rcRepMenu").addEventListener("change",e=>{ const x=e.target.closest("[data-sec]"); if(!x) return;
   (state.settings.repSec=state.settings.repSec||{})[x.dataset.sec]=x.checked; saveState(); });
-document.getElementById("rcRepMenu").addEventListener("click",e=>{ const b=e.target.closest("[data-rep]"); if(b) rcReport(b.dataset.rep); });
+document.getElementById("rcRepMenu").addEventListener("click",e=>{
+  const pre=e.target.closest("[data-pre]"); if(pre){ e.preventDefault(); e.stopPropagation(); state.settings.repPreset=pre.dataset.pre; state.settings.repSec={}; saveState(); renderRepMenu(); return; }
+  const b=e.target.closest("[data-rep]"); if(b) rcReport(b.dataset.rep); });
 document.querySelector("#rcRepWrap > button").addEventListener("click",renderRepMenu);
 document.getElementById("rcRepWrap").addEventListener("click",e=>{ if(!e.target.closest("input,label")) e.preventDefault(); });
 { const inp=document.getElementById("planTo"), go=v=>{ state.settings.planTo=v&&v!==planToAuto()?v:null; saveState(); renderRecruit(); }; // the forecast's end = back to automatic
@@ -14246,14 +14414,13 @@ document.getElementById("rcRepWrap").addEventListener("click",e=>{ if(!e.target.
 }
 document.getElementById("rcRepMenu").addEventListener("click",e=>{ const l=e.target.closest("label"); if(l&&!e.target.closest("input")){ e.preventDefault(); const x=l.querySelector("input"); x.checked=!x.checked; x.dispatchEvent(new Event("change",{bubbles:true})); } });
 function rcReportHtml(){
-  const S=state.settings, rtl=lang==="he", on=new Set(repSecs()), esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const S=state.settings, rtl=lang==="he", on=new Set(repSecs()), showHow=repPreset()==="full", esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
   // dates on paper = dd/mm, no year, no hidden direction marks (Word shows them as stray characters)
   const loc=rtl?"he-IL":"en-GB", mL=m=>new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleDateString(loc,{month:"long",year:"numeric"}), d5=ds=>ds?fmtDx(ds).slice(0,5):"";
-  const sec=(title,body,how,st)=>`<h3${st?` style="${st}"`:""}>${esc(title)}</h3>${how?`<p class="how" dir="${rtl?"rtl":"ltr"}">(${esc(t(how))})</p>`:""}${body}`;
+  const sec=(title,body,how,st)=>`<h3${st?` style="${st}"`:""}>${esc(title)}</h3>${how&&showHow?`<p class="how" dir="${rtl?"rtl":"ltr"}">(${esc(t(how))})</p>`:""}${body}`;
   // nar = as wide as its columns, centered · foot = one row across the table (a summary line)
   const tbl=(head,rows,nar,foot)=>`<table${nar?` class="nar" align="center" style="width:70%"`:""}><thead><tr>${head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}`
     +(foot?`<tr><td colspan="${head.length}">${foot}</td></tr>`:"")+`</tbody></table>`;
-  const txt=id=>{ const el=document.getElementById(id); return el?el.innerText.trim():""; };
   // "+4" / "−36" · "now → after" read as written (left to right, in Hebrew too): an isolate, which wordMarks turns into
   // RLM + an LTR span + RLM — a bare span keeps the order in Word but sends a sign to the wrong side ("39+") outside tables
   const sg=v=>String.fromCharCode(0x2066)+esc(v)+String.fromCharCode(0x2069);
@@ -14263,27 +14430,39 @@ function rcReportHtml(){
     return [one("repLvAht",w.ahtCut,aht,ms),one("repLvAttr",w.attrCut,+S.attrition||0,v=>r1(v)+"%"),one("repLvShrink",w.shrinkCut,+S.shrinkage||0,v=>r1(v)+"%"),
       one("repLvAbs",w.absCut,+S.absence||0,v=>r1(v)+"%")].filter(Boolean).join(" · "); };
   const today=iso(new Date()), pt=planTo();
+  const p=hirePlan(), plan=recruitPlan();
   let b="";
   const scN=(state.capSkills&&state.capSkills.length?state.capSkills.map(s=>s.replace(/^נציג /,"")).join(" + "):t("repAll")); // the headcount says whose it is
-  if(on.has("kpi")) b+=sec(t("repKpi"),tbl([t("kpiHc")+" — "+scN,t("kpiMaxDef")],[[sg(txt("kpiHc")),sg(txt("kpiMaxDef"))]],1),"repHowKpi");
+  if(on.has("kpi")){
+    // computed directly from live state (never scraped from DOM) — reconciles 100% with Month 1 of "Are your courses enough?"
+    const hcStr=(plan.fromData||state.days.size)?String(plan.hc):t("noData");
+    const mo0=p&&p.months&&p.months[0];
+    if(mo0){
+      const gap=Math.ceil(mo0.N-mo0.H0-0.05);
+      b+=sec(t("repKpi"),tbl([t("kpiHc")+" — "+scN,t("repKpiNeedMo",{m:mL(mo0.m)}),t("kpiMaxDef")],
+        [[sg(hcStr),sg(String(mo0.N)),gap>0?`<b class="bad">${sg("−"+gap)}</b>`:"✓"]],1),"repHowKpi");
+    }else{
+      b+=sec(t("repKpi"),tbl([t("kpiHc")+" — "+scN,t("kpiMaxDef")],[[sg(hcStr),sg(t("noData"))]],1),"repHowKpi");
+    }
+  }
   if(on.has("traj")){ const li=[...document.querySelectorAll("#trajList > li")].filter(x=>!x.querySelector("details,summary")).map(x=>x.innerText.trim()).filter(Boolean).slice(0,3);
     if(li.length) b+=sec(t("repTraj"),`<ul>${li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`,"repHowTraj"); }
-  if(on.has("mon")&&state.maxDate){ // = Date Trends grouped by month: the same day rows, summed / call-weighted
-    const end=state.horizonISO||state.maxDate, m0=addDays(state.maxDate,-92).slice(0,7)+"-01", M=new Map(), M2=new Map();
-    /* 🔧 the same months WITH the What-If measures improved (drawn as a second table, like the two course lists): a
-       forecast day is recomputed with the handle time cut, the unavailable time / no-shows cut (more of each scheduled
-       rep answers; fewer gross hours to schedule) and the reps the lower attrition keeps (hcR = the What-If curve's own
-       headcount path, with ÷ without). Measured days are what they were. */
-    const sc=wiScenario(), SHm=scopeHc(), hc0=Math.max(1,SHm.hc||1), S2=sc?{...S,shrinkage:S.shrinkage*(1-sc.shrinkCut/100),absence:S.absence*(1-sc.absCut/100)}:S, eff2=Math.max(0.05,availShare(S2)*(state.calib||1));
-    const hcR=ds=>{ if(!sc||!sc.attrCut||ds<=today) return 1; const d=Math.round((fromISO(ds)-fromISO(today))/864e5),
-        gr=state.cohorts.filter(c=>c.start&&cohortFloorDate(c)>today&&cohortFloorDate(c)<=ds&&cohortMatchesSkill(c,SHm.skillF)).reduce((a,c)=>a+cohortEffective(c),0),
-        h0=hc0*(1-S.attrition/100*(d/30))+gr, h1=hc0*(1-S.attrition*(1-sc.attrCut/100)/100*(d/30))+gr; return h0>0?h1/h0:1; };
+  if(on.has("mon")&&state.maxDate){ // = Date Trends grouped by month, capped cleanly at planTo()'s month (matches header 📅 Until)
+    const ptEnd=iso(new Date(+pt.slice(0,4),+pt.slice(5,7),0));
+    const end=state.horizonISO?(ptEnd<state.horizonISO?ptEnd:state.horizonISO):state.maxDate;
+    const m0=addDays(state.maxDate,-92).slice(0,7)+"-01", M=new Map(), M2=new Map();
+    const sc=wiScenario(), SHm=scopeHc(), hc0=Math.max(1,SHm.hc||1), S2=sc?{...S,shrinkage:S.shrinkage*(1-sc.shrinkCut/100),absence:S.absence*(1-sc.absCut/100)}:S;
+    const attr0=+S.attrition||0, attr1=sc?attr0*(1-sc.attrCut/100):attr0;
+    const hcR=ds=>{ if(!sc||!sc.attrCut||ds<=today) return 1;
+      const h0=projHcAt(ds,hc0,SHm.skillF,today,attr0,null,false), h1=projHcAt(ds,hc0,SHm.skillF,today,attr1,null,false);
+      return h0>0?h1/h0:1; };
     const dayScen=ds=>{ const sd=sourceDay(ds), di=fromISO(ds).getDay(), kR=hcR(ds), o={v:0,a:0,h:0,g:0}, c01=v=>Math.min(1,Math.max(0,v));
       for(const [tm,rec] of sd.src){ if(state.exceptions.has(ds+"|"+tm)||!(rec.volume>0)) continue;
-        const aht=Math.max(1,rec.aht*(1-sc.ahtCut/100)), sched=(capacityFor(ds,di,tm,rec)+injectionAgents(di,tm)+traineeAt(ds,di,tm))*kR;
-        const p=evalInterval(rec.volume,aht,Math.max(0,Math.round(sched*eff2)),S2,rec.mpt), bi=state.slotBias&&state.slotBias[di+"|"+tm];
+        const aht=Math.max(1,Math.round(rec.aht*(1-sc.ahtCut/100))), sched=(capacityFor(ds,di,tm,rec)+injectionAgents(di,tm)+traineeAt(ds,di,tm))*kR;
+        const effRow=scenEff(ds,tm,S,sc);
+        const p=evalInterval(rec.volume,aht,Math.max(0,Math.round(sched*effRow)),S2,rec.mpt), bi=state.slotBias&&state.slotBias[di+"|"+tm];
         const pv=S.primaryMetric==="tsf"?c01(p.tsf+(bi&&S.tsfT===30?bi.t30:0)):c01(p.ar+(bi?bi.ar:0));
-        o.v+=rec.volume; o.a+=pv*rec.volume; o.h+=aht*rec.volume; o.g+=Math.round(requiredAgentsMemo(rec.volume,aht,S.target,S2,rec.mpt)/eff2)*0.5; }
+        o.v+=rec.volume; o.a+=pv*rec.volume; o.h+=aht*rec.volume; o.g+=Math.round(requiredAgentsMemo(rec.volume,aht,S.target,S2,rec.mpt)/effRow)*0.5; }
       return o; };
     for(let ds=m0;ds<=end;ds=addDays(ds,1)){ const r=trendDayStat(ds); if(!r||!(r.vol>0)) continue; const k=ds.slice(0,7);
       const o=M.get(k)||{v:0,a:0,h:0,g:0,met:0,n:0,act:0,fc:0}; const pv=S.primaryMetric==="tsf"?r.tsf:r.ar;
@@ -14306,13 +14485,16 @@ function rcReportHtml(){
         +`<p class="lead">${esc(t("repMonYes"))}</p><p class="sub">${esc(t("repLevers"))} ${levHtml(sc)}</p>`
         +tbl(hd,fcM.map(([k,o])=>rowOf(k,o,M.get(k))),0,sv>0?esc(t("repMonSave",{h:sv.toLocaleString()}))+" ("+sg("−"+(sv/g0*100).toFixed(1)+"%")+")":"")); }
     else if(rows.length) b+=sec(t("repMon"),tbl(hd,rows)); }
-  const p=hirePlan();
   if(on.has("plan")&&p&&p.months&&p.months.length){
     // short = the courses as loaded against the need; "provided we keep to the recruiting Gantt" while courses are still ahead (they must fill for the months to hold)
     const short=mo=>Math.ceil(mo.N-mo.E0-0.05), goal=p.months[p.months.length-1], still=(p.byDate?[goal]:p.months).some(mo=>Math.ceil(mo.N-mo.E1-0.05)>0), lastM=mL(goal.m);
-    const rows=p.months.map(mo=>{ const g=short(mo); return [esc(mL(mo.m)),mo.N,Math.round(mo.E0),g>0?(p.byDate&&mo!==goal?sg("−"+g):`<b class="bad">${sg("−"+g)}</b>`):"✓"]; });
+    const hasAr=p.months.some(mo=>mo.ar0!=null);
+    const rows=p.months.map(mo=>{ const g=short(mo), arCell=mo.ar0!=null?((mo.ar0*100).toFixed(1)+"%"):"—";
+      const base=[esc(mL(mo.m)),mo.N,Math.round(mo.E0),g>0?(p.byDate&&mo!==goal?sg("−"+g):`<b class="bad">${sg("−"+g)}</b>`):"✓"];
+      return hasAr?base.concat([arCell]):base; });
+    const pHd=[t("repMonth"),t("hpLgNeed"),t("hpLgPlan"),t("repGap")].concat(hasAr?[t("repExpMetric",{m:primName()})]:[]);
     let body=`<p class="lead">${still?sg("+"+p.total)+" "+esc(t("hpRecruits")):esc(t(p.total>0||state.cohorts.some(c=>c.start>today)?"repOkIfGantt":p.byDate?"hpOkDate":"hpOkMonths",{m:lastM}))}</p>`+(p.byDate?`<p class="sub">${esc(t("hpModeNote"))}</p>`:"")
-      +tbl([t("repMonth"),t("hpLgNeed"),t("hpLgPlan"),t("repGap")],rows,1);
+      +tbl(pHd,rows,1);
     const adds=p.courses.filter(x=>p.add.get(x.i)).map(x=>[esc(x.c.name),esc(x.site||"—"),d5(x.floor),x.count,sg("+"+p.add.get(x.i)),esc(mL(p.addFor.get(x.i)))])
       .concat(p.sug.map(s=>["➕ "+esc(t("hpNew")),esc(s.site),d5(s.floor),"—",sg("+"+s.count),esc(mL(s.for))]));
     if(adds.length){ // the closing line = the message to recruiting: "you fell short so far, so the next courses need this much more"
@@ -14406,6 +14588,7 @@ function rcReportHtml(){
   // Word reads every table cell as a left-to-right paragraph unless the cell says otherwise (the page's dir doesn't reach it):
   // mixed Hebrew + numbers then lose their order, spaces and parentheses. Each cell carries the page's direction.
   if(rtl) b=b.replace(/<(td|th)(?=[\s>])/g,'<$1 dir="rtl"');
+  const tb=typeof timeBase==="function"?timeBase():null, tbLine=tb?" · ⏱ "+wordMarks(esc(t("repTimeBase",{b:t(tb==="gross"?"tbGross":"tbNet")}))):"";
   return `<!doctype html><html dir="${rtl?"rtl":"ltr"}" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)} — ${when}</title><style>
     @page{size:595.3pt 841.9pt;margin:36pt} @page WordSection1{size:595.3pt 841.9pt;margin:36pt;mso-page-orientation:portrait} div.WordSection1{page:WordSection1} body{font-family:Arial,sans-serif;color:#15263a;margin:0;font-size:12px} h2{font-size:19px;margin:0 0 2px;color:#0d2a4d}
     h3{page-break-after:avoid;font-size:14px;margin:16px 0 6px;color:#0d2a4d;border-bottom:2px solid #b4c6e7;padding-bottom:3px} .lead{font-size:13px;font-weight:700;margin:4px 0 6px} .sub{font-size:11px;color:#5a6b80}
@@ -14420,15 +14603,16 @@ function rcReportHtml(){
     .sth{margin:0;text-align:center;font-family:Arial,sans-serif;font-size:7pt;font-weight:700;color:#8a8a8a} .stn{margin:0;text-align:center;font-family:Arial,sans-serif;font-size:7pt;font-weight:700;color:#d9822b}
     table.gantt td.g{height:18px} ul{margin:4px 0;padding-inline-start:18px} .endP{margin:0;font-size:1pt;line-height:1pt;mso-line-height-rule:exactly}
     </style></head><body><div class="WordSection1"><h2>${esc(title)}</h2><p class="sub">${esc(t("repSub",{d:when}))}</p>
-    <p class="scope">📅 ${wordMarks(esc(t("repUntil",{d:fmtDx(pt)})))} · ${wordMarks(esc(t("repScope",{s:(state.capSkills&&state.capSkills.length?state.capSkills.join(", "):t("repAll"))})))}<br>📚 ${wordMarks(esc(basis))}</p>${b||`<p>${esc(t("repEmpty"))}</p>`}<p class="endP">&nbsp;</p></div></body></html>`; // a 1pt last paragraph: no empty page after a closing table
+    <p class="scope">📅 ${wordMarks(esc(t("repUntil",{d:fmtDx(pt)})))} · ${wordMarks(esc(t("repScope",{s:(state.capSkills&&state.capSkills.length?state.capSkills.join(", "):t("repAll"))})))}${tbLine}<br>📚 ${wordMarks(esc(basis))}</p>${b||`<p>${esc(t("repEmpty"))}</p>`}<p class="endP">&nbsp;</p></div></body></html>`; // a 1pt last paragraph: no empty page after a closing table
 }
 function rcReport(fmt){
   // the report always counts attrition and courses (the "realistic" lens), whatever the on-screen switch shows —
-  // a plan for managers must include the people who leave and the ones who join. The screen is restored after.
+  // without wiping the Erlang memo or double-rendering the DOM (rcReportHtml reads data directly, never DOM text).
   const S=state.settings, prev=S.capLens, flip=prev!=="real";
-  const lens=v=>{ S.capLens=v; state.fcCache.clear(); memo.clear(); state._lensC=null; };
-  let html; if(flip){ lens("real"); renderRecruit(); }
-  try{ html=rcReportHtml(); } finally{ if(flip){ lens(prev); renderRecruit(); } }
+  const prevFc=state.fcCache, prevLensC=state._lensC;
+  let html;
+  if(flip){ S.capLens="real"; state._lensC=null; if(!state.iron) state.fcCache=new Map(); }
+  try{ html=rcReportHtml(); } finally{ if(flip){ S.capLens=prev; state._lensC=prevLensC; state.fcCache=prevFc; } }
   const name=t("repFile")+" "+iso(new Date());
   if(fmt==="word") downloadFile(name+".doc",html,"application/msword");
   else printDoc(html,184); // A4 portrait inside 36pt margins

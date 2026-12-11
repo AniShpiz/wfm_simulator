@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 🎯 Recruitment reconciliation, Executive Brief & speed boost (DESGIN rules 36–40)
+
+*As a recruitment & training lead, I want every number across Recruitment, Date Trends, What-If and the executive report to agree from one model and export a concise management brief without deleting sections in Word, so that management sees one clear, fast, indisputable picture.*
+Given a history file, an iron workbook and active + upcoming courses, When I open Recruitment or export the Executive Brief, Then headcount across the plan, Outlook and Trends lens reconciles within 1 rep, active courses are counted without double-counting graduated ones, the brief omits redundant sections and internal formulas, and opening/exporting finishes under 200 ms.
+
+- **Single source of numerical truth (DESGIN rule 36).**
+  - Unified `projHcAt()` + `cohortRamp()` (30-day ramp-up, 50% → 100%) across `hirePlanRaw`, `hcAtDay`, `lensScaleRaw`, `whatIfCurve` and `rcReportHtml`.
+  - Fixed `hirePlanRaw` dropping active courses (`start < today < floor`) from expected headcount and `nextSlot` overlap checks (only courses with `start >= today` can be added to or cut).
+  - Fixed `lensFrom()` anchoring to an older `maxDate` when today's Iron is loaded — stopping double-counting of courses that already graduated between `maxDate` and `today`.
+  - Fixed `whatIfCurve` freezing a single week (`wiSun`) and ignoring hourly availability: now simulates each future week's real forecast demand with `scenEff()` (hourly no-shows + unavailable time), sustained target crossing (`meetWeek` never tripped by a 1-week holiday dip), and shows projected reps on hover.
+  - Fixed `hirePlanRaw` monthly needed reps using the call-weighted daily staffing ratio (100% idempotent; resolves holiday-mix months like Pesach where quiet Chol HaMoed days previously masked a monthly AR shortfall), plus `computeTrajectory` no longer dividing by a stale `settings.headcount` and `hiringProfile()` reading the upcoming forecast week instead of a past browsed week.
+- **Executive Brief consolidation & Recruitment validations (DESGIN rules 37–38).**
+  - `#rcRepMenu`: one-click **🎯 Executive brief** (default) vs **📋 Full analysis** preset above the checkboxes. Brief keeps the manager-ready sections (`kpi`, `mon`, `plan`, `wi`, `gantt`) and strips internal `.how` formula paragraphs, redundant Outlook, shadow price and 3-row course limits (all 1 click away in Full analysis).
+  - Reconciled report numbers: `kpi` computed directly from live state (never scraped from DOM), showing today's team · Month 1 needed · exact gap; `repHowKpi` fixed; `mon` capped at `planTo()`'s month (matching the header date) using `projHcAt` + `scenEff`; `plan` adds an Expected AR/TSF column matching `mon`; header carries the `⏱` hours basis.
+  - Silent-when-healthy validation strip `#rcValid` on Recruitment (flags location-rule overlaps, `planTo > horizonISO`, or untagged upcoming courses with 1-click jump), plus on-screen surplus reduction pill (`hpCut`) and Expected AR in clicked month detail.
+- **Performance (DESGIN rule 40, measured BEFORE → AFTER on real 3-year data + week-27 `.xls` + 10 courses).**
+  - `ahtHier` `WeakMap` cache per `allSeries`, per-weekday static cache in `forecastDay`, `requiredAgentsMemo` in `computeDay`, bounded `sundayOf`/`addDays` caches, zero-allocation cache keys, and lens flip in `rcReport` without wiping `memo` or double-rendering the DOM.
+  - Measured: `recruit_1` **1,229 → 57 ms (21.6×)** · `forecastDay` 90 days cold **345 → 6 ms (57.5×)** · `rcReport` full flip **2,108 → 154 ms (13.7×)** · `rcReportHtml` with sliders **1,333 → 178 ms (7.5×)** · `renderTrends` monthly **126 → 19 ms (6.6×)** · 3-year CSV ingest **2,517 → 1,061 ms (2.4×)**.
+- **Standards & Tests.** Added DESGIN rules 36–40 (from the owner's production playbook); added `tests/unit/recruit-reconcile.test.js` and `tests/browser/recruit-reconcile.js`; updated `tests/browser/report-format.js` for Brief + Full presets. All 129 unit tests + `design-rules.js` (0 offenders) + browser suites pass.
+
 ### 🎨 Design cook run (1h, cook/BRIEF.md · cook/ROUNDS.md · DESIGN_UPGRADE_PLAN.md)
 
 *As a shift manager, I want the loudest thing on screen to be the one that's most wrong, so that my eye goes there first.*
