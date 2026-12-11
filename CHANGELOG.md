@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### ⚡ Returning-calls (`↩`) instant & monotonic toggle + `.info` (`i`) tooltip polish
+
+*As a planner, I want toggling "↩ Returning calls" off to respond instantaneously and only reduce (never increase) forecast calls, and clicking an `i` tooltip inside a collapsible card header to show the explanation without folding the card, so that scenario checks feel trustworthy and effortless.*
+Given a 4-year history file (`2023_2026_nov.csv`), When I toggle `↩ Returning calls` OFF and back ON, Then the toggle completes in `< 50 ms` (down from ~1.5 s full rebuild), every forecast day's calls with `↩` OFF are strictly `≤` with `↩` ON (zero inverted spikes), and clicking `.info` inside `<summary>` opens `#tipFloat` without collapsing the card.
+
+- **Root cause & fix (`cuToggle`, `rebuildLearningSeries`, `fastState`).** Previously, turning `cuOn` OFF stopped stripping past comeback spikes (`state.cuAmt`) from history and stopped stripping past callbacks from `fastState`'s 10-day window — AND called `rebuildLearningSeries()` + `memo.clear()` synchronously on every click, causing both ~1.5 s lag and an inverted upward jump in forecast calls. Historical comeback cleaning now stays invariant (matching holiday/anomaly cleaning), so `cuToggle()` only clears `fcCache` (`42 ms` / `38 ms` on 4-year CSV) and is strictly monotonic (`OFF ≤ ON` on all forecast days). Verified by `tests/browser/forecast-events.js` (13/13 sets), `tests/browser/ar-note.js`, and 4-year monotonicity benchmark.
+- **`.info` (`i`) tooltip polish across all 8 pages.** Enlarged to `17×17px` with hover feedback, refined `#tipFloat` dark translucent sheet + `Escape` dismissal, and prevented clicks on `.info` inside `<summary>` from accidentally toggling `details.foldCard`.
+
 ### ✨ Apple-Grade Design Polish, Storage Durability Guard (Rule 41) & Live API Connectivity (`WFM_CONNECTORS`)
 
 *As a planner / WFM lead, I want every page of the simulator to feel calm, responsive and Apple-grade (2 font weights, zero overlapping labels, 1-row 1024px header, document-anchored footer, quiet tables), keep multi-year history safely inside browser storage, and connect any data input to a live API or custom adapter through the same parser, so that daily work is effortless today and ready for automated enterprise feeds.*
