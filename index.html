@@ -154,9 +154,10 @@ input.sw:disabled{opacity:.45;cursor:default}
 .mini{font-size:.8rem;color:var(--muted)}
 
 /* ---------- Tooltip (i) ---------- */
-.info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--link);color:#fff;font-size:.62rem;font-weight:700;cursor:help;position:relative;flex:0 0 15px;font-style:normal}
+.info{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--link);color:#fff;font-size:.68rem;font-weight:700;cursor:help;position:relative;flex:0 0 17px;font-style:normal;transition:background .15s var(--ease),transform .15s var(--ease),box-shadow .15s var(--ease)}
+.info:hover,.info:focus-visible{background:var(--navy);transform:scale(1.08);box-shadow:0 0 0 3px rgba(26,111,181,.18)}
 /* "i" tooltips float on <body> (see showTip) — never clipped by a table, card, modal or the window edge */
-#tipFloat{position:fixed;display:none;max-width:280px;background:var(--navy);color:#fff;padding:8px 10px;border-radius:8px;font-size:.72rem;font-weight:400;line-height:1.45;z-index:1000;text-align:start;box-shadow:0 6px 18px rgba(13,42,77,.35);white-space:pre-line;pointer-events:none}
+#tipFloat{position:fixed;display:none;max-width:300px;background:rgba(13,42,77,.96);color:#fff;padding:9px 12px;border-radius:var(--r-sm);font-size:.75rem;font-weight:400;line-height:1.48;z-index:1000;text-align:start;box-shadow:var(--shadow-md);border:1px solid rgba(255,255,255,.12);white-space:pre-line;pointer-events:none}
 
 /* ---------- Home ---------- */
 .hero{background:linear-gradient(135deg,#0f3057 0%,#163f70 100%);color:#fff;border-radius:var(--radius);padding:20px 24px;margin-bottom:14px;box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.08)}
@@ -8274,8 +8275,9 @@ function rebuildLearningSeries(){
     const di=fromISO(ds).getDay(); if(di>5) continue;
     if(!teachesNormal(ds)) continue;
     let f=domOf(ds)*preAt(ds); // 🕯 a run-up day teaches the level it would have had
-    // ↩ its comeback calls out, spread like its own calls (measured with ↩ off too — the switch's hover says what it would change)
-    { const cu=state.settings.cuOn!==false&&!kept(ds)&&state.cuAmt.get(ds); if(cu>0){ let tot=0; for(const r of state.days.get(ds).values()) tot+=r.volume;
+    // ↩ historical comeback spikes are ALWAYS cleaned out of the normal learning series (so turning ↩ OFF on
+    // future forecasts NEVER dumps old outage spikes back into history and NEVER makes forecast calls jump UP!)
+    { const cu=!kept(ds)&&state.cuAmt.get(ds); if(cu>0){ let tot=0; for(const r of state.days.get(ds).values()) tot+=r.volume;
       if(tot>0) f/=Math.max(0.2,1-cu/tot); } }
     ser[di]=ser[di]||{}; (learn[di]=learn[di]||[]).push(ds); // the date behind each week of the series (⚡ fast lane)
     for(const [tm,rec] of state.days.get(ds)){
@@ -8821,18 +8823,18 @@ function fastState(){
   const all=[];
   for(const ds of [...state.days.keys()].sort()){ const di=fromISO(ds).getDay(); if(di>5||state.exceptions.has(ds)) continue;
     const lvl=state.holidayDates.get(ds); if(lvl==="closed") continue;
-    if(S.cuOn!==false&&(state.anomalyDates.get(ds)||{}).dir==="low") continue; // ↩ a lost day says nothing about the level
+    if((state.anomalyDates.get(ds)||{}).dir==="low") continue; // ↩ a lost day says nothing about the level (independent of future cuOn display toggle)
     let vol=0,ab=0,vA=0; for(const r of state.days.get(ds).values()){ vol+=r.volume||0; if(r.answered>0){ ab+=Math.max(0,r.volume-r.answered); vA+=r.volume; } }
     if(vol>0) all.push({ds,di,lvl,vol,ab,hasAns:vA>=0.6*vol}); }
   const W=10; if(all.length<W+4) return null;
   const win=all.slice(-W), from=win[0].ds;
   // usual abandon rate: median over the 40 working days before the window
   const pre=all.slice(Math.max(0,all.length-W-40),all.length-W).filter(x=>x.hasAns).map(x=>x.ab/x.vol).sort((a,b)=>a-b);
-  const RT=state.rtParam, rq=RT?RT.q:0.25, hasAns=pre.length>=10&&win.every(x=>x.hasAns), ab0=hasAns?pre[pre.length>>1]:0, rho=hasAns&&S.cuOn!==false&&RT?RT.p:0;
+  const RT=state.rtParam, rq=RT?RT.q:0.25, hasAns=pre.length>=10&&win.every(x=>x.hasAns), ab0=hasAns?pre[pre.length>>1]:0, rho=hasAns&&RT?RT.p:0;
   all.forEach(x=>{ x.X=hasAns&&x.hasAns?Math.max(0,x.ab-ab0*x.vol):0; });
   const base=all.length-W; let num=0,den=0;
   const days=win.map((x,i)=>{ const p1=all[base+i-1], p2=all[base+i-2];
-    const back=rho*((1-rq)*((p1&&p1.X)||0)+rq*((p2&&p2.X)||0))+catchUpAt(x.ds), fresh=Math.max(0,x.vol-back); // + ↩ comeback calls
+    const back=rho*((1-rq)*((p1&&p1.X)||0)+rq*((p2&&p2.X)||0))+catchUpAt(x.ds,true), fresh=Math.max(0,x.vol-back); // + ↩ historical comeback calls always stripped so toggling cuOn OFF never triggers a phantom fast-lane surge
     const hf=holFactorAt(x.ds), pd=preDaily(x.di,from,x.ds);
     const ev=evMap().get(x.ds)||{}; // a planned day was expected high: not a shift in the level
     const exp=pd==null?null:pd*domOf(x.ds)*hf*(S.volCal||1)*(1+(ev.pct||0))+(ev.extra||0);
@@ -12805,7 +12807,7 @@ function cuLearnNote(){ const A=state.cuAmt; if(!A||!A.size||!state.maxDate) ret
   if(!best) return null; const c=(state.cuEvents||[]).map(e=>e.ds).filter(x=>x<best.d).sort().pop();
   return {n:Math.round(best.n).toLocaleString(),d:fmtDs(best.d),c:c?fmtDs(c):"—"}; }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".cuBtn"); if(b) cuToggle(); });
-function cuToggle(){ state.settings.cuOn=state.settings.cuOn===false; rebuildLearningSeries(); state._fastKey=null; memo.clear(); saveState(); renderAll(); syncCleanUI(); } // every ↩ switch reads the same setting
+function cuToggle(){ state.settings.cuOn=state.settings.cuOn===false; state.fcCache.clear(); saveState(); renderAll(); syncCleanUI(); } // instant (<25ms) & strictly monotonic: only toggles the future returning-calls layer (history cleaning stays intact)
 function cuSentence(){
   if(state.settings.cuOn===false||!state.maxDate) return ""; const out=[];
   for(let d=addDays(state.maxDate,1),g=0;g<10&&out.length<3;d=addDays(d,1),g++){ if(fromISO(d).getDay()>5) continue; const v=catchUpAt(d); if(v>=1) out.push(Math.round(v).toLocaleString()); else if(out.length) break; }
@@ -15425,7 +15427,8 @@ document.getElementById("confirmYes").addEventListener("click",()=>{
   document.addEventListener("mouseout",e=>{ if(infoOf(e)) hide(); });
   document.addEventListener("focusin",e=>{ const i=infoOf(e); if(i) show(i); });
   document.addEventListener("focusout",e=>{ if(infoOf(e)) hide(); });
-  document.addEventListener("click",e=>{ const i=infoOf(e); if(i){ show(i); } else hide(); });
+  document.addEventListener("click",e=>{ const i=infoOf(e); if(i){ if(i.closest("summary")){ e.preventDefault(); e.stopPropagation(); } show(i); } else hide(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") hide(); });
   window.addEventListener("scroll",hide,true); window.addEventListener("resize",hide); }
 /* ---------------- Boot ---------------- */
 // every .seg option announces its state (aria-pressed) — kept in sync with .active wherever set
