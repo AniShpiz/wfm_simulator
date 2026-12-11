@@ -239,6 +239,22 @@ owner's insistence list), adapted for a zero-dependency desktop WFM simulator:
 40. **Bounded caches & zero-freeze hot paths (BEFORE → AFTER benchmarked).** Heavy loops (`ahtHier`, `forecastDay`,
     `rankModels`, `hirePlan`, `rcReport`) use bounded caches (`WeakMap` / LRU / per-version memo), never wipe pure-math
     caches (`memo`) on view/lens toggles, and prove performance gains with measured BEFORE → AFTER numbers on real data.
+41. **Browser storage budget & history durability (~5.2M char `localStorage` ceiling).** The browser caps all
+    `localStorage` keys combined at ≈ 5.2M characters — a 3–4 year 360 history export used to overflow it and take down
+    the sidur, iron and settings on reload. Every feature MUST obey:
+    - **Never persist caches or derived structures.** Every memo (`fcCache`, `memo`, `reqMemo`, `_fcDiC`, `_wiWkC`,
+      `_hpCs`, `_hpDays`, `_lensC`, `ahtHier._wm`, date caches) lives in RAM only — zero bytes in `localStorage`.
+    - **Compact history format only (`daysPack` v2).** Field names stored once (`F`/`X`), each interval a compact value
+      array, hourly files stored once per hour (`H`), derived `login` omitted when `_tb` is present. Stay well under
+      50% of quota on 3–4 year real exports (currently ~1.09M / 21%).
+    - **Layered persistence — a big history file NEVER wipes operational work.** Settings & courses (`wfmSimWorkspace`),
+      user manual edits (`wfmSimInputs`), this week's kept sidur (`wfmSimNow`), committed hours (`wfmSimCommit`) and
+      dataset (`wfmSimData`) stay in separate keys; if `wfmSimData` overflows, `saveData()` falls back to saving sidur,
+      iron and constraints WITHOUT `days` (so the folder re-reads the history file next open without losing the sidur),
+      and `saveState()` can reclaim `days` before ever losing settings/courses.
+    - **Clean reset & verified durability.** Workspace reset clears EVERY persisted key (`wfmSimWorkspace`, `wfmSimData`,
+      `wfmSimInputs`, `wfmSimNow`, `wfmSimCommit`, `wfmSimSrc`). Any change touching persistence MUST pass
+      `tests/unit/data-pack.test.js` and a reload test on a multi-year real CSV.
 
 ## Who uses it: personas and their week
 
@@ -263,19 +279,40 @@ The week, stage by stage (a feature goes on the stage where its decision is made
 | ⑦ Months ahead | Recruitment lead | "Are your courses enough?" by the plan date | Recruitment: the plan, What-If, 📄 report |
 
 Pain points the design must never bring back: dragging the same file every week; a number that doesn't say which
-week or which hours; a notice that alarms on a healthy page; two controls for one concept; a click that opens nothing.
+week or which hours; a notice that alarms on a healthy page; two controls for one concept; a click that opens nothing;
+a fixed bar slicing across mid-page charts; or a header wrapping onto two rows on a 1024px laptop.
+
+## Apple-Grade User Stories — Every Page & Data Surface
+
+Every page is anchored to one primary persona, one core question, and a measurable acceptance criterion (Rule 34):
+
+| Page / Surface | Persona | User Story (As / I want / So that) | Given / When / Then (Acceptance Bar) |
+|---|---|---|---|
+| **Home (בית)** | Planner | As a **Planner**, I want to see which operational feeds are loaded and connect either local folders or live APIs, so that every morning starts with fresh ground-truth data in zero friction. | **Given** forecast & sidur files (or API endpoints), **When** loaded, **Then** each portal turns into a calm white status card, one filled next-step CTA ("Open the weekly matrix") appears, and the header stays silent unless an error needs action. |
+| **Weekly Matrix (מטריצה שבועית)** | Shift Manager / Planner | As a **Shift Manager**, I want the entire week's half-hourly service grid on one screen with "now" clearly ringed and zero page scroll, so that I spot understaffed intervals and act in seconds. | **Given** a 1024px–1440px viewport with data loaded, **When** viewing Weekly Matrix, **Then** the header stays on 1 row, the grid fits 100vh with no outer scroll, on-target cells remain quiet white, and clicking any cell previews before → after live. |
+| **Date Trends (מגמות תאריכים)** | Planner / Management | As a **Planner**, I want to scan daily, weekly, and monthly trends and spot true demand anomalies (holidays, events, returning calls) instantly, so that I adjust forecasts and export a clean management snapshot. | **Given** multi-month actual + forecast rows, **When** scanning the table, **Then** repetitive row actions (`📈`) stay quiet until hover/focus so real exceptions (`🕎`/`📣`/`↩`) pop immediately, and "Monthly summary" exports an aligned image/text brief. |
+| **Workforce & Iron (כוח אדם וברזל)** | Planner | As a **Planner**, I want to see iron utilization, daily people vs. forecast need, and who is below their iron without scrolling past diagnostic tables, so that I send actionable team-leader messages fast. | **Given** a Tikshuv workbook with Iron + Sidur, **When** opening Workforce, **Then** bar counts never collide with the orange need line, secondary validation folds cleanly with its issue count on the summary bar, and "Below their iron" sits high on the page. |
+| **Auto-Scheduler (שיבוץ אוטומטי)** | Planner | As a **Planner**, I want to fine-tune the current sidur or generate a fresh baseline from Iron with manager constraints (file or API), so that weekly shortage drops with ready-to-paste `tlMsg` messages. | **Given** forecast + sidur/iron + constraints, **When** running the scheduler, **Then** required prerequisites surface only when missing, one filled Run button drives the step, and shortage matches the Uncovered Demand grid to the rep. |
+| **Breaks (הפסקות)** | Shift Manager | As a **Shift Manager**, I want an optimal, print-ready break schedule for today that adapts to real-time attendance, so that reps take fair breaks without breaking service level peaks. | **Given** today's roster and demand curve, **When** opening Breaks, **Then** every shift is placed cleanly with ± attendance adjustments and 1-click PDF/Excel export, showing the coverage strip only if someone cannot be placed. |
+| **Recruitment & Training (גיוס והכשרה)** | Recruitment Lead / Management | As a **Recruitment Lead**, I want one reconciled hiring recommendation across KPIs, courses, What-If, and Executive Brief, so that I present to management without deleting formulas or explaining mismatches. | **Given** forecast, Iron, and active/upcoming courses, **When** opening Recruitment or exporting the Executive Brief, **Then** one filled primary CTA sits in the main view, skill chips meet ≥24px hit targets, secondary shift simulation folds cleanly, and every section reconciles to the same headcount & horizon. |
+| **Advanced Settings (הגדרות מתקדמות)** | Owner / Analyst | As an **Analyst**, I want clear question-grouped controls, team config sharing, and safe workspace reset, so that model assumptions stay transparent and local storage stays clean. | **Given** Settings, **When** toggling parameters or resetting workspace, **Then** controls align in one end column with units inside inputs, team exports never leak personal endpoints/secrets, and reset clears all 6 persisted storage keys + session secrets. |
+| **Live API Connectors (`WFM_CONNECTORS`)** | Planner / IT Integrator | As a **Planner / Integrator**, I want every data input (forecast, sidur, committed hours, unavailable %, constraints, courses, Friday) to accept live REST APIs or custom adapters through the exact same parser, so that manual file exports can evolve into automated pipelines safely. | **Given** any of the 7 input surfaces, **When** clicking `🔌 Connect API` or calling `WFM_CONNECTORS.ingest()`, **Then** zero network requests occur until opt-in sync, secrets stay in `sessionStorage` only, and ingested payloads validate and render identically to file uploads. |
 
 ## Design tokens (reference)
 
-| Token | Value | Use | Contrast |
+| Token | Value | Use | Contrast / Discipline |
 |---|---|---|---|
 | `--ink` | #15263a | body text | 15:1 on white |
 | `--muted` | #5a6b80 | secondary text, captions, inactive `.seg` | ≥ 4.6:1 on white, `--bg`, `.seg`, `--sky-soft` |
 | `--link` | #1a6fb5 | links (`.linklike`), the "i", sky-family text | 5.3:1 on white |
 | `--navy` | #0d2a4d | headings, selected state, the switch thumb | — |
 | `--sky` | #3fa9f5 | **fills only**: primary button, active tab, bars | 2.6:1: never text |
+| `--bg` | #f4f6f9 | calm neutral page canvas | — |
 | `--emerald` / `--amber` / `--crimson` | #0f6a3f / #744c00 / #a11a1a | good / warning / bad, with their `-bg` tints | ≥ 4.5:1 on their tint |
 | `--magenta` | #d63384 | the focus ring only | — |
+| `--r-xs` / `--r-sm` / `--r-md` / `--r-pill` | 4px / 8px / 12px / 999px | unified geometric radius scale (tags / controls / cards / pills) | 4-step radius family |
+| `--shadow-sm` / `--shadow-md` | layered soft elevation | cards & KPIs / floating sheets & modals | calm Apple-grade depth |
+| Typography | 2 weights (`400`, `700`), `b,strong{font-weight:700}` | body `14px` (`.875rem`), secondary `.8rem`, micro `.72rem`, title `.95rem`, hero `1.5rem` | zero `600`, zero `900`, tabular numerals |
 | `QPAL` | 7 skill colors | one color per skill, app-wide | ≥ 4.6:1 as text, on its tint, under white |
 | tiers `td.tier-*` | exc → crit | matrix / Trends cell heat | text ≥ 4.5:1 even on a faded forecast row |
 
