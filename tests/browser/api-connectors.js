@@ -56,16 +56,18 @@ const APP = path.join(ROOT, "index.html").replace(/\\/g, "/");
   assert.equal(crsRes.inTeamExport, false, "apiConnectors must never travel in teamBuild()");
   assert.ok(crsRes.inSession.includes("secret-123"), "token stored in sessionStorage");
 
-  // 4. Open modal via UI click in HE & EN — verify all 7 channels render cleanly and dropzone click doesn't misfire
-  await p.click('#dzForecast [data-api-open="fc"]');
+  // 4. API UI is consolidated strictly in Settings (zero scattered triggers on Home/Recruitment/Scheduler)
+  const scattered = await p.evaluate(() => document.querySelectorAll("#page-home [data-api-open], #page-recruit [data-api-open], #page-scheduler [data-api-open]").length);
+  assert.equal(scattered, 0, "API buttons must be consolidated in Settings, not scattered across Home/Recruitment/Scheduler");
+  await p.evaluate(() => showPage("settings"));
+  await p.click('#setApiBtn');
   await new Promise(r => setTimeout(r, 150));
   const modalInfo = await p.evaluate(() => ({
     open: document.getElementById("modalBg").classList.contains("show"),
     panelVis: !document.getElementById("apiPanel").hidden,
-    cards: document.querySelectorAll("#apiList .apiCard").length,
-    formOpen: !!document.querySelector('#apiPanel [data-form="fc"]')
+    cards: document.querySelectorAll("#apiList .apiCard").length
   }));
-  assert.deepEqual(modalInfo, { open: true, panelVis: true, cards: 7, formOpen: true });
+  assert.deepEqual(modalInfo, { open: true, panelVis: true, cards: 7 });
 
   // 5. Failing adapter surfaces #apiChip loudly (Rule 7)
   const errChip = await p.evaluate(async () => {

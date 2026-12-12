@@ -244,7 +244,13 @@ workforce filter lists legitimately show only "(all)" for this file.
   days & fast-lane expectations only (never divided out of `state.series`, and inactive on `holidayDates` & `preDates` so
   run-up days never double-dip). Weekday Chol HaMoed intraday shape blends 65% historical CHM + 35% regular weekday when
   `≥ 4` past CHM days exist. Short histories (`o.length < 8` in `calcDom`) apply smooth EB shrinkage to quiet days while
-  preserving genuine billing peaks; multi-year files (`≥ 8` obs/day) use the exact median untouched.
+  preserving genuine billing peaks; multi-year files (`≥ 8` obs/day) use the exact median untouched. Friday billing days
+  (`domFactorFri` / `domFactorAt`) activate only when ≥ 3 clean Fridays diverge ≥ 15% from pooled `dom[d]` (zero-ripple:
+  forecast & fast-lane only, never perturbs `state.series`).
+- 🔍 Forecast Explainability (`openFcExplain(ds)` / `fcExplainData` / `fcExplainText`): 1-click breakdown from Matrix
+  daily forecast totals, Date Trends hover `🔍` / `#cellEditor` `#ceWhyBtn`, and Analyst Mode `anTag` — shows sanity
+  verdict, active-driver waterfall, real comparable dates from `state.days`, model accuracy, and 1-click manager brief copy.
+  API connectors UI (`#apiPanel`) is consolidated strictly in Settings (`#setApiBtn`); zero scattered buttons on daily pages.
 - 📋 `profTsv(g)` (g = 30 | 60) = the split in use as Excel takes it; the two `#profCopy` chips above the 📊 table copy it.
 - 🕰 The 📊 window's "over time" view (`renderProfTime`): `profHist()` = every history day's split vs "a usual day" (the
   plain average of that weekday's ordinary days — NOT the forecast's split, so a drift shows), with `dev` per half

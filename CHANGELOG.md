@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 🔍 Friday billing uplift (`domFactorFri`), Forecast Explainability (`openFcExplain`) & Settings-only API UI
+
+*As an analyst, I want billing peaks that fall on short Fridays (e.g., 11th of the month) to reflect Friday's real relative surge, to click any forecast day to verify why the number is valid with real historical precedents and a 1-click explanation for the call-center manager, and to keep optional Live API connectors tucked cleanly inside Settings instead of cluttering daily screens.*
+Given the 4-year real history (`2023_2026_nov.csv`) forecasting Hanukkah week (`2026-12-06`–`2026-12-11`), When Friday falls on billing day 11 (`2026-12-11`, actual `1,211`), Then `domFactorFri[11]` learns Friday's true `+68%` billing uplift (zero-ripple on all other days/series), improving Friday's forecast from `888` (`-26.7%`) to `1,156` (`-4.5%`) and full-week WAPE from `3.95%` to `2.68%`; clicking the forecast total opens a plain-language breakdown with real past dates (`11-Jul-2025: 1,448`, `11-Aug-2023: 1,493`) and 1-click Copy; and Home/Recruitment/Auto-Scheduler show zero API buttons.
+
+- **Zero-ripple Friday billing factor (`domFactorFri`, `domFactorAt`).** When ≥ 3 clean Fridays on day-of-month `d` diverge from pooled `dom[d]` by ≥ 15% (e.g., day 11 `+68%` and day 12 `+21%` on a short 5-hour Friday), smooth Empirical Bayes shrinkage applies on forecast days & fast-lane expectations only — leaving `state.series` and all Sun–Thu days bit-for-bit unchanged.
+- **1-click Forecast Explainability (`openFcExplain`, `fcExplainData`, `fcExplainText`) — bilingual EN & HE:**
+  - Accessible from Matrix daily forecast totals, Date Trends hover `🔍` button & `#cellEditor` (`🔍 Why this forecast?`), and Analyst Mode `anTag` badges — zero visual noise at rest.
+  - Shows a plain-language sanity verdict (`✅ Valid & explained` vs normal range vs level shift), step-by-step waterfall (only active drivers), real comparable past dates from the loaded file, model accuracy strip, and a 1-click **"📋 Copy explanation for manager"** button.
+- **Settings-only API Connectors UI (DESGIN Rule 1 & Rule 7).** Removed all 7 scattered `🔌 Connect API` triggers from Home, Recruitment, Auto-Scheduler, Hourly modal, and Friday rotation card; consolidated cleanly under `#setApiBtn` in Settings (all 7 channels, `window.WFM_CONNECTORS` API, and `#apiChip` error-only banner remain intact). Updated `tests/browser/api-connectors.js` and `tests/unit/academic-models.test.js`.
+
 ### 🔮 Enhanced Prophet (`Models.volume.prophet2`) — multi-changepoint log-scale trend + joint seasonality
 
 *As a planner, I want an Enhanced Prophet model that detects regime shifts anywhere in history, resists outlier weeks, and jointly models multi-year annual seasonality while damping multi-month slope extrapolation, so that medium- and long-horizon forecasts become even more accurate without altering the existing `prophet` model or adding UI controls.*
