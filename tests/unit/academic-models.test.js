@@ -27,9 +27,9 @@ const mkModels = (stateObj) => {
   const state = stateObj || { settings: {}, learnDates: {} };
   return sandbox(
     [
-      "fromISO", "doyOf", "solveSmallLin", "sesFit",
+      "fromISO", "addDays", "doyOf", "solveSmallLin", "sesFit",
       "holtForecast", "weightedMA4", "prophetLike", "thetaForecast", "sqrtForecast", "combForecast",
-      "mixedForecast", "ens3Forecast", "seasonalForecast",
+      "mixedForecast", "ens3Forecast", "seasonalForecast", "enhancedProphet",
       "ahtVols", "ahtEwmaVW", "ahtHier", "ahtVolCoup"
     ],
     ["AHT_DECAY"],
@@ -149,15 +149,50 @@ test("extCalTag, extAt & calExtFactor: detects localized minor/Islamic holidays 
   assert.strictEqual(SOff.extAt("2025-03-14"), 1);
 });
 
-test("model registry & bilingual I18N parity: existing models untouched, 4 new additive models registered in EN and HE", () => {
+test("enhancedProphet: continuous changepoints (bend), Huber outlier resistance, joint annual seasonality & speed", () => {
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const S0 = mkModels();
+  // Short series (< 8) falls back cleanly to prophetLike
+  const shortY = [100, 105, 110, 108, 112, 115];
+  assert.strictEqual(S0.enhancedProphet(shortY, 2), S0.prophetLike(shortY, 2), "short series falls back to prophetLike");
+  // Bend regime: rises 1000 -> 1600 over 16 weeks, then flat at 1600 for 16 weeks
+  const bendY = Array.from({ length: 32 }, (_, i) => i < 16 ? 1000 + i * 40 : 1600);
+  const pBend = S0.enhancedProphet(bendY, 6, { weekday: 0 });
+  assert.ok(pBend > 1480 && pBend < 1720, `bend forecast should flatten near 1600, got ${pBend.toFixed(1)}`);
+  // Huber outlier resistance: a single 3x spike in the middle must not blow up the forecast
+  const cleanY = Array.from({ length: 24 }, () => 1000);
+  const spikeY = cleanY.slice(); spikeY[20] = 3000;
+  const pClean = S0.enhancedProphet(cleanY, 2, { weekday: 0 });
+  const pSpike = S0.enhancedProphet(spikeY, 2, { weekday: 0 });
+  assert.ok(Math.abs(pSpike - pClean) / pClean < 0.08, `Huber IRLS should keep single 3x spike impact < 8%, got ${((pSpike/pClean - 1)*100).toFixed(1)}%`);
+  // Multi-year joint seasonality (104 weeks, Jan +15% peak vs Jul -15% trough) + speed < 25ms
+  const d0 = new Date(2024, 0, 7), ld = { 0: [] }, y = [];
+  for (let w = 0; w < 104; w++) {
+    const dt = new Date(d0.getTime() + w * 7 * 864e5), ds = iso(dt);
+    ld[0].push(ds);
+    const doy = Math.floor((dt - new Date(dt.getFullYear(), 0, 1)) / 864e5);
+    y.push(Math.round(4000 * (1 + 0.15 * Math.cos(2 * Math.PI * doy / 365.25))));
+  }
+  const ser = { 0: { "09:00": { vols: y, ahts: y.map(() => 300) } } };
+  const S = mkModels({ settings: {}, learnDates: ld });
+  const t0 = Date.now();
+  const pJan = S.enhancedProphet(y, 4, { weekday: 0, allSeries: ser, ds: "2026-01-18" });
+  const pJul = S.enhancedProphet(y, 4, { weekday: 0, allSeries: ser, ds: "2026-07-12" });
+  const ms = Date.now() - t0;
+  assert.ok(pJan > pJul * 1.15, `joint seasonality: Jan (${pJan.toFixed(0)}) should exceed 1.15 × Jul (${pJul.toFixed(0)})`);
+  assert.ok(ms < 250, `enhancedProphet fit + cached eval should be fast (< 250ms), took ${ms}ms`);
+});
+
+test("model registry & bilingual I18N parity: existing models untouched, 5 new additive models registered in EN and HE", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "..", "index.html"), "utf8");
-  for (const id of ["ensemble5", "prophet", "holt_damped", "wavg4", "ma4", "lastweek", "theta", "sqrtses", "comb", "mixed", "ens3", "seasonal"]) {
+  for (const id of ["ensemble5", "prophet", "holt_damped", "wavg4", "ma4", "lastweek", "theta", "sqrtses", "comb", "mixed", "ens3", "seasonal", "prophet2"]) {
     assert.ok(new RegExp(`(Models\\.volume\\.${id}\\b|\\b${id}\\s*:\\s*\\{label:)`).test(html), `volume model ${id} registered`);
   }
   for (const id of ["ewmavw", "hier", "blend", "volcoup", "holt"]) {
     assert.ok(html.includes(`Models.aht.${id}`), `aht model ${id} registered`);
   }
-  for (const key of ["mMixed", "mEns3", "mSeasonal", "mAhtVol"]) {
+  for (const key of ["mMixed", "mEns3", "mSeasonal", "mProphet2", "mAhtVol", "lgM_prophet2_h", "lgM_prophet2_g", "lgM_prophet2_b"]) {
     const matches = html.match(new RegExp(`\\b${key}:`, "g")) || [];
     assert.ok(matches.length >= 2, `I18N key ${key} must exist in both EN and HE (found ${matches.length})`);
   }

@@ -2109,10 +2109,15 @@ en:{
   lgMptSrc:"Yours: {s} · {w}", lgSrcFile:"from your file", lgSrcSet:"from Settings",
   mMine:"My model", lgM_custom_h:"Your own model, two knobs: how fast it reacts to the last week, and how far it continues the trend.", lgM_custom_g:"You know something about this center the ready models don't", lgM_custom_b:"Reacting too fast = chasing noise",
   btH1:"Next week", btH2:"The coming month", btH3:"Months ahead",
-  mTheta:"Theta (level + half the trend)", mSqrt:"Stabilised smoothing (√ scale)", mComb:"Median of five simple methods", mMixed:"Cross-weekday shared level", mEns3:"Adaptive top-3 blend", mSeasonal:"Annual seasonality + trend",
+  mTheta:"Theta (level + half the trend)", mSqrt:"Stabilised smoothing (√ scale)", mComb:"Median of five simple methods", mMixed:"Cross-weekday shared level", mEns3:"Adaptive top-3 blend", mSeasonal:"Annual seasonality + trend", mProphet2:"Enhanced Prophet (changepoints + seasonality)",
   lgM_theta_h:"The recent level plus half of the long-run slope.", lgM_theta_g:"A mild, steady trend — it follows without overshooting", lgM_theta_b:"A sharp turn — half a slope is too slow",
   lgM_sqrtses_h:"Smooths the weeks on a square-root scale, where a busy week and a quiet one are equally noisy.", lgM_sqrtses_g:"Weeks with an occasional big peak — a peak pulls it less", lgM_sqrtses_b:"A real trend — it has none",
   lgM_comb_h:"Five simple methods forecast; the middle one is used.", lgM_comb_g:"No method wins reliably — the middle is rarely far off", lgM_comb_b:"One method is clearly right — the middle holds it back",
+  lgM_mixed_h:"Shares a live level across all weekdays and blends it with this weekday's own forecast.", lgM_mixed_g:"A recent shift that affects the whole week — reacts faster than waiting for the same weekday", lgM_mixed_b:"One weekday behaves completely differently from the rest",
+  lgM_ens3_h:"Tests five base models on recent weeks and blends the top three by accuracy.", lgM_ens3_g:"Changing regimes where no single model leads all year", lgM_ens3_b:"Short histories with too few weeks to rank reliably",
+  lgM_seasonal_h:"Fits a smooth annual seasonal wave alongside trend on multi-year data (medium & long horizons).", lgM_seasonal_g:"Clear winter/summer cycles when forecasting a month or more ahead", lgM_seasonal_b:"Less than a full year of history",
+  lgM_prophet2_h:"Log-scale piecewise trend with multiple regularised changepoints, Huber outlier damping, and joint annual seasonality.", lgM_prophet2_g:"Regime shifts at any point in history + multi-year seasonal waves", lgM_prophet2_b:"Very short files (< 8 weeks) or pure flat noise",
+  lgM_volcoup_h:"Day-level AHT × intraday shape, gently scaled when forecast call volume rises or falls.", lgM_volcoup_g:"Busy days systematically stretch handle time", lgM_volcoup_b:"Handle time is independent of call volume",
   fmProfSmart:"The whole file, recent weighs more", profSmartTip:"Learns from the whole file: recent weeks weigh more, and a weekday with little data leans on the other weekdays.",
   lgTuA:"React to the last week", lgTuT:"Continue the trend", lgTuFit:"🎯 Fit to my history", lgTuSeen:"measured only on weeks the model had not seen",
   lgOf100:"Out of 100 callers", lgDNow:"Answered at once", lgDWait:"Waited and answered", lgRaceQ:"How long are callers willing to wait?", lgSlW:"Waiting time",
@@ -2756,10 +2761,15 @@ he:{
   lgMptSrc:"אצלך: {s} · {w}", lgSrcFile:"מהקובץ שלך", lgSrcSet:"מההגדרות",
   mMine:"המודל שלי", lgM_custom_h:"מודל משלך, שני כפתורים: כמה מהר הוא מגיב לשבוע האחרון, וכמה הוא ממשיך את המגמה.", lgM_custom_g:"אתה יודע על המוקד משהו שהמודלים המוכנים לא יודעים", lgM_custom_b:"תגובה מהירה מדי = רדיפה אחרי רעש",
   btH1:"שבוע הבא", btH2:"החודש הקרוב", btH3:"חודשים קדימה",
-  mTheta:"Theta (רמה + חצי מהמגמה)", mSqrt:"החלקה מיוצבת (סקאלת שורש)", mComb:"חציון של חמש שיטות פשוטות", mMixed:"רמה משותפת לימי השבוע", mEns3:"שילוב דינמי של 3 המובילים", mSeasonal:"עונתיות שנתית + מגמה",
+  mTheta:"Theta (רמה + חצי מהמגמה)", mSqrt:"החלקה מיוצבת (סקאלת שורש)", mComb:"חציון של חמש שיטות פשוטות", mMixed:"רמה משותפת לימי השבוע", mEns3:"שילוב דינמי של 3 המובילים", mSeasonal:"עונתיות שנתית + מגמה", mProphet2:"Prophet משופר (נקודות שינוי + עונתיות)",
   lgM_theta_h:"הרמה האחרונה ועוד חצי מהשיפוע ארוך הטווח.", lgM_theta_g:"מגמה מתונה ויציבה — עוקב בלי להגזים", lgM_theta_b:"תפנית חדה — חצי שיפוע איטי מדי",
   lgM_sqrtses_h:"מחליק את השבועות על סקאלת שורש, שבה שבוע עמוס ושבוע שקט רועשים באותה מידה.", lgM_sqrtses_g:"שבועות עם שיא מדי פעם — שיא מושך אותו פחות", lgM_sqrtses_b:"מגמה אמיתית — אין לו מגמה",
   lgM_comb_h:"חמש שיטות פשוטות חוזות; נלקחת האמצעית.", lgM_comb_g:"אין שיטה שמנצחת בעקביות — האמצע כמעט אף פעם לא רחוק", lgM_comb_b:"שיטה אחת צודקת בבירור — האמצע מעכב אותה",
+  lgM_mixed_h:"משתף רמת ביקוש עדכנית בין כל ימי השבוע ומשלב אותה עם תחזית היום עצמו.", lgM_mixed_g:"שינוי רמה אחרון שמשפיע על כל השבוע — מגיב מהר בלי לחכות לאותו יום בשבוע הבא", lgM_mixed_b:"יום אחד בשבוע שמתנהג שונה לחלוטין משאר השבוע",
+  lgM_ens3_h:"בוחן חמש שיטות בסיס על השבועות האחרונים ומשקלל את שלוש המדויקות ביותר.", lgM_ens3_g:"תקופות משתנות שבהן אין מודל אחד שמוביל כל השנה", lgM_ens3_b:"היסטוריה קצרה מדי לדירוג יציב",
+  lgM_seasonal_h:"לומד גל עונתי שנתי חלק יחד עם מגמה על נתונים רב-שנתיים (טווח בינוני וארוך).", lgM_seasonal_g:"מחזוריות ברורה של חורף/קיץ בתחזית לחודש ומעלה", lgM_seasonal_b:"פחות משנה מלאה של היסטוריה",
+  lgM_prophet2_h:"מגמה ליניארית רציפה למקוטעין בלוג עם מספר נקודות שינוי מרוגולרות, חסינות Huber לחריגים ועונתיות שנתית משותפת.", lgM_prophet2_g:"שינויי משטר בכל נקודה בהיסטוריה + גל עונתי רב-שנתי", lgM_prophet2_b:"קובץ קצר מאוד (< 8 שבועות) או רעש שטוח בלבד",
+  lgM_volcoup_h:"AHT יומי × צורה תוך-יומית, עם התאמה עדינה כשהיקף השיחות החזוי עולה או יורד.", lgM_volcoup_g:"ימים עמוסים מאריכים שיטתיות את משך השיחה", lgM_volcoup_b:"משך השיחה אינו תלוי בעומס",
   fmProfSmart:"כל הקובץ, החדש שוקל יותר", profSmartTip:"לומד מכל הקובץ: שבועות אחרונים שוקלים יותר, ויום בשבוע עם מעט נתונים נעזר בשאר הימים.",
   lgTuA:"תגובה לשבוע האחרון", lgTuT:"המשך המגמה", lgTuFit:"🎯 התאמה להיסטוריה שלי", lgTuSeen:"נמדד רק על שבועות שהמודל לא ראה",
   lgOf100:"מתוך 100 מתקשרים", lgDNow:"נענו מיד", lgDWait:"המתינו ונענו", lgRaceQ:"כמה זמן לקוחות מוכנים לחכות?", lgSlW:"זמן המתנה",
@@ -3796,9 +3806,85 @@ function seasonalForecast(series,h,ctx){
   const base=0.5*thetaForecast(fit.des,h)+0.5*prophetLike(fit.des,h);
   return Math.max(0,base*fit.sAt(tgtDs));
 }
+/* Enhanced Prophet (Taylor & Letham 2018, adapted for call centers): log-scale multiplicative decomposition solved
+   JOINTLY in one design matrix — continuous piecewise-linear trend with K=2..8 sparse-regularised changepoints
+   (Laplace-like IRLS) + Huber outlier resistance + mild recency weighting + 2-harmonic annual Fourier seasonality
+   (when ≥ 52 weeks) + damped forward slope (φ = 0.85, preventing Meta Prophet's multi-month overshoot). */
+function enhancedProphet(series,h,ctx){
+  const y=[], dsArr=[], ld=typeof state!=="undefined"&&state.learnDates&&ctx&&state.learnDates[ctx.weekday];
+  const aligned=!!(ld&&ld.length>=series.length);
+  for(let i=0;i<series.length;i++){ const v=series[i]; if(v>0){ y.push(v); if(aligned) dsArr.push(ld[i]); } }
+  const n=y.length; h=Math.max(1,h||1);
+  if(n<8) return prophetLike(y,h);
+  const tgtDs=(ctx&&ctx.ds)||(dsArr.length?addDays(dsArr[dsArr.length-1],7*h):null);
+  const ser=ctx&&ctx.allSeries, wm=enhancedProphet._wm||(enhancedProphet._wm=new WeakMap());
+  let sc=ser&&wm.get(ser); if(ser&&!sc){ sc=new Map(); wm.set(ser,sc); }
+  const ck=ctx?`${ctx.weekday}|${n}|${Math.round(y[0])}|${Math.round(y[n>>1])}|${Math.round(y[n-1])}`:null;
+  let fit=ck&&sc&&sc.get(ck);
+  if(!fit){
+    const z=y.map(v=>Math.log(v));
+    const K=Math.min(8,Math.max(2,Math.floor(n/8)));
+    const cps=[]; for(let j=0;j<K;j++) cps.push(0.15+0.70*(K>1?j/(K-1):0.5));
+    const useSeas=n>=52&&dsArr.length===n;
+    const P=2+K+(useSeas?4:0);
+    const X=new Array(n), wRec=new Array(n);
+    for(let i=0;i<n;i++){
+      const u=i/(n-1), row=new Array(P);
+      row[0]=1; row[1]=u;
+      for(let j=0;j<K;j++) row[2+j]=u>cps[j]?u-cps[j]:0;
+      if(useSeas){
+        const th=2*Math.PI*doyOf(dsArr[i])/365.25;
+        row[2+K]=Math.cos(th); row[3+K]=Math.sin(th);
+        row[4+K]=Math.cos(2*th); row[5+K]=Math.sin(2*th);
+      }
+      X[i]=row;
+      wRec[i]=Math.pow(0.992,n-1-i); // ~86-week half-life: recent year leads while keeping multi-year seasonality intact
+    }
+    const med=a=>{ if(!a.length) return 0; const s=[...a].sort((p,q)=>p-q); const m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; };
+    const lamB=1.5, lamCp0=4.0*K, lamS=12.0;
+    let wHub=new Array(n).fill(1), beta=new Array(P).fill(0);
+    for(let it=0;it<3;it++){
+      const XtX=Array.from({length:P},()=>new Array(P).fill(0)), Xty=new Array(P).fill(0);
+      for(let i=0;i<n;i++){
+        const w=wRec[i]*wHub[i], row=X[i], zi=z[i];
+        for(let a=0;a<P;a++){ const wa=w*row[a]; Xty[a]+=wa*zi; for(let j=a;j<P;j++) XtX[a][j]+=wa*row[j]; }
+      }
+      for(let a=0;a<P;a++) for(let j=0;j<a;j++) XtX[a][j]=XtX[j][a];
+      XtX[1][1]+=lamB;
+      for(let j=0;j<K;j++){
+        const pen=it===0?lamCp0:lamCp0/Math.max(0.08,Math.min(2.0,Math.abs(beta[2+j])/0.15)); // Laplace-like sparse IRLS
+        XtX[2+j][2+j]+=pen;
+      }
+      if(useSeas) for(let s=0;s<4;s++) XtX[2+K+s][2+K+s]+=lamS;
+      beta=solveSmallLin(XtX,Xty);
+      if(it<2){
+        const res=new Array(n);
+        for(let i=0;i<n;i++){ let pr=0; const row=X[i]; for(let a=0;a<P;a++) pr+=beta[a]*row[a]; res[i]=z[i]-pr; }
+        const scH=Math.max(0.03,1.4826*med(res.map(Math.abs))), cH=1.345*scH;
+        for(let i=0;i<n;i++){ const ar=Math.abs(res[i]); wHub[i]=ar<=cH?1:cH/ar; }
+      }
+    }
+    let level=beta[0]+beta[1], slopeU=beta[1];
+    for(let j=0;j<K;j++){ level+=beta[2+j]*(1-cps[j]); slopeU+=beta[2+j]; }
+    const slopeWk=Math.max(-0.035,Math.min(0.035,slopeU/(n-1)));
+    const shrink=useSeas?Math.min(1,Math.max(0,(n-44)/36)):0;
+    const sb=useSeas?[beta[2+K],beta[3+K],beta[4+K],beta[5+K]]:null;
+    fit={level,slopeWk,shrink,sb};
+    if(ck&&sc) sc.set(ck,fit);
+  }
+  let damp=0, p=0.85; for(let k=1;k<=h;k++){ damp+=p; p*=0.85; }
+  let seas=0;
+  if(fit.sb&&tgtDs){
+    const th=2*Math.PI*doyOf(tgtDs)/365.25;
+    seas=(fit.sb[0]*Math.cos(th)+fit.sb[1]*Math.sin(th)+fit.sb[2]*Math.cos(2*th)+fit.sb[3]*Math.sin(2*th))*fit.shrink;
+    seas=Math.max(-0.22,Math.min(0.22,seas));
+  }
+  return Math.max(0,Math.exp(fit.level+fit.slopeWk*damp+seas));
+}
 Models.volume.mixed   ={label:"mMixed",   fn:(s,h,ctx)=>mixedForecast(s,h,ctx)};
 Models.volume.ens3    ={label:"mEns3",    fn:(s,h)=>ens3Forecast(s,h)};
 Models.volume.seasonal={label:"mSeasonal",fn:(s,h,ctx)=>seasonalForecast(s,h,ctx)};
+Models.volume.prophet2={label:"mProphet2",fn:(s,h,ctx)=>enhancedProphet(s,h,ctx)};
 /* ============ THE MODEL PER HORIZON ============
    A model that is best for next week is not always best for the months ahead (Taylor 2008). So the test runs per
    horizon — HZ[0] the week after the data, HZ[1] the coming month (2–4 weeks), HZ[2] the months ahead (6 / 9 / 13

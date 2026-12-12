@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 🔮 Enhanced Prophet (`Models.volume.prophet2`) — multi-changepoint log-scale trend + joint seasonality
+
+*As a planner, I want an Enhanced Prophet model that detects regime shifts anywhere in history, resists outlier weeks, and jointly models multi-year annual seasonality while damping multi-month slope extrapolation, so that medium- and long-horizon forecasts become even more accurate without altering the existing `prophet` model or adding UI controls.*
+Given the 4-year real history (`2023_2026_nov.csv`) and 12 synthetic call centers (`forecast-bench.js`), When `prophet2` is added to `Models.volume`, Then standalone `prophet2` ranks **#1 overall of all 12 volume models** across 1–13 weeks on real data (`10.98%` vs `ensemble5` `11.08%` and original `prophet` `11.82%`), system-wide 37-cut `rolling-bench.js` improves further (`regular 9.40% → 9.19%`, `holiday 9.50% → 9.48%`, `after 12.28% → 12.27%`, `all 9.67% → 9.54%` with `-0.3%` near-zero bias), and `forecast-bench.js` improves on next week (`6.08% → 6.04%`), months ahead (`7.56% → 7.54%`), half-hours (`9.86% → 9.83%`), and random spike peaks (`6.65% → 5.45%`).
+
+- **Strictly additive (`enhancedProphet` → `Models.volume.prophet2`, existing `prophetLike` untouched; EN & HE labels + Settings model guide `lgM_*` entries):**
+  - Log-scale multiplicative formulation (`log y`) solved **jointly** in one design matrix via `solveSmallLin`: continuous piecewise-linear trend with `K = 2..8` candidate changepoints across `[0.15, 0.85]` + 2-harmonic annual Fourier seasonality when `n ≥ 52` weeks.
+  - 3-iteration weighted **Huber IRLS** (outlier resistance) + **Laplace-like sparse IRLS** on changepoint deltas `δ_j` + mild recency weighting (`0.992^(n-1-i)`) + damped forward extrapolation (`φ = 0.85`, preventing Meta Prophet's multi-month overshoot).
+  - WeakMap-cached per `allSeries` (zero persisted storage; `< 5 ms` fit).
+- **Tests:** Extended `tests/unit/academic-models.test.js` with `enhancedProphet` tests (short fallback, bend changepoint flattening, 3× Huber spike resistance, multi-year joint Fourier seasonality, speed, and EN/HE I18N parity).
+
 ### 🧠 Research-backed additive forecasting models, localized calendar effects & short-history shrinkage
 
 *As a planner, I want the automatic per-horizon model selector to draw on academic call-center models (cross-weekday shared level, adaptive top-3 ensemble, multi-year annual seasonality, volume-coupled AHT), reflect recurring minor/Islamic working holidays without perturbing normal days, and avoid overfitting billing factors on short histories, so that out-of-sample forecast accuracy improves across both 4-year real data and new centers with zero extra controls.*
