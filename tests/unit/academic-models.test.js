@@ -184,6 +184,18 @@ test("enhancedProphet: continuous changepoints (bend), Huber outlier resistance,
   assert.ok(ms < 250, `enhancedProphet fit + cached eval should be fast (< 250ms), took ${ms}ms`);
 });
 
+test("domFactorAt: applies Friday-specific billing uplift only on Fridays when diverged, else falls back to pooled domFactor", () => {
+  const dom = new Array(32).fill(1); dom[11] = 1.29; dom[15] = 1.02;
+  const domFri = dom.slice(); domFri[11] = 1.68;
+  const S = sandbox(["fromISO", "domFactorAt"], [], { state: { domFactor: dom, domFactorFri: domFri, domFactorPre: dom, domFactorFriPre: domFri } });
+  // 2026-12-11 is a Friday (di === 5) on day 11 → gets 1.68
+  assert.strictEqual(S.domFactorAt("2026-12-11", false), 1.68);
+  // 2026-11-11 is a Wednesday (di === 3) on day 11 → gets pooled 1.29
+  assert.strictEqual(S.domFactorAt("2026-11-11", false), 1.29);
+  // 2026-05-15 is a Friday on non-diverged day 15 → gets pooled 1.02
+  assert.strictEqual(S.domFactorAt("2026-05-15", false), 1.02);
+});
+
 test("model registry & bilingual I18N parity: existing models untouched, 5 new additive models registered in EN and HE", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "..", "index.html"), "utf8");
   for (const id of ["ensemble5", "prophet", "holt_damped", "wavg4", "ma4", "lastweek", "theta", "sqrtses", "comb", "mixed", "ens3", "seasonal", "prophet2"]) {
@@ -192,7 +204,7 @@ test("model registry & bilingual I18N parity: existing models untouched, 5 new a
   for (const id of ["ewmavw", "hier", "blend", "volcoup", "holt"]) {
     assert.ok(html.includes(`Models.aht.${id}`), `aht model ${id} registered`);
   }
-  for (const key of ["mMixed", "mEns3", "mSeasonal", "mProphet2", "mAhtVol", "lgM_prophet2_h", "lgM_prophet2_g", "lgM_prophet2_b"]) {
+  for (const key of ["mMixed", "mEns3", "mSeasonal", "mProphet2", "mAhtVol", "lgM_prophet2_h", "lgM_prophet2_g", "lgM_prophet2_b", "fcWhyT", "fcWhyCopy", "fcWhyBrief1", "fcWhyBillFri"]) {
     const matches = html.match(new RegExp(`\\b${key}:`, "g")) || [];
     assert.ok(matches.length >= 2, `I18N key ${key} must exist in both EN and HE (found ${matches.length})`);
   }

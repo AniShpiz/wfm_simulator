@@ -692,6 +692,15 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .anTag.anBlk{display:block;margin:1px 0 0;text-align:center}
 #mList li.anWrap{display:block} .anT{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:4px 0 12px} .anT th,.anT td{padding:4px 8px;border-bottom:1px solid #e3e8ef;text-align:start} .anT td.n{direction:ltr;unicode-bidi:isolate;text-align:end;font-family:ui-monospace,Consolas,monospace}
 .anH{font-weight:700;margin:10px 0 2px}
+.fcWhyLink{cursor:pointer;border-bottom:1px dotted currentColor} .fcWhyLink:hover{color:var(--navy)}
+.fcWhyV{padding:9px 12px;border-radius:var(--r-sm);font-size:.84rem;line-height:1.45;margin:4px 0 10px;border:1px solid #bfe3cc;background:#eef8f1;color:#0f5132}
+.fcWhyV.shift{border-color:#f3d29b;background:#fef8ec;color:#7a4b00}
+.fcWhyPrev{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.fcWhyChip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:var(--r-pill);background:#f4f6f9;border:1px solid var(--border);font-size:.76rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.fcWhyChip b{font-weight:700;direction:ltr;unicode-bidi:isolate}
+.fcWhyFoot{font-size:.78rem;color:var(--muted);margin:4px 0 10px;line-height:1.45}
+.fcWhyActs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+#ceWhyBtn{margin:2px 0 6px;font-size:.78rem;display:inline-flex;align-items:center;gap:4px}
 .evPill.retPill{color:#1d5f99;border-color:#3f8fd8;background:repeating-linear-gradient(45deg,#eaf4fd 0 3px,#cfe6fb 3px 5px);cursor:help} /* ↩ the effect = the charts' hatched blue */
 .legend i.lg-cause{width:0!important;height:0!important;border-radius:0!important;background:none!important;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid #3f8fd8} .trRetKey{justify-content:flex-start;margin:2px 0 0;font-size:.72rem} .trRetKey i{width:10px;height:10px}
 .legend i.lg-fresh{background:#2c7fb8} .legend i.lg-ret{background:repeating-linear-gradient(45deg,#cfe6fb 0 2px,#3f8fd8 2px 3.5px)} #mList details.btMore{margin-top:4px} #mList details.btMore summary{cursor:pointer;color:var(--muted)}
@@ -1090,7 +1099,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <p class="pre fcMin"><b data-i18n="fcMinL">Minimum:</b> <span data-i18n="fcMin">date · interval · inbound calls · AHT</span></p>
         <!-- optional columns, each a chip; hover = what it adds; ✓ once the loaded file has it -->
         <div class="xChips" id="fcExtras"></div>
-        <div class="dzApiRow"><button type="button" class="apiTrigger" data-api-open="fc" data-i18n="apiSrcBtn">🔌 Connect API</button></div>
         <input type="file" id="fcInput" accept=".csv,.tsv,.txt,.json,.xlsx,.xlsm,.xls" style="display:none">
       </div>
       <div class="dropzone" id="dzRoster">
@@ -1098,7 +1106,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <div class="status" id="roStatus" style="display:none"></div>
         <div class="err-card" id="roErr" style="display:none"></div>
         <p class="pre" data-i18n="roHint">Drop the actual schedule — named shifts, dated intervals, a weekly aggregate grid, or a sidur matrix (days × intervals). It overrides headcount as the ground-truth capacity.</p>
-        <div class="dzApiRow"><button type="button" class="apiTrigger" data-api-open="sidur" data-i18n="apiSrcBtn">🔌 Connect API</button></div>
         <input type="file" id="roInput" accept=".csv,.tsv,.txt,.json,.xlsx,.xlsm,.xls" style="display:none">
       </div>
     </div>
@@ -1107,7 +1114,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
     <p class="homeNext" id="homeNext" hidden><button type="button" class="btn navy" data-goto="matrix" data-i18n="homeNext">Open the weekly matrix</button></p>
     <div class="homeConn">
       <p class="fdRow" id="fdRow" hidden><button type="button" class="linklike" id="fdPick"></button><button type="button" class="xbtn" id="fdOff" hidden>✕</button></p>
-      <button type="button" class="linklike" id="apiHubBtn" data-api-open="" data-i18n="apiHubBtn">🔌 Live API connectors</button>
     </div>
   </section>
 
@@ -1318,7 +1324,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <label class="mini"><span data-i18n="setAttr">Monthly attrition (%)</span> <input type="number" id="cohAttr" min="0" max="30" step="0.5" class="hpIn" style="width:56px"> <span class="info" data-tipkey="tipHpAttr" tabindex="0">i</span></label>
           <span class="mini crsHint" data-i18n="crsDropLine">or drop a course file anywhere on the page</span>
           <button class="linklike crsTpl" type="button" data-i18n="crsTpl">⬇ Excel template</button>
-          <button class="apiTrigger" type="button" data-api-open="courses" data-i18n="apiSrcBtn">🔌 Connect API</button>
         </div>
         <div id="crsUndo"></div>
         <div id="rcValid" class="rcValid"></div>
@@ -1506,7 +1511,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <div class="prepSec">
         <div class="dropzone" id="dzSchCon" style="margin-top:8px">
           <h3 data-i18n="schConL">📝 Constraints — drop the managers' files here</h3>
-          <p class="mini"><span data-i18n="schConHint">Several at once is fine</span> · <button class="linklike" type="button" id="conTplBtn" data-i18n="conTplBtn">⬇ template for the managers</button> · <button class="apiTrigger" type="button" data-api-open="cons" data-i18n="apiSrcBtn">🔌 Connect API</button></p>
+          <p class="mini"><span data-i18n="schConHint">Several at once is fine</span> · <button class="linklike" type="button" id="conTplBtn" data-i18n="conTplBtn">⬇ template for the managers</button></p>
           <input type="file" id="schConInput" accept=".csv,.tsv,.txt,.json,.xlsx,.xlsm,.xls" style="display:none">
         </div>
         <div id="conSum"></div>
@@ -1815,7 +1820,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <!-- 📋 paste a table straight from Excel: any layout (parseHourPaste) — one line, the result + ↶ right under it -->
           <textarea id="hrPaste" class="hrPaste" rows="1" spellcheck="false" data-i18n-ph="hrPastePh" placeholder="📋 Paste a table from Excel here (Ctrl+V)"></textarea>
           <!-- the same three ways in on both tabs: paste · a file · its folder (read by itself when a newer file appears) -->
-          <div class="hrIO"><button type="button" class="linklike" id="absCmBtn" data-i18n="absCmBtn" hidden>📂 Committed hours</button><button type="button" class="linklike" id="hrFileBtn">📂 From a file</button><button type="button" class="linklike" id="hrFolderBtn" data-i18n="hrFolderBtn">📁 Read it from its folder</button><button type="button" class="linklike" id="hrApiBtn" data-i18n="apiSrcBtn">🔌 Connect API</button><input type="file" id="hrFileIn" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls" hidden></div>
+          <div class="hrIO"><button type="button" class="linklike" id="absCmBtn" data-i18n="absCmBtn" hidden>📂 Committed hours</button><button type="button" class="linklike" id="hrFileBtn">📂 From a file</button><button type="button" class="linklike" id="hrFolderBtn" data-i18n="hrFolderBtn">📁 Read it from its folder</button><input type="file" id="hrFileIn" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls" hidden></div>
           <p class="hrNote" id="hrNote" hidden></p>
           <input type="file" id="absFile" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls" style="display:none">
         </div>
@@ -1873,6 +1878,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
   <div class="row" id="ceAgRow"><label id="ceAgL"></label><input type="number" id="ceAg" min="0" max="5000" step="0.5"><b id="ceAgRO" style="display:none"></b></div>
   <div class="ceHint" id="ceAgH"></div>
   <div class="row" id="ceFutRow" style="display:none"><label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" class="sw" id="ceFut" checked><span id="ceFutL"></span></label></div>
+  <button type="button" class="linklike" id="ceWhyBtn" hidden data-i18n="fcWhyBtn">🔍 Why this forecast?</button>
   <div class="acts">
     <button class="btn ghost" id="ceCancel" data-i18n="ceCancel">Cancel</button>
     <button class="btn" id="ceApply" data-i18n="ceApply">Apply</button>
@@ -2118,6 +2124,32 @@ en:{
   lgM_seasonal_h:"Fits a smooth annual seasonal wave alongside trend on multi-year data (medium & long horizons).", lgM_seasonal_g:"Clear winter/summer cycles when forecasting a month or more ahead", lgM_seasonal_b:"Less than a full year of history",
   lgM_prophet2_h:"Log-scale piecewise trend with multiple regularised changepoints, Huber outlier damping, and joint annual seasonality.", lgM_prophet2_g:"Regime shifts at any point in history + multi-year seasonal waves", lgM_prophet2_b:"Very short files (< 8 weeks) or pure flat noise",
   lgM_volcoup_h:"Day-level AHT × intraday shape, gently scaled when forecast call volume rises or falls.", lgM_volcoup_g:"Busy days systematically stretch handle time", lgM_volcoup_b:"Handle time is independent of call volume",
+  fcWhyBtn:"🔍 Why this forecast?", fcWhyTip:"Why this number? Click to see the step-by-step forecast breakdown and past examples",
+  fcWhyT:"Why {n} calls? · {day} {d}", fcWhySub:"Forecast breakdown — verify every driver and share with management",
+  fcWhyOkNorm:"Within the normal range for {day} (typical: ~{u} calls).",
+  fcWhyOkExp:"Valid & explained ({p} vs a typical {day} ~{u}) — driven by: {why}.",
+  fcWhyOkShift:"Level / trend shift ({p} vs a typical {day} ~{u}) — follows {m}.",
+  fcWhyColStep:"Factor", fcWhyColEff:"Effect", fcWhyColRes:"Calls",
+  fcWhyBase:"Regular {day} baseline ({m} · +{w}w horizon)",
+  fcWhyBill:"Day {d} of month (billing · {n} past days)",
+  fcWhyBillFri:"Day {d} of month — Fridays ({n} past Fridays)",
+  fcWhyPre:"Pre-{k} quiet run-up ({n} past years)",
+  fcWhyPrePes:"Pesach", fcWhyPreTis:"High Holidays",
+  fcWhyHol:"{name} ({n} past days)", fcWhyHolFri:"{name} — Fridays ({n} past Fridays)",
+  fcWhyExt:"{name} ({n} past days)",
+  fcWhyExt_purim:"Purim", fcWhyExt_shushan:"Shushan Purim", fcWhyExt_tisha:"Tisha B'Av", fcWhyExt_lag:"Lag BaOmer", fcWhyExt_sep1:"Sep 1 (Back to school)", fcWhyExt_eidFitr:"Eid al-Fitr", fcWhyExt_eidAdha:"Eid al-Adha",
+  fcWhyFast:"Fast lane (recent 10-day demand shift)",
+  fcWhyEv:"Planned event ({name})", fcWhyCu:"Returning calls (from lost day / excess abandons)",
+  fcWhyTot:"Final forecast",
+  fcWhyPrevH:"Real comparable dates in your file",
+  fcWhyPrevBill:"Past {day} on day {d} of month",
+  fcWhyPrevHol:"Past {day} on {name}",
+  fcWhyPrevRec:"Recent regular {day}s in file",
+  fcWhyMdl:"Model in use: {m} (+{w}w horizon) · tested on {n} past days (avg error {e} · lean {b}).",
+  fcWhyCopy:"📋 Copy explanation for manager", fcWhyCopied:"Explanation copied — ready to paste",
+  fcWhyBrief1:"Forecast for {day} {d}: {n} calls ({p} vs typical {day} ~{u}).",
+  fcWhyBrief2:"Drivers: {parts}.",
+  fcWhyBrief3:"Comparable dates in file ({lab}): {ex}.",
   fmProfSmart:"The whole file, recent weighs more", profSmartTip:"Learns from the whole file: recent weeks weigh more, and a weekday with little data leans on the other weekdays.",
   lgTuA:"React to the last week", lgTuT:"Continue the trend", lgTuFit:"🎯 Fit to my history", lgTuSeen:"measured only on weeks the model had not seen",
   lgOf100:"Out of 100 callers", lgDNow:"Answered at once", lgDWait:"Waited and answered", lgRaceQ:"How long are callers willing to wait?", lgSlW:"Waiting time",
@@ -2770,6 +2802,32 @@ he:{
   lgM_seasonal_h:"לומד גל עונתי שנתי חלק יחד עם מגמה על נתונים רב-שנתיים (טווח בינוני וארוך).", lgM_seasonal_g:"מחזוריות ברורה של חורף/קיץ בתחזית לחודש ומעלה", lgM_seasonal_b:"פחות משנה מלאה של היסטוריה",
   lgM_prophet2_h:"מגמה ליניארית רציפה למקוטעין בלוג עם מספר נקודות שינוי מרוגולרות, חסינות Huber לחריגים ועונתיות שנתית משותפת.", lgM_prophet2_g:"שינויי משטר בכל נקודה בהיסטוריה + גל עונתי רב-שנתי", lgM_prophet2_b:"קובץ קצר מאוד (< 8 שבועות) או רעש שטוח בלבד",
   lgM_volcoup_h:"AHT יומי × צורה תוך-יומית, עם התאמה עדינה כשהיקף השיחות החזוי עולה או יורד.", lgM_volcoup_g:"ימים עמוסים מאריכים שיטתיות את משך השיחה", lgM_volcoup_b:"משך השיחה אינו תלוי בעומס",
+  fcWhyBtn:"🔍 למה המספר הזה?", fcWhyTip:"למה התחזית הזו? לחצו לפירוק גורמים ותקדימים אמיתיים מהקובץ",
+  fcWhyT:"למה {n} שיחות? · {day} {d}", fcWhySub:"פירוק התחזית לאנליסט — בדיקת תקינות והסבר מוכן למנהל המוקד",
+  fcWhyOkNorm:"בטווח הרגיל של {day} (רגיל: ~{u} שיחות).",
+  fcWhyOkExp:"תקין ומוסבר ({p} מול {day} רגיל ~{u}) — מונע ע״י: {why}.",
+  fcWhyOkShift:"שינוי רמה / מגמה ({p} מול {day} רגיל ~{u}) — לפי {m}.",
+  fcWhyColStep:"גורם", fcWhyColEff:"השפעה", fcWhyColRes:"שיחות",
+  fcWhyBase:"בסיס {day} רגיל ({m} · אופק {w} שב׳)",
+  fcWhyBill:"יום {d} בחודש — גבייה ({n} ימים בעבר)",
+  fcWhyBillFri:"יום {d} בחודש — ימי שישי ({n} ימי שישי בעבר)",
+  fcWhyPre:"ירידת טרום-{k} ({n} שנים בעבר)",
+  fcWhyPrePes:"פסח", fcWhyPreTis:"חגי תשרי",
+  fcWhyHol:"{name} ({n} ימים בעבר)", fcWhyHolFri:"{name} — ימי שישי ({n} ימי שישי בעבר)",
+  fcWhyExt:"{name} ({n} ימים בעבר)",
+  fcWhyExt_purim:"פורים", fcWhyExt_shushan:"שושן פורים", fcWhyExt_tisha:"תשעה באב", fcWhyExt_lag:"ל״ג בעומר", fcWhyExt_sep1:"1 בספטמבר", fcWhyExt_eidFitr:"עיד אל-פיטר", fcWhyExt_eidAdha:"עיד אל-אדחא",
+  fcWhyFast:"נתיב מהיר (שינוי ביקוש ב-10 ימי העבודה האחרונים)",
+  fcWhyEv:"אירוע מתוכנן ({name})", fcWhyCu:"שיחות חוזרות (מיום אבוד / נטישה חריגה)",
+  fcWhyTot:"סה״כ תחזית",
+  fcWhyPrevH:"תקדימים אמיתיים בקובץ שלך",
+  fcWhyPrevBill:"ימי {day} ב-{d} בחודש בעבר",
+  fcWhyPrevHol:"ימי {day} ב{name} בעבר",
+  fcWhyPrevRec:"ימי {day} רגילים אחרונים בקובץ",
+  fcWhyMdl:"המודל שבשימוש: {m} (אופק {w} שב׳) · נבדק על {n} ימי עבר (שגיאה ממוצעת {e} · נטייה {b}).",
+  fcWhyCopy:"📋 העתק הסבר למנהל", fcWhyCopied:"ההסבר הועתק — מוכן להדבקה",
+  fcWhyBrief1:"תחזית ל{day} {d}: {n} שיחות ({p} מול {day} רגיל ~{u}).",
+  fcWhyBrief2:"הרכב: {parts}.",
+  fcWhyBrief3:"תקדימים בקובץ ({lab}): {ex}.",
   fmProfSmart:"כל הקובץ, החדש שוקל יותר", profSmartTip:"לומד מכל הקובץ: שבועות אחרונים שוקלים יותר, ויום בשבוע עם מעט נתונים נעזר בשאר הימים.",
   lgTuA:"תגובה לשבוע האחרון", lgTuT:"המשך המגמה", lgTuFit:"🎯 התאמה להיסטוריה שלי", lgTuSeen:"נמדד רק על שבועות שהמודל לא ראה",
   lgOf100:"מתוך 100 מתקשרים", lgDNow:"נענו מיד", lgDWait:"המתינו ונענו", lgRaceQ:"כמה זמן לקוחות מוכנים לחכות?", lgSlW:"זמן המתנה",
@@ -5283,7 +5341,7 @@ function renderFriCard(card,wk){
     const txt=Object.entries(byT).map(([tm,ns])=>tlMsg(tm,t("friTlPurpose",{g:t("fri_"+g.k),d:fmtD(fri)}),ns.sort().map(n=>"• "+n+(stFri.has(n)?" — "+stFri.get(n):"")))).join("\n\n");
     navigator.clipboard&&navigator.clipboard.writeText(txt); showToast("📋 "+t("wfValCopied"),true); }));
   // one sidur is loaded at a time: without last Friday in memory, last week's file adds only its Friday
-  if(!last){ box.insertAdjacentHTML("beforeend",`<div class="dropzone friDz" tabindex="0" role="button">${req?"":`<b>${t("friDropT")}</b>`}<p class="mini">${t("friDropD")}</p><div class="dzApiRow"><button type="button" class="apiTrigger" data-api-open="fri">${t("apiSrcBtn")}</button></div><input type="file" accept=".csv,.tsv,.txt,.json,.xlsx,.xlsm,.xls" style="display:none"></div>`);
+  if(!last){ box.insertAdjacentHTML("beforeend",`<div class="dropzone friDz" tabindex="0" role="button">${req?"":`<b>${t("friDropT")}</b>`}<p class="mini">${t("friDropD")}</p><input type="file" accept=".csv,.tsv,.txt,.json,.xlsx,.xlsm,.xls" style="display:none"></div>`);
     const z=box.querySelector(".friDz"), inp=z.querySelector("input");
     ["dragenter","dragover"].forEach(ev=>z.addEventListener(ev,e=>{ e.preventDefault(); z.classList.add("hover"); }));
     ["dragleave","drop"].forEach(ev=>z.addEventListener(ev,e=>{ e.preventDefault(); z.classList.remove("hover"); }));
@@ -8201,6 +8259,16 @@ function extAt(ds){
   return (tag&&state.extFactor[tag])||1;
 }
 /* Combine holFactorAt(ds) (which includes holiday run-up preAt) and extAt(ds) without double-counting overlapping dips */
+/* Day-of-month billing factor: Fridays (di===5) have ~½ the hours of a weekday, so billing waves hit them at a
+   higher relative % (+30%..+70% on days 10–12 vs +14%..+29% on weekdays). domFactorFri learns Friday's own uplift
+   shrunk smoothly toward pooled domFactor when Friday observations are sparse. */
+function domFactorAt(ds,pre){
+  const di=fromISO(ds).getDay(), d=+ds.slice(8,10);
+  const fArr=pre?(state.domFactorFriPre||state.domFactorFri):state.domFactorFri;
+  if(di===5&&fArr&&fArr[d]!=null) return fArr[d];
+  const arr=pre?(state.domFactorPre||state.domFactor):state.domFactor;
+  return (arr&&arr[d])||1;
+}
 function calExtFactor(ds){
   const h=holFactorAt(ds), e=extAt(ds);
   if(h<=0||e===1) return h;
@@ -8402,31 +8470,48 @@ function rebuildLearningSeries(){
       const di=fromISO(ds).getDay(); (byDi[di]=byDi[di]||[]).push(tot);
     }
     const base={}; for(const di in byDi) base[di]=median(byDi[di]);
-    const domObs={};
+    const domObs={}, domFriObs={};
     for(const [ds,tot] of dayTot){ if(!keep(ds)) continue;
       const di=fromISO(ds).getDay(); if(!base[di]) continue;
-      const d=+ds.slice(8,10); (domObs[d]=domObs[d]||[]).push(tot/base[di]);
+      const d=+ds.slice(8,10), r=tot/base[di];
+      (domObs[d]=domObs[d]||[]).push(r);
+      if(di===5) (domFriObs[d]=domFriObs[d]||[]).push(r);
     }
-    const dom=new Array(32).fill(1);
+    const dom=new Array(32).fill(1), domFri=new Array(32).fill(1), domN=new Array(32).fill(0), domFriN=new Array(32).fill(0);
     for(let d=1;d<=31;d++){ const o=domObs[d];
       if(o&&o.length>=2){
+        domN[d]=o.length;
         const raw=median(o);
         // Short history (<8 monthly obs per calendar day): smooth Empirical Bayes shrinkage removes 31-parameter
         // overfitting noise while preserving genuine billing peaks (|raw−1| ≥ 12%) at full strength; multi-year files use exact median
         const kap=o.length<8?6/(1+Math.pow((raw-1)/0.07,4)):0;
         dom[d]=Math.min(1.8,Math.max(0.7,(o.length*raw+kap)/(o.length+kap)));
-      } }
-    return dom;
+      }
+      const of=domFriObs[d];
+      if(of&&of.length>=3){
+        domFriN[d]=of.length;
+        const rawF=median(of);
+        // Activate Friday-specific billing uplift ONLY when Friday genuinely diverges from weekdays (|rawF − dom[d]| ≥ 15%
+        // across ≥ 3 clean Fridays, e.g. billing days 11–12 hitting a short Friday at +30%..+70%); all other days stay exact dom[d] (zero ripple)
+        if(Math.abs(rawF-dom[d])>=0.15){
+          const kapF=4/(1+Math.pow((rawF-dom[d])/0.12,4));
+          domFri[d]=Math.min(2.0,Math.max(0.65,(of.length*rawF+kapF*dom[d])/(of.length+kapF)));
+        }else domFri[d]=dom[d];
+      }else domFri[d]=dom[d];
+    }
+    return {dom,domFri,domN,domFriN};
   };
-  const dom=calcDom(()=>true);
-  state.domFactor=dom;
+  const domRes=calcDom(()=>true), dom=domRes.dom;
+  state.domFactor=dom; state.domFactorFri=domRes.domFri; state.domFactorN=domRes.domN; state.domFactorFriN=domRes.domFriN;
   // ⚡ the fast lane measures the last 10 working days against a billing calendar learned BEFORE them —
   // a surge on billing days must not be read as "billing" (that would hide the very shift it looks for)
   { const ks=[...dayTot.keys()].sort(), cut=ks.length>10?ks[ks.length-10]:null;
-    state.domFactorPre=cut?calcDom(ds=>ds<cut):dom; }
+    const preRes=cut?calcDom(ds=>ds<cut):domRes;
+    state.domFactorPre=preRes.dom; state.domFactorFriPre=preRes.domFri; }
+  // Hanukkah zero-ripple rule: Friday-only billing uplift applies on forecast days & fast-lane expectations without perturbing historical learning series
   const domOf=ds=>dom[+ds.slice(8,10)]||1;
-  /* day-level war/outage detection on billing-normalized totals */
-  state.anomalyDates=(state.settings.autoAnomaly!==false)?detectAnomalies(dayTot,dom,median):new Map();
+  /* day-level war/outage detection on billing-normalized totals (uses Friday factor so genuine +70% billing Fridays aren't flagged as anomalies) */
+  state.anomalyDates=(state.settings.autoAnomaly!==false)?detectAnomalies(dayTot,dom,median,ds=>domFactorAt(ds,false)):new Map();
   /* ---- PARTIAL-HOLIDAY FACTORS: learn "eve ≈ X%", "chm ≈ Y%" of a normal day ----
      For each factored level, ratio = day total ÷ (weekday baseline × billing factor),
      take the median across all history. Re-applied when forecasting a future such date. */
@@ -8538,7 +8623,7 @@ function rebuildLearningSeries(){
   /* 🌙 Localized Islamic (Eid al-Fitr, Eid al-Adha) + minor Israeli working days (Purim, Shushan Purim, Tisha B'Av,
      Lag BaOmer, Sep 1): strictly data-learned with Empirical Bayes shrinkage, active only when autoHolidays !== false
      and the file's own past shows a real (≥4%) effect. Zero hardcoding; non-Israeli / synthetic centers stay at 1. */
-  state.extFactor={};
+  state.extFactor={}; state.extFactorN={};
   if(state.settings.autoHolidays!==false){
     const extBase=(ds,tag)=>{ const v=[];
       for(let w=-5;w<=5;w++){ if(!w) continue; const d=addDays(ds,7*w);
@@ -8555,7 +8640,7 @@ function rebuildLearningSeries(){
       if(r>0.15&&r<1.4) (extObs[tag]=extObs[tag]||[]).push(r);
     }
     for(const [tag,arr] of Object.entries(extObs)){
-      if(arr.length>=2){ const f=(arr.length*median(arr)+1.5)/(arr.length+1.5); if(Math.abs(f-1)>=0.04) state.extFactor[tag]=f; }
+      if(arr.length>=2){ const f=(arr.length*median(arr)+1.5)/(arr.length+1.5); if(Math.abs(f-1)>=0.04){ state.extFactor[tag]=f; state.extFactorN[tag]=arr.length; } }
     }
   }
   /* 🕯 THE RUN-UP TO A HOLIDAY (HOLIDAY_FORECAST_SPEC.md · C). The 2 weeks before Pesach and before the Tishri holidays run
@@ -8908,7 +8993,7 @@ function evDayTot(){ const k=state._serVer+"|"+state.days.size+"|"+state.maxDate
 function evSkip(){ const s=new Set(); for(const ev of state.settings.demandEvents||[]){ if(!ev.start) continue; // every planned day — never "usual"
   if(ev.kind!=null) evWorkDays(ev.start,5).forEach(d=>s.add(d)); else eventDays(ev).forEach(x=>s.add(x.ds)); } return s; }
 /* a usual day for ds: the median of the same weekday ±5 weeks (no holiday, no event, not painted out), on ds's billing day */
-function evUsual(ds,skip){ const T=evDayTot(), dom=d=>(state.domFactor||[])[+d.slice(8,10)]||1, v=[];
+function evUsual(ds,skip){ const T=evDayTot(), dom=d=>domFactorAt(d,false), v=[];
   for(let w=-5;w<=5;w++){ if(!w) continue; const d=addDays(ds,7*w), x=T.get(d); if(!x||holOdd(d)||state.exceptions.has(d)||skip.has(d)) continue; v.push(x/dom(d)); }
   if(v.length<3) return null; v.sort((a,b)=>a-b); return v[v.length>>1]*dom(ds); }
 /* the kind's wave: fx[i] = the rise on the i-th working day from a date · n = past dates it was measured on · src learn |
@@ -8965,7 +9050,7 @@ function forecastDay(ds){
   const weeksAhead=Math.max(1,Math.round((fromISO(sundayOf(ds))-fromISO(sundayOf(state.maxDate)))/(7*86400000)));
   // user-edited forecast days (simDays) feed the predictions of LATER weeks;
   // fully zeroed days are excluded from the learning series
-  const domOf=d=>(state.domFactor&&state.domFactor[+d.slice(8,10)])||1;
+  const domOf=d=>domFactorAt(d,false);
   const simAdj={};
   for(const [sds,dm] of state.simDays){
     if(sds>=ds||fromISO(sds).getDay()!==di) continue;
@@ -9029,11 +9114,19 @@ function forecastDay(ds){
   const evo=hf>0?(evMap().get(ds)||{}):{}; // the exact form = calls · a kind = its wave, a share of the day
   const sB=preAt(ds,1), ldB=sB!==1&&hf>0?(state.learnDates||{})[di]||[]:null;
   const baseDay=Math.max(0,(ldB?ForecastEngines.volume(dailySeries.map((v,w)=>v*(w<ldB.length?preAt(ldB[w]):1)),weeksAhead,{weekday:di,interval:"day",allSeries:state.series,ds})*hf/sB:dailyNorm*hf)*cf*(state.settings.volCal||1));
-  const fx=hf>0?fastFor(ds,di,((state.domFactorPre||state.domFactor||[])[+ds.slice(8,10)]||1)*hf*(state.settings.volCal||1),baseDay):null;
+  const fx=hf>0?fastFor(ds,di,domFactorAt(ds,true)*hf*(state.settings.volCal||1),baseDay):null;
   const cuX=hf>0?catchUpAt(ds)+retryAt(ds):0; // ↩ calls coming back: of a lost day + of yesterday's extra abandons (one switch)
   const lvl=fx?fx.day:baseDay, evX=(evo.extra||0)+(evo.pct||0)*lvl;
   const dayForecast=lvl+evX+cuX;
-  (state._why=state._why||new Map()).set(ds,{n:dailyNorm,cf,hf,base:baseDay,lvl,fast:!!fx,ev:evX,cu:cuX,wk:weeksAhead,tot:dayForecast}); // 🔬 how this day was built (read only by analyst mode)
+  const domDay=+ds.slice(8,10), domFri=di===5&&state.domFactorFri&&state.domFactor&&Math.abs(state.domFactorFri[domDay]-state.domFactor[domDay])>0.005;
+  const domN=domFri?(state.domFactorFriN&&state.domFactorFriN[domDay])||0:(state.domFactorN&&state.domFactorN[domDay])||0;
+  const holK=tgtLvl?holKeys(ds,tgtLvl).find(k=>state.holidayFactor&&state.holidayFactor[k]!=null):null;
+  const holN=holK&&state.holidayFactorN?state.holidayFactorN[holK]||0:0;
+  const preKind=!tgtLvl&&state.preDates?state.preDates.get(ds)||null:null;
+  const extTag=extAt(ds)!==1?extCalTag(ds):null, extN=extTag&&state.extFactorN?state.extFactorN[extTag]||0:0;
+  (state._why=state._why||new Map()).set(ds,{n:dailyNorm,cf,hf,base:baseDay,lvl,fast:!!fx,ev:evX,cu:cuX,wk:weeksAhead,tot:dayForecast,
+    di,domDay,domFri,domN,holLvl:tgtLvl||null,holName:tgtLvl?holidayName(ds):"",holFri:!!(holK&&holK.endsWith("|F")),holN,
+    preKind,preN:preKind&&state.preInfo&&state.preInfo[preKind]?state.preInfo[preKind].n:0,extTag,extN,evNames:evo.names||[]}); // 🔬 how this day was built (read by Forecast Explainability & Analyst Mode)
 
   const useFriProfile=(tgtLvl==="eve")&&state.series[5]&&Object.keys(state.series[5]).length>=3;
   const profDi=useFriProfile?5:di;
@@ -9146,7 +9239,7 @@ function fastState(){
   const key=[state._serVer,state.maxDate,S.fastHalf,state.rtParam?state.rtParam.p+","+state.rtParam.q:"",S.volCal,S.modelVolume,(hzBest("volume")||[]).join(),S.cuOn,evMap()&&state._evKey].join("|"); // the events and their kinds
   if(state._fastKey===key) return state._fast;
   state._fastKey=key; state._fast=null;
-  const domOf=d=>((state.domFactorPre||state.domFactor)||[])[+d.slice(8,10)]||1; // billing calendar from before the window
+  const domOf=d=>domFactorAt(d,true); // billing calendar from before the window
   // working days with calls, newest last; closed holidays and painted exceptions say nothing
   const all=[];
   for(const ds of [...state.days.keys()].sort()){ const di=fromISO(ds).getDay(); if(di>5||state.exceptions.has(ds)) continue;
@@ -9213,7 +9306,7 @@ function catchUpAt(ds,force){ // force: what it WOULD add (the chip offers it ba
   const ev=(state.cuEvents||[]).filter(e=>e.ds<ds);
   for(let d=addDays(ds,-12);d<ds;d=addDays(d,1)){ const di=fromISO(d).getDay();
     if(state.maxDate&&d>state.maxDate&&di<=5&&state.holidayDates.get(d)==="closed"){ const b=(state._wkBase||{})[di];
-      if(b) ev.push({ds:d,lost:b*((state.domFactor||[])[+d.slice(8,10)]||1)}); } }
+      if(b) ev.push({ds:d,lost:b*domFactorAt(d,false)}); } }
   const B=state._wkBase||{}, full=[0,1,2,3,4].map(d=>B[d]).filter(x=>x>0).sort((a,b)=>a-b), ref=full.length?full[full.length>>1]:0;
   const size=ref>0&&B[fromISO(ds).getDay()]>0?Math.min(1,B[fromISO(ds).getDay()]/ref):1; // a short day (Friday) takes back in its own size
   let s=0; for(const e of ev){ const k=workDaysAfter(e.ds,ds); if(k>=1&&k<=8) s+=e.lost*P.c*(1-P.q)*Math.pow(P.q,k-1); }
@@ -10124,8 +10217,10 @@ function renderMatrixBody(){
         const offGrid=Math.round(full-vol);
         const tc=tierMx(m,B); // same scale as the cells (was a fixed 90/80 rule)
         const ret=retShown(ds,full), cz=retCause(ds);
-        td.innerHTML=`<span class="v" style="color:${tc==="tier-exc"||tc==="tier-good"?"var(--emerald)":tc==="tier-near"||tc==="tier-warn"?"var(--amber)":"var(--crimson)"}">${pct(m)}</span> <span class="sub">${Math.round(full).toLocaleString()}</span>`
+        const isFc=!!(sdd&&sdd.forecast);
+        td.innerHTML=`<span class="v" style="color:${tc==="tier-exc"||tc==="tier-good"?"var(--emerald)":tc==="tier-near"||tc==="tier-warn"?"var(--amber)":"var(--crimson)"}">${pct(m)}</span> <span class="sub${isFc?" fcWhyLink":""}">${Math.round(full).toLocaleString()}</span>`
           +(cz>=1?`<span class="retCauseTag"></span>`:"");
+        if(isFc){ const subEl=td.querySelector(".sub"); if(subEl){ subEl.title=t("fcWhyTip"); subEl.tabIndex=0; subEl.setAttribute("role","button"); subEl.addEventListener("click",e=>{ e.stopPropagation(); openFcExplain(ds); }); subEl.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); e.stopPropagation(); openFcExplain(ds); } }); } }
         if(ret) td.appendChild(retPill(ds,ret)); // ↩ the same tag as Date Trends
         { const an=anTag(ds); if(an){ an.classList.add("anBlk"); td.appendChild(an); } } // 🔬 analyst mode only — its own line under the day
         td.title=[offGrid>0?t("mxOffGrid",{n:offGrid}):"", // the day's calls and % are on screen — only what isn't
@@ -10571,7 +10666,123 @@ function anDay(ds){ if(!anOn()||!state.maxDate) return null;
     return {txt:"WAPE "+anP(v.r&&v.r.mape)+" · "+anS(v.bias)+(w&&w.hf!==1&&w.hf>0?" · 🕎"+Math.round(w.hf*100)+"%":""),tip:tip.join("\n")}; }
   const x=anFileDay(ds); if(!x) return null;
   return {txt:t("anFile")+" "+anS((x.f/x.a-1)*100),tip:t("anFileTip",{f:Math.round(x.f).toLocaleString(),a:Math.round(x.a).toLocaleString()})}; }
-function anTag(ds){ const x=anDay(ds); if(!x) return null; const s=document.createElement("span"); s.className="anTag"; s.textContent=x.txt; s.title=x.tip; return s; }
+function anTag(ds){ const x=anDay(ds); if(!x) return null; const s=document.createElement("span"); s.className="anTag"; s.textContent=x.txt; s.title=x.tip;
+  if(state.maxDate&&ds>state.maxDate){ s.style.cursor="pointer"; s.addEventListener("click",e=>{ e.stopPropagation(); openFcExplain(ds); }); }
+  return s; }
+/* 🔍 FORECAST EXPLAINABILITY — answers "Why 1,194 calls on Friday? Is it valid or a bug? How do I explain it to the manager?"
+   One click deep from Matrix daily forecast totals, Date Trends hover button / editor, and Analyst Mode tags. */
+function fcExplainData(ds){
+  if(!state.series||!state.maxDate||ds<=state.maxDate) return null;
+  if(!state._why||!state._why.has(ds)) forecastDay(ds);
+  const w=state._why&&state._why.get(ds); if(!w) return null;
+  const di=w.di!=null?w.di:fromISO(ds).getDay(), dayNm=(t("days")||[])[di]||"";
+  const v=anMdl("volume",w.wk), N=x=>Math.round(x).toLocaleString(), P=r=>((r>=1?"+":"")+Math.round((r-1)*100)+"%");
+  const usual=(state._wkBase&&state._wkBase[di])||w.n;
+  const diffR=usual>0?w.tot/usual:1, diffP=P(diffR);
+  const steps=[], drivers=[];
+  let cur=w.n;
+  steps.push({k:"base",lab:t("fcWhyBase",{day:dayNm,m:v.name,w:w.wk}),eff:"—",res:cur});
+  if(Math.abs(w.cf-1)>=0.01){
+    cur*=w.cf;
+    const lab=w.domFri?t("fcWhyBillFri",{d:w.domDay,n:w.domN}):t("fcWhyBill",{d:w.domDay,n:w.domN});
+    steps.push({k:"bill",lab,eff:`×${w.cf.toFixed(2)} (${P(w.cf)})`,res:cur});
+    drivers.push(lab);
+  }
+  if(w.hf!==1){
+    cur*=w.hf;
+    let lab="";
+    if(w.holLvl){ lab=w.holFri?t("fcWhyHolFri",{name:w.holName||w.holLvl,n:w.holN}):t("fcWhyHol",{name:w.holName||w.holLvl,n:w.holN}); }
+    else if(w.preKind){ lab=t("fcWhyPre",{k:t(w.preKind==="pes"?"fcWhyPrePes":"fcWhyPreTis"),n:w.preN}); }
+    else if(w.extTag){ lab=t("fcWhyExt",{name:t("fcWhyExt_"+w.extTag)||w.extTag,n:w.extN}); }
+    else lab="🕎";
+    steps.push({k:"hol",lab,eff:`×${w.hf.toFixed(2)} (${P(w.hf)})`,res:cur});
+    drivers.push(lab);
+  }
+  if(w.fast&&w.base>0&&Math.abs(w.lvl-w.base)>=1){
+    const r=w.lvl/w.base;
+    steps.push({k:"fast",lab:t("fcWhyFast"),eff:`×${r.toFixed(2)} (${P(r)})`,res:w.lvl});
+    drivers.push(t("fcWhyFast"));
+    cur=w.lvl;
+  }
+  if(Math.abs(w.ev)>=1){
+    cur+=w.ev;
+    const lab=t("fcWhyEv",{name:(w.evNames||[]).join(", ")||"—"});
+    steps.push({k:"ev",lab,eff:(w.ev>0?"+":"")+N(w.ev),res:cur});
+    drivers.push(lab);
+  }
+  if(Math.abs(w.cu)>=1){
+    cur+=w.cu;
+    const lab=t("fcWhyCu");
+    steps.push({k:"cu",lab,eff:"+"+N(w.cu),res:cur});
+    drivers.push(lab);
+  }
+  // Real historical comparable dates from the user's own file (instant proof it's not a software glitch)
+  const dayVol=d=>{ const m=state.days.get(d); if(!m) return 0; let s=0; for(const r of m.values()) s+=r.volume||0; return Math.round(s); };
+  const allDs=[...state.days.keys()].sort().reverse();
+  const prevs=[];
+  if(Math.abs(w.cf-1)>=0.10){
+    const list=[];
+    for(const d of allDs){ if(fromISO(d).getDay()!==di||+d.slice(8,10)!==w.domDay) continue;
+      const hl=state.holidayDates&&state.holidayDates.get(d); if(hl&&hl!=="vac") continue;
+      const tot=dayVol(d); if(tot>0) list.push({d,tot}); if(list.length>=4) break; }
+    if(list.length) prevs.push({lab:t("fcWhyPrevBill",{day:dayNm,d:w.domDay}),list});
+  }
+  if(w.holLvl){
+    const list=[];
+    for(const d of allDs){ if(fromISO(d).getDay()!==di) continue;
+      if((state.holidayDates&&state.holidayDates.get(d))!==w.holLvl) continue;
+      const tot=dayVol(d); if(tot>0) list.push({d,tot}); if(list.length>=4) break; }
+    if(list.length) prevs.push({lab:t("fcWhyPrevHol",{day:dayNm,name:w.holName||w.holLvl}),list});
+  }
+  if(!prevs.length){
+    const list=[];
+    for(const d of allDs){ if(fromISO(d).getDay()!==di) continue;
+      if((state.holidayDates&&state.holidayDates.get(d))||(state.anomalyDates&&state.anomalyDates.has(d))) continue;
+      const tot=dayVol(d); if(tot>0) list.push({d,tot}); if(list.length>=4) break; }
+    if(list.length) prevs.push({lab:t("fcWhyPrevRec",{day:dayNm}),list});
+  }
+  const verdictKind=Math.abs(diffR-1)<0.12?"norm":drivers.length?"exp":"shift";
+  const verdict=verdictKind==="norm"?t("fcWhyOkNorm",{day:dayNm,u:N(usual)})
+    :verdictKind==="exp"?t("fcWhyOkExp",{p:diffP,day:dayNm,u:N(usual),why:drivers.join(" · ")})
+    :t("fcWhyOkShift",{p:diffP,day:dayNm,u:N(usual),m:v.name});
+  return {ds,dayNm,w,v,usual,diffP,verdictKind,verdict,steps,drivers,prevs};
+}
+function fcExplainText(ds){
+  const D=fcExplainData(ds); if(!D) return "";
+  const N=x=>Math.round(x).toLocaleString();
+  const lines=[t("fcWhyBrief1",{day:D.dayNm,d:fmtD(ds),n:N(D.w.tot),p:D.diffP,u:N(D.usual)})];
+  const parts=D.steps.map(s=>s.eff==="—"?`${s.lab}: ${N(s.res)}`:`${s.lab} ${s.eff}`);
+  lines.push(t("fcWhyBrief2",{parts:parts.join(" · ")}));
+  if(D.prevs.length){ const pr=D.prevs[0]; lines.push(t("fcWhyBrief3",{lab:pr.lab,ex:pr.list.map(x=>`${fmtD(x.d)} (${N(x.tot)})`).join(", ")})); }
+  return lines.join("\n");
+}
+function openFcExplain(ds){
+  const D=fcExplainData(ds); if(!D) return;
+  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const N=x=>Math.round(x).toLocaleString();
+  document.querySelectorAll(".mpanel").forEach(p=>p.hidden=true);
+  document.getElementById("mTitle").textContent=t("fcWhyT",{n:N(D.w.tot),day:D.dayNm,d:fmtD(ds)});
+  document.getElementById("mCore").textContent=t("fcWhySub");
+  document.getElementById("mMsg").textContent="";
+  document.getElementById("mExport").style.display="none";
+  const mL=document.getElementById("mList"); mL.innerHTML="";
+  const li=document.createElement("li"); li.className="anWrap";
+  const rows=D.steps.map(s=>`<tr><td>${esc(s.lab)}</td><td class="n">${esc(s.eff)}</td><td class="n"><b>${esc(N(s.res))}</b></td></tr>`).join("")
+    +`<tr><td><b>${esc(t("fcWhyTot"))}</b></td><td class="n"><b>${esc(D.diffP)}</b></td><td class="n"><b>${esc(N(D.w.tot))}</b></td></tr>`;
+  const prevHtml=D.prevs.map(pr=>`<div class="anH">${esc(pr.lab)}</div><div class="fcWhyPrev">${pr.list.map(x=>`<span class="fcWhyChip">${esc(fmtD(x.d))} <b>${esc(N(x.tot))}</b></span>`).join("")}</div>`).join("");
+  li.innerHTML=`<div class="fcWhyV${D.verdictKind==="shift"?" shift":""}">${D.verdictKind==="shift"?"📈":"✅"} ${esc(D.verdict)}</div>`
+    +`<table class="anT"><tr><th>${esc(t("fcWhyColStep"))}</th><th style="text-align:end">${esc(t("fcWhyColEff"))}</th><th style="text-align:end">${esc(t("fcWhyColRes"))}</th></tr>${rows}</table>`
+    +(prevHtml?`<div class="anH">${esc(t("fcWhyPrevH"))}</div>${prevHtml}`:"")
+    +`<p class="fcWhyFoot">${esc(t("fcWhyMdl",{m:D.v.name,w:D.w.wk,n:D.v.r?D.v.r.n:0,e:anP(D.v.r&&D.v.r.mape),b:anS(D.v.bias)}))}</p>`
+    +`<div class="fcWhyActs"><button type="button" class="btn navy" id="fcWhyCopyBtn">${esc(t("fcWhyCopy"))}</button></div>`;
+  li.querySelector("#fcWhyCopyBtn").addEventListener("click",()=>{
+    const txt=fcExplainText(ds);
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>showToast(t("fcWhyCopied"),true)).catch(()=>showToast(t("fcWhyCopied"),true));
+    else showToast(t("fcWhyCopied"),true);
+  });
+  mL.appendChild(li);
+  document.getElementById("modalBg").classList.add("show");
+}
 /* the week's models, under "Daily" in the matrix — the forecast week on screen */
 function anWeekTag(dates){ if(!anOn()||!state.maxDate) return null; const ds=(dates||[]).find(d=>d>state.maxDate); if(!ds) return null;
   const wk=anWk(ds), v=anMdl("volume",wk), a=anMdl("aht",wk), s=document.createElement("span"); s.className="anTag anBlk"; s.textContent="🤖 "+v.mid;
@@ -10838,6 +11049,12 @@ function renderTrends(){
       ib.addEventListener("click",e=>{ e.stopPropagation(); openIntraday(ds); });
       dth.appendChild(document.createTextNode(" ")); dth.appendChild(ib);
     }
+    if(d.forecast){
+      const wb=document.createElement("button"); wb.className="linklike trOvBtn"; wb.textContent="🔍";
+      wb.title=t("fcWhyTip"); wb.setAttribute("aria-label",t("fcWhyBtn"));
+      wb.addEventListener("click",e=>{ e.stopPropagation(); openFcExplain(ds); });
+      dth.appendChild(document.createTextNode(" ")); dth.appendChild(wb);
+    }
     if(d.holLvl) dth.appendChild(holPill(ds,d.holLvl)); // 🕎 trails the date in reading order
     { const ep=evPill(ds); if(ep) dth.appendChild(ep); } // 📣 planned event
     { const c=retCause(ds); if(c>=1){ const s=document.createElement("span"); s.className="retCauseTag"; s.title=t("retCauseTip",{n:Math.round(c).toLocaleString()}); dth.appendChild(s); } }
@@ -11026,6 +11243,7 @@ function openTrendEditor(e,ds,curVol,curAht){
   ["ceLive","ceAgH"].forEach(id=>document.getElementById(id).style.display="none");
   const src=document.getElementById("ceSrc"); src.className="ceSrc fc"; src.textContent=t("dTagFc");
   document.getElementById("ceVolH").textContent=t("ceHintDay");
+  const wb=document.getElementById("ceWhyBtn"); if(wb){ wb.hidden=false; wb.onclick=()=>{ ce.style.display="none"; openFcExplain(ds); }; }
   ce.style.display="block";
   placeEditor(e.currentTarget.getBoundingClientRect());
 }
@@ -12586,6 +12804,7 @@ function openEditor(e,ds,tm,dayIdx){
   document.getElementById("ceAg").style.display="";
   const ro=document.getElementById("ceAgRO"); ro.style.display="none";
   document.getElementById("ceVolH").textContent=t(sd.forecast?"ceHintVolFc":"ceHintVolAct");
+  const wb=document.getElementById("ceWhyBtn"); if(wb){ wb.hidden=!sd.forecast; wb.onclick=()=>{ ce.style.display="none"; openFcExplain(ds); }; }
   document.getElementById("ceAgH").textContent=roster?t("ceHintAgWhatIf",{n:sidurN}):t("ceHintAgFile");
   ["ceLive","ceAgH"].forEach(id=>document.getElementById(id).style.display="");
   document.getElementById("ceFutRow").style.display="";
