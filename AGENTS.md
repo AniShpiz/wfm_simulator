@@ -233,9 +233,11 @@ workforce filter lists legitimately show only "(all)" for this file.
   (hand-picked → that model at every horizon). `settings.model*` holds the next-week winner; when the horizons differ
   the 🤖 option reads "by how far ahead" and `.mdlHz` under each list names the model per horizon (`populateModelSelects`).
   Never add a control for this. Added volume models: `theta`, `sqrtses`, `comb`, `mixed` (cross-weekday shared
-  causal level), `ens3` (adaptive top-3 blend), `seasonal` (2-harmonic annual Fourier + trend, gated `h ≥ 3` & `n ≥ 52`);
-  added AHT model: `volcoup` (`ahtVolCoup`, causal volume-coupled hierarchical AHT). New models are ADDED to the
-  registry — never change an existing one. Tests: `tests/browser/forecast-horizons.js`, `tests/unit/academic-models.test.js`.
+  causal level), `ens3` (adaptive top-3 blend), `seasonal` (2-harmonic annual Fourier + trend, gated `h ≥ 3` & `n ≥ 52`),
+  `prophet2` (`enhancedProphet`: log-scale continuous `K=2..8` sparse-IRLS changepoints + Huber + joint annual Fourier +
+  `φ=0.85` damping); added AHT model: `volcoup` (`ahtVolCoup`, causal volume-coupled hierarchical AHT). New models are
+  ADDED to the registry — never change an existing one. Tests: `tests/browser/forecast-horizons.js`,
+  `tests/unit/academic-models.test.js`.
 - 🌙 Localized minor Israeli & Islamic working days (`extCalTag` / `extAt` / `calExtFactor`): Purim, Shushan Purim,
   Tisha B'Av, Lag BaOmer, Sep 1, Eid al-Fitr (3d), Eid al-Adha (4d) — strictly data-learned with Empirical Bayes shrinkage
   (`n ≥ 2`, `|f − 1| ≥ 4%`, gated by `autoHolidays !== false`). Follows the Hanukkah zero-ripple rule: applied on forecast
