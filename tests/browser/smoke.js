@@ -1,7 +1,10 @@
 const puppeteer = require("puppeteer-core");
 const fs = require("fs");
-const APP = "c:/Users/Owner/OneDrive - post.bgu.ac.il/שולחן העבודה/Tikshoov/wfm_git/wfm_simulator/index.html";
-const XLS = "C:/Users/Owner/OneDrive - post.bgu.ac.il/שולחן העבודה/Tikshoov/wfm_git/wfm_simulator/סידור עבודה מושלם שירות שבוע 27 עדכני.xls";
+const path = require("path");
+// Paths relative to the repo, so the test works wherever the project lives.
+const ROOT = path.resolve(__dirname, "..", "..");
+const APP = path.join(ROOT, "index.html").replace(/\\/g, "/");
+const XLS = path.join(ROOT, "סידור עבודה מושלם שירות שבוע 27 עדכני.xls");
 
 const fcCSV = (() => {
   const rows = ["תאריך,שעה,שיחות,אורך שיחה ממוצע"];
