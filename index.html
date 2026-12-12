@@ -2010,7 +2010,7 @@ en:{
   fmMptNote:"Global setting / per-interval 'mpt' file column (model slot reserved)",
   mEns:"5-Method Ensemble (EMA·MA·Avg·Linear·Exp) — default",
   mProphet:"Prophet-style (trend + changepoint, offline approx.)",
-  mAhtEwma:"Calls-weighted smoothing", mAhtHier:"Day level × intraday shape", mAhtBlend:"AHT blend (shape + smoothing)",
+  mAhtEwma:"Calls-weighted smoothing", mAhtHier:"Day level × intraday shape", mAhtBlend:"AHT blend (shape + smoothing)", mAhtVol:"Volume-coupled AHT",
   mHolt:"Holt damped trend", mWavg:"4-week weighted average", mMa4:"4-week moving average", mLast:"Previous week",
   btMpt:"Patience before hanging up",
   mptFromFile:"Measured from your file per interval (ממוצע המתנה עד לנטישה) — the manual value is inactive.",
@@ -2109,7 +2109,7 @@ en:{
   lgMptSrc:"Yours: {s} · {w}", lgSrcFile:"from your file", lgSrcSet:"from Settings",
   mMine:"My model", lgM_custom_h:"Your own model, two knobs: how fast it reacts to the last week, and how far it continues the trend.", lgM_custom_g:"You know something about this center the ready models don't", lgM_custom_b:"Reacting too fast = chasing noise",
   btH1:"Next week", btH2:"The coming month", btH3:"Months ahead",
-  mTheta:"Theta (level + half the trend)", mSqrt:"Stabilised smoothing (√ scale)", mComb:"Median of five simple methods",
+  mTheta:"Theta (level + half the trend)", mSqrt:"Stabilised smoothing (√ scale)", mComb:"Median of five simple methods", mMixed:"Cross-weekday shared level", mEns3:"Adaptive top-3 blend", mSeasonal:"Annual seasonality + trend",
   lgM_theta_h:"The recent level plus half of the long-run slope.", lgM_theta_g:"A mild, steady trend — it follows without overshooting", lgM_theta_b:"A sharp turn — half a slope is too slow",
   lgM_sqrtses_h:"Smooths the weeks on a square-root scale, where a busy week and a quiet one are equally noisy.", lgM_sqrtses_g:"Weeks with an occasional big peak — a peak pulls it less", lgM_sqrtses_b:"A real trend — it has none",
   lgM_comb_h:"Five simple methods forecast; the middle one is used.", lgM_comb_g:"No method wins reliably — the middle is rarely far off", lgM_comb_b:"One method is clearly right — the middle holds it back",
@@ -2657,7 +2657,7 @@ he:{
   fmMptNote:"הגדרה גלובלית / עמודת 'mpt' פר־אינטרוול (משבצת מודל שמורה)",
   mEns:"אנסמבל 5 שיטות (EMA·MA·ממוצע·לינארי·מעריכי) — ברירת מחדל",
   mProphet:"בהשראת Prophet (מגמה + נקודת שינוי, קירוב מקומי)",
-  mAhtEwma:"החלקה משוקללת בשיחות", mAhtHier:"רמה יומית × צורה תוך-יומית", mAhtBlend:"שילוב AHT (צורה + החלקה)",
+  mAhtEwma:"החלקה משוקללת בשיחות", mAhtHier:"רמה יומית × צורה תוך-יומית", mAhtBlend:"שילוב AHT (צורה + החלקה)", mAhtVol:"AHT מצומד לביקוש",
   mHolt:"מגמת Holt מרוסנת", mWavg:"ממוצע משוקלל 4 שבועות", mMa4:"ממוצע נע 4 שבועות", mLast:"שבוע קודם",
   btMpt:"סבלנות עד ניתוק",
   mptFromFile:"נמדד מהקובץ שלכם פר־אינטרוול (ממוצע המתנה עד לנטישה) — הערך הידני אינו פעיל.",
@@ -2756,7 +2756,7 @@ he:{
   lgMptSrc:"אצלך: {s} · {w}", lgSrcFile:"מהקובץ שלך", lgSrcSet:"מההגדרות",
   mMine:"המודל שלי", lgM_custom_h:"מודל משלך, שני כפתורים: כמה מהר הוא מגיב לשבוע האחרון, וכמה הוא ממשיך את המגמה.", lgM_custom_g:"אתה יודע על המוקד משהו שהמודלים המוכנים לא יודעים", lgM_custom_b:"תגובה מהירה מדי = רדיפה אחרי רעש",
   btH1:"שבוע הבא", btH2:"החודש הקרוב", btH3:"חודשים קדימה",
-  mTheta:"Theta (רמה + חצי מהמגמה)", mSqrt:"החלקה מיוצבת (סקאלת שורש)", mComb:"חציון של חמש שיטות פשוטות",
+  mTheta:"Theta (רמה + חצי מהמגמה)", mSqrt:"החלקה מיוצבת (סקאלת שורש)", mComb:"חציון של חמש שיטות פשוטות", mMixed:"רמה משותפת לימי השבוע", mEns3:"שילוב דינמי של 3 המובילים", mSeasonal:"עונתיות שנתית + מגמה",
   lgM_theta_h:"הרמה האחרונה ועוד חצי מהשיפוע ארוך הטווח.", lgM_theta_g:"מגמה מתונה ויציבה — עוקב בלי להגזים", lgM_theta_b:"תפנית חדה — חצי שיפוע איטי מדי",
   lgM_sqrtses_h:"מחליק את השבועות על סקאלת שורש, שבה שבוע עמוס ושבוע שקט רועשים באותה מידה.", lgM_sqrtses_g:"שבועות עם שיא מדי פעם — שיא מושך אותו פחות", lgM_sqrtses_b:"מגמה אמיתית — אין לו מגמה",
   lgM_comb_h:"חמש שיטות פשוטות חוזות; נלקחת האמצעית.", lgM_comb_g:"אין שיטה שמנצחת בעקביות — האמצע כמעט אף פעם לא רחוק", lgM_comb_b:"שיטה אחת צודקת בבירור — האמצע מעכב אותה",
@@ -3614,6 +3614,39 @@ function ahtHier(series,h,ctx){
 Models.aht.ewmavw={label:"mAhtEwma",fn:(s,h,ctx)=>ahtEwmaVW(s,ahtVols(s,ctx))};
 Models.aht.hier  ={label:"mAhtHier",fn:(s,h,ctx)=>ahtHier(s,h,ctx)};
 Models.aht.blend ={label:"mAhtBlend",fn:(s,h,ctx)=>{ const a=ahtHier(s,h,ctx), b=ahtEwmaVW(s,ahtVols(s,ctx)); return a>0&&b>0?(a+b)/2:(a||b); }};
+/* Volume-coupled hierarchical AHT (Batt & Terwiesch 2017; Ibrahim et al. 2016): scales ahtHier gently when forecast
+   volume deviates from recent weekday median, using strictly-causal elasticity learned up to series.length. */
+function ahtVolCoup(series,h,ctx){
+  const base=ahtHier(series,h,ctx); if(!(base>0)||!ctx||!ctx.allSeries) return base;
+  const day=ctx.allSeries[ctx.weekday], sl0=day&&day[ctx.interval], n=series.length;
+  if(!sl0||n<12) return base;
+  const wm=ahtVolCoup._wm||(ahtVolCoup._wm=new WeakMap());
+  let sc=wm.get(ctx.allSeries); if(!sc){ sc=new Map(); wm.set(ctx.allSeries,sc); }
+  const dk=ctx.weekday+"|"+n;
+  let info=sc.get(dk);
+  if(!info){
+    const slots=Object.keys(day), dV=[], dA=[];
+    for(let w=0;w<n;w++){ let vn=0,an=0; for(const tm of slots){ const s=day[tm],v=s.vols[w],a=s.ahts[w]; if(v>0&&a>0){ vn+=v; an+=a*v; } } if(vn>0){ dV.push(vn); dA.push(an/vn); } }
+    let slope=0, refV=0;
+    if(dV.length>=12){
+      const xs=[], ys=[];
+      for(let i=8;i<dV.length;i++){
+        const pv=dV.slice(i-8,i).sort((a,b)=>a-b), pa=dA.slice(i-8,i).sort((a,b)=>a-b);
+        const mv=pv[pv.length>>1], ma=pa[pa.length>>1];
+        if(mv>0&&ma>0){ xs.push(dV[i]/mv-1); ys.push(dA[i]/ma-1); }
+      }
+      const mx=xs.reduce((a,b)=>a+b,0)/(xs.length||1), my=ys.reduce((a,b)=>a+b,0)/(ys.length||1);
+      let num=0,den=0; for(let i=0;i<xs.length;i++){ num+=(xs[i]-mx)*(ys[i]-my); den+=(xs[i]-mx)*(xs[i]-mx); }
+      if(den>1e-4) slope=Math.max(0,Math.min(0.35,(num/den)*(xs.length/(xs.length+12))));
+      const rv=dV.slice(-6).sort((a,b)=>a-b); refV=rv[rv.length>>1];
+    }
+    info={slope,refV}; sc.set(dk,info);
+  }
+  if(!(info.slope>0.01)||!(ctx.fcDayVol>0)||!(info.refV>0)) return base;
+  const surp=Math.max(-0.2,Math.min(0.28,ctx.fcDayVol/info.refV-1));
+  return base*(1+info.slope*surp);
+}
+Models.aht.volcoup={label:"mAhtVol",fn:(s,h,ctx)=>ahtVolCoup(s,h,ctx)};
 Models.aht.holt  ={label:"mHolt",fn:(s,h)=>holtForecast(s.filter(v=>v>0),h)};
 /* ============ THREE MORE VOLUME MODELS (added, nothing existing changed) ============
    · theta   — the Theta method (Assimakopoulos & Nikolopoulos 2000; Hyndman & Billah 2003 showed it equals simple
@@ -3647,6 +3680,125 @@ function combForecast(series,h){
 Models.volume.theta  ={label:"mTheta",fn:(s,h)=>thetaForecast(s,h)};
 Models.volume.sqrtses={label:"mSqrt", fn:(s)=>sqrtForecast(s)};
 Models.volume.comb   ={label:"mComb", fn:(s,h)=>combForecast(s,h)};
+/* ============ RESEARCH-BACKED ADDITIVE VOLUME MODELS (added, existing 8 untouched) ============
+   · mixed    — Cross-weekday shared latent level (Ibrahim et al. 2016; Weinberg, Brown & Stroud 2007):
+                shares a causal EWMA daily level across ALL weekdays strictly up to the current origin,
+                blended with the weekday's own forecast with horizon-decaying weight.
+   · ens3     — Adaptive Top-3 diverse family blend (Makridakis M4 / Stock & Watson 2004): weights the 3
+                lowest trailing-error members among theta, sqrtses, holt_damped, wavg4, prophet.
+   · seasonal — Regularized 2-harmonic annual Fourier seasonality + damped Theta/Prophet (TBATS / Taylor 2010):
+                activates on multi-year history (≥ 52 weeks); falls back to thetaForecast on short files. */
+function mixedForecast(series,h,ctx){
+  const own=combForecast(series,h);
+  const ser=ctx&&ctx.allSeries, ld=typeof state!=="undefined"&&state.learnDates;
+  if(!ser||!ld||!ld[ctx.weekday]||series.length<6) return own;
+  const n=series.length, cutDs=ld[ctx.weekday][Math.min(n,ld[ctx.weekday].length)-1];
+  if(!cutDs) return own;
+  const wm=mixedForecast._wm||(mixedForecast._wm=new WeakMap());
+  let cache=wm.get(ser); if(!cache){ cache={tots:{},res:new Map()}; wm.set(ser,cache); }
+  const ck=ctx.weekday+"|"+cutDs+"|"+(h||1);
+  if(cache.res.has(ck)) return cache.res.get(ck);
+  const totOf=di=>{
+    if(cache.tots[di]) return cache.tots[di];
+    const dObj=ser[di]; if(!dObj) return cache.tots[di]=[];
+    const slots=Object.keys(dObj), len=Math.max(0,...slots.map(tm=>dObj[tm].vols.length)), out=[];
+    for(let w=0;w<len;w++){ let tot=0,seen=false; for(const tm of slots){ const v=dObj[tm].vols[w]; if(v!=null){ tot+=v; seen=true; } } if(seen) out.push(tot); }
+    return cache.tots[di]=out;
+  };
+  const med=a=>{ if(!a.length) return 0; const x=[...a].sort((p,q)=>p-q); const m=x.length>>1; return x.length%2?x[m]:(x[m-1]+x[m])/2; };
+  const cutTs=fromISO(cutDs).getTime(), recentTs=cutTs-182*864e5;
+  const wdBeta={}, stream=[];
+  for(let d=0;d<6;d++){
+    const ts=totOf(d), dsArr=ld[d]||[]; const m=Math.min(ts.length,dsArr.length); if(!m) continue;
+    const rec=[], all=[];
+    for(let i=0;i<m;i++){ const ds=dsArr[i]; if(ds>cutDs) break; all.push([ds,ts[i]]); if(fromISO(ds).getTime()>=recentTs) rec.push(ts[i]); }
+    if(!all.length) continue;
+    const b=rec.length>=4?med(rec):med(all.map(x=>x[1])); if(!(b>0)) continue;
+    wdBeta[d]=b;
+    for(const [ds,v] of all.slice(-26)) stream.push([ds,v/b]);
+  }
+  const myBeta=wdBeta[ctx.weekday]; if(!(myBeta>0)||stream.length<12) return own;
+  stream.sort((a,b)=>a[0]<b[0]?-1:1);
+  let L=1; const a=0.14;
+  for(const [,r] of stream.slice(-90)) L=a*r+(1-a)*L;
+  const hh=Math.max(1,h||1), wShare=0.55*Math.pow(0.78,hh-1);
+  const shared=myBeta*(1+(L-1)*Math.pow(0.85,hh-1));
+  const val=Math.max(0,(1-wShare)*own+wShare*shared);
+  cache.res.set(ck,val);
+  return val;
+}
+function ens3Forecast(series,h){
+  const y=series.filter(v=>v>0), n=y.length; h=Math.max(1,h||1);
+  if(n<10) return combForecast(y,h);
+  const pool=[
+    (s,hh)=>thetaForecast(s,hh),
+    s=>sqrtForecast(s),
+    (s,hh)=>holtForecast(s,hh),
+    s=>weightedMA4(s)
+  ];
+  if(h>=2) pool.push((s,hh)=>prophetLike(s,hh));
+  const kEval=Math.min(8,n-h-4);
+  if(kEval<3) return combForecast(y,h);
+  const scores=pool.map(fn=>{
+    let e=0,a=0;
+    for(let k=1;k<=kEval;k++){ const idx=n-k, tr=idx-h+1; if(tr<4) break; const p=fn(y.slice(0,tr),h); if(isFinite(p)){ e+=Math.abs(p-y[idx]); a+=y[idx]; } }
+    const wape=a>0?e/a:1;
+    return {wape,pred:fn(y,h)};
+  }).filter(x=>isFinite(x.pred)).sort((a,b)=>a.wape-b.wape).slice(0,3);
+  if(!scores.length) return combForecast(y,h);
+  let num=0,den=0;
+  for(const x of scores){ const w=1/Math.max(1e-4,x.wape*x.wape); num+=w*x.pred; den+=w; }
+  return Math.max(0,den?num/den:scores[0].pred);
+}
+function solveSmallLin(A,b){
+  const n=b.length, M=A.map((r,i)=>[...r,b[i]]);
+  for(let i=0;i<n;i++){
+    let p=i; for(let r=i+1;r<n;r++) if(Math.abs(M[r][i])>Math.abs(M[p][i])) p=r;
+    [M[i],M[p]]=[M[p],M[i]]; const d=M[i][i]; if(Math.abs(d)<1e-10) continue;
+    for(let j=i;j<=n;j++) M[i][j]/=d;
+    for(let r=0;r<n;r++) if(r!==i){ const f=M[r][i]; for(let j=i;j<=n;j++) M[r][j]-=f*M[i][j]; }
+  }
+  return M.map(r=>r[n]);
+}
+function doyOf(ds){ const d=fromISO(ds); return Math.floor((d.getTime()-new Date(d.getFullYear(),0,1).getTime())/864e5); }
+function seasonalForecast(series,h,ctx){
+  const y=series.filter(v=>v>0), n=y.length; h=Math.max(1,h||1);
+  const ld=typeof state!=="undefined"&&state.learnDates&&ctx&&state.learnDates[ctx.weekday];
+  const tgtDs=ctx&&ctx.ds;
+  if(h<3||n<52||!ld||ld.length<n||!tgtDs) return thetaForecast(y,h); // annual seasonality helps at h ≥ 3w; avoid overlapping short-term run-up/fast-lane at h = 1..2w
+  const wm=seasonalForecast._wm||(seasonalForecast._wm=new WeakMap());
+  const ser=ctx.allSeries;
+  let sc=ser&&wm.get(ser); if(ser&&!sc){ sc=new Map(); wm.set(ser,sc); }
+  const ck=ctx.weekday+"|"+n;
+  let fit=sc&&sc.get(ck);
+  if(!fit){
+    const byYr={};
+    for(let i=0;i<n;i++){ const yr=ld[i].slice(0,4); (byYr[yr]=byYr[yr]||[]).push(y[i]); }
+    const med=a=>{ const x=[...a].sort((p,q)=>p-q); return x[x.length>>1]||1; };
+    const yrM=Object.fromEntries(Object.entries(byYr).map(([k,a])=>[k,med(a)]));
+    const XtX=Array.from({length:5},()=>new Array(5).fill(0)), Xty=new Array(5).fill(0);
+    let cnt=0;
+    for(let i=0;i<n;i++){
+      const b=yrM[ld[i].slice(0,4)]; if(!(b>0)) continue;
+      const r=y[i]/b; if(r<0.55||r>1.75) continue;
+      const th=2*Math.PI*doyOf(ld[i])/365.25, f=[1,Math.cos(th),Math.sin(th),Math.cos(2*th),Math.sin(2*th)], lv=Math.log(r);
+      for(let a=0;a<5;a++){ Xty[a]+=f[a]*lv; for(let j=a;j<5;j++) XtX[a][j]+=f[a]*f[j]; }
+      cnt++;
+    }
+    const lam=35;
+    for(let a=0;a<5;a++){ for(let j=0;j<a;j++) XtX[a][j]=XtX[j][a]; if(a>0) XtX[a][a]+=lam; }
+    const beta=cnt>=45?solveSmallLin(XtX,Xty):[0,0,0,0,0];
+    const shrink=Math.min(1,Math.max(0,(n-40)/40));
+    const sAt=ds=>{ const th=2*Math.PI*doyOf(ds)/365.25; const lp=(beta[0]+beta[1]*Math.cos(th)+beta[2]*Math.sin(th)+beta[3]*Math.cos(2*th)+beta[4]*Math.sin(2*th))*shrink; return Math.min(1.18,Math.max(0.85,Math.exp(lp))); };
+    const des=y.map((v,i)=>v/sAt(ld[i]));
+    fit={sAt,des}; if(sc) sc.set(ck,fit);
+  }
+  const base=0.5*thetaForecast(fit.des,h)+0.5*prophetLike(fit.des,h);
+  return Math.max(0,base*fit.sAt(tgtDs));
+}
+Models.volume.mixed   ={label:"mMixed",   fn:(s,h,ctx)=>mixedForecast(s,h,ctx)};
+Models.volume.ens3    ={label:"mEns3",    fn:(s,h)=>ens3Forecast(s,h)};
+Models.volume.seasonal={label:"mSeasonal",fn:(s,h,ctx)=>seasonalForecast(s,h,ctx)};
 /* ============ THE MODEL PER HORIZON ============
    A model that is best for next week is not always best for the months ahead (Taylor 2008). So the test runs per
    horizon — HZ[0] the week after the data, HZ[1] the coming month (2–4 weeks), HZ[2] the months ahead (6 / 9 / 13
@@ -3712,10 +3864,10 @@ function backtestModel(kind,modelId,h){
         err+=w*Math.abs(pred-y[i]); wSum+=w*y[i]; sumF+=w*pred; sumA+=w*y[i]; n++; } }
     return n&&wSum>0?{mape:err/wSum*100,pace:sumF/sumA*100,n}:null; }
   if(kind==="volume"){
-    for(const di in state.series){ const s=dayTotalsDi(+di);
+    for(const di in state.series){ const s=dayTotalsDi(+di), ld=(state.learnDates||{})[+di]||[];
       for(let k=1;k<=K;k++){ const i=s.length-k, tr=i-h+1; if(tr<4) break; // keep ≥4 training points per origin
         const actual=s[i]; if(!(actual>0)) continue;
-        const pred=M.fn(s.slice(0,tr),h,{weekday:+di,interval:"day",allSeries:state.series}); if(!isFinite(pred)) continue;
+        const pred=M.fn(s.slice(0,tr),h,{weekday:+di,interval:"day",allSeries:state.series,ds:ld[i]||null}); if(!isFinite(pred)) continue;
         err+=Math.abs(pred-actual); wSum+=actual; sumF+=pred; sumA+=actual; n++; } }
     return n?{mape:err/wSum*100,pace:sumA>0?sumF/sumA*100:null,n}:null;
   }
@@ -7925,6 +8077,50 @@ function hebMonthName(dateObj){
     return _hebMonthFmt.format(dateObj);
   }catch(e){ return ""; }
 }
+/* 🌙 Islamic (Hijri) + minor Israeli working-day calendar tags — strictly data-learned with Empirical Bayes shrinkage
+   (zero hardcoding; inactive unless autoHolidays !== false and the file's own past shows a real ≥4% effect). */
+let _hijFmt=null;
+function hijriParts(dateObj){
+  try{
+    if(!_hijFmt) _hijFmt=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric"});
+    const p={}; for(const f of _hijFmt.formatToParts(dateObj)) if(f.type!=="literal") p[f.type]=+f.value;
+    return p.month&&p.day?p:null;
+  }catch(e){ return null; }
+}
+function extCalTag(ds){
+  const cache=extCalTag._c||(extCalTag._c=new Map());
+  if(cache.has(ds)) return cache.get(ds);
+  const dt=fromISO(ds), mn=hebMonthName(dt), hp=hebParts(dt), hd=hp?+hp.day:0;
+  let tag=null;
+  if((mn==="Adar"||mn==="Adar II")&&hd===14) tag="purim";
+  else if((mn==="Adar"||mn==="Adar II")&&hd===15) tag="shushan";
+  else if(mn==="Av"&&hd===9&&!(state.settings.holOverride&&state.settings.holOverride["Av|9"])) tag="tisha";
+  else if(mn==="Iyar"&&hd===18) tag="lag";
+  else if(ds.slice(5)==="09-01") tag="sep1";
+  else{
+    const hj=hijriParts(dt);
+    if(hj){
+      if(hj.month===10&&hj.day<=3) tag="eidFitr";
+      else if(hj.month===12&&hj.day>=10&&hj.day<=13) tag="eidAdha";
+    }
+  }
+  if(cache.size>=4000) cache.clear();
+  cache.set(ds,tag); return tag;
+}
+function extAt(ds){
+  if(state.settings.autoHolidays===false||!state.extFactor) return 1;
+  if(state.holidayDates&&state.holidayDates.has(ds)) return 1;
+  if(state.preDates&&state.preDates.has(ds)) return 1; // holiday run-up owns pre-Pesach/pre-Tishri; never conflict or double-dip
+  const tag=extCalTag(ds);
+  return (tag&&state.extFactor[tag])||1;
+}
+/* Combine holFactorAt(ds) (which includes holiday run-up preAt) and extAt(ds) without double-counting overlapping dips */
+function calExtFactor(ds){
+  const h=holFactorAt(ds), e=extAt(ds);
+  if(h<=0||e===1) return h;
+  if(h<1&&e<1) return Math.min(h,e);
+  return h*e;
+}
 /* Fixed Hebrew-date holidays that materially change call-center demand in Israel.
    Keyed by Hebrew month name (as Intl emits them) + day. Level:
      'closed' = office effectively shut → EXCLUDED from learning (near-zero, no shape).
@@ -8029,12 +8225,13 @@ function applyCustomHol(map){
    later clips interval series), and flagged days are auto-excluded from
    learning and surfaced for you to confirm as exceptions.
    ================================================================ */
-function detectAnomalies(dayTot,dom,median){
+function detectAnomalies(dayTot,dom,median,domFn){
   const flagged=new Map(); // iso -> {ratio, dir}
+  const dOf=domFn||(ds=>dom[+ds.slice(8,10)]||1);
   const byDi={};
   for(const [ds,tot] of dayTot){
     const di=fromISO(ds).getDay();
-    const norm=tot/(dom[+ds.slice(8,10)]||1);
+    const norm=tot/dOf(ds);
     (byDi[di]=byDi[di]||[]).push(norm);
   }
   const stat={};
@@ -8045,7 +8242,7 @@ function detectAnomalies(dayTot,dom,median){
   }
   for(const [ds,tot] of dayTot){
     const di=fromISO(ds).getDay(), s=stat[di]; if(!s||!(s.med>0)) continue;
-    const norm=tot/(dom[+ds.slice(8,10)]||1);
+    const norm=tot/dOf(ds);
     const z=(norm-s.med)/s.sd;
     // a call-center war/outage almost always shows as a DEPRESSED day; require |z|>3.5,
     // and treat any day under 45% of its weekday median as an anomaly regardless
@@ -8061,7 +8258,7 @@ function detectAnomalies(dayTot,dom,median){
     const ratioOf=new Map();
     for(const [ds,tot] of dayTot){
       const di=fromISO(ds).getDay(), s=stat[di];
-      if(s&&s.med>0) ratioOf.set(ds,(tot/(dom[+ds.slice(8,10)]||1))/s.med);
+      if(s&&s.med>0) ratioOf.set(ds,(tot/dOf(ds))/s.med);
     }
     const seq=[...ratioOf.keys()].sort();
     for(let i=0;i+7<=seq.length;i++){
@@ -8126,7 +8323,13 @@ function rebuildLearningSeries(){
     }
     const dom=new Array(32).fill(1);
     for(let d=1;d<=31;d++){ const o=domObs[d];
-      if(o&&o.length>=2) dom[d]=Math.min(1.8,Math.max(0.7,median(o))); }
+      if(o&&o.length>=2){
+        const raw=median(o);
+        // Short history (<8 monthly obs per calendar day): smooth Empirical Bayes shrinkage removes 31-parameter
+        // overfitting noise while preserving genuine billing peaks (|raw−1| ≥ 12%) at full strength; multi-year files use exact median
+        const kap=o.length<8?6/(1+Math.pow((raw-1)/0.07,4)):0;
+        dom[d]=Math.min(1.8,Math.max(0.7,(o.length*raw+kap)/(o.length+kap)));
+      } }
     return dom;
   };
   const dom=calcDom(()=>true);
@@ -8246,6 +8449,29 @@ function rebuildLearningSeries(){
   else { const Y=vacYears.size; for(const k in holFactor) if(k==="vac"||k.startsWith("vac|")) holFactor[k]=(Y*holFactor[k]+holFactor.chm)/(Y+1); } // few years → toward Chol HaMoed
   state.holidayFactorN=Object.fromEntries(Object.entries(holFactorObs).map(([k,a])=>[k,a.length]));
   state.holidayFactor=holFactor;
+  /* 🌙 Localized Islamic (Eid al-Fitr, Eid al-Adha) + minor Israeli working days (Purim, Shushan Purim, Tisha B'Av,
+     Lag BaOmer, Sep 1): strictly data-learned with Empirical Bayes shrinkage, active only when autoHolidays !== false
+     and the file's own past shows a real (≥4%) effect. Zero hardcoding; non-Israeli / synthetic centers stay at 1. */
+  state.extFactor={};
+  if(state.settings.autoHolidays!==false){
+    const extBase=(ds,tag)=>{ const v=[];
+      for(let w=-5;w<=5;w++){ if(!w) continue; const d=addDays(ds,7*w);
+        if(holLvl(d)||extCalTag(d)===tag||state.anomalyDates.has(d)) continue;
+        const x=dayTot.get(d); if(x) v.push(x/domOf(d)); }
+      return v.length>=3?median(v):null; };
+    const extObs={};
+    for(const ds of keys){
+      const di=fromISO(ds).getDay(); if(di>5||holLvl(ds)||state.anomalyDates.has(ds)||state.exceptions.has(ds)) continue;
+      const tag=extCalTag(ds); if(!tag) continue;
+      const tot=dayTot.get(ds); if(!(tot>0)) continue;
+      const b=extBase(ds,tag)||weekdayBase[di]; if(!(b>0)) continue;
+      const r=(tot/domOf(ds))/b;
+      if(r>0.15&&r<1.4) (extObs[tag]=extObs[tag]||[]).push(r);
+    }
+    for(const [tag,arr] of Object.entries(extObs)){
+      if(arr.length>=2){ const f=(arr.length*median(arr)+1.5)/(arr.length+1.5); if(Math.abs(f-1)>=0.04) state.extFactor[tag]=f; }
+    }
+  }
   /* 🕯 THE RUN-UP TO A HOLIDAY (HOLIDAY_FORECAST_SPEC.md · C). The 2 weeks before Pesach and before the Tishri holidays run
      quieter (the 2023–2026 file: Pesach 62–91% of the weeks 5–8 before, Tishri 87–97%, every year), and those weeks taught
      every model a low level → the week after the holiday opened 10–20% short. A holiday kind's run-up share is learned
@@ -8274,7 +8500,7 @@ function rebuildLearningSeries(){
   for(const ds of keys){
     const di=fromISO(ds).getDay(); if(di>5) continue;
     if(!teachesNormal(ds)) continue;
-    let f=domOf(ds)*preAt(ds); // 🕯 a run-up day teaches the level it would have had
+    let f=domOf(ds)*preAt(ds); // 🕯 a run-up day teaches the level it would have had (minor/Islamic days keep teaching regular series like Hanukkah so no other day moves)
     // ↩ historical comeback spikes are ALWAYS cleaned out of the normal learning series (so turning ↩ OFF on
     // future forecasts NEVER dumps old outage spikes back into history and NEVER makes forecast calls jump UP!)
     { const cu=!kept(ds)&&state.cuAmt.get(ds); if(cu>0){ let tot=0; for(const r of state.days.get(ds).values()) tot+=r.volume;
@@ -8710,13 +8936,13 @@ function forecastDay(ds){
     for(const tm in simAdj) simAdj[tm].v.forEach((v,i)=>{ wSet[i]=(wSet[i]||0)+v; });
     for(const k of Object.keys(wSet)) simDayTot.push(wSet[k]); }
   const dailySeries=hasSim?dayTotals.concat(simDayTot):dayTotals;
-  const dailyNorm=ForecastEngines.volume(dailySeries,weeksAhead,{weekday:di,interval:"day",allSeries:state.series});
-  const cf=domOf(ds); // re-apply this date's billing uplift to the daily total
+  const dailyNorm=ForecastEngines.volume(dailySeries,weeksAhead,{weekday:di,interval:"day",allSeries:state.series,ds});
+  const cf=domOf(ds); // re-apply this date's billing uplift (including Fri/Sat→Sun/Mon shift) to the daily total
   const tgtLvl=state.holidayDates.get(ds);
-  const hf=holFactorAt(ds); // closed 0 · eve / Chol HaMoed = their learned level (as before) · Hanukkah = its own group (holKeys)
+  const hf=calExtFactor(ds); // closed 0 · eve / Chol HaMoed / Hanukkah · Islamic & minor Israeli working days (no double-dipping with run-up)
   const evo=hf>0?(evMap().get(ds)||{}):{}; // the exact form = calls · a kind = its wave, a share of the day
   const sB=preAt(ds,1), ldB=sB!==1&&hf>0?(state.learnDates||{})[di]||[]:null;
-  const baseDay=Math.max(0,(ldB?ForecastEngines.volume(dailySeries.map((v,w)=>v*(w<ldB.length?preAt(ldB[w]):1)),weeksAhead,{weekday:di,interval:"day",allSeries:state.series})*hf/sB:dailyNorm*hf)*cf*(state.settings.volCal||1));
+  const baseDay=Math.max(0,(ldB?ForecastEngines.volume(dailySeries.map((v,w)=>v*(w<ldB.length?preAt(ldB[w]):1)),weeksAhead,{weekday:di,interval:"day",allSeries:state.series,ds})*hf/sB:dailyNorm*hf)*cf*(state.settings.volCal||1));
   const fx=hf>0?fastFor(ds,di,((state.domFactorPre||state.domFactor||[])[+ds.slice(8,10)]||1)*hf*(state.settings.volCal||1),baseDay):null;
   const cuX=hf>0?catchUpAt(ds)+retryAt(ds):0; // ↩ calls coming back: of a lost day + of yesterday's extra abandons (one switch)
   const lvl=fx?fx.day:baseDay, evX=(evo.extra||0)+(evo.pct||0)*lvl;
@@ -8740,19 +8966,35 @@ function forecastDay(ds){
     }
     prC=fcDiC.p[profDi]={shareRaw,shareSum,stP};
   }
-  const {shareRaw,shareSum,stP}=prC;
+  const {shareRaw:baseShareRaw,shareSum:baseShareSum,stP}=prC;
+  // Conditioned Chol HaMoed intraday shape (Shen & Huang): blend 65% past CHM weekdays + 35% regular weekday (when ≥ 4 past CHM days)
+  let shareRaw=baseShareRaw, shareSum=baseShareSum;
+  if(tgtLvl==="chm"&&di<=4){
+    if(fcDiC.chm===undefined){
+      const sumS={}; let totC=0, nC=0;
+      for(const [pds,dm] of state.days){ if(fromISO(pds).getDay()>4||state.holidayDates.get(pds)!=="chm") continue;
+        let dv=0; for(const r of dm.values()) dv+=r.volume||0; if(!(dv>0)) continue;
+        nC++; totC+=dv; for(const [tm,r] of dm) sumS[tm]=(sumS[tm]||0)+(r.volume||0); }
+      fcDiC.chm=nC>=4&&totC>0?Object.fromEntries(Object.entries(sumS).map(([k,v])=>[k,v/totC])):null;
+    }
+    if(fcDiC.chm){
+      const bSum=baseShareSum||1, blended={}; let bs=0;
+      for(const tm of slots){ const v=0.65*(fcDiC.chm[tm]||0)+0.35*((baseShareRaw[tm]||0)/bSum); blended[tm]=v; bs+=v; }
+      if(bs>0){ shareRaw=blended; shareSum=bs; }
+    }
+  }
   const hcScale=lensScale(ds); // 1 "as today"; projected ÷ today's headcount on the "realistic" lens
   const m=new Map();
   for(const tm of slots){
     const s0=state.series[di][tm], st0=dc.stat[tm];
     const s=simAdj[tm]?{...s0,ahts:s0.ahts.concat(simAdj[tm].a)}:s0;
-    const ctx={weekday:di,interval:tm,allSeries:state.series};
+    const ctx={weekday:di,interval:tm,allSeries:state.series,fcDayVol:dayForecast};
     const share=shareSum>0?((shareRaw[tm]||0)/shareSum):1/slots.length; // weights sum to 1
     const stS=useFriProfile?stP[tm]:st0;
     const baseAg=stS?stS.baseAg:0;
     let ahtVal, mpVal;
     if(!simAdj[tm]){
-      const amk=di+"|"+tm+"|"+weeksAhead;
+      const amk=di+"|"+tm+"|"+weeksAhead+"|"+(modelFor("aht",weeksAhead)==="volcoup"?Math.round(dayForecast/50):0);
       let am=fcDiC.am.get(amk);
       if(!am){ am={a:Math.max(1,Math.round(ForecastEngines.aht(s0.ahts,weeksAhead,ctx))),m:Math.round(ForecastEngines.mpt(st0.mptsPos,weeksAhead,ctx))}; fcDiC.am.set(amk,am); }
       ahtVal=am.a; mpVal=am.m;
@@ -8835,7 +9077,7 @@ function fastState(){
   const base=all.length-W; let num=0,den=0;
   const days=win.map((x,i)=>{ const p1=all[base+i-1], p2=all[base+i-2];
     const back=rho*((1-rq)*((p1&&p1.X)||0)+rq*((p2&&p2.X)||0))+catchUpAt(x.ds,true), fresh=Math.max(0,x.vol-back); // + ↩ historical comeback calls always stripped so toggling cuOn OFF never triggers a phantom fast-lane surge
-    const hf=holFactorAt(x.ds), pd=preDaily(x.di,from,x.ds);
+    const hf=calExtFactor(x.ds), pd=preDaily(x.di,from,x.ds);
     const ev=evMap().get(x.ds)||{}; // a planned day was expected high: not a shift in the level
     const exp=pd==null?null:pd*domOf(x.ds)*hf*(S.volCal||1)*(1+(ev.pct||0))+(ev.extra||0);
     return {ds:x.ds,di:x.di,act:x.vol,back,fresh,exp,ratio:exp>0?fresh/exp:null,X:x.X}; });
