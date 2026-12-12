@@ -232,8 +232,17 @@ workforce filter lists legitimately show only "(all)" for this file.
   per bucket (needs `HZ_MIN` = 12 tests, else inherits / null), `modelFor(kind,h)` = what `ForecastEngines` calls
   (hand-picked → that model at every horizon). `settings.model*` holds the next-week winner; when the horizons differ
   the 🤖 option reads "by how far ahead" and `.mdlHz` under each list names the model per horizon (`populateModelSelects`).
-  Never add a control for this. Added volume models: `theta`, `sqrtses`, `comb`. New models are ADDED to the
-  registry — never change an existing one. Test: `tests/browser/forecast-horizons.js`.
+  Never add a control for this. Added volume models: `theta`, `sqrtses`, `comb`, `mixed` (cross-weekday shared
+  causal level), `ens3` (adaptive top-3 blend), `seasonal` (2-harmonic annual Fourier + trend, gated `h ≥ 3` & `n ≥ 52`);
+  added AHT model: `volcoup` (`ahtVolCoup`, causal volume-coupled hierarchical AHT). New models are ADDED to the
+  registry — never change an existing one. Tests: `tests/browser/forecast-horizons.js`, `tests/unit/academic-models.test.js`.
+- 🌙 Localized minor Israeli & Islamic working days (`extCalTag` / `extAt` / `calExtFactor`): Purim, Shushan Purim,
+  Tisha B'Av, Lag BaOmer, Sep 1, Eid al-Fitr (3d), Eid al-Adha (4d) — strictly data-learned with Empirical Bayes shrinkage
+  (`n ≥ 2`, `|f − 1| ≥ 4%`, gated by `autoHolidays !== false`). Follows the Hanukkah zero-ripple rule: applied on forecast
+  days & fast-lane expectations only (never divided out of `state.series`, and inactive on `holidayDates` & `preDates` so
+  run-up days never double-dip). Weekday Chol HaMoed intraday shape blends 65% historical CHM + 35% regular weekday when
+  `≥ 4` past CHM days exist. Short histories (`o.length < 8` in `calcDom`) apply smooth EB shrinkage to quiet days while
+  preserving genuine billing peaks; multi-year files (`≥ 8` obs/day) use the exact median untouched.
 - 📋 `profTsv(g)` (g = 30 | 60) = the split in use as Excel takes it; the two `#profCopy` chips above the 📊 table copy it.
 - 🕰 The 📊 window's "over time" view (`renderProfTime`): `profHist()` = every history day's split vs "a usual day" (the
   plain average of that weekday's ordinary days — NOT the forecast's split, so a drift shows), with `dev` per half

@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 🧠 Research-backed additive forecasting models, localized calendar effects & short-history shrinkage
+
+*As a planner, I want the automatic per-horizon model selector to draw on academic call-center models (cross-weekday shared level, adaptive top-3 ensemble, multi-year annual seasonality, volume-coupled AHT), reflect recurring minor/Islamic working holidays without perturbing normal days, and avoid overfitting billing factors on short histories, so that out-of-sample forecast accuracy improves across both 4-year real data and new centers with zero extra controls.*
+Given a 4-year operational history (`2023_2026_nov.csv`) or any of 12 synthetic call centers (`forecast-bench.js`), When the app auto-selects models per horizon (`rankModels`), Then all existing models remain 100% untouched, real 4-year rolling WAPE improves across `regular` (`9.73% → 9.40%`), `holiday` (`9.61% → 9.50%`), `runup` (`9.51% → 9.46%`) and `all` (`9.92% → 9.67%`), and synthetic 12-center WAPE wins 33 of 36 scenarios (`next week 6.60% → 6.08%`, `coming month 7.26% → 6.45%`, `months ahead 8.39% → 7.56%`, `half hours 10.26% → 9.86%`).
+
+- **Four additive models registered in `Models.volume` / `Models.aht` (existing 9 volume + 4 AHT models untouched; zero new UI controls; EN & HE labels in `I18N`):**
+  - `mixed` (`mixedForecast` — Ibrahim et al. 2016; Weinberg, Brown & Stroud 2007): strictly causal cross-weekday shared EWMA latent level blended with `combForecast` via horizon-decaying weight.
+  - `ens3` (`ens3Forecast` — Makridakis M4 / Stock & Watson 2004): adaptive inverse-squared-WAPE blend of the top 3 diverse base families (`theta`, `sqrtses`, `holt_damped`, `wavg4`, plus `prophet` for `h ≥ 2`).
+  - `seasonal` (`seasonalForecast` — TBATS / Taylor 2010): ridge-regularized 2-harmonic annual Fourier seasonality + Theta/Prophet blend, gated to medium/long horizons (`h ≥ 3`) and multi-year history (`n ≥ 52` weeks) so it never overlaps short-term run-up or fast-lane adjustments.
+  - `volcoup` (`ahtVolCoup` — Batt & Terwiesch 2017): strictly causal volume-coupled hierarchical AHT that gently scales `ahtHier` on forecast volume surges when historical volume–AHT elasticity is positive.
+- **Localized minor Israeli & Islamic working-holiday layer (`extCalTag`, `extAt`, `calExtFactor`) — Hanukkah-style zero-ripple design:**
+  - Data-learned Empirical Bayes factors for Purim, Shushan Purim, Tisha B'Av, Lag BaOmer, Sep 1, Eid al-Fitr (3d), and Eid al-Adha (4d) when `autoHolidays !== false`, ≥ 2 past occurrences, and learned effect ≥ 4%.
+  - Applied on forecast days and fast-lane expectations only (never divided out of `state.series`, and automatically inactive on `holidayDates` and `preDates` run-up days), so no unrelated day moves and zero double-dipping occurs.
+- **Conditioned Chol HaMoed intraday shape (`forecastDay`):** On weekday Chol HaMoed days (`di ≤ 4`) with `≥ 4` past CHM weekdays, blends 65% historical CHM half-hour profile with 35% regular weekday shape (Shen & Huang 2008).
+- **Short-history Empirical Bayes `calcDom` shrinkage:** When a calendar day has `< 8` monthly observations (short/new call centers), applies smooth shrinkage `kap = 6 / (1 + ((raw − 1)/0.07)^4)` to suppress 31-parameter overfitting noise while preserving genuine `≥ 12%` billing peaks at full strength; multi-year files (`≥ 8` obs/day) keep the exact unshrunk median.
+- **Tests:** Added `tests/unit/academic-models.test.js` (causality, `h ≥ 3` gating, volume-AHT coupling, `extCalTag`/`calExtFactor` zero-conflict, registry & EN/HE I18N parity).
+
 ### ⚡ Returning-calls (`↩`) instant & monotonic toggle + `.info` (`i`) tooltip polish
 
 *As a planner, I want toggling "↩ Returning calls" off to respond instantaneously and only reduce (never increase) forecast calls, and clicking an `i` tooltip inside a collapsible card header to show the explanation without folding the card, so that scenario checks feel trustworthy and effortless.*
