@@ -116,6 +116,64 @@ const fcCSV = (() => {
     cohortsChanged();
     document.getElementById("tab-recruit").click();
     const ovlValidN = document.getElementById("rcValid").children.length;
+    state.cohorts.pop();
+    cohortsChanged();
+
+    // 1) Zero "?" marks in exported Executive Report even when a started course has no actual count typed;
+    //    AND entering actual reps on an upcoming course (incl. explicit 0) is enabled & pulls into report + exact totals arithmetic.
+    state.cohorts.push({ name: "קורס עבר ללא בפועל", site: "ב\"ש", req: 12, start: "2026-11-01", duration: 12, yield: 85, skill: "", wd: true });
+    state.cohorts[2].count = 7; // upcoming course (start 2027-01-11, req 12) with 7 already recruited!
+    cohortsChanged();
+    const futInp = document.querySelector('.cohT tr[data-i="2"] input[data-k="count"]');
+    const futEditable = !!(futInp && !futInp.disabled && futInp.value === "7");
+    const noActChip = [...document.querySelectorAll("#rcValid .rcVChip")].some(b => /לא הוזנו נציגים בפועל/.test(b.textContent));
+    const repWithUnk = rcReportHtml();
+    const clistUnk = repWithUnk.slice(repWithUnk.indexOf('<table class="clist"'), repWithUnk.indexOf("</table>", repWithUnk.indexOf('<table class="clist"')) + 8);
+    const hasQMark = />[ \t]*\?[ \t]*</.test(clistUnk);
+    const hasUnkNote = /לא הוזן מספר נציגים בפועל/.test(repWithUnk);
+    // Fill actual = 0 on that started course → chip disappears, 0 pulls into report, Totals row satisfies q + add - a === g!
+    state.cohorts[3].count = 0;
+    cohortsChanged();
+    const repAllKnown = rcReportHtml();
+    const clistKnown = repAllKnown.slice(repAllKnown.indexOf('<table class="clist"'), repAllKnown.indexOf("</table>", repAllKnown.indexOf('<table class="clist"')) + 8);
+    const pulledFut7 = /קורס עתידי<\/td>(?:<td[^>]*>[^<]*<\/td>){2,3}<td[^>]*>7<\/td>/.test(clistKnown) || />קורס עתידי<[\s\S]*?<td[^>]*>7<\/td>/.test(clistKnown);
+    const pulledZero = />קורס עבר ללא בפועל<[\s\S]*?<td[^>]*>0<\/td>/.test(clistKnown);
+    state.cohorts.pop();
+    delete state.cohorts[2].count;
+    cohortsChanged();
+
+    // 2) Report scenario checkboxes: baseline-only, improved-only, and both (with What-If sliders moved)
+    document.getElementById("wiAht").value = 15;
+    document.getElementById("wiAttr").value = 50;
+    const scObj = wiScenario();
+    const pBase = hirePlan(null), pImp = hirePlan(scObj);
+
+    state.settings.repScen = { base: true, imp: false };
+    const rBaseOnly = rcReportHtml();
+    state.settings.repScen = { base: false, imp: true };
+    const rImpOnly = rcReportHtml();
+    state.settings.repScen = { base: true, imp: true };
+    const rBoth = rcReportHtml();
+    document.getElementById("wiAht").value = 0;
+    document.getElementById("wiAttr").value = 0;
+
+    // 3) Manual actual current headcount on Recruitment (#kpiHc / hcOverride):
+    //    lowers today's team by 5 reps → N stays invariant, Gap increases by exact 5, pulls into Executive Summary!
+    const baseHc = sh.hc, baseNeed0 = mo0.N, baseGap0 = Math.ceil(mo0.N - mo0.H0 - 0.05);
+    const hc0 = state.settings.headcount, rp0 = recruitPlan(); // the stored headcount is the FULL team; typed in-scope reps convert like openHcInlineEdit
+    state.settings.headcount = (rp0.fileHc && rp0.fullN > 0 && rp0.sel.length) ? Math.round((baseHc - 5) * rp0.fullN / rp0.fileHc) : baseHc - 5;
+    state.settings.hcOverride = true;
+    state.fcCache.clear(); memo.clear(); renderRecruit();
+    const hpOvr = hirePlan(null), moOvr = hpOvr.months[0];
+    const gapOvr = Math.ceil(moOvr.N - moOvr.H0 - 0.05);
+    const repOvr = rcReportHtml();
+    const kpiOvrSec = repOvr.slice(repOvr.indexOf(">המספרים"), repOvr.indexOf("<h3", repOvr.indexOf(">המספרים") + 10));
+    const ovrPulled = document.getElementById("kpiHc").textContent === String(baseHc - 5)
+      && kpiOvrSec.includes(String(baseHc - 5))
+      && kpiOvrSec.includes("בפועל ידני");
+    state.settings.hcOverride = false;
+    state.settings.headcount = hc0;
+    state.fcCache.clear(); memo.clear();
 
     return {
       shHc: sh.hc,
@@ -136,7 +194,12 @@ const fcCSV = (() => {
       fullHasOut: /כמה נציגים יהיו לנו\?/.test(full),
       hasMarInMon, hasAprInMon,
       kpiHasBoth: kpiSec.includes(String(sh.hc)) && kpiSec.includes(String(mo0.N)) && (gap0 <= 0 ? kpiSec.includes("✓") : kpiSec.includes("−" + gap0)),
-      cleanValidN, ovlValidN, briefMs
+      cleanValidN, ovlValidN, briefMs,
+      futEditable, noActChip, hasQMark, hasUnkNote, pulledFut7, pulledZero,
+      baseOnlyClean: !/עם שיפור המדדים/.test(rBaseOnly) && !/class="scenBox"/.test(rBaseOnly),
+      impOnlyClean: /עם שיפור המדדים/.test(rImpOnly) && !/בלי שיפור במוקד/.test(rImpOnly) && !/class="scenBox"/.test(rImpOnly) && rImpOnly.includes(String(pImp.months[0].N)),
+      bothHasBoth: /בלי שיפור במוקד/.test(rBoth) && /עם שיפור המדדים/.test(rBoth) && /class="scenBox"/.test(rBoth) && rBoth.includes(String(pBase.months[0].N)) && rBoth.includes(String(pImp.months[0].N)),
+      ovrHc: moOvr.H0, ovrNeed: moOvr.N, baseNeed0, baseGap0, gapOvr, ovrPulled
     };
   });
 
@@ -150,6 +213,10 @@ const fcCSV = (() => {
   ok(r.kpiHasBoth, "Report KPI section reconciles today's team, Month 1 needed, and exact gap");
   ok(r.briefHasExpAr, "Report 'Are your courses enough?' table includes Expected AR column matching Month-by-month");
   ok(r.cleanValidN === 0 && r.ovlValidN >= 1, `Validation strip is silent when healthy (${r.cleanValidN}) and flags real overlaps (${r.ovlValidN})`);
+  ok(!r.hasQMark && r.hasUnkNote && r.noActChip, "Zero '?' in exported report table (shows '—' + footnote + validation chip for started course missing actuals)");
+  ok(r.futEditable && r.pulledFut7 && r.pulledZero, "Upcoming course actual reps (incl. 0 on started course) are editable on Recruitment and pull into Executive Report");
+  ok(r.baseOnlyClean && r.impOnlyClean && r.bothHasBoth, "Executive Report scenario checkboxes honor baseline-only, improved-only, and both across all sections");
+  ok(r.ovrPulled && Math.abs(r.ovrNeed - r.baseNeed0) <= 1 && (r.gapOvr - r.baseGap0) >= 4 && (r.gapOvr - r.baseGap0) <= 6, `Manual actual headcount (${r.ovrHc}) keeps needed invariant (${r.baseNeed0} → ${r.ovrNeed}), widens gap (${r.baseGap0} → ${r.gapOvr}) and pulls into report`);
   ok(r.briefMs < 600, `Executive Brief generates fast (${r.briefMs} ms < 600 ms)`);
 
   console.log(out.join("\n"));
