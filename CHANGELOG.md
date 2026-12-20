@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 📄 Recruitment Actuals Input, Zero `?` Marks & Scenario Checkboxes in Executive Report
+
+*As a recruitment & training lead, I want exported executive report tables to never show `?` marks, to pick via checkboxes whether to export without improvements, with improvements, or both, and to enter actual reps directly on the Recruitment page (both per course and today's actual headcount) so every number reconciles cleanly into the executive summary.*
+Given a Recruitment page with courses, Iron/Sidur and What-If sliders, When I type actual reps on any course (including upcoming courses or `0`) or edit today's actual headcount inline on `#kpiHc`, and choose baseline-only / improved-only / both checkboxes in `#rcRepMenu`, Then the exported report contains zero `?` characters (`—` + quiet footnote only when a started course has no actual count), all sections (`kpi`, `mon`, `plan`, `wi`, `out`, `gantt`) strictly follow the checked scenario(s), and manual headcount keeps required staffing invariant while widening/narrowing the gap and pulling seamlessly into `rcReportHtml()`.
+
+- **Zero `?` marks & honest totals reconciliation (`rcReportHtml`):** Replaced literal `"?"` in `listOf` with `"—"` (DESGIN Rule 29), added a quiet 1-line note only when started courses lack actual counts, and surfaced an actionable `#rcValid` chip to jump straight to any started course missing actual reps.
+- **Scenario checkboxes in Executive Report menu (`#rcRepMenu`, `repScen` → `settings.repScen`):** Added `[✓] בלי שיפור` / `[✓] עם שיפור` (`Without improvements` / `With improvements`) checkboxes (at least one always checked; updates in-place without closing the dropdown). Honored consistently across `kpi`, `mon`, `plan`, `wi`, `out`, `gantt`, and header `basis`.
+- **Actual reps input on Recruitment + full propagation to Executive Summary:**
+  - **Per-course actuals (`cohCount`):** Removed the `disabled` block on upcoming courses in `renderCohortTable()` and stopped `normCourse()` from deleting `c.count` on future courses; supports explicit `0` (`crsReps`, `listOf`, `miss`).
+  - **Actual current headcount (`#kpiHc` / `#kpiHcEdit`):** Added low-noise inline edit on `#kpiHc` synced 2-way with Settings (`hcOverride` / `syncHcUI`, with 1-click `↺` restore to Iron/Sidur); fixed `recruitPlan()`, `scopeHc()`, `hirePlanRaw()`, `wiWeekIvs()`, and `lensScaleRaw()` to honor `hcOverride` with exact physical scaling (`hcMul = hc / fileHc`) so required headcount `N` stays invariant while gaps and projected AR update accurately everywhere.
+- **Tests:** Extended `tests/browser/recruit-reconcile.js` and `tests/unit/recruit-reconcile.test.js`.
+
 ### 🔍 Friday billing uplift (`domFactorFri`), Forecast Explainability (`openFcExplain`) & Settings-only API UI
 
 *As an analyst, I want billing peaks that fall on short Fridays (e.g., 11th of the month) to reflect Friday's real relative surge, to click any forecast day to verify why the number is valid with real historical precedents and a 1-click explanation for the call-center manager, and to keep optional Live API connectors tucked cleanly inside Settings instead of cluttering daily screens.*

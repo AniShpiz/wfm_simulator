@@ -251,6 +251,15 @@ workforce filter lists legitimately show only "(all)" for this file.
   daily forecast totals, Date Trends hover `🔍` / `#cellEditor` `#ceWhyBtn`, and Analyst Mode `anTag` — shows sanity
   verdict, active-driver waterfall, real comparable dates from `state.days`, model accuracy, and 1-click manager brief copy.
   API connectors UI (`#apiPanel`) is consolidated strictly in Settings (`#setApiBtn`); zero scattered buttons on daily pages.
+- 📄 Recruitment Actuals & Executive Report (`#rcRepMenu`, `repScen`, `rcReportHtml`, `openHcInlineEdit`):
+  - Export menu includes scenario checkboxes (`settings.repScen`: `base` / `imp` — baseline-only, improved-only, or both),
+    honored consistently across `kpi`, `mon`, `plan`, `wi`, `out`, `gantt`, and header `basis`.
+  - Course list `listOf` never prints `"?"` (uses `"—"` + quiet footnote only when a started course has blank `count`,
+    flagged by `#rcValid`). `data-k="count"` is editable on ALL courses (past, active, AND upcoming, including `0`);
+    `normCourse` preserves `c.count >= 0`.
+  - Inline `#kpiHc` / `#kpiHcEdit` lets users type actual current headcount directly on Recruitment (2-way synced with
+    Settings `hcOverride` + 1-click `↺` restore to file); `recruitPlan`, `scopeHc`, `hirePlanRaw`, `wiWeekIvs`, and
+    `lensScaleRaw` honor `hcOverride` via `hcMul = hc / fileHc` so `N` stays invariant and `Gap` + AR reconcile across every page.
 - 📋 `profTsv(g)` (g = 30 | 60) = the split in use as Excel takes it; the two `#profCopy` chips above the 📊 table copy it.
 - 🕰 The 📊 window's "over time" view (`renderProfTime`): `profHist()` = every history day's split vs "a usual day" (the
   plain average of that weekday's ordinary days — NOT the forecast's split, so a drift shows), with `dev` per half
