@@ -1183,6 +1183,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
               <button type="button" class="mnItem" id="excModeOn" data-i18n="excBtn">🗓 Holiday / Exception Control</button>
               <button type="button" class="mnItem" id="mxProf" data-i18n="profBtnL" data-i18n-title="profBtnTip">📊 Calls over the day</button>
               <button type="button" class="mnItem" id="mxAbs" data-i18n="absBtnL">⏱ No-shows by hour</button>
+              <button type="button" class="mnItem" id="mxEv" data-i18n="evTitle">📣 Planned demand events</button>
               <div class="mnSep"></div>
               <div class="mnH" data-i18n="exportDemand">⬇ Export Demand Profile</div>
               <div class="frow"><label for="expMetric" data-i18n="expMetricL">Content</label>
@@ -1846,7 +1847,8 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <div class="frow"><label data-i18n="evPaste">…or paste a list</label><input type="text" id="evPaste" style="width:240px" placeholder="05/07/2026, 12/07/2026"></div>
           <div id="evGuess">
             <div class="frow"><label data-i18n="evSize">How big?</label><div class="seg" id="evSize"><button type="button" data-v="s" data-i18n="evSzS">Small +10%</button><button type="button" data-v="m" data-i18n="evSzM">Medium +25%</button><button type="button" data-v="l" data-i18n="evSzL">Large +50%</button></div></div>
-            <div class="frow"><label data-i18n="evLen">How long?</label><div class="seg" id="evLen"><button type="button" data-v="1" data-i18n="evL1">1 day</button><button type="button" data-v="3" data-i18n="evL3">3 days</button><button type="button" data-v="5" data-i18n="evL5">5 days</button></div></div>
+            <div class="frow"><label data-i18n="evLen">How long?</label><div class="seg" id="evLen"><button type="button" data-v="1" data-i18n="evL1">1 day</button><button type="button" data-v="3" data-i18n="evL3">3 days</button><button type="button" data-v="5" data-i18n="evL5">5 days</button><button type="button" data-v="6" data-i18n="evL6">Week (6d)</button></div></div>
+            <div class="frow"><label data-i18n="evStyle">Wave type</label><div class="seg" id="evRoll"><button type="button" data-r="0" class="active" data-i18n="evSpike">Single spike</button><button type="button" data-r="1" data-i18n="evRolling">Rolling campaign</button></div></div>
           </div>
           <details id="evExact"><summary class="mini" data-i18n="evExactS">⚙ I know the number of calls</summary>
             <div class="frow"><label data-i18n="evDays">Working days</label><input type="number" id="evDays" min="1" max="30" value="5" style="width:70px"></div>
@@ -2571,7 +2573,7 @@ en:{
   profEditNote:"Click a cell to set its share by hand — the rest of the day adjusts so the total stays 100%.",
   profReset:"↺ Back to the learned split ({n})",
   evTitle:"📣 Planned demand events", evIntro:"A mailing, a campaign, a price update — give it a name and its dates. From the dates that already passed the app learns how many calls it brings, and adds them to the dates ahead.",
-  evName:"Event", evNamePh:"e.g. Email mailing", evDates:"Dates", evPaste:"…or paste a list", evSize:"How big?", evSzS:"Small +10%", evSzM:"Medium +25%", evSzL:"Large +50%", evLen:"How long?", evL1:"1 day", evL3:"3 days", evL5:"5 days", evExactS:"⚙ I know the number of calls", evNeedD:"Pick at least one date — or paste a list.", evPrevK:"{p} calls on the day · lasts {d} days", evPrevK1:"{p} calls, on the day only", evLearned:"learned from {n} times before", evGuessL:"an estimate — not in your file yet", evNoFx:"brought no extra calls the times before", evDayN:"day {i}: +{p}%", evDelKind:"Remove this event and its dates", evDelDate:"Remove this date", evMeas:"that day: {p} vs a usual day", evFut:"ahead — in the forecast", evMore:"+ dates", evAskH:"Unusual days in your file — what were they?", evAskRow:"{n} calls more than a usual {d}", evAskNew:"+ New event", evAskNo:"✕ Nothing special", evAskNoTip:"Don't ask about this day again", evAskTip:"{p} calls over a usual day — what was it? Click to say", evAskDone:"Marked as {n} — the forecast learns from it", evPillTipP:"about +{n} calls this day", evDefName:"Planned event", evStart:"First day", evDays:"Working days",
+  evName:"Event", evNamePh:"e.g. Email mailing", evDates:"Dates", evPaste:"…or paste a list", evSize:"How big?", evSzS:"Small +10%", evSzM:"Medium +25%", evSzL:"Large +50%", evLen:"How long?", evL1:"1 day", evL3:"3 days", evL5:"5 days", evL6:"Week (6d)", evStyle:"Wave type", evSpike:"Single spike", evRolling:"Rolling campaign", evExactS:"⚙ I know the number of calls", evNeedD:"Pick at least one date — or paste a list.", evPrevK:"{p} calls on the day · lasts {d} days", evPrevK1:"{p} calls, on the day only", evLearned:"learned from {n} times before", evGuessL:"an estimate — not in your file yet", evNoFx:"brought no extra calls the times before", evDayN:"day {i}: +{p}%", evDelKind:"Remove this event and its dates", evDelDate:"Remove this date", evMeas:"that day: {p} vs a usual day", evFut:"ahead — in the forecast", evMore:"+ dates", evAskH:"Unusual days in your file — what were they?", evAskRow:"{n} calls more than a usual {d}", evAskNew:"+ New event", evAskNo:"✕ Nothing special", evAskNoTip:"Don't ask about this day again", evAskTip:"{p} calls over a usual day — what was it? Click to say", evAskDone:"Marked as {n} — the forecast learns from it", evPillTipP:"about +{n} calls this day", evDefName:"Planned event", evStart:"First day", evDays:"Working days",
   evTotal:"Extra calls (total)",
   evShape:"Spread", evFront:"Front-loaded", evEven:"Even", evAdd:"+ Add event",
   evPrev:"{d}: +{n}", evNeed:"Set a first day and the extra calls to see the daily spread.",
@@ -3249,7 +3251,7 @@ he:{
   profEditNote:"לחיצה על תא קובעת את החלק שלו ידנית; שאר היום מתעדכן כך שהסך נשאר 100%.",
   profReset:"↺ חזרה לחלוקה שנלמדה ({n})",
   evTitle:"📣 אירועי ביקוש מתוכננים", evIntro:"דיוור, קמפיין, עדכון מחיר — נותנים שם ותאריכים. מהתאריכים שכבר עברו האפליקציה לומדת כמה שיחות זה מביא, ומוסיפה אותן לתאריכים הבאים.",
-  evName:"אירוע", evNamePh:"לדוגמה: דיוור במייל", evDates:"תאריכים", evPaste:"…או הדבקת רשימה", evSize:"כמה גדול?", evSzS:"קטן ‎+10%", evSzM:"בינוני ‎+25%", evSzL:"גדול ‎+50%", evLen:"כמה זמן?", evL1:"יום", evL3:"3 ימים", evL5:"5 ימים", evExactS:"⚙ אני יודע כמה שיחות", evNeedD:"בחרו לפחות תאריך אחד — או הדביקו רשימה.", evPrevK:"{p} שיחות ביום עצמו · נמשך {d} ימים", evPrevK1:"{p} שיחות, רק ביום עצמו", evLearned:"נלמד מ־{n} פעמים קודמות", evGuessL:"הערכה — עוד לא קרה בקובץ", evNoFx:"לא הביא שיחות נוספות בפעמים הקודמות", evDayN:"יום {i}: +{p}%", evDelKind:"הסרת האירוע והתאריכים שלו", evDelDate:"הסרת התאריך", evMeas:"באותו יום: {p} מול יום רגיל", evFut:"קדימה — בתחזית", evMore:"+ תאריכים", evAskH:"ימים חריגים בקובץ — מה היה שם?", evAskRow:"{n} שיחות יותר מיום {d} רגיל", evAskNew:"+ אירוע חדש", evAskNo:"✕ סתם יום", evAskNoTip:"לא לשאול שוב על היום הזה", evAskTip:"{p} שיחות מעל יום רגיל — מה היה? לחיצה כדי לסמן", evAskDone:"סומן כ{n} — התחזית לומדת ממנו", evPillTipP:"בערך +{n} שיחות ביום הזה", evDefName:"אירוע מתוכנן", evStart:"יום ראשון לאירוע", evDays:"ימי עבודה",
+  evName:"אירוע", evNamePh:"לדוגמה: דיוור במייל", evDates:"תאריכים", evPaste:"…או הדבקת רשימה", evSize:"כמה גדול?", evSzS:"קטן ‎+10%", evSzM:"בינוני ‎+25%", evSzL:"גדול ‎+50%", evLen:"כמה זמן?", evL1:"יום", evL3:"3 ימים", evL5:"5 ימים", evL6:"שבוע (6 י׳)", evStyle:"אופי הגל", evSpike:"פיק חד-פעמי", evRolling:"קמפיין מתגלגל", evExactS:"⚙ אני יודע כמה שיחות", evNeedD:"בחרו לפחות תאריך אחד — או הדביקו רשימה.", evPrevK:"{p} שיחות ביום עצמו · נמשך {d} ימים", evPrevK1:"{p} שיחות, רק ביום עצמו", evLearned:"נלמד מ־{n} פעמים קודמות", evGuessL:"הערכה — עוד לא קרה בקובץ", evNoFx:"לא הביא שיחות נוספות בפעמים הקודמות", evDayN:"יום {i}: +{p}%", evDelKind:"הסרת האירוע והתאריכים שלו", evDelDate:"הסרת התאריך", evMeas:"באותו יום: {p} מול יום רגיל", evFut:"קדימה — בתחזית", evMore:"+ תאריכים", evAskH:"ימים חריגים בקובץ — מה היה שם?", evAskRow:"{n} שיחות יותר מיום {d} רגיל", evAskNew:"+ אירוע חדש", evAskNo:"✕ סתם יום", evAskNoTip:"לא לשאול שוב על היום הזה", evAskTip:"{p} שיחות מעל יום רגיל — מה היה? לחיצה כדי לסמן", evAskDone:"סומן כ{n} — התחזית לומדת ממנו", evPillTipP:"בערך +{n} שיחות ביום הזה", evDefName:"אירוע מתוכנן", evStart:"יום ראשון לאירוע", evDays:"ימי עבודה",
   evTotal:"שיחות נוספות (סה״כ)",
   evShape:"פיזור", evFront:"מרוכז בהתחלה", evEven:"אחיד", evAdd:"+ הוספת אירוע",
   evPrev:"{d}: +{n}", evNeed:"הזינו יום ראשון ומספר שיחות נוספות כדי לראות את הפיזור היומי.",
@@ -13705,7 +13707,7 @@ $fa("faOn").addEventListener("change",e=>{ state.settings.fastAdapt=e.target.che
 faPanel.querySelector("#faHalf").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; state.settings.fastHalf=+b.dataset.h; fastChanged(); });
 /* ---- 📣 Planned demand events: ① unusual days to name · ② the events (their wave, their dates) · ③ add: a name + dates ---- */
 const evPanel=document.getElementById("evPanel"), $ev=id=>evPanel.querySelector("#"+id); // panel moves into the shared modal
-const EV={dates:new Set(),size:"m",len:3}; // the add form, this session
+const EV={dates:new Set(),size:"m",len:3,rolling:false}; // the add form, this session
 const evEsc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"), evPct=x=>(x<0?"−":"+")+Math.abs(Math.round(x*100))+"%";
 function evKinds(){ const S=state.settings; if(!Array.isArray(S.evKinds)) S.evKinds=[]; return S.evKinds; }
 function evNewId(){ return Math.max(Date.now(),...evKinds().concat(state.settings.demandEvents||[]).map(x=>+x.id||0))+1; } // unique even within one millisecond
@@ -13725,18 +13727,20 @@ function evFormUpd(){ const v=evFormVals(), fx=v.k?evFxOf(v.k):null, known=fx&&f
   $ev("evGuess").hidden=known||v.exact; // an event that already learned its wave needs only dates
   evPanel.querySelectorAll("#evSize button").forEach(b=>b.classList.toggle("active",b.dataset.v===(v.k&&!known?v.k.size:EV.size)));
   evPanel.querySelectorAll("#evLen button").forEach(b=>b.classList.toggle("active",+b.dataset.v===(v.k&&!known?+v.k.len:EV.len)));
+  const isRoll=v.k&&!known?!!v.k.rolling:!!EV.rolling;
+  evPanel.querySelectorAll("#evRoll button").forEach(b=>b.classList.toggle("active",(b.dataset.r==="1")===isRoll));
   const el=$ev("evPreview");
   if(v.exact){ const ed=v.dates[0]?eventDays({...v,start:v.dates[0]}):[];
     el.textContent=ed.length?ed.slice(0,4).map(x=>t("evPrev",{d:t("days")[fromISO(x.ds).getDay()]+" "+fmtDs(x.ds),n:Math.round(x.extra).toLocaleString()})).join(" · ")+(v.days>4?" …":""):t("evNeedD"); }
-  else{ const f=known?fx.fx:evGuess(v.k?v.k.size:EV.size,v.k?v.k.len:EV.len);
+  else{ const f=known?fx.fx:evGuess(v.k?v.k.size:EV.size,v.k?v.k.len:EV.len,isRoll);
     el.innerHTML=v.dates.length?evBars(f)+" "+evEsc(t(f.length>1?"evPrevK":"evPrevK1",{p:evPct(f[0]||0),d:f.length}))+(known?" · "+evEsc(t("evLearned",{n:fx.n})):""):evEsc(t("evNeedD")); }
   $ev("evAdd").disabled=!v.dates.length||(!v.name&&!v.exact); }
 function evAddNow(){ const v=evFormVals(), S=state.settings, E=S.demandEvents=S.demandEvents||[]; if(!v.dates.length) return; let id=evNewId();
   if(v.exact){ const nm=v.name||t("evDefName"); v.dates.forEach(d=>E.push({id:id++,name:nm,start:d,days:v.days,total:v.total,shape:v.shape})); }
-  else{ let k=v.k; if(!k){ k={id:id++,name:v.name,size:EV.size,len:EV.len}; evKinds().push(k); }
+  else{ let k=v.k; if(!k){ k={id:id++,name:v.name,size:EV.size,len:EV.len,rolling:!!EV.rolling}; evKinds().push(k); }
     v.dates.forEach(d=>{ if(!E.some(e=>e.kind===k.id&&e.start===d)) E.push({id:id++,kind:k.id,start:d}); }); }
   showToast("📣 "+t("evAdded",{n:v.name||t("evDefName")}),true);
-  EV.dates.clear(); ["evName","evPaste","evTotal"].forEach(x=>$ev(x).value=""); evChanged(); }
+  EV.dates.clear(); EV.rolling=false; ["evName","evPaste","evTotal"].forEach(x=>$ev(x).value=""); evChanged(); }
 /* peak-day uplift vs the normal forecast for that date (the exact form) */
 function evPeakPct(ev){
   const ds=eventDays(ev)[0]; if(!ds) return null;
@@ -13782,10 +13786,11 @@ evPanel.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)
   if(b.dataset.delk){ const id=+b.dataset.delk; S.evKinds=evKinds().filter(k=>k.id!==id); S.demandEvents=S.demandEvents.filter(x=>x.kind!==id); evChanged(); return; }
   if(b.dataset.deld){ const [id,d]=b.dataset.deld.split("|"); S.demandEvents=S.demandEvents.filter(x=>!(x.kind===+id&&x.start===d)); evChanged(); return; }
   if(b.dataset.delev){ S.demandEvents=S.demandEvents.filter(x=>x.id!==+b.dataset.delev); evChanged(); return; }
-  if(b.dataset.more){ $ev("evName").value=b.dataset.more; EV.dates.clear(); evFormUpd(); $ev("evPaste").focus(); return; }
+  if(b.dataset.more){ $ev("evName").value=b.dataset.more; EV.dates.clear(); evFormUpd(); $ev("evStart").scrollIntoView({block:"nearest"}); $ev("evStart").focus(); return; }
   if(b.closest("#evChips")){ EV.dates.delete(b.closest("[data-d]").dataset.d); evFormUpd(); return; }
-  if(b.closest("#evSize")){ EV.size=b.dataset.v; const k=evFormVals().k; if(k) k.size=EV.size; evFormUpd(); return; }
-  if(b.closest("#evLen")){ EV.len=+b.dataset.v; const k=evFormVals().k; if(k) k.len=EV.len; evFormUpd(); return; }
+  if(b.closest("#evSize")){ EV.size=b.dataset.v; const k=evFormVals().k; if(k){ k.size=EV.size; evChanged(); return; } evFormUpd(); return; }
+  if(b.closest("#evLen")){ EV.len=+b.dataset.v; const k=evFormVals().k; if(k){ k.len=EV.len; evChanged(); return; } evFormUpd(); return; }
+  if(b.closest("#evRoll")){ EV.rolling=b.dataset.r==="1"; if(EV.rolling&&EV.len<5) EV.len=6; const k=evFormVals().k; if(k){ k.rolling=EV.rolling; if(EV.rolling&&k.len<5) k.len=6; evChanged(); return; } evFormUpd(); return; }
   if(b.closest("#evShape")){ evPanel.querySelectorAll("#evShape button").forEach(x=>x.classList.toggle("active",x===b)); evFormUpd(); return; }
   if(b.id==="evAdd") evAddNow(); });
 $ev("evStart").addEventListener("change",e=>{ const d=e.target.value; if(d&&fromISO(d).getDay()!==6) EV.dates.add(d); evFormUpd(); }); // each pick = one more date
@@ -13806,6 +13811,7 @@ function openEvents(ds){
   if(r){ r.classList.add("hl"); r.scrollIntoView({block:"nearest"}); } else $ev("evName").focus();
 }
 document.getElementById("evBtn").addEventListener("click",()=>openEvents());
+document.getElementById("mxEv").addEventListener("click",()=>{ document.querySelectorAll(".splitbtn.open").forEach(w=>w.classList.remove("open")); openEvents(); if(state.week&&state.maxDate&&state.week>state.maxDate) $ev("evStart").value=state.week; });
 /* ---- ⏱ "How many don't come, by hour?" — the week on a grid: measured days, forecast days (lighter), your own values (✎).
    Opens from the matrix ⋯ (the week on screen) and from Settings' no-shows field (the first forecast week); a click on
    a forecast number types your own for that hour (empty = back to the forecast). The ONE place to see and change it. ---- */
