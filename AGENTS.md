@@ -43,7 +43,7 @@ Companion docs (read the one matching your task before editing):
 
 ## Non-negotiable rules
 
-- Meet the owner's bar in `DESGIN.md` → "The bar every change must clear" (rules 1–41): low cognitive load,
+- Meet the owner's bar in `DESGIN.md` → "The bar every change must clear" (rules 1–42): low cognitive load,
   power features one click deep, follow the user's journey, one applicative design, fewest clicks,
   value with minimum friction, **silence when all is well** (no notice that makes a healthy state
   feel broken; a notice only when the user can act, knows how, one click away), root cause over warnings,

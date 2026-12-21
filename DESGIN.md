@@ -255,6 +255,14 @@ owner's insistence list), adapted for a zero-dependency desktop WFM simulator:
     - **Clean reset & verified durability.** Workspace reset clears EVERY persisted key (`wfmSimWorkspace`, `wfmSimData`,
       `wfmSimInputs`, `wfmSimNow`, `wfmSimCommit`, `wfmSimSrc`). Any change touching persistence MUST pass
       `tests/unit/data-pack.test.js` and a reload test on a multi-year real CSV.
+42. **Active connection visibility — in place and centralized in Settings.** Whenever any live connection is active
+    (a local watched folder via File System Access API or an enabled `WFM_CONNECTORS` API channel):
+    - **In-place visual indicator (`.connPill`):** Show a calm, high-contrast active-connection badge right next to the
+      control or dropzone that consumes that data (e.g., No-shows / Committed hours, Unavailable time, Home forecast &
+      roster portals, and `#absCtx` inside the hourly modal). Clicking it opens connection management.
+    - **Centralized Settings hub (`#setConnCard` / "🔗 Active connections"):** Every active connection MUST appear in
+      Settings under one unified card showing its channel, source folder/API, latest file read, live status (`Active` /
+      `Permission needed` / `Error`), and 1-click manage. When no connection is active, the card stays quiet (1 line).
 
 ## Who uses it: personas and their week
 
