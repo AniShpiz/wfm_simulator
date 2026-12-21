@@ -14065,8 +14065,8 @@ document.getElementById("absLeg").addEventListener("click",e=>{ if(!e.target.clo
 var FD={dirs:{},busy:false,kc:new Map(),last:{},perm:false,st:{},sess:{},err:null,loading:null,at:0}; /* st[kind] = {s: ok | perm | none | err, x: the file} */ const FD_KINDS=["fc","commit","unav","sidur","cons","courses"], FD_ICON={fc:"📞",commit:"⏱",unav:"⏸",sidur:"📅",cons:"🔒",courses:"🎓"};
 const FD_RX={cons:/אילוצ|constraint/i,courses:/קורס|גאנט|course|gantt/i};
 function fdDb(){ return new Promise((res,rej)=>{ const r=indexedDB.open("wfmSim",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
-async function fdGet(k){ const db=await fdDb(); return new Promise(res=>{ const q=db.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }); }
-async function fdSet(k,v){ try{ const db=await fdDb(); return await new Promise(res=>{ try{ const tx=db.transaction("kv","readwrite"); if(v==null) tx.objectStore("kv").delete(k); else tx.objectStore("kv").put(v,k); tx.oncomplete=()=>res(); tx.onerror=()=>res(); }catch(e){ res(); } }); }catch(e){} } // a failed save never stops the reading
+async function fdGet(k){ const db=await fdDb(); return new Promise(res=>{ const q=db.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>{ const v=q.result||null; try{ db.close(); }catch(_){} res(v); }; q.onerror=()=>{ try{ db.close(); }catch(_){} res(null); }; }); }
+async function fdSet(k,v){ try{ const db=await fdDb(); return await new Promise(res=>{ try{ const tx=db.transaction("kv","readwrite"); if(v==null) tx.objectStore("kv").delete(k); else tx.objectStore("kv").put(v,k); tx.oncomplete=()=>{ try{ db.close(); }catch(_){} res(); }; tx.onerror=()=>{ try{ db.close(); }catch(_){} res(); }; }catch(e){ try{ db.close(); }catch(_){} res(); } }); }catch(e){} } // a failed save never stops the reading
 const fdOn=()=>FD_KINDS.filter(k=>FD.dirs[k]);
 function fdSync(){ const row=document.getElementById("fdRow"), b=document.getElementById("fdPick"), x=document.getElementById("fdOff"); if(!row) return; const on=fdOn();
   row.hidden=!window.showDirectoryPicker&&!on.length; b.textContent="📁 "+(on.length?t("fdOn",{k:on.map(k=>FD_ICON[k]).join(" ")}):t("fdPick"));
@@ -14094,6 +14094,7 @@ async function fdKindOf(x){ const key=x.path+"|"+x.lm; if(FD.kc.has(key)) return
       const sh=res.grids?res.grids.map(g=>({name:String((g&&g.name)||""),grid:((g&&g.grid)||g||[]).filter(r=>r&&r.length)})):[{name:"",grid:(res.grid||[]).filter(r=>r&&r.length)}];
       if(sh.some(g=>commitHeader(g.grid))) k="commit"; else if(sh.some(g=>/ברזל|iron|סידור|roster/i.test(g.name))) k="sidur";
       else for(const g of sh){ const hd=g.grid.length?findHeader(g.grid):null, c=hd?classifyGrid(hd.map,null):null; if(c==="forecast"){ k="fc"; break; } if(c==="roster") k="sidur"; } } }catch(e){}
+  if(FD.kc.size>=500) FD.kc.delete(FD.kc.keys().next().value); // bound cache (DESGIN rule 40)
   FD.kc.set(key,k); return k; }
 async function fdIs(K,x){ const c=await fdKindOf(x);
   if(K==="unav") return c==="other"&&!FD_RX.cons.test(x.name)&&!FD_RX.courses.test(x.name); /* its own folder: an hour table (read like a paste) */
@@ -14105,15 +14106,17 @@ async function fdNewest(K){ const d=FD.dirs[K]; if(!d) return null; try{ if((awa
 function fdLoad(K,file){ const r=({fc:()=>ingestFile(file,"forecast"),commit:()=>ingestFile(file),unav:()=>hrFile(file,"unav"),sidur:()=>ingestFile(file,"roster"),cons:()=>ingestConstraintsFile(file),courses:()=>ingestCourseFile(file)})[K]();
   return Promise.resolve(r).then(()=>new Promise(res=>{ const iv=setInterval(()=>{ if(_busyCount===0){ clearInterval(iv); setTimeout(res,60); } },100); })); } // one file at a time: the history before what leans on it
 async function fdScan(){ if(!fdOn().length) return 0; if(FD.busy){ FD.again=true; return 0; } FD.busy=true; FD.again=false; let n=0; const S=state.settings, seen=S.fdSeen=S.fdSeen||{}; // asked while busy → once more right after
-  try{ for(const K of FD_KINDS){ if(!FD.dirs[K]) continue; const x=await fdNewest(K); FD.st[K]=!x?{s:"none"}:x.perm?{s:"perm"}:FD.st[K]; if(!x||x.perm) continue; FD.last[K]=x;
+  try{ for(const K of FD_KINDS){ if(!FD.dirs[K]) continue; const x=await fdNewest(K); FD.st[K]=!x?{s:"none"}:x.perm?{s:"perm"}:FD.st[K]; if(!x||x.perm) continue;
+      const meta={name:x.name,path:x.path,lm:x.lm}; // store lightweight metadata only — never retain File/Handle references across scans
+      FD.last[K]=meta;
       const key=x.path+"|"+x.lm, saved=K==="courses"||K==="unav"||SRC[K]===key; // courses + the unavailable table live with the settings (always saved)
       // the newest of its kind — loaded when it is new, or when what is SAVED isn't it (a save that didn't fit, an older
       // copy); once per session at most, and a file that failed to read is tried again on the next look
       if((seen[K]!==key||!saved)&&FD.sess[K]!==key){ FD.err=null; FD.loading=K; SRC_MEM[K]=key;
         try{ await fdLoad(K,x.file); }finally{ FD.loading=null; }
-        if(FD.err){ delete SRC_MEM[K]; FD.st[K]={s:"err",x,why:FD.err}; continue; } // tried again next time; the header says so
+        if(FD.err){ delete SRC_MEM[K]; FD.st[K]={s:"err",x:meta,why:FD.err}; continue; } // tried again next time; the header says so
         FD.sess[K]=key; seen[K]=key; n++; }
-      FD.st[K]={s:"ok",x}; }
+      FD.st[K]={s:"ok",x:meta}; }
     if(n) saveState(); }catch(e){}finally{ FD.busy=false; FD.at=Date.now(); fdSync(); } if(FD.again) n+=await fdScan(); return n; }
 /* "Where are your files saved?" — one line per kind: where it is read from, its newest file, one 📂 to choose / change */
 function fdGuide(){ const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -14147,7 +14150,7 @@ async function fdInit(){ fdSync(); if(!window.showDirectoryPicker||!window.index
 document.getElementById("fdPick").addEventListener("click",()=>fdGuide());
 document.getElementById("fdChip").addEventListener("click",e=>{ if(e.currentTarget.dataset.act==="perm") fdAllow(); else fdGuide(); });
 document.getElementById("fdOff").addEventListener("click",async()=>{ for(const K of FD_KINDS){ delete FD.dirs[K]; await fdSet("dir:"+K,null); } FD.last={}; state.settings.fdSeen={}; saveState(); fdSync(); });
-document.addEventListener("visibilitychange",()=>{ if(!document.hidden) fdScan(); }); setInterval(fdScan,5*60*1000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) fdScan(); }); setInterval(()=>{ if(!document.hidden) fdScan(); },5*60*1000);
 /* ---- 🔌 LIVE API DATA CONNECTORS (window.WFM_CONNECTORS) — unified, opt-in API bridge at EVERY data input point.
    Covers all 7 data channels (fc, sidur, commit, unav, cons, courses, fri) through the EXACT SAME ingestion,
    validation, storage and rendering pipeline as file uploads. Zero network calls unless configured and triggered.
