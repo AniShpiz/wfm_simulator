@@ -204,9 +204,9 @@ td.tier-warn{background:var(--amber-bg);color:var(--amber)}
 td.tier-poor{background:#fbe1c8;color:#85400c} /* tier text stays ≥ 4.5:1 even faded on a forecast row (tr.fcast .88) */
 td.tier-bad{background:var(--crimson-bg);color:var(--crimson);box-shadow:inset 0 0 0 1.5px #d98a8a}
 td.tier-crit{background:#f3c1c1;color:#7c1010;font-weight:700;box-shadow:inset 0 0 0 2px #c05252}
-td.closed{background:repeating-linear-gradient(45deg,#eef1f5 0 8px,#e5eaf1 8px 16px);color:#9aa8b8;font-size:.72rem;cursor:default}
-td.nodata{color:#b6c2cf;cursor:default}
-td .decay{display:inline-block;background:var(--magenta);color:#fff;border-radius:3px;font-size:.55rem;padding:0 3px;margin-inline-start:3px;vertical-align:middle}
+td.closed{background:repeating-linear-gradient(45deg,#eef1f5 0 8px,#e5eaf1 8px 16px);color:var(--muted);font-size:.72rem;cursor:default}
+td.nodata{color:var(--muted);cursor:default}
+td .decay{display:inline-block;background:var(--magenta);color:#fff;border-radius:3px;font-size:.65rem;padding:0 3px;margin-inline-start:3px;vertical-align:middle}
 td .short{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c22;margin-inline-start:3px}
 /* soft short: fewer bodies than the model sizes for, yet the shown service is on target */
 td .short.soft{background:transparent;box-shadow:inset 0 0 0 1.5px #c22}
@@ -467,7 +467,7 @@ tr.sumrow td,tr.sumrow th{font-weight:700;background:var(--sky-soft);border-bott
 #trendsTable .holPill.closed{background:#b3271e18;color:#b3271e;border-color:#b3271e55}
 #trendsTable .holPill.eve,#trendsTable .holPill.chm{background:#b4530918;color:#b45309;border-color:#b4530955}
 /* Emoji diet (DESGIN 26): per-row intraday compare appears on row hover/focus — real exceptions (🕎/📣/↩) stand out */
-@media (hover:hover){ #trendsTable tbody .trOvBtn{visibility:hidden} #trendsTable tbody tr:hover .trOvBtn,#trendsTable tbody tr:focus-within .trOvBtn{visibility:visible} }
+@media (hover:hover){ #trendsTable tbody .trOvBtn{display:inline-block;width:0;height:0;overflow:hidden;padding:0;border:0} #trendsTable tbody tr:hover .trOvBtn,#trendsTable tbody tr:focus-within .trOvBtn,#trendsTable tbody .trOvBtn:focus-visible{width:auto;height:auto;overflow:visible} }
 /* 📣 planned demand events: panel in the shared modal + purple badges */
 .evrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.8rem;padding:5px 8px;margin:6px 0;border:1px solid #d9ccf5;background:#f7f3fe;border-radius:8px}
 .evrow b{color:#6b46c1}.evrow .grow{flex:1}
@@ -717,7 +717,7 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .legend i.lg-fresh{background:#2c7fb8} .legend i.lg-ret{background:repeating-linear-gradient(45deg,#cfe6fb 0 2px,#3f8fd8 2px 3.5px)} #mList details.btMore{margin-top:4px} #mList details.btMore summary{cursor:pointer;color:var(--muted)}
 .frow.fmSub{padding-inline-start:22px;border-top:none} .frow.fmSub.off{opacity:.45;pointer-events:none}
 /* Forecasting models: a list's whole text shows — the name above, the list full width under it */
-.fmCard .frow:has(>select){flex-direction:column;align-items:stretch;gap:3px} .fmCard .frow>select{width:100%!important;text-overflow:ellipsis}
+.fmCard .frow:has(>select){display:flex;flex-direction:column;align-items:stretch;gap:3px} .fmCard .frow>select{width:100%!important;text-overflow:ellipsis}
 .fmCard .frow>label{min-width:0;flex-wrap:wrap;line-height:1.35} .optTag{white-space:nowrap}
 .profTest{display:flex;flex-direction:column;gap:3px;background:#f6f9fc;border:1px solid #e3eaf2;border-radius:8px;padding:7px 10px;margin-bottom:6px;font-size:.8rem}
 .profTest .pbRow{display:flex;justify-content:space-between;gap:10px;padding:2px 6px;border-radius:5px} .profTest .pbRow.win{background:#e6f6ee;color:#0f6b43}
@@ -748,7 +748,7 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .friDz{margin-top:10px;padding:10px}
 /* courses: edited in place */
 .cohT input.cohIn{border:1px solid transparent;background:transparent;border-radius:5px;padding:2px 4px;font:inherit;font-size:.8rem;width:100%;min-width:0;color:var(--ink)}
-.cohT input.cohIn:hover{border-color:var(--border)} .cohT input.cohIn:focus{border-color:var(--sky);background:#fff;outline:none}
+.cohT input.cohIn:hover{border-color:var(--border)} .cohT input.cohIn:focus{border-color:var(--sky);background:#fff}
 .cohT input.cohIn.n{width:58px;text-align:center} .cohT input[type=date].cohIn{width:128px}
 .cohT td{padding:2px 4px} .cohT .cohFl{font-size:.8rem;color:var(--muted);white-space:nowrap;direction:ltr}
 /* 🎯 how many to recruit */
@@ -766,7 +766,7 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .hpWas{font-size:.8rem;font-weight:400;color:var(--muted)} .hpProd{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
 .hpMode{margin:4px 0 6px} .hpMode button{font-size:.8rem;padding:3px 10px} .hpWay{color:var(--muted);font-size:.8rem;margin:2px 0 0}
 .hpBeyond{color:var(--crimson);font-size:.8rem;margin:2px 0 0} .hpWhy{font-size:.8rem;color:var(--muted);margin:1px 0 0}
-.cohT tr.hl td{background:#fff3cd!important;transition:background .15s} .cohT tr.ovl td:first-child{box-shadow:inset -4px 0 0 #e3a72f} .hpRow[data-ci]{cursor:pointer} .hpFor{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.cohT tr.hl td{background:#fff3cd!important;transition:background .15s} .cohT tr.ovl td:first-child{box-shadow:inset 4px 0 0 #e3a72f} [dir=rtl] .cohT tr.ovl td:first-child{box-shadow:inset -4px 0 0 #e3a72f} .hpRow[data-ci]{cursor:pointer} .hpFor{font-size:.72rem;color:var(--muted);white-space:nowrap}
 /* ☕ breaks */
 .brkDay{color:var(--navy)} .brkAdj{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;color:var(--muted)}
 .brkAdj .btn{padding:2px 9px} .brkAdj b{min-width:24px;text-align:center;color:var(--navy);direction:ltr}
@@ -774,12 +774,12 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .brkTile{display:flex;flex-direction:column;gap:3px;min-width:170px;max-width:340px;border:1px solid var(--border);border-radius:12px;padding:8px 12px;background:#fff;text-align:start;font:inherit;color:var(--navy)}
 .brkTile.ok{border-color:var(--border);background:#fff} .brkTile.warn{border-color:#f0d9a6;background:#fdf8ec} .brkTile.bad{border-color:#f1c0bb;background:#fdf1f0}
 .brkTile.alt{cursor:pointer;border:1.5px solid var(--navy);box-shadow:0 1px 3px rgba(13,42,77,.14)} .brkTile.alt:hover{background:#eef3fa}
-.brkBig{font-size:1.25rem;font-weight:700;white-space:nowrap} .brkTile.ok .brkBig{color:var(--emerald)} .brkTile.bad .brkBig{color:var(--crimson)} .brkTile.warn .brkBig{color:#b7791f}
+.brkBig{font-size:1.25rem;font-weight:700;white-space:nowrap} .brkTile.ok .brkBig{color:var(--emerald)} .brkTile.bad .brkBig{color:var(--crimson)} .brkTile.warn .brkBig{color:var(--amber)}
 .brkCov{display:flex;flex-wrap:wrap;gap:2px;max-width:316px;margin-top:2px} .brkCov i{width:7px;height:10px;border-radius:2px;background:#33557f;box-sizing:border-box}
 /* everyone placed = the ✓ number says it; the strip speaks only when someone is missing (DESGIN 7, cook r05) */ .brkCov:not(:has(i.no)){display:none} .brkCov i.no{background:var(--crimson)} .brkCov i.sp{background:none;border:1px solid #33557f}
 .brkBar{position:relative;height:10px;border-radius:5px;background:#e7edf4;overflow:hidden;margin-top:4px;min-width:150px} .brkBar b{position:absolute;top:0;bottom:0;inset-inline-start:0;border-radius:5px}
 .brkBar b.g{background:#c3cfdd;z-index:0} .brkBar b.a{z-index:1;opacity:.92} .brkBar b.a{background:var(--navy)} .brkBar u{position:absolute;top:0;bottom:0;width:2px;background:var(--crimson)}
-.brkLeg{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted,#5a6b80);margin:0 0 6px} .brkLeg .brkSeats{margin-inline-start:8px}
+.brkLeg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8rem;color:var(--muted,#5a6b80);margin:0 0 6px} .brkLeg .brkSeats{margin-inline-start:8px}
 .undoPill{align-self:center;display:inline-flex;align-items:center;gap:6px;border:1px solid #c3cddb;background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(13,42,77,.08)}
 .undoPill:hover{background:#f2f5f9;border-color:#9aa9b9}
 .brkSetM{min-width:250px} .brkSetM label.mini{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
@@ -793,7 +793,7 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .brkT{font-weight:700;font-variant-numeric:tabular-nums;min-width:62px;direction:ltr;color:var(--navy)} .brkT small{font-weight:400;color:var(--muted)}
 .brkSeats{display:inline-flex;gap:3px} .brkSeats i{width:var(--seat,16px);height:16px;border-radius:4px;background:repeating-linear-gradient(135deg,#eef2f6 0 3px,#dde4ec 3px 5px);box-sizing:border-box;flex:none}
 .brkSeats i.on{border:none;background:#33557f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 5.5h7.5v3.5a3 3 0 0 1-3 3h-1.5a3 3 0 0 1-3-3z M10.5 6.5h1a1.6 1.6 0 0 1 0 3.2h-1' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") center/12px no-repeat}
-.brkRow.tight{border-inline-start:4px solid #e3a72f} .brkRow.tight .brkN{color:#b7791f}
+.brkRow.tight{border-inline-start:4px solid #e3a72f} .brkRow.tight .brkN{color:var(--amber)}
 .brkLeg .lgT{display:inline-block;width:4px;height:14px;background:#e3a72f;border-radius:2px;margin-inline-start:8px}
 .brkSeats i.sp{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 5.5h7.5v3.5a3 3 0 0 1-3 3h-1.5a3 3 0 0 1-3-3z M10.5 6.5h1a1.6 1.6 0 0 1 0 3.2h-1' fill='none' stroke='%2333557f' stroke-width='1.5'/%3E%3C/svg%3E") center/12px no-repeat;border:1.5px solid #33557f}
 .brkN{font-size:1rem;min-width:18px;text-align:center;color:var(--ink)}
@@ -874,7 +874,7 @@ details.foldCard:not([open])>summary h3::before{transform:rotate(-90deg)} [dir=r
 .trTip{position:absolute;z-index:20;min-width:200px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 20px rgba(13,42,77,.15);padding:7px 10px;font-size:.72rem;pointer-events:none}
 .trTip div{display:flex;justify-content:space-between;gap:12px} .trTip div b{font-variant-numeric:tabular-nums}
 .relPick{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;direction:inherit}
-.relPick button{border:1px solid var(--border);background:#fff;border-radius:12px;padding:1px 8px;font:inherit;font-size:.72rem;cursor:pointer;color:var(--muted)}
+.relPick button{border:1px solid var(--border);background:#fff;border-radius:12px;padding:3px 10px;min-height:24px;font:inherit;font-size:.72rem;cursor:pointer;color:var(--muted)}
 .relPick button.on{border-color:var(--navy);color:var(--navy);font-weight:700}
 .relFit{stroke:#d9822b;stroke-width:2} .relPt{fill:#2c7fb8;stroke:#fff;stroke-width:2} .relHit{fill:transparent;cursor:pointer}
 .relDot:hover .relPt{fill:var(--navy)}
@@ -941,8 +941,8 @@ details.foldCard:not([open])>summary h3::before{transform:rotate(-90deg)} [dir=r
 .exLane{position:relative;height:20px;border-radius:4px;background:repeating-linear-gradient(90deg,#f6f8fb 0 calc(100% / var(--n) - 2px),transparent calc(100% / var(--n) - 2px) calc(100% / var(--n)))}
 .exGhost,.exBar{position:absolute;top:2px;height:16px;border-radius:4px}
 .exGhost{border:1.5px dashed #9aa9ba;box-sizing:border-box}
-.exBar{background:#e0a100;color:#fff;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;transition:left 1.2s cubic-bezier(.4,0,.2,1),background-color .4s}
-.exBar.landed{background:var(--navy)}
+.exBar{background:#e0a100;color:#0b2239;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;transition:left 1.2s cubic-bezier(.4,0,.2,1),background-color .4s}
+.exBar.landed{background:var(--navy);color:#fff}
 .exWho summary{cursor:pointer;margin-top:6px}
 .exWhoList{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 14px;font-size:.72rem;margin-top:6px;max-height:180px;overflow:auto}
 #matrixTable .mvd{font-size:.62rem;font-weight:700;margin-inline-start:3px}.mvd.up{color:#0f6a3f}.mvd.dn{color:#9b1c1c}
@@ -1004,7 +1004,10 @@ details.drl>summary:hover{background:var(--sky-soft)}
 .drlN{font-size:.72rem;color:var(--muted);white-space:nowrap}
 .drlWho{display:flex;flex-wrap:wrap;gap:4px 10px;margin:2px 0 8px;padding-inline-start:16px;font-size:.72rem;color:var(--ink)}
 .drlWho b{color:var(--muted);font-weight:700}
-.dropzone .status .iss{display:block;margin-top:3px;color:#9a5b00;font-weight:700;font-size:.8rem} /* first-use help steps aside once the portal holds data */
+.dropzone .status .iss{display:block;margin-top:3px;color:var(--amber);font-weight:700;font-size:.8rem} /* first-use help steps aside once the portal holds data */
+@media (min-width:1180px){ #page-workforce .tbBar,#page-scheduler .tbBar,#page-scheduler .toolbar{flex-wrap:nowrap;gap:6px} }
+.execBrief{margin:0 0 8px;padding:6px 12px;border-radius:8px;background:#f4f7fb;border:1px solid var(--border);font-size:.82rem;color:var(--navy);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.execBrief[hidden]{display:none}
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-80px);background:var(--emerald);color:#fff;padding:10px 22px;border-radius:999px;font-size:.875rem;font-weight:700;z-index:210;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90%;text-align:center;pointer-events:auto;cursor:pointer}
 #toast.show{transform:translateX(-50%) translateY(0)}
 details.danger{border:1.5px solid var(--crimson);border-radius:8px;padding:8px 12px;margin-top:12px}
@@ -1122,6 +1125,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
     </div>
     <!-- 📁 the data folder: picked once on this computer, then read by itself (shown only where the browser can) -->
     <!-- the files are in → ONE next step of the week (stage ②: next week's demand) — Peak-End: the first stage ends on a clear way forward -->
+    <div class="execBrief" id="homeBrief" hidden></div>
     <p class="homeNext" id="homeNext" hidden><button type="button" class="btn navy" data-goto="matrix" data-i18n="homeNext">Open the weekly matrix</button></p>
     <div class="homeConn">
       <p class="fdRow" id="fdRow" hidden><button type="button" class="linklike" id="fdPick"></button><button type="button" class="xbtn" id="fdOff" hidden>✕</button></p>
@@ -1134,7 +1138,8 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       <!-- ONE row, three zones, always in this order (Date Trends shares zone ③):
            ① when — the week and where it stands vs today · ② how the numbers read · ③ the forecast's assumptions + tools.
            Rare tools live in ⋯; an edit state is one chip; on a narrow screen ③'s switches keep their place and icon. -->
-      <div class="toolbar tbBar">
+      <div class="execBrief" id="mxBrief" hidden></div>
+      <div class="toolbar tbBar" style="align-items:center">
         <span class="tbZone">
           <button class="btn ghost wknav" id="wkPrev" title="◀">‹</button>
           <select id="weekSelect"></select>
@@ -1262,12 +1267,13 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
     <div class="card">
       <h2><span data-i18n="trendsTitle">Date Trends — history &amp; forward projection</span>
         <!-- the guidance line is opt-in: a quiet "?" reveals it, nothing nags by default -->
-        <button class="linklike trHelp" id="trHelpBtn" type="button" data-i18n-title="trHelpTip" title="How to adjust the forecast">?</button></h2>
+        <button class="linklike trHelp" id="trHelpBtn" type="button" aria-expanded="false" data-i18n-title="trHelpTip" title="How to adjust the forecast">i</button></h2>
+      <div class="execBrief" id="trBrief" hidden></div>
       <div class="toolbar tbBar">
         <!-- one control for the time grain; each grain opens on its own sensible window -->
-        <div class="seg" id="trGroup"><button type="button" data-g="day" class="active" data-i18n="trGDay">Days</button><button type="button" data-g="week" data-i18n="trGWeek">Weeks</button><button type="button" data-g="month" data-i18n="trGMonth">Months</button></div>
-        <span class="tbZone dpRange"><input type="date" id="trFrom"><span class="mini">–</span><input type="date" id="trTo"></span> <!-- the range, start first: two dates, no words -->
-        <div class="splitbtn edChip" id="trEdits" hidden><button class="btn ghost" type="button" id="trEditsBtn"></button><div class="menu"><button type="button" id="resetTrends" data-i18n="resetEdits">↺ Reset to Original Forecast</button></div></div>
+        <span class="tbZone"><div class="seg" id="trGroup"><button type="button" data-g="day" class="active" data-i18n="trGDay">Days</button><button type="button" data-g="week" data-i18n="trGWeek">Weeks</button><button type="button" data-g="month" data-i18n="trGMonth">Months</button></div>
+        <span class="dpRange"><input type="date" id="trFrom" aria-label="From date"><span class="mini">–</span><input type="date" id="trTo" aria-label="To date"></span></span> <!-- the range, start first: two dates, no words -->
+        <span class="tbZone"><div class="splitbtn edChip" id="trEdits" hidden><button class="btn ghost" type="button" id="trEditsBtn"></button><div class="menu"><button type="button" id="resetTrends" data-i18n="resetEdits">↺ Reset to Original Forecast</button></div></div></span>
         <!-- the charts / summary controls, together: attrition & courses · charts (the group holds its place) -->
         <span class="tbZone tbEnd"><button type="button" class="btn ghost sw cuBtn" aria-pressed="true" hidden><span class="swI">↩</span><span class="swL" data-i18n="cuBtnL">Returning calls</span></button><button type="button" class="btn ghost sw lensBtn" aria-pressed="false"><span class="swI">🔭</span><span class="swL" data-i18n="lensBtn">Attrition &amp; courses</span></button><button class="btn ghost sw" id="trDashBtn" type="button" aria-pressed="true"><span class="swI">📊</span><span class="swL" data-i18n="trDashL">Charts</span></button><button class="btn navy" id="trShareBtn" data-i18n="trShare">📤 Monthly summary</button><div class="splitbtn moreBtn" id="trMore"><button class="btn ghost" type="button" data-i18n-title="moreTipTr">⋯</button><div class="menu"><button type="button" id="exportTrends" data-i18n="exportCsv">⬇ Download CSV</button></div></div></span>
       </div>
@@ -1351,39 +1357,37 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
     </div>
     <!-- Improvement simulator: drag the levers, watch the projected service level and
          the DATE you reach the target move live. Non-destructive — never touches real settings. -->
-    <div class="card" id="whatIfCard">
-      <!-- the honest 🎧 answering-scope control (state.capSkills) REPLACES the old
-           static "Whole center" pill: the simulator actually follows this scope, not
-           the whole center. Same control as the matrix toolbar; lives here too. -->
-      <h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <div class="card" id="whatIfCardWrap"><details class="foldCard" id="whatIfCard" style="border:none;padding:0;margin:0;box-shadow:none">
+      <summary><h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0">
         <span data-i18n="wiTitle">Improvement Simulator (What-If)</span> <span class="info" data-tipkey="tipWi" tabindex="0">i</span>
         <div class="splitbtn" id="rcScopeWrap" style="display:none;margin-inline-start:auto;font-size:.8rem;font-weight:400">
           <button class="btn ghost" id="rcScopeBtn"></button>
           <div class="menu pad" id="rcScopeMenu" style="min-width:240px"></div>
         </div>
-      </h2>
+      </h2></summary>
       <div class="grid2" style="align-items:center">
         <div>
           <!-- every slider is an IMPROVEMENT: right = better. 0 = today's baseline. -->
           <div style="display:grid;grid-template-columns:auto 1fr auto;gap:9px 12px;align-items:center;max-width:480px">
-            <label class="mini" data-i18n="wiAht">Shorter handle time</label><input type="range" id="wiAht" min="0" max="30" step="1" value="0"><span class="num" id="wiAhtV"></span>
-            <label class="mini" data-i18n="wiAttr">Less attrition</label><input type="range" id="wiAttr" min="0" max="100" step="5" value="0"><span class="num" id="wiAttrV"></span>
-            <label class="mini" data-i18n="wiShrink">Less unavailable time</label><input type="range" id="wiShrink" min="0" max="100" step="5" value="0"><span class="num" id="wiShrinkV"></span>
-            <label class="mini" data-i18n="wiAbsence">Fewer no-shows</label><input type="range" id="wiAbsence" min="0" max="100" step="5" value="0"><span class="num" id="wiAbsenceV"></span>
+            <label class="mini" for="wiAht" data-i18n="wiAht">Shorter handle time</label><input type="range" id="wiAht" min="0" max="30" step="1" value="0"><span class="num" id="wiAhtV"></span>
+            <label class="mini" for="wiAttr" data-i18n="wiAttr">Less attrition</label><input type="range" id="wiAttr" min="0" max="100" step="5" value="0"><span class="num" id="wiAttrV"></span>
+            <label class="mini" for="wiShrink" data-i18n="wiShrink">Less unavailable time</label><input type="range" id="wiShrink" min="0" max="100" step="5" value="0"><span class="num" id="wiShrinkV"></span>
+            <label class="mini" for="wiAbsence" data-i18n="wiAbsence">Fewer no-shows</label><input type="range" id="wiAbsence" min="0" max="100" step="5" value="0"><span class="num" id="wiAbsenceV"></span>
           </div>
           <details class="hpLim" id="wiShadow"><summary data-i18n="shTitle">💲 Shadow price — what each improvement is worth</summary><div id="wiShadowBox"></div></details>
           <button class="linklike" id="wiReset" style="margin-top:4px;display:none" data-i18n="wiReset">↺ Back to current</button>
+          <button type="button" class="linklike" style="margin-top:4px;margin-inline-start:10px" onclick="showPage('settings')" data-i18n="tabSettings">Settings</button>
         </div>
         <div>
           <div id="wiHero" style="text-align:center;margin-bottom:6px"></div>
           <div id="wiChart"></div>
         </div>
       </div>
-    </div>
+    </details></div>
     <details class="card foldCard" id="injCard">
       <summary><h2><span data-i18n="injCardTitle">Shift Simulation &amp; Headcount Outlook</span> <span class="foldSum" id="injSum"></span></h2></summary>
       <div class="injGrid"><div>
-        <div class="frow"><label data-i18n="injProfile">Shift profile</label>
+        <div class="frow"><label for="injProfile" data-i18n="injProfile">Shift profile</label>
           <select id="injProfile" style="width:230px">
             <option value="student" data-i18n="profStudent">Student Afternoon — 12:00–17:00, Sun–Thu</option>
             <option value="fullMorning" data-i18n="profMorning">Full-Time Morning — 08:00–13:00, Sun–Fri</option>
@@ -1391,8 +1395,8 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
             <option value="custom" data-i18n="profCustom">Custom per-day profile…</option>
           </select></div>
         <div id="customProf" style="display:none;margin:8px 0"></div>
-        <div class="frow"><label data-i18n="injCount">Number of representatives to add</label><input type="number" id="injCount" min="1" max="200" value="2"></div>
-        <button class="btn navy" id="injGo" style="margin-top:8px" data-i18n="injGo">➕ Add Representatives &amp; Recalculate</button>
+        <div class="frow"><label for="injCount" data-i18n="injCount">Number of reps to add</label><input type="number" id="injCount" min="1" max="200" value="2"></div>
+        <button class="btn navy" id="injGo" style="margin-top:8px" data-i18n="injGo">➕ Add reps &amp; recalculate</button>
         <h2 style="margin-top:14px" data-i18n="injActive">Active Staffing Simulations</h2>
         <ul class="plain" id="injList"></ul>
       </div><div>
@@ -1406,17 +1410,18 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
   <!-- ============ ADVANCED SETTINGS ============ -->
   <!-- ============ WFM 2.0: WORKFORCE & IRON DASHBOARD ============ -->
   <section class="page" id="page-workforce">
-    <div class="banner tip" id="wfNoIron" style="display:none" data-i18n="wfNoIron">No iron yet — drop the Tikshuv workbook (סידור עבודה + סידור ברזל) to see who is below their iron.</div>
-    <div class="toolbar">
+    <div class="banner tip" id="wfNoIron" role="button" tabindex="0" style="display:none;cursor:pointer" data-i18n="wfNoIron" onclick="document.getElementById('roInput').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('roInput').click();}">No iron yet — drop the Tikshuv workbook (Sidur + Iron Base) to see who is below their iron.</div>
+    <div class="toolbar tbBar">
       <!-- multi-select: none checked = all; check any mix to narrow (populateWfFilters) -->
-      <label data-i18n="wfTeamL">Team</label><div class="splitbtn"><button class="btn ghost" id="wfTeamBtn" style="min-width:130px"></button><div class="menu pad" id="wfTeamMenu"></div></div>
+      <span class="tbZone"><label data-i18n="wfTeamL">Team</label><div class="splitbtn"><button class="btn ghost" id="wfTeamBtn" style="min-width:85px"></button><div class="menu pad" id="wfTeamMenu"></div></div>
       <!-- skills = the ONE system list (🎧 answering skills, same as matrix / scheduler / recruitment / Settings) -->
-      <div class="splitbtn" id="wfScopeWrap" style="display:none"><button class="btn ghost" id="wfScopeBtn" style="min-width:130px"></button><div class="menu pad" id="wfScopeMenu" style="min-width:240px"></div></div>
-      <label data-i18n="wfSiteL">Site</label><div class="splitbtn"><button class="btn ghost" id="wfSiteBtn" style="min-width:130px"></button><div class="menu pad" id="wfSiteMenu"></div></div>
+      <div class="splitbtn" id="wfScopeWrap" style="display:none"><button class="btn ghost" id="wfScopeBtn" style="min-width:85px"></button><div class="menu pad" id="wfScopeMenu" style="min-width:240px"></div></div>
+      <label data-i18n="wfSiteL">Site</label><div class="splitbtn"><button class="btn ghost" id="wfSiteBtn" style="min-width:85px"></button><div class="menu pad" id="wfSiteMenu"></div></div></span>
       <!-- day filter: 1-click zoom from the weekly summary to a single day (data is
            already per-weekday, so this only re-scopes the aggregation) -->
-      <label data-i18n="wfDayL">Day</label><div class="seg" id="wfDaySeg" style="max-width:100%"></div>
-      <span class="mini" id="wfWeekLbl"></span>
+      <span class="tbZone"><label data-i18n="wfDayL">Day</label><div class="seg" id="wfDaySeg" style="max-width:100%"></div>
+      <span class="mini" id="wfWeekLbl"></span></span>
+      <span class="tbZone tbEnd"><button type="button" class="linklike" onclick="showPage('scheduler')" data-i18n="tabScheduler">Auto-Scheduler</button></span>
     </div>
     <!-- a sidur with no hours yet: one picture instead of utilization KPIs + treemap (renderReadiness) -->
     <div class="card" id="wfReadyCard" style="display:none">
@@ -1424,6 +1429,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       <div id="wfReady"></div>
       <p class="mini" id="wfReadyNoFc" style="display:none;text-align:center" data-i18n="wfReadyNoFc">With a forecast, shortage and surplus appear here.</p>
     </div>
+    <div class="execBrief" id="wfBrief" hidden></div>
     <div class="kpis" id="wfKpis">
       <div class="kpi"><div class="n" id="wfKpiUtil">—</div><div class="l"><span data-i18n="wfKpiUtil">Roster-to-Iron Utilization</span> <span class="info" data-tipkey="tipWfUtil" tabindex="0">i</span></div></div>
       <div class="kpi"><div class="n" id="wfKpiLeak">—</div><div class="l"><span data-i18n="wfKpiLeak">of the iron is on leave</span> <span class="info" data-tipkey="tipWfLeak" tabindex="0">i</span></div><div class="kSub" id="wfKpiLeakS"></div></div>
@@ -1432,7 +1438,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
     </div>
     <!-- the iron, day by day: iron vs sidur in people (+ the forecast need); a day opens its hours (renderIronDays).
          Folds to its title (remembered) -->
-    <details class="card foldCard" id="wfIronCard" style="display:none" open>
+    <details class="card foldCard" id="wfIronCard" style="display:none">
       <summary><h2><span data-i18n="wfIronT">Iron vs sidur — by day</span> <span class="info" data-tipkey="tipWfIron" tabindex="0">i</span> <span class="foldSum" id="ibSum"></span></h2></summary>
       <div id="wfIronDays"></div>
     </details>
@@ -1463,12 +1469,12 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       <div class="tablewrap" id="wfValWrap" style="max-height:260px;overflow-y:auto"></div>
     </details>
     <!-- 🔍 what changed in the iron since the previous upload — silent when nothing did (renderIronChanges) -->
-    <details class="card foldCard" id="wfIronChg" style="display:none" open>
+    <details class="card foldCard" id="wfIronChg" style="display:none">
       <summary><h2><span data-i18n="icTitle">What changed in the iron?</span> <span class="info" data-tipkey="tipIc" tabindex="0">i</span> <span class="foldSum" id="icSum"></span></h2></summary>
       <div id="icBody"></div>
     </details>
     <!-- the Friday rotation, its own section (people by team → messages to TLs); folds, remembered -->
-    <details class="card foldCard friCard" id="wfFriIn" data-wk="wf" style="display:none" open>
+    <details class="card foldCard friCard" id="wfFriIn" data-wk="wf" style="display:none">
       <summary><h2><span data-i18n="friT">Friday — last week vs this week</span> <span class="info" data-tipkey="tipFri" tabindex="0">i</span>
       <span class="foldSum friSum"></span>
       <span class="seg friEverySeg"><button type="button" data-v="2" data-i18n="friEv2">Every other Friday</button><button type="button" data-v="1" data-i18n="friEv1">Every Friday</button></span></h2></summary>
@@ -1483,10 +1489,11 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
   <!-- ============ WFM 2.0: DEMAND-DRIVEN AUTO-SCHEDULER ============ -->
   <section class="page" id="page-scheduler">
     <div class="card">
-      <h2><span class="stepN">1</span><span data-i18n="schTitle">Auto-Scheduling</span> <span class="info" data-tipkey="tipSch" tabindex="0">i</span></h2>
+      <h2><span data-i18n="schTitle">How do we cover this week's gaps?</span> <span class="info" data-tipkey="tipSch" tabindex="0">i</span></h2>
       <!-- TWO jobs, one page: Mode 1 REPAIRS the current sidur; Mode 2 CONSTRUCTS a fresh
            baseline from the iron base. Only the input row + a couple of blocks differ. -->
-      <div class="toolbar" style="margin:0 0 8px">
+      <div class="execBrief" id="schBrief" hidden></div>
+      <div class="toolbar tbBar" style="margin:0 0 8px">
         <div class="seg" id="schModeSeg">
           <button data-mode="optimizeCurrent" class="active" data-i18n="schMode1">⚡ Fine-tune current schedule</button>
           <button data-mode="generateIron" data-i18n="schMode2">🏗️ Generate baseline from iron</button>
@@ -1494,7 +1501,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <!-- WHICH week the run works on: Mode 1 = the loaded sidur's week (fixed — there is
              nothing to move anywhere else); Mode 2 = any forecast week, picked here -->
         <span class="pill" id="schWkFix"></span>
-        <select id="schWkSel" style="display:none;min-width:238px"></select>
+        <select id="schWkSel" aria-label="Target week" style="display:none;min-width:238px"></select>
         <span class="schAskL" id="schSkillAsk" style="display:none" data-i18n="schSkillAsk">Answering skill:</span>
         <div class="splitbtn" id="schSkillWrap" style="display:none">
           <button class="btn ghost" id="schSkillBtn"></button>
@@ -1520,7 +1527,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <div class="friBody"></div>
         </div>
         <div class="prepSec">
-        <div class="dropzone" id="dzSchCon" style="margin-top:8px">
+        <div class="dropzone" id="dzSchCon" aria-label="Drop constraints files" style="margin-top:8px">
           <h3 data-i18n="schConL">📝 Constraints — drop the managers' files here</h3>
           <p class="mini"><span data-i18n="schConHint">Several at once is fine</span> · <button class="linklike" type="button" id="conTplBtn" data-i18n="conTplBtn">⬇ template for the managers</button></p>
           <input type="file" id="schConInput" accept=".csv,.tsv,.txt,.json,.xlsx,.xlsm,.xls" style="display:none">
@@ -1535,10 +1542,10 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <div class="toolbar" style="margin-top:6px">
             <input id="cmName" list="knownNames" style="width:170px" data-i18n-ph="cmNamePh" placeholder="Employee name">
             <datalist id="knownNames"></datalist>
-            <input id="cmDate" type="date" style="width:140px">
-            <input id="cmStart" type="time" style="width:100px">
-            <input id="cmEnd" type="time" style="width:100px">
-            <select id="cmType" style="width:120px">
+            <input id="cmDate" type="date" aria-label="Constraint date" style="width:140px">
+            <input id="cmStart" type="time" aria-label="Start time" style="width:100px">
+            <input id="cmEnd" type="time" aria-label="End time" style="width:100px">
+            <select id="cmType" aria-label="Constraint type" style="width:120px">
               <option value="vacation" data-i18n="cmTvac">Vacation</option>
               <option value="unavailable" data-i18n="cmTunav">Unavailable</option>
               <option value="partial" data-i18n="cmTpart">Partial</option>
@@ -1556,14 +1563,14 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <details id="wfCovAdd" style="margin-top:8px">
             <summary class="mini" style="cursor:pointer" data-i18n="covAddT">+ Add a coverage rule</summary>
             <div class="covform" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px">
-              <select id="covSkill" style="min-width:130px"></select>
+              <select id="covSkill" aria-label="Skill" style="min-width:130px"></select>
               <label class="mini"><span>≥</span> <input id="covMin" type="number" min="1" max="20" value="1" style="width:52px"></label>
               <label class="mini"><span data-i18n="covPrefL">target</span> <input id="covPref" type="number" min="0" max="20" value="0" style="width:52px"></label>
               <label class="mini"><span data-i18n="covFromL">from</span> <input id="covFrom" type="time" style="width:96px"></label>
               <label class="mini"><span data-i18n="covToL">to</span> <input id="covTo" type="time" style="width:96px"></label>
               <button class="btn ghost" id="covAdd" data-i18n="covAdd">+ Add</button>
             </div>
-            <p class="mini" data-i18n="covHint">Set the minimum agents of a skill required in each interval (leave the time window empty for all day). A gap = an interval that has agents scheduled but too few of this skill.</p>
+            <p class="mini" data-i18n="covHint">Set the minimum reps of a skill required in each interval (leave the time window empty for all day). A gap = an interval that has reps scheduled but too few of this skill.</p>
           </details>
         </div>
       </details>
@@ -1577,7 +1584,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
     </div>
     <!-- STEP 3 — compliance & delta: rendered after every run -->
     <div class="card" id="schAuditCard" style="display:none">
-      <h2><span class="stepN">2</span><span data-i18n="schAuditTitle">Compliance &amp; Changes vs. the Original Sidur</span> <span class="info" data-tipkey="tipSchAudit" tabindex="0">i</span></h2>
+      <h2><span data-i18n="schAuditTitle">Compliance &amp; Changes vs. the Original Sidur</span> <span class="info" data-tipkey="tipSchAudit" tabindex="0">i</span></h2>
       <div class="kpis" id="schKpis" style="margin-bottom:8px"></div>
       <!-- ② how: one day at a time, surplus squares fly into missing slots -->
       <div id="exCard" class="resSec" style="display:none">
@@ -1604,7 +1611,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <h2 style="margin:0" data-i18n="schOutTitle">Optimized Schedule</h2>
           <span class="grow"></span>
           <!-- for the analyst: only the sidur's INPUT columns (the rest are formulas there) -->
-          <button class="btn navy" id="anCopy" data-i18n="anCopy">📋 Copy for the sidur</button>
+          <button class="btn ghost" id="anCopy" data-i18n="anCopy">📋 Copy for the sidur</button>
           <button class="btn ghost" id="anCsv" data-i18n="anCsv">⬇ CSV</button>
           <div class="splitbtn" id="anFmtWrap"><button class="btn ghost" id="anFmtBtn" data-i18n="anFmtBtn" data-i18n-title="anFmtTip" title="Columns &amp; order">⚙ Columns</button>
             <div class="menu pad" id="anFmtMenu" style="min-width:270px"></div></div>
@@ -1623,14 +1630,15 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
   <!-- ============ ☕ BREAKS: how many can be on break in each slot, by the day's forecast ============ -->
   <section class="page" id="page-breaks">
     <div class="card">
-      <div class="toolbar">
-        <button class="btn ghost wknav" id="brkPrev" type="button" data-i18n-title="brkPrev">‹</button>
-        <input type="date" id="brkDate">
+      <h2 data-i18n="brkTitle" style="margin:0 0 8px">☕ Breaks by slot</h2>
+      <div class="toolbar tbBar">
+        <span class="tbZone"><button class="btn ghost wknav" id="brkPrev" type="button" data-i18n-title="brkPrev">‹</button>
+        <input type="date" id="brkDate" aria-label="Break schedule date">
         <button class="btn ghost wknav" id="brkNext" type="button" data-i18n-title="brkNext">›</button>
         <b id="brkDayName" class="brkDay"></b>
         <span class="pill" id="brkWk" style="display:none"></span>
-        <div class="splitbtn" id="brkScopeWrap" style="display:none"><button class="btn ghost" id="brkScopeBtn"></button><div class="menu pad" id="brkScopeMenu" style="min-width:240px"></div></div>
-        <span style="margin-inline-start:auto;display:inline-flex;gap:8px">
+        <div class="splitbtn" id="brkScopeWrap" style="display:none"><button class="btn ghost" id="brkScopeBtn"></button><div class="menu pad" id="brkScopeMenu" style="min-width:240px"></div></div></span>
+        <span class="tbZone tbEnd">
           <div class="splitbtn" id="brkSetWrap"><button class="btn ghost" type="button" data-i18n="brkSetT">⚙ Slots and rules</button><div class="menu pad brkSetM" id="brkSet"></div></div>
           <button class="btn navy" type="button" id="brkPrint" data-i18n="brkPrint" data-i18n-title="brkPrintTip">🖨 Print the sheet</button>
           <div class="splitbtn moreBtn" id="brkExpWrap"><button class="btn ghost" type="button" data-i18n-title="brkMoreTip">⋯</button>
@@ -1658,11 +1666,11 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
             <option value="tsf" data-i18n="optTsf">TSF — speed of answer</option>
             <option value="ar" data-i18n="optAr">Answer Rate — capture every call</option>
           </select></div>
-        <div class="frow"><label><span data-i18n="setTarget">Target</span> <span class="info" data-tipkey="tipTarget" tabindex="0">i</span></label><span class="fld ltr"><input type="number" id="setTarget" min="50" max="100" step="1"><i>%</i></span></div>
-        <div class="frow"><label data-i18n="setTsfT">Answered within (TSF)</label><span class="fld"><input type="number" id="setTsfT" min="5" max="600" step="5"><i data-i18n="uSec">sec</i></span></div>
+        <div class="frow"><span style="display:inline-flex;align-items:center;gap:5px"><label for="setTarget" data-i18n="setTarget">Target</label> <span class="info" data-tipkey="tipTarget" tabindex="0">i</span></span><span class="fld ltr"><input type="number" id="setTarget" min="50" max="100" step="1"><i>%</i></span></div>
+        <div class="frow"><label for="setTsfT" data-i18n="setTsfT">Answered within</label><span class="fld"><input type="number" id="setTsfT" min="5" max="600" step="5"><i data-i18n="uSec">sec</i></span></div>
         <h3 data-i18n="shiftTitle" data-i18n-title="shiftNote">🕘 When are you open?</h3>
-        <div class="frow"><label data-i18n="setOpenDays">Sunday–Thursday</label><span class="hrs"><span class="fld ltr hr"><input type="number" id="setDayStart" min="0" max="22" step="1"><i>:00</i></span>–<span class="fld ltr hr"><input type="number" id="setDayEnd" min="1" max="23" step="1"><i>:00</i></span></span></div>
-        <div class="frow"><label data-i18n="setOpenFri">Friday, until</label><span class="fld ltr hr"><input type="number" id="setFriEnd" min="0" max="23" step="1"><i>:00</i></span></div>
+        <div class="frow"><label for="setDayStart" data-i18n="setOpenDays">Sunday–Thursday</label><span class="hrs"><span class="fld ltr hr"><input type="number" id="setDayStart" aria-label="Opening hour" min="0" max="22" step="1"><i>:00</i></span>–<span class="fld ltr hr"><input type="number" id="setDayEnd" aria-label="Closing hour" min="1" max="23" step="1"><i>:00</i></span></span></div>
+        <div class="frow"><label for="setFriEnd" data-i18n="setOpenFri">Friday, until</label><span class="fld ltr hr"><input type="number" id="setFriEnd" min="0" max="23" step="1"><i>:00</i></span></div>
       </div>
       <div class="card setCard">
         <h2 data-i18n="queueTitle">☎ How do callers behave?</h2>
@@ -1672,7 +1680,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
             <option value="normal" data-i18n="modeAband">Queue permitting customer abandonment / callback</option>
             <option value="clinic" data-i18n="modeNoAband">No-abandonment emergency / hotline queue</option>
           </select></div>
-        <div class="frow"><label data-i18n-title="setMptHint"><span data-i18n="setMpt">How long they wait before hanging up (MPT)</span> <span class="info" data-tipkey="tipMpt" tabindex="0">i</span></label>
+        <div class="frow"><span style="display:inline-flex;align-items:center;gap:5px"><label for="setMpt" data-i18n-title="setMptHint" data-i18n="setMpt">How long callers wait before hanging up</label> <span class="info" data-tipkey="tipMpt" tabindex="0">i</span></span>
           <span class="ovrwrap">
             <span class="fld ltr"><input type="text" id="setMpt" data-i18n-title="setMptHint"><i>m:ss</i></span>
             <button class="linklike" id="mptOvr" style="display:none"></button>
@@ -1686,14 +1694,14 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       <div class="card setCard">
         <h2 data-i18n="wfTitle">🎧 Who answers — and how much of their time?</h2>
         <div class="frow stack"><label><span data-i18n="skTitle">Answering skills</span> <span class="info" data-tipkey="tipSk" tabindex="0">i</span></label><div id="setSkills" class="skChips"></div></div>
-        <div class="frow"><label><span data-i18n="setHc">Reps today</span> <span class="info" data-tipkey="tipHc" tabindex="0">i</span></label>
+        <div class="frow"><span style="display:inline-flex;align-items:center;gap:5px"><label for="setHc" data-i18n="setHc">Reps today</label> <span class="info" data-tipkey="tipHc" tabindex="0">i</span></span>
           <span class="ovrwrap">
-            <span class="fld"><input type="number" id="setHc" min="0" max="2000" step="1"><i data-i18n="uReps">reps</i></span>
+            <span class="fld"><input type="number" id="setHc" min="1" max="2000" step="1"><i data-i18n="uReps">reps</i></span>
             <button class="linklike" id="hcOvr" style="display:none"></button>
           </span></div>
-        <div class="frow"><label data-i18n="setAttr">Leave each month (attrition)</label><span class="fld ltr"><input type="number" id="setAttr" min="0" max="30" step="0.5"><i>%</i></span></div>
-        <div class="frow"><label data-i18n-title="shrinkNote"><span data-i18n="setAbsence">No-shows</span> <span class="info" data-tipkey="tipAbsence" tabindex="0">i</span></label><span class="ctlCol"><span class="fld ltr"><input type="number" id="setAbsence" min="0" max="60" step="1"><i>%</i></span><button type="button" class="linklike" id="setAbsBtn"></button></span></div>
-        <div class="frow"><label data-i18n-title="shrinkNote"><span data-i18n="setShrink">Unavailable time</span> <span class="info" data-tipkey="tipShrink" tabindex="0">i</span></label><span class="ctlCol"><span class="fld ltr"><input type="number" id="setShrink" min="0" max="60" step="1"><i>%</i></span><button type="button" class="linklike" id="setUnavBtn"></button></span></div>
+        <div class="frow"><label for="setAttr" data-i18n="setAttr">Leave each month</label><span class="fld ltr"><input type="number" id="setAttr" min="0" max="30" step="0.5"><i>%</i></span></div>
+        <div class="frow"><span style="display:inline-flex;align-items:center;gap:5px"><label for="setAbsence" data-i18n-title="shrinkNote" data-i18n="setAbsence">No-shows</label> <span class="info" data-tipkey="tipAbsence" tabindex="0">i</span></span><span class="ctlCol"><span class="fld ltr"><input type="number" id="setAbsence" min="0" max="60" step="1"><i>%</i></span><button type="button" class="linklike" id="setAbsBtn"></button></span></div>
+        <div class="frow"><span style="display:inline-flex;align-items:center;gap:5px"><label for="setShrink" data-i18n-title="shrinkNote" data-i18n="setShrink">Unavailable time</label> <span class="info" data-tipkey="tipShrink" tabindex="0">i</span></span><span class="ctlCol"><span class="fld ltr"><input type="number" id="setShrink" min="0" max="60" step="1"><i>%</i></span><button type="button" class="linklike" id="setUnavBtn"></button></span></div>
       </div>
       <!-- 💾 the team's settings file: everyone who opens the app from this folder starts with them -->
       <!-- in the user's words: "this computer" vs "the team" — one line of state, the differences team → here, one action -->
@@ -1701,9 +1709,10 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <h2 data-i18n="teamT">💾 Is the whole team on these settings?</h2>
         <p class="teamLine" id="teamNow"></p>
         <div id="teamDiff"></div>
-        <div class="frow acts" id="teamActs"><button class="btn ghost" id="teamTake" type="button" data-i18n="teamTake" hidden>Take the team's</button><button class="btn navy" id="teamSave" type="button" data-i18n="teamBtn">Share with the team</button><button class="btn ghost" id="setApiBtn" type="button" data-api-open="" data-i18n="apiHubBtn">🔌 Live API connectors</button></div>
+        <div class="frow acts" id="teamActs"><button class="btn ghost" id="teamTake" type="button" data-i18n="teamTake" hidden>Take the team's</button><button class="btn navy" id="teamSave" type="button" data-i18n="teamBtn">Share with the team</button></div>
         <p class="hrNote" id="teamNote" hidden></p>
       </div>
+      <div class="card setCard" style="padding:10px 14px"><div class="frow" style="border:none;padding:0"><button class="btn ghost" id="setApiBtn" type="button" data-api-open="" data-i18n="apiHubBtn">🔌 Live API connectors</button></div></div>
       </div>
       <!-- ③ what the forecast takes into account · then feedback and the reset, last -->
       <div class="setCol">
@@ -1713,17 +1722,17 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
              matrix and Date Trends (connected both ways); its optional known rate sits right under it -->
         <div class="frow"><label for="setAutoHol" data-i18n="fmAutoHol">Auto Israeli-holiday calendar</label><input type="checkbox" class="sw" id="setAutoHol"></div>
         <div class="frow"><label for="setAutoAnom" data-i18n="fmAutoAnom">Auto war/outage detection</label><input type="checkbox" class="sw" id="setAutoAnom"></div>
-        <div class="frow"><label for="setFastAdapt"><span data-i18n="fmFast">📈 Follow sudden changes in demand</span> <span class="info" data-tipkey="tipFast" tabindex="0">i</span> <button class="linklike" id="faBtn" type="button" data-i18n-title="faBtnTip" title="What it sees now and how it works">⚙</button></label><input type="checkbox" class="sw" id="setFastAdapt"></div>
-        <div class="frow"><label for="setCuOn"><span data-i18n="cuBtn">↩ Returning calls</span> <span class="info" id="cuSetTip" tabindex="0">i</span></label><input type="checkbox" class="sw" id="setCuOn"></div>
-        <div class="frow fmSub" id="retryKnownRow"><label for="setRetryKnown"><span data-i18n="fmRetryK">Abandoners who call again (%)</span> <span class="optTag" data-i18n="optTag">optional</span> <span class="info" data-tipkey="tipRetryK" tabindex="0">i</span></label><span class="fld ltr"><input type="number" id="setRetryKnown" min="0" max="100" step="5"><i>%</i></span></div>
+        <div class="frow"><span style="display:inline-flex;align-items:center;gap:5px"><label for="setFastAdapt" style="cursor:pointer" data-i18n="fmFast">📈 Follow sudden changes in demand</label> <span class="info" data-tipkey="tipFast" tabindex="0">i</span> <button class="linklike" id="faBtn" type="button" data-i18n-title="faBtnTip" title="What it sees now and how it works">⚙</button></span><input type="checkbox" class="sw" id="setFastAdapt"></div>
+        <div class="frow"><span style="display:inline-flex;align-items:center;gap:5px"><label for="setCuOn" style="cursor:pointer" data-i18n="cuBtn">↩ Returning calls</label> <span class="info" id="cuSetTip" tabindex="0">i</span></span><input type="checkbox" class="sw" id="setCuOn"></div>
+        <div class="frow fmSub" id="retryKnownRow"><span style="display:inline-flex;align-items:center;gap:5px"><label for="setRetryKnown" data-i18n="fmRetryK">Abandoners who call again (%)</label> <span class="optTag" data-i18n="optTag">optional</span> <span class="info" data-tipkey="tipRetryK" tabindex="0">i</span></span><span class="fld ltr"><input type="number" id="setRetryKnown" min="0" max="100" step="5"><i>%</i></span></div>
         <div class="frow acts"><button class="btn ghost" id="holTableBtn" data-i18n="holTableBtn">🕎 Holidays table</button><button class="btn ghost" id="evBtn"><span data-i18n="evTitle">📣 Planned demand events</span> <span class="pill" id="evCount" style="display:none"></span></button></div>
         <!-- the models are chosen automatically by testing them; picking one by hand is here, one click deep -->
         <details class="hpLim fmAdv"><summary><span data-i18n="fmAdvT">⚙ Models &amp; checks</span> <span class="foldSum" id="fmAdvSum"></span></summary>
-        <div class="frow"><label data-i18n="fmVol">Call volume model</label><select id="setModelVol" style="width:210px"></select></div>
-        <div class="frow"><label data-i18n="fmAht">AHT model</label><select id="setModelAht" style="width:210px"></select></div>
-        <div class="frow" id="mptModelRow"><label data-i18n="fmMpt">MPT model</label><select id="setModelMpt" style="width:210px"></select></div>
-        <div class="frow" id="absModelRow" style="display:none"><label data-i18n="fmAbs">No-shows model</label><select id="setModelAbs" style="width:210px"></select></div>
-        <div class="frow"><label><span data-i18n="fmProfile">Calls over the day — learned from</span></label><select id="setProfile" style="width:210px"><option value="auto">🤖</option><option value="adaptive" data-i18n="fmProfAdapt">The last 8 weeks</option><option value="w12" data-i18n="fmProf12">The last 12 weeks</option><option value="smart" data-i18n="fmProfSmart">The whole file, recent weighs more</option></select></div>
+        <div class="frow"><label for="setModelVol" data-i18n="fmVol">Call volume model</label><select id="setModelVol" style="width:210px"></select></div>
+        <div class="frow"><label for="setModelAht" data-i18n="fmAht">AHT model</label><select id="setModelAht" style="width:210px"></select></div>
+        <div class="frow" id="mptModelRow"><label for="setModelMpt" data-i18n="fmMpt">MPT model</label><select id="setModelMpt" style="width:210px"></select></div>
+        <div class="frow" id="absModelRow" style="display:none"><label for="setModelAbs" data-i18n="fmAbs">No-shows model</label><select id="setModelAbs" style="width:210px"></select></div>
+        <div class="frow"><label for="setProfile"><span data-i18n="fmProfile">Calls over the day — learned from</span></label><select id="setProfile" style="width:210px"><option value="auto">🤖</option><option value="adaptive" data-i18n="fmProfAdapt">The last 8 weeks</option><option value="w12" data-i18n="fmProf12">The last 12 weeks</option><option value="smart" data-i18n="fmProfSmart">The whole file, recent weighs more</option></select></div>
         <div class="frow acts"><button class="btn ghost" id="backtestBtn" data-i18n="backtestBtn">🧪 Backtest models</button><button class="btn ghost" id="lgFcBtn" data-i18n="lgTabFc">📈 How is the forecast built?</button><button class="btn ghost" id="profBtn" type="button" data-i18n="profBtnL" data-i18n-title="profBtnTip" title="How the calls spread over the day — see and edit">📊 Calls over the day</button><button class="btn ghost" id="reviewExclBtn" data-i18n="reviewExclBtn">📅 Review excluded days</button></div>
         </details>
         <!-- planned one-off surges the history can't know (vendor change, campaign): sized once,
@@ -1858,11 +1867,11 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         </div>
       </div>
       <!-- feedback — nothing is sent automatically · the reset, quiet and last (DESGIN 26: red only inside, when used) -->
-      <div class="card setCard">
-        <h2 data-i18n="qaTitle">✉ Something look wrong?</h2>
-        <textarea id="qaMsg" rows="3" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px;font:inherit;font-size:.8rem;resize:vertical"></textarea>
+      <details class="card setCard foldCard">
+        <summary><h2 data-i18n="qaTitle">✉ Something look wrong?</h2></summary>
+        <textarea id="qaMsg" aria-label="Feedback message" rows="3" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px;font:inherit;font-size:.8rem;resize:vertical;margin-top:8px"></textarea>
         <div class="frow acts">
-          <button class="btn navy" id="qaSend" data-i18n="qaSend" data-i18n-title="qaNote">📧 Send by email</button>
+          <button class="btn ghost" id="qaSend" data-i18n="qaSend" data-i18n-title="qaNote">📧 Send by email</button>
           <button class="btn ghost" id="qaCopy" data-i18n="qaCopy">📋 Copy</button>
         </div>
         <details class="danger">
@@ -1872,7 +1881,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
             <span class="mini" data-i18n="resetNote">Clears saved settings, policies, courses, simulations and cached datasets from this browser.</span>
           </div>
         </details>
-      </div>
+      </details>
       </div>
     </div>
   </section>
@@ -1892,7 +1901,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
   <button type="button" class="linklike" id="ceWhyBtn" hidden data-i18n="fcWhyBtn">🔍 Why this forecast?</button>
   <div class="acts">
     <button class="btn ghost" id="ceCancel" data-i18n="ceCancel">Cancel</button>
-    <button class="btn" id="ceApply" data-i18n="ceApply">Apply</button>
+    <button class="btn navy" id="ceApply" data-i18n="ceApply">Apply</button>
   </div>
 </div>
 
@@ -1923,13 +1932,13 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
   </div>
 </div>
 
-<div id="footerBar">
+<footer id="footerBar">
   <img id="footerLogo" alt="" style="height:22px;width:22px;border-radius:4px;object-fit:cover">
   <span>© <b>Imri Fichman</b> – <span data-i18n="attrRole">Clalit Mushlam Analyst</span></span>
   <span class="mail">imrific@tikshoov.co.il</span>
-  <div id="langBox"><span data-i18n="langLabel">Language</span>
+  <div id="langBox"><label for="langSelect" data-i18n="langLabel">Language</label>
     <select id="langSelect"><option value="en">English</option><option value="he">עברית</option></select></div>
-</div>
+</footer>
 <div id="stripe"></div>
 
 <!-- 💾 the team's settings, saved next to this file (optional): read on every open, no permission, no click -->
@@ -1991,8 +2000,8 @@ en:{
   fcLoaded:"Loaded {n} interval records across {d} days.",
   fcRange:"Forecast data: {a} → {b} · {d} days · {n} intervals", issSkip:"{k} rows skipped", issImp:"{n} AR>100%", issAht:"{n} odd AHT", issFar:"{n} far dates", issView:"view", roWeek:"Sidur: week {w} · {a}–{b}", roWeeks:"Sidur: weeks {w}–{x} · {a}–{b}",
   roReps:"{e} reps", roTemplate:"Weekly sidur template (no dates) · {n} blocks", roReplace:"Drop another file to replace",
-  roTitle:"Roster & Hard Constraints Ingestion",
-  roHint:"Drop one Tikshuv workbook (סידור עבודה + סידור ברזל) to load roster AND iron together — or named shifts, dated intervals, weekly grids, a sidur matrix.",
+  roTitle:"Who is working this week? — Sidur & Iron",
+  roHint:"Drop one Tikshuv workbook (Sidur + Iron Base) to load roster AND iron together — or named shifts, dated intervals, weekly grids, a sidur matrix.",
   proTip:"💡 Named rosters unlock personal shift recommendations.",
   roLoadedNamed:"Roster loaded: {n} intervals, {e} named representatives. Now the ground-truth capacity.",
   roLoadedAnon:"Roster loaded: {n} intervals (anonymous capacity). Now the ground-truth capacity.",
@@ -2030,7 +2039,7 @@ en:{
   mAhtEwma:"Calls-weighted smoothing", mAhtHier:"Day level × intraday shape", mAhtBlend:"AHT blend (shape + smoothing)", mAhtVol:"Volume-coupled AHT",
   mHolt:"Holt damped trend", mWavg:"4-week weighted average", mMa4:"4-week moving average", mLast:"Previous week",
   btMpt:"Patience before hanging up",
-  mptFromFile:"Measured from your file per interval (ממוצע המתנה עד לנטישה) — the manual value is inactive.",
+  mptFromFile:"Measured from your file per interval (average wait before abandon) — the manual value is inactive.",
   mptOverrideOn:"Manual override active — the file's per-interval MPT is ignored.",
   mptOvr:"Override manually", mptUseFile:"Use file data",
   rosterNudge:"🔓 Upload a sidur with representative names to unlock personal shift recommendations.",
@@ -2195,7 +2204,7 @@ en:{
   legEdit:"Click any cell to edit values.",
   legShortS:"understaffed", legShortSoftS:"short on paper · on target", legOverSoftS:"over on paper · under target", legOverS:"overstaffed", mxWhoLegS:"who should be on",
   closed:"Closed", noData:"—",
-  trendsTitle:"Date Trends — history & forward projection",
+  trendsTitle:"How did we perform — and what's coming?",
   
   trFcNote:"Rows beyond your last data date are forward projections (Holt volume forecast + 4-week AHT average).",
   sumRow:"Total",
@@ -2221,20 +2230,20 @@ en:{
   tipAttain:"Met when the day's {m}, weighted by calls, reaches {t}%.",
 
   /* ===== WFM 2.0 ===== */
-  tabWorkforce:"Workforce & Iron", tabScheduler:"Auto-Scheduler", tabBreaks:"Breaks", brkTitle:"Breaks by slot", brkAdj:"Attendance today", brkAdjTip:"Each slot counts who is on shift at that hour in the sidur (start times, short shifts, splits). Type the day's change: no-shows −3, backups +2.", brkAdjS:"Change from the sidur", brkPresent:"Reps present today", brkPresentTip:"No sidur for this day: how many reps came in — spread over the hours like today's team (the iron).", brkAuto:"auto", brkPrev:"Previous day", brkNext:"Next day",
+  tabWorkforce:"Workforce & Iron", tabScheduler:"Auto-Scheduler", tabBreaks:"Breaks", brkTitle:"☕ When can reps take breaks?", brkAdj:"Attendance today", brkAdjTip:"Each slot counts who is on shift at that hour in the sidur (start times, short shifts, splits). Type the day's change: no-shows −3, backups +2.", brkAdjS:"Change from the sidur", brkPresent:"Reps present today", brkPresentTip:"No sidur for this day: how many reps came in — spread over the hours like today's team (the iron).", brkAuto:"auto", brkPrev:"Previous day", brkNext:"Next day",
   brkNoFc:"No forecast for this day — by the procedure: {c} places per slot.", brkPlacesOnly:"Room for {p} breaks today.",
   brkHeroOk:"A break place for every one of the {n} reps — more places in the quiet hours", brkHeroOkNoFc:"A break place for every one of the {n} reps (no forecast for this day — spread evenly)", brkLen:"5 min per working hour (avg {m}) · breaks of up to {x} min in a row (7h → {a} · 8h → {b}), inside the shift", brkExpTpl:"📋 Blank — the shift manager writes the names", brkExpNames:"👤 With names — each rep already in a place", brkExpNamesS:"From the sidur: every rep's breaks inside their own shift, where they cost the fewest calls. Check it, then print.", brkPrint:"🖨 Print the sheet", brkPrintTip:"The board to fill in (landscape, one page on any printer) + the break entitlement + the queue. To keep a PDF: Save as PDF in the print window", brkMoreTip:"With names · Word · Excel · the procedure", brkFTxt:"📋 Text", brkExpProc:"📑 Delayed-break procedure", brkEntT:"Break entitlement — {d}", brkEntNote:"5 min per working hour · a split shift = its hours added up · up to {x} min in a row, as on the board", brkEntShifts:"Shift", brkEntH:"Hours", brkEntMin:"Entitled (min)", brkEntSplit:"Breaks (min)", brkEntSplitTag:"split", brkEntBackup:"Backups not on the sidur — name and minutes by hand", brkEntNoSidur:"No sidur for this day — write each rep and their minutes (5 per working hour)", brkLegLS:"minutes in bold = the long break", brkFNames:"assigned", brkBoardT:"Break management on shift", brkDateL:"Date", brkSupO:"Opening supervisor", brkSupC:"Closing supervisor", brkPlaceN:"Place {n}", brkPlacesAB:"places {a}–{b}", brkEmp:"Rep", brkDur:"Min", brkBlk:"Blocked", brkCatch:"Catch-up", brkBoardNote:"Min = break minutes · whoever went is marked with a highlighter · Catch-up = only for someone whose break was pushed · Blocked = no break, everyone answers", brkQT:"Owed a break — queue", brkQN1:"Circle the priority: 1 = a call / an earlier delay · 2 = no reason", brkQN2:"First every 1 not yet placed, then the 2s. A 2 who waited 40 minutes becomes a 1", brkQN3:"Don't reorder — add a line. When placing, write the time under Placed at", brkQPri:"Priority", brkQSlot:"Placed at", brkFT:"Delayed break: flowchart", brkF1:"The rep didn't go on break on time", brkF2:"More than 5 minutes late?", brkF2b:"No = no change, the rep goes as usual", brkF3:"Yes", brkF4:"On the board: one line through their name, in the cell they missed", brkF4b:"(don't erase — so you can see where they were due)", brkF5:"Why the delay?", brkF6a:"Priority 1", brkF6ab:"a call / an earlier delay (not their fault)", brkF6b:"Priority 2", brkF6bb:"no reason (their fault)", brkF7a:"In the queue: write the name, circle 1", brkF7b:"In the queue: write the name, circle 2", brkF8a:"On the board: the nearest free place, this slot or the next. None free? add a place (+1) in the next slot", brkF8b:"On the board: a free place, only after every 1 got one. Waited over 40 minutes? becomes a 1", brkF9:"The rep goes", brkF9b:"Board: mark the new cell · Queue: the time under Placed at", brkHoursHint:"Within the center's hours (Settings → day start / end, Friday end)", brkCovL:"Breaks for every rep", brkSpareW:"catch-up places", brkOutside:"{n} reps on shift outside the break window aren't counted", brkArL:"for the day, with this break plan", brkArTip:"In the matrix for this day: {m} (breaks as usual) · with this plan: {a} · red line = target", brkPts:"above the forecast ({m})", brkPtsEq:"≈ as forecast ({m})", brkWkIn:"The breaks follow this sidur", brkWkGo:"This day is outside the loaded sidur (today's team from the iron) — click to go to the sidur's week", brkTryL:"Option", brkAltAll:"a place for everyone", brkAltStart:"First break {s}", brkBackTm:"Back to {v}", brkBackCap:"Back to {v} per slot", brkLastFri:"Last break on Friday", brkLegOn:"place for a break", brkLegOff:"blocked for breaks", brkLegT:"breaks take it under the need", brkLegSp:"catch-up (only for a pushed break)", brkSpLine:"catch-up — for whoever missed theirs", brkHeroAll:"A break place for every one of the {n} reps + {s} spare", brkHeroSpare:"A break place for every one of the {n} reps · spare {g} of {s}", brkHeroNo:"{x} reps have no break place in the window — {r} places for {n} reps", brkAltL:"Ways out:", brkAltEnd:"Last break {e}", brkAltCap:"{c} per slot", brkArDay:"{m} for the day with these breaks: {a} · without breaks {b} — each place sits where it costs the fewest answered calls", brkSpare:"Catch-up places (%)", brkUnder:"The breaks take this slot under the need — still the cheapest place", brkExp:"⬇ Export", brkTxt:"📋 Copy as text (WhatsApp)", brkCopied:"Copied — paste it in WhatsApp or an email", brkHeroShort:"{x} of the {n} reps have no place — every slot is full ({c} each)",
   brkTip:"Scheduled {on} · needed {need} → {p} can go on break", brkTipT:"Today's team {on} · needed {need} → {p} can go on break", brkTipNo:"No forecast at this hour", brkExc:"exceptions",
   brkPlaces:"Places", brkTime:"Time", brkName:"Name", brkSheetT:"Break sheet — {d}", brkSheetSub:"Each rep has their own times (minutes in brackets) · missed yours? take a catch-up place, later", brkFile:"breaks",
   brkPdf:"🖨 PDF / print", brkWord:"📄 Word", brkXls:"📊 Excel (.xlsx)", brkPopup:"The browser blocked the print window — allow pop-ups for this page", brkSetT:"⚙ Slots and rules",
   brkFirst:"First break", brkLast:"Last break", brkExcL:"Exception slot", brkStep:"Slot (min)", brkCap:"Most on a break at once", brkMaxRun:"Most break minutes in a row", brkPerHour:"Break min per working hour",
-  wfNoIron:"No iron yet — drop the Tikshuv workbook (סידור עבודה + סידור ברזל) to see who is below their iron.",
+  wfNoIron:"No iron yet — drop the Tikshuv workbook (Sidur + Iron Base) to see who is below their iron.",
   wfTeamL:"Team", wfSkillL:"Skill", wfSiteL:"Site", wfAll:"(all)", skTitle:"Answering skills", tipSk:"The skills that answer the queue — the same choice as every 🎧 button. Reps without a skill always count.",
   skEmpty:"The list appears after you load your first sidur. Until then every rep counts as answering.", skNotInSidur:"Not in the current sidur — your choice is kept for when it returns.",
   skNew:"New skill in this sidur: {s} — not counted as answering yet. Change it in Settings → Answering skills.", skInSettings:"⚙ Settings",
   wfNSel:"{n} selected", wfShowAll:"↺ Show all", wfNoVals:"This file has no values in this column.",
   wfDayL:"Day", wfDayAll:"All", daysShort:["Su","Mo","Tu","We","Th","Fr"],
-  wfKpiUtil:"Roster-to-Iron Utilization",
+  wfKpiUtil:"Iron hours in the sidur",
   tipWfUtil:"Hours in the sidur ÷ iron hours — how much of the contract became shifts.",
   wfKpiLeak:"of the iron is on leave",
   tipWfLeak:"Vacation, sick, reserve duty and training written in the sidur, out of the iron hours.",
@@ -2358,13 +2367,13 @@ en:{
   mxScaleFix:"Green = at/above target · light green = within 3 points · below that, fixed steps of distance from target (too few under-target intervals this week to rank).",
   mxFlagCal:"💡 Add answered calls → real service", mxFlagCalTip:"Without answered calls in the file, service here is a model estimate and usually reads high. Click and pick a forecast file with an answered-calls column — the numbers tune to your floor.",
   mxFlagAudit:"⚠ {n} suspicious values", mxFlagAuditTip:"The data check found impossible or unusual values in the forecast file. Click to see them on the Home page.",
-  wfValTitle:"Iron Base Validation Matrix", valSumN:"{n} to check",
+  wfValTitle:"Where do sidur and iron disagree?", valSumN:"{n} to check",
   tipWfVal:"Reps in the sidur with no iron start/end times — send the list to their team leader.",
   wfValNone:"✅ All roster reps have a valid Iron base.",
   wfValCsv:"⬇ Export CSV", wfValCopy:"📋 Copy for Excel", wfValCopied:"Table copied — paste into Excel.",
   waCopied:"WhatsApp alert for {team} copied.",
   wbOk:"Tikshuv workbook recognized — {e} representatives, {i} Iron records, {v} validation issues.",
-  schTitle:"Auto-Scheduling",
+  schTitle:"How do we cover this week's gaps?",
   tipSch:"Fine-tune: moves current shifts up to ±2h to cover demand better. Generate: builds a new baseline from the iron, for any forecast week.",
   schMode1:"⚡ Fine-tune current schedule", schMode2:"🏗️ Generate baseline from iron",
   schMode2Hint:"Builds a baseline by placing each contracted iron window where it best covers demand — surplus goes to the pool for you to allocate.",
@@ -2384,7 +2393,7 @@ en:{
   schConHint:"Several at once is fine",
   schConOk:"{n} constraints loaded",
   schOutTitle:"Optimized Schedule",
-  schPoolTitle:"Overstaffing Pool (manager review)",
+  schPoolTitle:"Extra shifts to trim",
   tipSchPool:"Shifts that sit entirely in overstaffed intervals — cutting them creates no shortage. The decision is yours.",
   schGapTitle:"Uncovered Demand — and how to close it",
   schCsv:"⬇ Download Optimized Schedule (CSV)",
@@ -2489,7 +2498,7 @@ en:{
   profStudent:"Student Afternoon — 12:00–17:00, Sun–Thu",
   profMorning:"Full-Time Morning — 08:00–13:00, Sun–Fri",
   profFull:"Full-Time — 08:00–17:00, Sun–Thu", profCustom:"Custom per-day profile…",
-  injCount:"Number of representatives to add", injGo:"➕ Add Representatives & Recalculate",
+  injCount:"Number of reps to add", injGo:"➕ Add reps & recalculate",
   injActive:"In the simulator now", injNone:"The simulator runs on your team and your courses.",
   injLine:"{n} × {prof}", remove:"Remove",
   profNames:{student:"Student Afternoon",fullMorning:"Full-Time Morning",fullDay:"Full-Time",custom:"Custom per-day"},
@@ -2518,13 +2527,13 @@ en:{
   targetsTitle:"🎯 What counts as good service?",
   setTarget:"Target", tipTarget:"The score every interval and day is measured against.",
   setTsfT:"Answered within (TSF)",
-  wfTitle:"🎧 Who answers — and how much of their time?", setAttr:"Leave each month (attrition)",
+  wfTitle:"🎧 Who answers — and how much of their time?", setAttr:"Leave each month",
   setHc:"Reps today",
   tipHc:"Used for forward projections. Where a sidur is loaded, its staffing is used instead.",
   queueTitle:"☎ How do callers behave?", setMode:"Do callers hang up while they wait?", uReps:"reps", uSec:"sec", setOpenFri:"Friday, until", setOpenDays:"Sunday–Thursday", segNoAband:"No — an emergency line", segAband:"Yes, some do", segTsf:"Speed of answer (TSF)", segAr:"Answer rate",
   modeAband:"Queue permitting customer abandonment / callback",
   modeNoAband:"No-abandonment emergency / hotline queue",
-  setMpt:"How long they wait before hanging up (MPT)",
+  setMpt:"How long callers wait before hanging up",
   tipMpt:"Average wait before a caller hangs up; 0 = never (hotline). A value in your file wins.",
   setMptHint:"Don't know it? Take the average wait of abandoned calls from your phone system's report.",
   ceTitle:"Edit {day} {time}", ceCancel:"Cancel", ceApply:"Apply",
@@ -2628,7 +2637,7 @@ en:{
   hpNew:"New course", hpLate:"graduates after the date", hpApply:"✓ Update the ticked courses",
   hpAfter:"→ {m} ≈ {v}% by {d}", hpApplied:"+{n} reps added to the recruiting targets", faTune:"⚙ Fine-tune", friSumNow:"{n} on this Friday",
   relPts:"pts", relHrs:"h", relFoot:"{n} actual periods · forecast periods are left out (they are the model's own numbers) · a relation, not proof of cause",
-  injCardTitle:"Shift Simulation & Headcount Outlook",
+  injCardTitle:"What happens if we add reps or shifts?",
   apiSrcBtn:"🔌 Connect API", apiHubBtn:"🔌 Live API connectors", apiTitle:"🔌 Live API Data Connectors",
   apiIntro:"Connect any data input to a REST API endpoint or custom adapter. Everything flows through the same validation and calculation engine as file uploads.",
   apiSyncAll:"↻ Sync all enabled", apiExpCfg:"⬇ Export config", apiImpCfg:"⬆ Import config",
@@ -2669,7 +2678,7 @@ he:{
   fcLoaded:"נטענו {n} רשומות אינטרוול על פני {d} ימים.",
   fcRange:"נתוני תחזית: {a} ← {b} · {d} ימים · {n} אינטרוולים", issSkip:"{k} שורות דולגו", issImp:"{n} מענה>100%", issAht:"{n} משך שיחה חריג", issFar:"{n} תאריכים רחוקים", issView:"הצגה", roWeek:"סידור: שבוע {w} · {a}–{b}", roWeeks:"סידור: שבועות {w}–{x} · {a}–{b}",
   roReps:"{e} נציגים", roTemplate:"תבנית סידור שבועית (ללא תאריכים) · {n} בלוקים", roReplace:"גררו קובץ אחר כדי להחליף",
-  roTitle:"קליטת סידור עבודה ואילוצים קשיחים",
+  roTitle:"מי עובד השבוע? — סידור עבודה וברזל",
   roHint:"גררו קובץ תקשוב אחד (סידור עבודה + סידור ברזל) לטעינת הסידור והברזל יחד — או משמרות בשמות, אינטרוולים מתוארכים, רשת שבועית ומטריצת סידור.",
   proTip:"💡 סידור עם שמות פותח המלצות שיבוץ אישיות.",
   roLoadedNamed:"סידור נטען: {n} אינטרוולים, {e} נציגים בשמות. מעתה קיבולת האמת.",
@@ -2873,7 +2882,7 @@ he:{
   legEdit:"לחצו על תא לעריכת ערכים.",
   legShortS:"תת־איוש", legShortSoftS:"חסר לפי המודל · ביעד", legOverSoftS:"עודף לפי המודל · מתחת ליעד", legOverS:"איוש יתר", mxWhoLegS:"מי אמור לעבוד",
   closed:"סגור", noData:"—",
-  trendsTitle:"מגמות תאריכים — היסטוריה ותחזית קדימה",
+  trendsTitle:"איך תפקדנו — ומה צפוי בהמשך?",
   
   trFcNote:"שורות מעבר לתאריך הנתונים האחרון הן תחזיות קדימה (חיזוי נפח Holt + ממוצע AHT של 4 שבועות).",
   sumRow:"סיכום",
@@ -2899,7 +2908,7 @@ he:{
   tipAttain:"עומד כשה{m} היומי, משוקלל בשיחות, מגיע ל־{t}%.",
 
   /* ===== WFM 2.0 ===== */
-  tabWorkforce:"כוח אדם וברזל", tabScheduler:"שיבוץ אוטומטי", tabBreaks:"הפסקות", brkTitle:"הפסקות לפי משבצת", brkAdj:"נוכחות היום", brkAdjTip:"כל משבצת סופרת מי במשמרת באותה שעה בסידור (שעות התחלה, משמרות קצרות, פיצולים). כתבו את השינוי של היום: חוסרים −3, גיבויים +2.", brkAdjS:"שינוי מהסידור", brkPresent:"נוכחים היום", brkPresentTip:"אין סידור ליום הזה: כמה נציגים הגיעו — מתחלק על השעות כמו הצוות של היום (הברזל).", brkAuto:"אוטו׳", brkPrev:"היום הקודם", brkNext:"היום הבא",
+  tabWorkforce:"כוח אדם וברזל", tabScheduler:"שיבוץ אוטומטי", tabBreaks:"הפסקות", brkTitle:"☕ מתי הנציגים יוצאים להפסקה?", brkAdj:"נוכחות היום", brkAdjTip:"כל משבצת סופרת מי במשמרת באותה שעה בסידור (שעות התחלה, משמרות קצרות, פיצולים). כתבו את השינוי של היום: חוסרים −3, גיבויים +2.", brkAdjS:"שינוי מהסידור", brkPresent:"נוכחים היום", brkPresentTip:"אין סידור ליום הזה: כמה נציגים הגיעו — מתחלק על השעות כמו הצוות של היום (הברזל).", brkAuto:"אוטו׳", brkPrev:"היום הקודם", brkNext:"היום הבא",
   brkNoFc:"אין תחזית ליום הזה — לפי הנוהל: {c} מקומות בכל משבצת.", brkPlacesOnly:"מקום ל־{p} הפסקות היום.",
   brkHeroOk:"מקום הפסקה לכל {n} הנציגים — יותר מקומות בשעות השקטות", brkHeroOkNoFc:"מקום הפסקה לכל {n} הנציגים (אין תחזית ליום הזה — חלוקה שווה)", brkLen:"5 דק׳ לכל שעת עבודה (ממוצע {m}) · הפסקות של עד {x} דק׳ ברצף (7 שעות ← {a} · 8 שעות ← {b}), בתוך המשמרת", brkExpTpl:"📋 ריק — האחמ״ש כותב את השמות", brkExpNames:"👤 עם שמות — כל נציג כבר במקום", brkExpNamesS:"מהסידור: ההפסקות של כל נציג בתוך המשמרת שלו, איפה שהן עולות הכי מעט שיחות. בודקים ומדפיסים.", brkPrint:"🖨 הדפסת הלוח", brkPrintTip:"הלוח למילוי (לרוחב, עמוד אחד בכל מדפסת) + זכאות להפסקות + התור. לשמירת PDF: ״שמירה כ־PDF״ בחלון ההדפסה", brkMoreTip:"עם שמות · Word · Excel · הנוהל", brkFTxt:"📋 טקסט", brkExpProc:"📑 נוהל עיכוב בהפסקה", brkEntT:"זכאות להפסקות — {d}", brkEntNote:"5 דק׳ לכל שעת עבודה · משמרת מפוצלת = סכום השעות · עד {x} דק׳ ברצף, כמו בלוח", brkEntShifts:"משמרת", brkEntH:"שעות", brkEntMin:"זכאות (דק׳)", brkEntSplit:"הפסקות (דק׳)", brkEntSplitTag:"מפוצלת", brkEntBackup:"גיבויים שלא בסידור — שם ודקות ביד", brkEntNoSidur:"אין סידור ליום הזה — רושמים כל נציג ואת הדקות שלו (5 לכל שעת עבודה)", brkLegLS:"משך מודגש = ההפסקה הארוכה", brkFNames:"משובץ", brkBoardT:"ניהול הפסקות במשמרת", brkDateL:"תאריך", brkSupO:"אחמ״ש פתיחה", brkSupC:"אחמ״ש סגירה", brkPlaceN:"מקום {n}", brkPlacesAB:"מקומות {a}–{b}", brkEmp:"שם נציג", brkDur:"משך", brkBlk:"חסום", brkCatch:"השלמה", brkBoardNote:"משך = דקות ההפסקה · מי שיצא מסומן במרקר · השלמה = רק למי שההפסקה שלו נדחתה · חסום = אין הפסקה, כולם עונים", brkQT:"תור חייבים הפסקה", brkQN1:"מסמנים בעיגול עדיפות: 1 = שיחה / עיכוב קודם · 2 = סתם", brkQN2:"קודם כל ה־1 שעוד לא שובצו, אחר כך ה־2. 2 שחיכה 40 דקות הופך ל־1", brkQN3:"לא מסדרים מחדש: מוסיפים שורה. כשמשבצים, כותבים את השעה בעמודת ״שובץ לסלוט״", brkQPri:"עדיפות", brkQSlot:"שובץ לסלוט", brkFT:"נוהל עיכוב בהפסקה: תרשים זרימה", brkF1:"הנציג לא יצא להפסקה בזמן", brkF2:"עברו יותר מ־5 דקות?", brkF2b:"לא = אין שינוי, הנציג יוצא כרגיל", brkF3:"כן", brkF4:"בלוח: קו אחד על שמו, בתא שבו התעכב", brkF4b:"(לא מוחקים — כך רואים איפה הוא היה אמור לצאת)", brkF5:"למה התעכב?", brkF6a:"עדיפות 1", brkF6ab:"שיחה / עיכוב קודם (לא באשמתו)", brkF6b:"עדיפות 2", brkF6bb:"סתם (באשמתו)", brkF7a:"בתור: רושמים שם, מסמנים עדיפות 1", brkF7b:"בתור: רושמים שם, מסמנים עדיפות 2", brkF8a:"בלוח: המקום הפנוי הקרוב, בסלוט הנוכחי או הבא. אין פנוי? מוסיפים מקום (+1) בסלוט הבא", brkF8b:"בלוח: מקום פנוי, רק אחרי שכל ה־1 קיבלו. חיכה מעל 40 דקות? הופך ל־1", brkF9:"הנציג יוצא", brkF9b:"בלוח: מסמנים בתא החדש · בתור: שעה בעמודת ״שובץ לסלוט״", brkHoursHint:"בתוך שעות הפעילות של המוקד (הגדרות ← תחילת / סוף יום, סוף שישי)", brkCovL:"הפסקות לכל נציג", brkSpareW:"מקומות השלמה", brkOutside:"{n} נציגים במשמרת מחוץ לחלון ההפסקות לא נספרו", brkArL:"יומי, עם תכנון ההפסקות", brkArTip:"במטריצה ליום הזה: {m} (הפסקות כרגיל) · עם התכנון: {a} · הקו האדום = היעד", brkPts:"מעל החיזוי ({m})", brkPtsEq:"≈ כמו החיזוי ({m})", brkWkIn:"ההפסקות לפי הסידור הזה", brkWkGo:"היום הזה מחוץ לסידור הטעון (הצוות של היום מהברזל) — לחיצה עוברת לשבוע הסידור", brkTryL:"חלופה", brkAltAll:"מקום לכולם", brkAltStart:"הפסקה ראשונה {s}", brkBackTm:"חזרה ל־{v}", brkBackCap:"חזרה ל־{v} בכל משבצת", brkLastFri:"הפסקה אחרונה בשישי", brkLegOn:"מקום להפסקה", brkLegOff:"חסום להפסקה", brkLegT:"ההפסקות מורידות מתחת לנדרש", brkLegSp:"השלמה (רק למי שההפסקה נדחתה)", brkSpLine:"השלמה — למי שפספס", brkHeroAll:"מקום הפסקה לכל {n} הנציגים + {s} ספייר", brkHeroSpare:"מקום הפסקה לכל {n} הנציגים · ספייר {g} מתוך {s}", brkHeroNo:"ל־{x} נציגים אין מקום הפסקה בחלון — {r} מקומות ל־{n} נציגים", brkAltL:"חלופות:", brkAltEnd:"הפסקה אחרונה {e}", brkAltCap:"{c} בכל משבצת", brkArDay:"{m} יומי צפוי עם ההפסקות: {a} · בלי הפסקות {b} — כל מקום ממוקם היכן שהוא עולה הכי מעט שיחות", brkSpare:"מקומות השלמה (%)", brkUnder:"כאן ההפסקות מורידות מתחת לנדרש — עדיין המקום הזול ביותר", brkExp:"⬇ ייצוא", brkTxt:"📋 העתקה כטקסט (וואטסאפ)", brkCopied:"הועתק — הדביקו בוואטסאפ או במייל", brkHeroShort:"ל־{x} מתוך {n} הנציגים אין מקום — כל המשבצות מלאות ({c} בכל משבצת)",
   brkTip:"משובצים בסידור {on} · נדרשים {need} ← אפשר להוציא {p} להפסקה", brkTipT:"בצוות של היום {on} · נדרשים {need} ← אפשר להוציא {p} להפסקה", brkTipNo:"אין תחזית בשעה הזו", brkExc:"חריגים",
@@ -2912,7 +2921,7 @@ he:{
   skNew:"מיומנות חדשה בסידור: {s} — עדיין לא נספרת כעונה. לשינוי: הגדרות ← מיומנויות עונות.", skInSettings:"⚙ הגדרות",
   wfNSel:"{n} נבחרו", wfShowAll:"↺ הצג הכול", wfNoVals:"אין ערכים בעמודה הזו בקובץ.",
   wfDayL:"יום", wfDayAll:"הכל", daysShort:["א׳","ב׳","ג׳","ד׳","ה׳","ו׳"],
-  wfKpiUtil:"ניצול סידור מול ברזל",
+  wfKpiUtil:"שעות ברזל בסידור",
   tipWfUtil:"שעות בסידור ÷ שעות הברזל — כמה מהחוזה הפך למשמרות.",
   wfKpiLeak:"מהברזל בהיעדרות",
   tipWfLeak:"חופשה, מחלה, מילואים ולימודים שרשומים בסידור, מתוך שעות הברזל.",
@@ -3036,13 +3045,13 @@ he:{
   mxScaleFix:"ירוק = ביעד ומעליו · ירוק בהיר = עד 3 נקודות מתחת · מתחת לזה, מדרגות קבועות של מרחק מהיעד (מעט מדי אינטרוולים מתחת ליעד השבוע כדי לדרג).",
   mxFlagCal:"💡 להוסיף שיחות נענות ← שירות אמיתי", mxFlagCalTip:"בלי שיחות נענות בקובץ, השירות כאן הוא הערכת מודל ולרוב גבוה מהמציאות. לחיצה — בחרו קובץ תחזית עם עמודת שיחות נענות, והמספרים יכוונו למוקד שלכם.",
   mxFlagAudit:"⚠ {n} ערכים חשודים", mxFlagAuditTip:"בקרת הנתונים מצאה ערכים בלתי אפשריים או חריגים בקובץ התחזית. לחיצה מציגה אותם בדף הבית.",
-  wfValTitle:"מטריצת תיקוף בסיס ברזל", valSumN:"{n} לבדיקה",
+  wfValTitle:"איפה הסידור והברזל לא תואמים?", valSumN:"{n} לבדיקה",
   tipWfVal:"נציגים בסידור ללא שעות כניסה/יציאה בברזל — שלחו את הרשימה למנהל הצוות.",
   wfValNone:"✅ לכל נציגי הסידור יש בסיס ברזל תקין.",
   wfValCsv:"⬇ ייצוא CSV", wfValCopy:"📋 העתקה לאקסל", wfValCopied:"הטבלה הועתקה — הדביקו באקסל.",
   waCopied:"התראת וואטסאפ עבור {team} הועתקה.",
   wbOk:"קובץ תקשוב זוהה — {e} נציגים, {i} רשומות ברזל, {v} בעיות תיקוף.",
-  schTitle:"שיבוץ אוטומטי",
+  schTitle:"איך סוגרים את פערי השבוע?",
   tipSch:"כוונון: מזיז משמרות קיימות עד ±2 שעות לכיסוי טוב יותר של הביקוש. יצירה: בונה בסיס חדש מהברזל, לכל שבוע תחזית.",
   schMode1:"⚡ כוונון הסידור הנוכחי", schMode2:"🏗️ יצירת בסיס מהברזל",
   schMode2Hint:"בונה בסיס ע\"י מיקום כל חלון ברזל חוזי היכן שהוא מכסה ביקוש בצורה הטובה ביותר — עודף עובר למאגר להקצאה שלכם.",
@@ -3062,7 +3071,7 @@ he:{
   schConHint:"אפשר כמה קבצים יחד",
   schConOk:"נטענו {n} אילוצים",
   schOutTitle:"סידור מיטבי",
-  schPoolTitle:"מאגר עודפי איוש (לבחינת מנהל)",
+  schPoolTitle:"משמרות עודפות לבחינה",
   tipSchPool:"משמרות שכולן בתוך עודף איוש — קיצוצן לא יוצר חוסר. ההחלטה שלכם.",
   schGapTitle:"ביקוש לא מכוסה — ואיך סוגרים אותו",
   schCsv:"⬇ הורדת הסידור המיטבי (CSV)",
@@ -3202,7 +3211,7 @@ he:{
   queueTitle:"☎ איך המתקשרים מתנהגים?", setMode:"מתקשרים מנתקים בזמן ההמתנה?", uReps:"נציגים", uSec:"שנ׳", setOpenFri:"שישי, עד", setOpenDays:"ראשון–חמישי", segNoAband:"לא — קו חירום", segAband:"כן, חלק מנתקים", segTsf:"מהירות מענה (TSF)", segAr:"אחוז מענה",
   modeAband:"תור מאפשר המתנה / נטישה",
   modeNoAband:"תור ללא המתנה / חירום",
-  setMpt:"כמה מחכים לפני שמנתקים (MPT)",
+  setMpt:"כמה מחכים לפני שמנתקים",
   tipMpt:"זמן ההמתנה הממוצע עד שמתקשר מנתק; 0 = אף פעם (קו חירום). ערך בקובץ גובר.",
   setMptHint:"לא יודעים? קחו את זמן ההמתנה הממוצע של שיחות נטושות מדוח מערכת הטלפוניה.",
   ceTitle:"עריכת {day} {time}", ceCancel:"ביטול", ceApply:"החלה",
@@ -3306,7 +3315,7 @@ he:{
   hpNew:"קורס חדש", hpLate:"מסיים אחרי התאריך", hpApply:"✓ לעדכן את הקורסים המסומנים",
   hpAfter:"← {m} ≈ {v}% עד {d}", hpApplied:"+{n} נציגים נוספו לדרישת הגיוס", faTune:"⚙ כוונון", friSumNow:"{n} בשישי הזה",
   relPts:"נק׳", relHrs:"ש׳", relFoot:"{n} תקופות בפועל · תקופות תחזית לא נכללות (אלה מספרי המודל עצמו) · קשר, לא הוכחה לסיבה",
-  injCardTitle:"סימולציית משמרות ותחזית מצבה",
+  injCardTitle:"מה קורה אם מוסיפים נציגים או משמרות?",
   apiSrcBtn:"🔌 חיבור API", apiHubBtn:"🔌 חיבורי API חיים", apiTitle:"🔌 תשתית חיבוריות API לקלט נתונים",
   apiIntro:"חברו כל קלט נתונים לנקודת קצה (REST API) או מתאם מותאם. כל הנתונים עוברים דרך אותו מנוע ולידציה וחישוב כמו קבצים.",
   apiSyncAll:"↻ סנכרון כל הפעילים", apiExpCfg:"⬇ ייצוא הגדרות", apiImpCfg:"⬆ ייבוא הגדרות",
@@ -3338,6 +3347,15 @@ function setLang(l){
   document.querySelectorAll("[data-i18n-title]").forEach(el=>{ const v=t(el.dataset.i18nTitle); if(typeof v==="string") el.title=v; });
   document.querySelectorAll("input.dpOn").forEach(dpLabel); // 📅 the one date look follows the language
   document.querySelectorAll("[data-tipkey]").forEach(el=>{ el.dataset.tip=t(el.dataset.tipkey); });
+  const rtl=l==="he";
+  [["wkPrev","wkNext","◀","▶"],["brkPrev","brkNext","◀","▶"],["absPrev","absNext","◀","▶"]].forEach(([pId,nId])=>{
+    const p=document.getElementById(pId), n=document.getElementById(nId);
+    if(p){ p.textContent=rtl?"›":"‹"; p.title=rtl?"הקודם":"Previous"; p.setAttribute("aria-label",p.title); }
+    if(n){ n.textContent=rtl?"‹":"›"; n.title=rtl?"הבא":"Next"; n.setAttribute("aria-label",n.title); }
+  });
+  { const ws=document.getElementById("weekSelect"); if(ws) ws.setAttribute("aria-label",rtl?"בחירת שבוע":"Select week"); }
+  { const dz=document.getElementById("dzSchCon"); if(dz) dz.setAttribute("aria-label",t("schConL"));
+    const dc=document.getElementById("dzCourses"); if(dc) dc.setAttribute("aria-label",rtl?"גרירת קובץ קורסים":"Drop courses file"); }
   document.getElementById("langSelect").value=l;
   refreshDynamicLabels();
   updatePortalStatus();
@@ -3470,7 +3488,7 @@ const reqMemo=new Map();
 function requiredAgentsMemo(volume,ahtSec,targetPct,S,mptIv){
   const v10=Math.round(volume*10), k=`${v10}|${Math.round(ahtSec)}|${targetPct}|${S.primaryMetric}|${S.tsfT}|${S.mode}|${S.mpt}|${S.mptOverride?1:0}|${mptIv==null?"":Math.round(mptIv)}`;
   let r=reqMemo.get(k);
-  if(r==null){ r=requiredAgents(v10/10,ahtSec,targetPct,S,mptIv); if(reqMemo.size>=30000) reqMemo.clear(); reqMemo.set(k,r); }
+  if(r==null){ r=requiredAgents(v10/10,ahtSec,targetPct,S,mptIv); if(reqMemo.size>=30000) reqMemo.delete(reqMemo.keys().next().value); reqMemo.set(k,r); }
   return r;
 }
 /* Staffing search against the Primary Target Metric (TSF or Answer Rate) */
@@ -4221,7 +4239,7 @@ function wireDropzone(zoneId,inputId,handler){
   ["dragleave","drop"].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.remove("hover");}));
   // EVERY dropped file ingests — a forecast + sidur multi-selected together must not lose one
   z.addEventListener("drop",e=>{ if(state._dragInternal) return; [...e.dataTransfer.files].forEach(handler); });
-  z.addEventListener("click",e=>{ if(!e.target.closest(".linklike,.apiTrigger,[data-api-open]")) inp.click(); });
+  z.addEventListener("click",e=>{ if(!e.target.closest(".linklike,.apiTrigger,[data-api-open],.info")) inp.click(); });
   // keyboard access: the zone acts as a button (Enter/Space opens the picker)
   z.tabIndex=0; z.setAttribute("role","button");
   z.addEventListener("keydown",e=>{ if(e.target===z&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); inp.click(); } });
@@ -5007,13 +5025,19 @@ function walkRosterExtras(grid,hd){
   // deviation index counters recompute from rows on demand (filter/week aware)
   recordFriHist(); // this sidur's Friday joins the rotation memory (next week compares against it)
 }
+function wholeWorkforceHc(){
+  const names=new Set();
+  for(const n of state.rosterMeta.keys()) names.add(n);
+  if(state.iron) for(const n of state.iron.emps.keys()) names.add(n);
+  return names.size||(state.iron&&state.iron.emps.size)||state.roster.length||0;
+}
 function crossValidateIron(){
   state.validationErrors=[];
   if(!state.iron) return;
   for(const [name,meta] of state.rosterMeta){
     const e=state.iron.emps.get(name);
     if(!e||Object.keys(e.days).length===0)
-      state.validationErrors.push({name,team:meta.team||(e?e.team:"")||"—"});
+      state.validationErrors.push({name,team:meta.team||(e?e.team:"")||"—",reason:!e?"missing":"noDays"});
   }
 }
 /* the file's own dates set the active week: applied after the roster/matrix is built and
@@ -5053,9 +5077,9 @@ function parseTikshuvWorkbook(sheets){
   walkRosterExtras(rosterSheet.grid,hdR);
   recordIronHist(sidurWeek()); // 🔍 the iron's memory: one snapshot per week of the file's sidur
   crossValidateIron();
-  if(rstats.named&&state.roster.length&&!state.settings.hcOverride){
-    state.settings.headcount=state.roster.length;
-    const hcEl=document.getElementById("setHc"); if(hcEl) hcEl.value=state.roster.length;
+  if(rstats.named&&!state.settings.hcOverride){
+    const wh=wholeWorkforceHc();
+    if(wh){ state.settings.headcount=wh; const hcEl=document.getElementById("setHc"); if(hcEl) hcEl.value=wh; }
   }
   if(typeof syncHcUI==="function") syncHcUI();
   applyDataWeek();
@@ -5254,13 +5278,13 @@ function renderIronDays(){
   card.style.display=on?"":"none";
   if(!on) return;
   const dn=t("days"), pick=state.wfFilter.day, fmt=v=>Math.round(v).toLocaleString();
-  const sc=state.schedSkills, metaOf=n=>{ const m=state.rosterMeta.get(n)||{}, e=state.iron.emps.get(n)||{};
+  const metaOf=n=>{ const m=state.rosterMeta.get(n)||{}, e=state.iron.emps.get(n)||{};
     return {team:m.team||e.team||"",skill:(m.skill||e.skill||"").trim(),site:m.site||e.site||""}; };
   const pass=n=>wfPass(metaOf(n)); // page filters + the 🎧 skills — the same scope as the KPIs above
   const f=state.wfFilter, narrowed=f.team.length||f.site.length; // the need is the 🎧 queue's: shown unless a team/site slice is picked
   const days=weekDates(wk).map(ds=>{ const di=fromISO(ds).getDay();
     const iron=[]; for(const [n,e] of state.iron.emps){ const w=e.days&&e.days[di]; if(!w||!pass(n)) continue;
-      const k=di===5?friW(n,wk):1; if(k>0) iron.push({n,s:w.s,e:w.e,h:w.h,k}); }
+      const k=di===5?friW(n,wk):1; if(k>0) iron.push({n,s:w.s,e:w.e,h:w.h,parts:ironParts(w),k}); }
     const sched=state.schedRows.filter(r=>r.ds===ds&&r.h>0&&pass(r.name));
     const ironN=iron.reduce((a,r)=>a+r.k,0), ironH=iron.reduce((a,r)=>a+r.h*r.k,0);
     const schedN=new Set(sched.map(r=>r.name)).size, schedH=sched.reduce((a,r)=>a+r.h,0);
@@ -5281,9 +5305,10 @@ function renderIronDays(){
   if(!d) html+=`<p class="mini ouHint">${t("ibPickHint")}</p>`;
   else{ // the picked day by hour: reps at the same time in the iron, in the sidur, and needed
     const hrs=new Set(Object.keys(d.req).map(tm=>tm.slice(0,2)));
-    d.iron.concat(d.sched).forEach(r=>halfHoursBetween(r.s,r.e).forEach(tm=>hrs.add(tm.slice(0,2))));
+    const rSlots=r=>r.parts?r.parts.flatMap(([a,b])=>halfHoursBetween(a,b)):halfHoursBetween(r.s,r.e);
+    d.iron.concat(d.sched).forEach(r=>rSlots(r).forEach(tm=>hrs.add(tm.slice(0,2))));
     const hcols=[...hrs].sort().map(h=>{ const hh=[h+":00",h+":30"];
-      const iv=hh.reduce((a,tm)=>a+d.iron.filter(r=>halfHoursBetween(r.s,r.e).includes(tm)).reduce((x,r)=>x+r.k,0),0)/2;
+      const iv=hh.reduce((a,tm)=>a+d.iron.filter(r=>rSlots(r).includes(tm)).reduce((x,r)=>x+r.k,0),0)/2;
       const sv=hh.reduce((a,tm)=>a+d.sched.filter(r=>halfHoursBetween(r.s,r.e).includes(tm)).length,0)/2;
       const nv=hh.filter(tm=>d.req[tm]!=null), need=nv.length?nv.reduce((a,tm)=>a+d.req[tm],0)/nv.length:null;
       return {key:h,label:h,iron:iv,sched:sv,need,tip:h+":00\n"+t("ouTipIronH",{a:fmt(iv)})+"\n"+t("ibTipSchedH",{a:fmt(sv)})+(need!=null?"\n"+t("ouTipNeedH",{n:fmt(need)}):"")}; });
@@ -5390,7 +5415,7 @@ function computeWorkforce(){
   for(const r of state.schedRows) if(inWeek(r)&&wfPass(r)){ sched+=r.h; tot++; if(r.dev) dev++; }
   const absByType={};
   let absTot=0; const absNames=new Set();
-  for(const v of state.vacations) if(inWeek(v)&&wfPass(v)){ absByType[v.type]=(absByType[v.type]||0)+v.hours; absTot+=v.hours; absNames.add(v.name); }
+  for(const v of state.vacations) if(inWeek(v)&&wfPass(v)){ const fw=v.di===5?friW(v.name,wk0):1; const vh=v.hours*fw; absByType[v.type]=(absByType[v.type]||0)+vh; absTot+=vh; absNames.add(v.name); }
   // unallocated hours bucketed by the sidur's raw status ("" = empty cell, on purpose)
   const unBy={}; let unTot=0;
   for(const u of state.unallocRows||[]) if(inWeek(u)&&wfPass(u)){
@@ -5416,17 +5441,18 @@ function renderTreemap(W){
   let x=0; const parts=[];
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
   const tile=(x0,y0,tw,thh,key,val,label,color)=>{
-    const p=val/(W.ironTotal>0?W.ironTotal:total);
+    const p=val/total;
+    const darkInk=key==="unalloc"||key==="prod"||key==="vacation"||key==="training";
     // data-seg is URI-encoded: raw statuses may contain quotes (חו"ל) that break markup
-    parts.push(`<rect data-seg="${encodeURIComponent(key)}" style="cursor:pointer" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${Math.max(0,tw-2).toFixed(1)}" height="${Math.max(0,thh-2).toFixed(1)}" fill="${color}" rx="3"><title>${esc(label)}: ${hU(val)} (${(p*100).toFixed(1)}%)</title></rect>`+
-      tileLabel(x0,y0,tw,thh,label,p,key==="unalloc"?"#44546a":"#fff"));
+    parts.push(`<rect data-seg="${encodeURIComponent(key)}" tabindex="0" role="button" aria-label="${esc(label)}: ${hU(val)} (${(p*100).toFixed(1)}%)" style="cursor:pointer" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${Math.max(0,tw-2).toFixed(1)}" height="${Math.max(0,thh-2).toFixed(1)}" fill="${color}" rx="3"><title>${esc(label)}: ${hU(val)} (${(p*100).toFixed(1)}%)</title></rect>`+
+      tileLabel(x0,y0,tw,thh,label,p,darkInk?"#0b2239":"#fff"));
   };
   /* a label is SIZED to its tile, never clipped: full "status 12%" shrinks to fit (down to 6.5px),
      then wraps to two lines on a tall-narrow tile, then just the %; below that the tooltip + legend carry it */
   const tileLabel=(x0,y0,tw,thh,label,p,fill)=>{
     const pc=(p*100).toFixed(0)+"%", full=label+" "+pc, cw=0.6, pad=8, MAX=11, MIN=6.5;
     const fit=(s,lines)=>Math.min(MAX,(tw-pad)/(Math.max(1,s.length)*cw),(thh-4)/(lines*1.15));
-    const txt=(lines,fs)=>`<text x="${(x0+4).toFixed(1)}" y="${(y0+fs+2).toFixed(1)}" font-size="${fs.toFixed(1)}" fill="${fill}" font-weight="600" pointer-events="none">`
+    const txt=(lines,fs)=>`<text x="${(x0+4).toFixed(1)}" y="${(y0+fs+2).toFixed(1)}" font-size="${fs.toFixed(1)}" fill="${fill}" font-weight="700" pointer-events="none">`
       +lines.map((l,i)=>`<tspan x="${(x0+4).toFixed(1)}" dy="${i?(fs*1.15).toFixed(1):0}">${esc(l)}</tspan>`).join("")+`</text>`;
     let fs=fit(full,1); if(fs>=MIN) return txt([full],fs);
     fs=Math.min(fit(label,2),fit(pc,2)); if(fs>=MIN) return txt([label,pc],fs);
@@ -5460,9 +5486,11 @@ function renderTreemap(W){
     `<span><i style="background:${WF_COLORS.unalloc}"></i>${t("wf_unalloc")}</span>`,
   ].join("");
   // drill-down: click a tile → hours of that segment broken down by team/skill/site
-  host.querySelectorAll("rect[data-seg]").forEach(r=>r.addEventListener("click",()=>{
-    state.wfDrillSeg=decodeURIComponent(r.getAttribute("data-seg")); renderTreeDrill();
-  }));
+  host.querySelectorAll("rect[data-seg]").forEach(r=>{
+    const openSeg=()=>{ state.wfDrillSeg=decodeURIComponent(r.getAttribute("data-seg")); renderTreeDrill(); };
+    r.addEventListener("click",openSeg);
+    r.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openSeg(); } });
+  });
   renderTreeDrill();
 }
 /* treemap drill-down — same filter dimensions as the lists above (team J / skill N / site A) */
@@ -5769,12 +5797,13 @@ function renderValidation(){
   wrap.appendChild(btns);
   const tbl=document.createElement("table");
   const hr=document.createElement("tr");
-  [t("rthName"),t("wfTeamL")].forEach(x=>hr.appendChild(th(x)));
+  [t("rthName"),t("wfTeamL"),lang==="he"?"סיבה":"Reason"].forEach(x=>hr.appendChild(th(x)));
   const thead=document.createElement("thead"); thead.appendChild(hr); tbl.appendChild(thead);
   const tb=document.createElement("tbody");
   state.validationErrors.forEach(v=>{
     const tr=document.createElement("tr"); tr.className="r-warn";
-    [v.name,v.team||"—"].forEach(x=>{ const td=document.createElement("td"); td.textContent=x; tr.appendChild(td); });
+    const rsn=v.reason==="missing"?(lang==="he"?"חסר בגיליון הברזל (0 ש׳)":"Missing from Iron sheet (0h)"):(lang==="he"?"0 ימי בסיס בברזל (0 ש׳)":"0 base days in Iron (0h)");
+    [v.name,v.team||"—",rsn].forEach(x=>{ const td=document.createElement("td"); td.textContent=x; tr.appendChild(td); });
     tb.appendChild(tr);
   });
   tbl.appendChild(tb); wrap.appendChild(tbl);
@@ -5942,7 +5971,7 @@ function renderSkillCoverage(){
     sum.style.cssText="cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.8rem;list-style:none";
     const pctMet=cov&&cov.dataCells?Math.round((cov.met/cov.dataCells)*100):null;
     const tier=!cov||!cov.hasData?"nodata":(cov.breaches>0?"bad":(cov.pref<cov.dataCells?"warn":"good"));
-    const tcol=tier==="good"?"#0f6a3f":tier==="warn"?"#c58a1a":tier==="bad"?"#b3271e":"#5a6b80";
+    const tcol=tier==="good"?"#0f6a3f":tier==="warn"?"var(--amber)":tier==="bad"?"#b3271e":"#5a6b80";
     const statusLabel=!cov||!cov.hasData?"⏳ "+t("covWait")
       :(cov.breaches>0?"⚠ "+t("covGaps",{n:cov.breaches}):"✓ "+t("covFull"));
     sum.innerHTML=
@@ -6051,6 +6080,12 @@ function renderWorkforce(){
   const G=state.roster.length?ironGap():null;
   document.getElementById("wfKpiRec").textContent=G?hU(G.rec,true):t("noData");
   document.getElementById("wfKpiRecS").textContent=G&&G.n?t("wfRecSub",{n:G.n}):"";
+  { const rt=document.getElementById("wfKpiRecT"); if(rt){ const act=!!(G&&G.rec>0.4); rt.tabIndex=act?0:-1; rt.style.cursor=act?"pointer":"default"; rt.setAttribute("role",act?"button":"region"); } }
+  { const wb=document.getElementById("wfBrief");
+    if(wb){ if(W.ironTotal>0){ const u=Math.round(W.sched/W.ironTotal*100); wb.hidden=false;
+        wb.textContent=G&&G.rec>0.4?(lang==="he"?`💡 ${u}% מהברזל בסידור · ניתן להחזיר עד ${hU(G.rec,true)} (${G.n} נציגים)`:`💡 ${u}% of iron in the sidur · up to ${hU(G.rec,true)} recoverable (${G.n} reps)`)
+          :(lang==="he"?`✓ ${u}% מהברזל בסידור · אין שעות חסרות להחזרה`:`✓ ${u}% of iron in the sidur · no recoverable hours missing`);
+      }else wb.hidden=true; } }
   // micro target-bars: fill = level, color = status vs operational thresholds
   const setKpiBar=(id,frac,tier)=>{
     const host=document.getElementById(id); if(!host) return;
@@ -6060,7 +6095,7 @@ function renderWorkforce(){
       host.insertAdjacentElement("afterend",bar); }
     const i=bar.firstChild;
     i.style.width=(frac==null?0:Math.max(3,Math.min(100,frac*100)))+"%";
-    i.style.background=tier==="good"?"#0f6a3f":tier==="warn"?"#c58a1a":"#b3271e";
+    i.style.background=tier==="good"?"var(--emerald)":tier==="warn"?"var(--amber)":"var(--crimson)";
   };
   if(W.ironTotal>0){
     const u=W.sched/W.ironTotal;
@@ -6079,7 +6114,7 @@ function renderWorkforce(){
 }
 /* the "can come back" tile opens its list: one click from the number to the names */
 { const go=()=>{ const c=document.getElementById("rosterWrap"); if(c) c.closest(".card").scrollIntoView({behavior:"smooth",block:"start"}); }, el=document.getElementById("wfKpiRecT");
-  el.addEventListener("click",e=>{ if(!e.target.closest(".info")) go(); }); el.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); }); }
+  el.addEventListener("click",e=>{ if(!e.target.closest(".info")) go(); }); el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }); }
 /* every message to a team manager has the same shape, so they learn where to look:
    "Hi {team}," · the purpose (one line) · "• rep — detail" lines · the same thanks */
 function tlMsg(team,purpose,lines){ return [t("tlHi",{team}),purpose,...lines,"",t("tlFoot")].join("\n"); }
@@ -6092,7 +6127,10 @@ function dpLabel(inp){ const b=inp._dpBtn; if(!b) return; const v=inp.value; b.t
 function dpUpgrade(root){
   (root||document).querySelectorAll('input[type=date]:not(.dpOn)').forEach(inp=>{
     inp.classList.add("dpOn");
-    const b=document.createElement("button"); b.type="button"; b.className="dpBtn"; if(inp.title) b.title=inp.title;
+    const b=document.createElement("button"); b.type="button"; b.className="dpBtn";
+    if(inp.title) b.title=inp.title;
+    const al=inp.getAttribute("aria-label")||inp.title||(inp.labels&&inp.labels[0]&&inp.labels[0].textContent.trim());
+    if(al) b.setAttribute("aria-label",al);
     inp._dpBtn=b; inp.after(b);
     // a value set by code (renderPlanTo, a reset…) repaints the button too
     const P=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
@@ -6488,6 +6526,8 @@ function generateIronBaseline(){
    shifts, matrix capacity, workforce rows — as if a full one had been uploaded. Regenerating replaces it;
    a new sidur upload ends it. The empty sidur's own rows (statuses, blanks) stay the base. */
 function adoptIronSidur(out){
+  state._adoptUndo={schedRows:state.schedRows,unallocRows:state.unallocRows,vacations:state.vacations,
+    rosterCap:new Map(state.rosterCap),rosterCapSkill:{...state.rosterCapSkill},roster:(state.roster||[]).map(r=>({...r}))};
   const metaOf=n=>{ const m=state.rosterMeta.get(n)||{}, e=(state.iron&&state.iron.emps.get(n))||{};
     return {team:m.team||e.team||"",skill:m.skill||e.skill||"",site:m.site||e.site||""}; };
   const hrs=a=>(toMinW(a.e)-toMinW(a.s))/60;
@@ -6516,6 +6556,11 @@ async function runGenerator(){
   const b=document.getElementById("schBanner");
   b.textContent=schDoneMsg(out,true);
   b.classList.add("show");
+  { const mkL=(txt,fn)=>{ const a=document.createElement("button"); a.type="button"; a.className="linklike"; a.style.marginInlineStart="10px"; a.textContent=txt; a.addEventListener("click",fn); return a; };
+    b.append(mkL(lang==="he"?"📅 פתיחה במטריצה":"📅 Open in Matrix",()=>{ state.week=schWeek(); state.matrixView="optimized"; showPage("matrix"); }),
+      mkL(lang==="he"?"☕ הפסקות":"☕ Breaks",()=>{ state.brkDate=schWeek(); showPage("breaks"); }));
+    if(state._adoptUndo) b.append(mkL(lang==="he"?"↶ ביטול אימוץ":"↶ Undo adopt",()=>{ const u=state._adoptUndo; state._adoptUndo=null; if(!u) return;
+      Object.assign(state,u); rebuildRosterCoverage(); updatePortalStatus(); saveData(); renderAll(); })); }
   renderSchedulerResults(out);
 }
 /* ============================================================
@@ -6586,8 +6631,8 @@ function calcRosterDelta(out){
    on one side only, which inflated the gain.) */
 function projectedMetricDelta(out){
   if(!schWeek()||!state.days.size) return null;
-  const S=state.settings, effShare=Math.max(0.05,availShare(S)*(state.calib||1));
-  const sc=state.capSkills, skillOf=n=>((state.rosterMeta.get(n)||{}).skill||"").trim();
+  const S=state.settings;
+  const sc=state.capSkills, skillOf=n=>((state.rosterMeta.get(n)||{}).skill||(state.iron&&state.iron.emps.get(n)&&state.iron.emps.get(n).skill)||"").trim();
   const ans=n=>{ const sk=skillOf(n); return !sc||!sc.length||!sk||sc.includes(sk); };
   const count=list=>{ const m={}; list.forEach(a2=>{ if(!a2.s||!a2.e||!ans(a2.name)) return;
     for(const tm of halfHoursBetween(a2.s,a2.e)){ const k=a2.ds+"|"+tm; m[k]=(m[k]||0)+1; } }); return m; };
@@ -6595,13 +6640,14 @@ function projectedMetricDelta(out){
   const orig=count(state.schedRows.filter(r=>wk.has(r.ds))), opt=count(out.asg);
   let vol=0,accO=0,accN=0;
   for(const ds of wk){
-    const c=computeDay(ds); if(!c) continue;
+    const c=computeDay(ds), di=fromISO(ds).getDay(); if(!c) continue;
     for(const row of c.rows){
       if(!row.rec||row.closed||row.exc||row.nodata||!(row.rec.volume>0)) continue;
-      const k=ds+"|"+row.tm, v=row.rec.volume;
-      const pO=evalInterval(v,row.rec.aht,Math.round((orig[k]||0)*effShare),S,row.rec.mpt);
-      const pN=evalInterval(v,row.rec.aht,Math.round((opt[k]||0)*effShare),S,row.rec.mpt);
-      vol+=v; accO+=primVal(pO)*v; accN+=primVal(pN)*v;
+      const k=ds+"|"+row.tm, v=row.rec.volume, eff=row.eff||effShareAt(ds,row.tm,S), trn=traineeAt(ds,di,row.tm);
+      const bi=c.forecast&&state.slotBias&&state.slotBias[di+"|"+row.tm], bAdj=bi?(S.primaryMetric==="tsf"?(S.tsfT===30?bi.t30||0:0):(bi.ar||0)):0;
+      const pO=evalInterval(v,row.rec.aht,Math.round(((orig[k]||0)+trn)*eff),S,row.rec.mpt);
+      const pN=evalInterval(v,row.rec.aht,Math.round(((opt[k]||0)+trn)*eff),S,row.rec.mpt);
+      vol+=v; accO+=Math.min(1,Math.max(0,primVal(pO)+bAdj))*v; accN+=Math.min(1,Math.max(0,primVal(pN)+bAdj))*v;
     }
   }
   return vol?{before:accO/vol,after:accN/vol}:null;
@@ -6650,7 +6696,7 @@ function renderSchedAudit(out){
       ws.need>0?t("saKpiShortSub",{p:Math.round(ws.a/ws.need*100),d:fmt1(ws.a/Math.max(1,ws.days))}):"",t("saKpiShortTip"));
     const nExt=out.asg.filter(a=>a.ext).length;
     mk(out.asg.filter(a=>a.src==="moved").length,t("saKpiMoved"),null,nExt?t("saKpiExtSub",{n:nExt}):""); }
-  if(pd){ const d2=(pd.after-pd.before)*100;
+  if(pd&&(!gen||schWeek()===wfWeek())){ const d2=(pd.after-pd.before)*100;
     mk((d2>=0?"+":"")+d2.toFixed(1)+"%",t("saKpiMetric",{m:primName()}),d2>=0?"var(--emerald)":"var(--crimson)"); }
   if(reqs.length) mk(totB,t("saKpiBreach"),totB?"var(--crimson)":"var(--emerald)"); // only when there ARE rules
   // ---- coverage audit: each rule, plainly — is it covered, and if not, why ----
@@ -6825,8 +6871,9 @@ function explainDay(out,ds){
     list.forEach(sh=>halfHoursBetween(sh.s,sh.e).forEach(tm=>{ if(m[tm]!=null) m[tm]++; })); return m; };
   const before=count(state.schedRows.filter(r=>r.ds===ds&&r.s&&r.e&&inScope(r.name)));
   const after=count(out.asg.filter(a=>a.ds===ds&&inScope(a.name)));
-  const orig=new Map(state.schedRows.filter(r=>r.ds===ds&&r.s&&r.e).map(r=>[r.name,r]));
-  const moved=out.asg.filter(a=>a.ds===ds&&a.src==="moved").map(a=>{ const o=orig.get(a.name);
+  const orig=new Map(); state.schedRows.filter(r=>r.ds===ds&&r.s&&r.e).forEach(r=>{ const a=orig.get(r.name)||[]; a.push(r); orig.set(r.name,a); });
+  const moved=out.asg.filter(a=>a.ds===ds&&a.src==="moved").map(a=>{ const list=orig.get(a.name)||[];
+    const o=list.find(x=>x.s!==a.s&&Math.abs((toMinW(x.e)-toMinW(x.s))-(toMinW(a.e)-toMinW(a.s)))<=5)||list[0];
     return o&&o.s!==a.s?{name:a.name,os:o.s,oe:o.e,s:a.s,e:a.e}:null; }).filter(Boolean);
   const mins=x=>{ const[h,m]=x.split(":").map(Number); return h*60+m; };
   moved.sort((a,b)=>Math.abs(mins(b.s)-mins(b.os))-Math.abs(mins(a.s)-mins(a.os)));
@@ -7296,12 +7343,13 @@ function renderScheduler(){
         renderScheduler();
       });
       row.appendChild(ed);
-      const del=document.createElement("button"); del.className="xbtn"; del.textContent="✕";
+      const del=document.createElement("button"); del.className="xbtn"; del.textContent="✕"; del.title=t("remove"); del.setAttribute("aria-label",t("remove")+" "+c.name);
       del.addEventListener("click",()=>{ state.weeklyConstraints.splice(i,1); renderScheduler(); saveData(); });
       row.appendChild(del);
       cl.appendChild(row);
     });
   }
+  { const cmD=document.getElementById("cmDate"); if(cmD&&!cmD.value&&schWeek()) cmD.value=schWeek(); }
   document.getElementById("schChipFc").textContent=t("schChipFc",{n:state.days.size});
   // the optimizer's raw material is the CURRENT sidur week
   const wkSet=new Set(schWeek()?weekDates(schWeek()):[]);
@@ -7311,7 +7359,7 @@ function renderScheduler(){
   // no sidur shifts in the selected week → nothing to move; the button stays gated
   const run=document.getElementById("schRun"), gate=document.getElementById("schGate");
   const ready=weekShifts>0&&state.days.size>0;
-  if(run) run.disabled=!ready;
+  if(run){ run.disabled=!ready; run.title=ready?"":(lang==="he"?"נדרשים תחזית וסידור עבודה עם משמרות לשבוע זה":"Requires forecast and a sidur with shifts for this week"); }
   // the sidur is loaded but has no hours yet (and an iron exists) → say so, offer the iron path
   const gen0=state.settings.schedMode==="generateIron";
   const emptySidur=!ready&&!gen0&&!!state.iron&&weekShifts===0&&state.rosterMeta.size>0&&!!schWeek();
@@ -7326,7 +7374,7 @@ function renderScheduler(){
   if(gcv) gcv.textContent=t("schChipGenCov",{n:reqN});
   const genReady=!!state.iron; // no forecast → the iron as is
   const gr=document.getElementById("schGenRun"), gg=document.getElementById("schGenGate");
-  if(gr) gr.disabled=!genReady;
+  if(gr){ gr.disabled=!genReady; gr.title=genReady?"":(lang==="he"?"נדרש גיליון סידור ברזל":"Requires an iron base sheet"); }
   if(gg) gg.style.display=genReady?"none":"block";
   renderSchWeek();
   { // the folded prep section says what's already set — and what is still required — no need to open it to know
@@ -7340,9 +7388,17 @@ function renderScheduler(){
     if(wn){ wn.style.display=n?"":"none";
       if(n){ wn.innerHTML="ℹ️ "+t("schWiNote",{n})+" "; const b=document.createElement("button"); b.className="linklike";
         b.textContent=t("wiExport"); b.addEventListener("click",()=>exportWhatIf(schWeek())); wn.appendChild(b); } } }
+  { const sb=document.getElementById("schBrief"), wk=schWeek();
+    if(sb){ if(wk&&state.days.size&&weekShifts>0){
+        let shH=0; weekDates(wk).forEach(ds=>{ const c=computeDay(ds); if(c) c.rows.forEach(r=>{ if(r.rec&&!r.closed&&!r.exc&&!r.nodata) shH+=Math.max(0,r.reqEff-r.sched)*0.5; }); });
+        sb.hidden=false; sb.textContent=shH>=0.5
+          ?(lang==="he"?`💡 שבוע ${isoWeek(wk)}: חוסר בסיסי של ${hU(shH)} לפני שיבוץ — לחצו להרצה לסגירת הפערים`:`💡 Week ${isoWeek(wk)}: ${hU(shH)} baseline shortage — click Run to close gaps`)
+          :(lang==="he"?`✓ שבוע ${isoWeek(wk)}: כל השבוע מכוסה כבר בסידור הנוכחי`:`✓ Week ${isoWeek(wk)}: already fully covered by the current sidur`);
+      }else sb.hidden=true; } }
   applySchedMode(); // show/hide the mode-specific blocks + relabel shared titles
   // paint a persisted result once, so a refresh keeps the optimized sidur visible
-  if(state._schedRestore&&state._schedOut){ state._schedRestore=false; renderSchedulerResults(state._schedOut); }
+  if(state._schedRestore&&state._schedOut){ state._schedRestore=false; renderSchedulerResults(state._schedOut);
+    const bn=document.getElementById("schBanner"); if(bn&&!bn.textContent.trim()){ bn.textContent=schDoneMsg(state._schedOut,state.settings.schedMode==="generateIron"); bn.className="banner show"; } }
 }
 /* toggle the mode-specific blocks and relabel the shared output titles by state.schedMode.
    Inputs + run action are per-mode; the output cards (schedule, pool, gaps, audit) are shared. */
@@ -7885,7 +7941,11 @@ document.getElementById("cmAdd").addEventListener("click",()=>{
   if(!name||!ds){ showToast("⚠ "+t("cmMissing"),false); return; }
   const s=document.getElementById("cmStart").value||null;
   const e=document.getElementById("cmEnd").value||null;
-  state.weeklyConstraints.push({name,ds,s,e,type:document.getElementById("cmType").value});
+  const tp=document.getElementById("cmType").value;
+  if((s&&!e)||(!s&&e)||(s&&e&&toMinW(s)>=toMinW(e))){
+    showToast(lang==="he"?"חלון שעות לא תקין — שעת הסיום חייבת להיות אחרי ההתחלה":"Invalid time window — end time must be after start time",false); return;
+  }
+  state.weeklyConstraints.push({name,ds,s,e,type:tp});
   document.getElementById("cmName").value="";
   renderScheduler(); saveData(); // did-you-mean fires immediately for typos
   showToast("✅ "+t("cmAddOk",{n:name}),true);
@@ -8163,7 +8223,7 @@ function auditForecast(){
   const audit={imp:0,aht:0,far:0,measured:0};
   const today=new Date(), MS=86400000;
   for(const [ds,dm] of state.days){
-    if(Math.abs(fromISO(ds)-today)>400*MS) audit.far++;
+    const dt=fromISO(ds); if(dt-today>400*MS||dt.getFullYear()<2018) audit.far++;
     for(const r of dm.values()){
       if(r.answered>0) audit.measured++;
       if((r.answered>r.volume)||(r.ans30>r.volume)) audit.imp++;
@@ -8812,7 +8872,7 @@ function calibrateModel(){
 /* optional queue-file columns: what each one ADDS. A chip turns ✓ when the loaded file has it. */
 const FC_EXTRAS=[
   {k:"answered",has:r=>r.answered>0},{k:"login",has:r=>r.login>0},{k:"occup",has:r=>r.occup>0},
-  {k:"ans30",has:r=>r.ans30>0},{k:"mpt",has:r=>r.mpt>0},{k:"agents",has:r=>r.agents>0},{k:"commit",has:()=>false}]; // commit = the committed-hours file (its own drop)
+  {k:"ans30",has:r=>r.ans30>0},{k:"mpt",has:r=>r.mpt>0},{k:"agents",has:r=>r.agents>0},{k:"commit",has:()=>!!(state.commit&&state.commit.size)}]; // commit = the committed-hours file (its own drop)
 function renderFcExtras(){
   const box=document.getElementById("fcExtras"); if(!box) return;
   const found=new Set();
@@ -8854,12 +8914,20 @@ function updatePortalStatus(){
       if(au[k]){ full.push(t(lk,{n:au[k]})); short.push(t(sk,{n:au[k]})); } });
     issueLine(fs,state.fcSkipped,short,full,"dzForecast");
     fs.style.display="block";
-  }
+  }else{ fs.style.display="none"; fs.textContent=""; }
+  const hasRo=!!(state.rosterCap.size||state.rosterCapWeekly.size||state.rosterMeta.size); // a sidur with no hours is still loaded
   document.getElementById("dzForecast").classList.toggle("loaded",!!state.days.size);
-  document.getElementById("homeNext").hidden=!state.days.size;
+  { const hn=document.getElementById("homeNext"), hnb=hn&&hn.querySelector("button"), hb=document.getElementById("homeBrief");
+    hn.hidden=!state.days.size&&!hasRo;
+    if(hnb){ hnb.dataset.goto=state.days.size?"matrix":"workforce";
+      hnb.textContent=state.days.size?t("homeNext"):t("tabWorkforce"); }
+    if(hb){ if(state.days.size&&hasRo){ const wk=sidurWeek();
+        hb.hidden=false; hb.textContent=lang==="he"
+          ?`✓ המערכת מוכנה — תחזית (${state.days.size} ימים) + סידור${wk?" שבוע "+isoWeek(wk):""}. המשיכו למטריצה לבדיקת כיסוי.`
+          :`✓ Ready — forecast (${state.days.size} days) + sidur${wk?" week "+isoWeek(wk):""}. Open Matrix to review coverage.`;
+      }else hb.hidden=true; } }
   renderFcExtras();
   const rs=document.getElementById("roStatus");
-  const hasRo=!!(state.rosterCap.size||state.rosterCapWeekly.size||state.rosterMeta.size); // a sidur with no hours is still loaded
   document.getElementById("dzRoster").classList.toggle("loaded",hasRo);
   if(hasRo){
     // the sidur's own dates → its week(s)
@@ -8867,6 +8935,7 @@ function updatePortalStatus(){
     for(const k of state.rosterCap.keys()){ const d=k.slice(0,10); if(/^\d{4}-/.test(d)) ds.add(d); }
     for(const r of state.schedRows||[]) if(r.ds) ds.add(r.ds);
     for(const r of (state.unallocRows||[]).concat(state.vacations||[])) if(r.ds) ds.add(r.ds);
+    for(const d of state.rosterDates||[]) if(/^\d{4}-/.test(d)) ds.add(d);
     const all=[...ds].sort(), parts=[];
     if(all.length){
       const w0=sundayOf(all[0]), w1=sundayOf(all[all.length-1]), a=fmtDs(all[0]), b=fmtD(all[all.length-1]);
@@ -8878,16 +8947,12 @@ function updatePortalStatus(){
     rs.textContent="✅ "+parts.join(" · ");
     rs.style.color="";
     issueLine(rs,state.roSkipped,[],[],"dzRoster");
-    if(state.rosterCap.size&&state.minDate){ // dated roster with zero overlap = silent no-op; warn instead
-      let overlap=false;
-      for(const k of state.rosterCap.keys()){
-        const d=k.slice(0,10);
-        if(d>=state.minDate&&d<=state.horizonISO){ overlap=true; break; }
-      }
-      if(!overlap){ rs.textContent+=" "+t("roNoOverlap"); rs.style.color="var(--amber)"; }
+    if(all.length&&state.minDate){ // dated roster with zero overlap = silent no-op; warn without clobbering issueLine
+      const overlap=all.some(d=>d>=state.minDate&&d<=state.horizonISO);
+      if(!overlap){ const sp=document.createElement("span"); sp.className="iss"; sp.textContent=" "+t("roNoOverlap"); rs.appendChild(sp); }
     }
     rs.style.display="block";
-  }
+  }else{ rs.style.display="none"; rs.textContent=""; }
 }
 
 /* ---------------- Forward forecasting ---------------- */
@@ -9135,9 +9200,10 @@ function forecastDay(ds){
   const holN=holK&&state.holidayFactorN?state.holidayFactorN[holK]||0:0;
   const preKind=!tgtLvl&&state.preDates?state.preDates.get(ds)||null:null;
   const extTag=extAt(ds)!==1?extCalTag(ds):null, extN=extTag&&state.extFactorN?state.extFactorN[extTag]||0:0;
-  (state._why=state._why||new Map()).set(ds,{n:dailyNorm,cf,hf,base:baseDay,lvl,fast:!!fx,ev:evX,cu:cuX,wk:weeksAhead,tot:dayForecast,
+  { const why=state._why=state._why||new Map(); if(why.size>=800) why.delete(why.keys().next().value);
+    why.set(ds,{n:dailyNorm,cf,hf,base:baseDay,lvl,fast:!!fx,ev:evX,cu:cuX,wk:weeksAhead,tot:dayForecast,
     di,domDay,domFri,domN,holLvl:tgtLvl||null,holName:tgtLvl?holidayName(ds):"",holFri:!!(holK&&holK.endsWith("|F")),holN,
-    preKind,preN:preKind&&state.preInfo&&state.preInfo[preKind]?state.preInfo[preKind].n:0,extTag,extN,evNames:evo.names||[]}); // 🔬 how this day was built (read by Forecast Explainability & Analyst Mode)
+    preKind,preN:preKind&&state.preInfo&&state.preInfo[preKind]?state.preInfo[preKind].n:0,extTag,extN,evNames:evo.names||[]}); } // 🔬 how this day was built (read by Forecast Explainability & Analyst Mode)
 
   const useFriProfile=(tgtLvl==="eve")&&state.series[5]&&Object.keys(state.series[5]).length>=3;
   const profDi=useFriProfile?5:di;
@@ -9603,7 +9669,11 @@ function lensFrom(){ const today=iso(new Date()), f=state.maxDate?addDays(state.
   if(state.iron||!state.horizonISO||state.horizonISO>=today) return today;
   return f<today?f:today; }
 function lensScale(ds){
-  const S=state.settings; if(S.capLens!=="real") return 1;
+  const S=state.settings;
+  if(S.capLens!=="real"){
+    if(!S.hcOverride) return 1;
+    const SH=scopeHc(); return (SH.overridden&&SH.fileHc>0)?SH.hc/SH.fileHc:1;
+  }
   const key=[S.attrition,S.headcount,!!S.hcOverride,state._crsVer||0,state._holVer||0,state.maxDate,state.horizonISO,state.iron?state.iron.emps.size:0,JSON.stringify(state.capSkills||[]),S.recruitBasis,iso(new Date())].join("|");
   let C=state._lensC; if(!C||C.key!==key) C=state._lensC={key,m:new Map()};
   const hit=C.m.get(ds); if(hit!=null) return hit;
@@ -10070,20 +10140,25 @@ function skillDot(sk){
    of showing a dead toolbar skeleton ---- */
 function ensureEmptyState(pageId){
   const page=document.getElementById("page-"+pageId); if(!page) return false;
-  const hasData=state.days.size||state.rosterCap.size||state.iron||state.schedRows.length;
-  page.classList.toggle("isEmpty",!hasData&&pageId!=="recruit");
+  const hasRo=!!(state.rosterCap.size||state.iron||state.schedRows.length||state.roster.length);
+  const hasData=pageId==="matrix"||pageId==="trends"?state.days.size>0
+    :pageId==="workforce"?hasRo
+    :!!(state.days.size||hasRo);
+  page.classList.toggle("isEmpty",!hasData&&(pageId!=="recruit"||!(state.cohorts&&state.cohorts.length)));
   let es=page.querySelector(".emptyState");
   if(hasData){ if(es) es.remove(); return false; }
   if(!es){
     es=document.createElement("div"); es.className="emptyState banner tip";
     es.style.cssText="display:block;text-align:center;font-size:.95rem;padding:22px";
-    es.innerHTML=`📂 ${t("emptyState")} `;
-    const b2=document.createElement("button"); b2.className="btn navy"; b2.style.marginInlineStart="10px";
-    b2.textContent=t("emptyStateBtn");
+    const sp=document.createElement("span"); sp.className="esTxt";
+    const b2=document.createElement("button"); b2.type="button"; b2.className="btn navy"; b2.style.marginInlineStart="10px";
     b2.addEventListener("click",()=>showPage("home"));
-    es.appendChild(b2);
+    es.append(sp,b2);
     page.insertBefore(es,page.firstElementChild);
   }
+  const sp=es.querySelector(".esTxt"), b2=es.querySelector("button");
+  if(sp) sp.textContent=`📂 ${t("emptyState")} `;
+  if(b2) b2.textContent=t("emptyStateBtn");
   return true;
 }
 /* queue-scope selector on the matrix toolbar — checkboxes per skill, modular */
@@ -10135,6 +10210,10 @@ function renderMatrix(){
 function renderMatrixBody(){
   renderSkillScope();
   const tbl=document.getElementById("matrixTable"); tbl.innerHTML="";
+  if(!state.week){
+    tbl.innerHTML=`<tbody><tr><td style="padding:18px;text-align:center;color:var(--muted)">${lang==="he"?"אין שבוע פעיל להצגה — בחרו שבוע או טענו תחזית מדף הבית.":"No active week to display — pick a week or load a forecast from Home."}</td></tr></tbody>`;
+    const mb=document.getElementById("mxBrief"); if(mb) mb.hidden=true; return;
+  }
   if(ensureEmptyState("matrix")) return;
   if(!state.week) return;
   // no standing sentence above the grid: when all is well, say nothing. Only an ACTIONABLE
@@ -10309,10 +10388,14 @@ function renderMatrixBody(){
         const h0=cu.last&&tm.endsWith(":30")&&addHalf(cu.last.tm)===tm?cu.last:null, hV=h0?h0.vol+row.rec.volume:0;
         cu.last={tm,vol:row.rec.volume,acc:v*row.rec.volume};
         const trn=traineeAt(ds,di,tm), trO=(state.trainees||{})[sundayOf(ds)];
+        const prov=capSource(ds,di,tm)==="roster"?(lang==="he"?"מקור איוש: סידור":"Staffing: sidur"):(state.iron?(lang==="he"?"מקור איוש: ברזל":"Staffing: iron base"):(lang==="he"?"מקור איוש: עמודת קובץ":"Staffing: queue file"));
         td.title=[cu.vol>0?t("mxCum",{a:cu.from,b:addHalf(tm),v:pct(cu.acc/cu.vol),n:Math.round(cu.vol).toLocaleString()}):"",
-          hV>0?t("mxHour",{a:h0.tm,b:addHalf(tm),n:Math.round(hV).toLocaleString(),v:pct((h0.acc+v*row.rec.volume)/hV)}):"", row.abs!=null?t("mxAbs",{p:Math.round(row.abs*100)}):"", row.unav!=null?t("mxUnav",{p:Math.round(row.unav*100)}):"", verd,
+          hV>0?t("mxHour",{a:h0.tm,b:addHalf(tm),n:Math.round(hV).toLocaleString(),v:pct((h0.acc+v*row.rec.volume)/hV)}):"", prov, row.abs!=null?t("mxAbs",{p:Math.round(row.abs*100)}):"", row.unav!=null?t("mxUnav",{p:Math.round(row.unav*100)}):"", verd,
           trn>0?"🎓 "+t("trnCell",{t:trn,n:traineeN(ds,di),p:trO.pct}):"", offPrim&&(short||over)?t("mxVerdMetric",{p:primName()}):""].filter(Boolean).join("\n");
+        td.tabIndex=0; td.setAttribute("role","button");
         td.addEventListener("click",e=>{ if(e.target.closest(".whoLnk")){ e.stopPropagation(); openWho(ds,tm); return; } openEditor(e,ds,tm,di); }); // 👥 the reps number = who
+        td.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openEditor(e,ds,tm,di); } });
+        const wl=td.querySelector(".whoLnk"); if(wl){ wl.tabIndex=0; wl.setAttribute("role","button"); wl.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); e.stopPropagation(); openWho(ds,tm); } }); }
       }
       tr.appendChild(td);
     });
@@ -10321,6 +10404,15 @@ function renderMatrixBody(){
   tbl.appendChild(tbody);
   { const l=document.getElementById("mxRetLeg"); if(l) l.style.display=tbl.querySelector(".retPill,.retCauseTag")?"":"none"; }
   { const l=document.getElementById("mxWhoLeg"); if(l) l.style.display=tbl.querySelector(".whoLnk")?"":"none"; } // 👥 the key, only when the names exist // the ↩ key, only with its marks
+  { const mb=document.getElementById("mxBrief");
+    if(mb){
+      const totV=cum.reduce((a,x)=>a+x.vol,0), totA=cum.reduce((a,x)=>a+x.acc,0);
+      if(totV>0){ const avgM=totA/totV, tgt=state.settings.target/100;
+        mb.hidden=false;
+        mb.innerHTML=`<span>${avgM>=tgt?"✓":"⚠"} <b>${pct(avgM)}</b> ${primName()} (${lang==="he"?"יעד":"target"} ${state.settings.target}%) · ${shortCount?(lang==="he"?`${shortCount} אינטרוולים בחוסר (שיא −${maxDef} נציגים)`:`${shortCount} short intervals (peak −${maxDef} reps)`):(lang==="he"?"כל האינטרוולים מכוסים":"all intervals covered")}</span>`
+          +(state._optView?` <button type="button" class="linklike" onclick="showPage('scheduler')">${lang==="he"?"⚡ עריכה בשיבוץ האוטומטי ←":"⚡ Edit in Auto-Scheduler →"}</button>`:"");
+      }else mb.hidden=true;
+    } }
   // frame today's column top-to-bottom (box-shadow, so tier colors stay intact)
   if(todayIdx>=0) tbody.querySelectorAll("tr").forEach(tr=>{ const c=tr.children[todayIdx+1]; if(c) c.classList.add("todayCol"); });
   state._mxDay=todayDs; mxTimeMarks();
@@ -10543,6 +10635,7 @@ function trendDayStat(ds){
   const fcB=fc?prodBacktest():null, fcRho=fcB?fcB.rho:null, fcOcc=fc?occMaxHist():0; let fcServed=0,fcWork=0,fcNet=0,fcHas=false;
   for(const [tm,rec] of sd.src){
     if(state.exceptions.has(ds+"|"+tm)) continue;
+    if(fc&&dayIdx===5&&tm>=friLimit()) continue;
     // ⏱ no-shows by the hour + a history half hour on the committed hours — exactly as the matrix (computeDay)
     const aH=absAt(ds,tm), cmB=aH!=null&&!fc?commitAt(ds,tm):null, avH=hrAvail(ds,tm,S,aH), effRow=avH==null?effShareG:Math.max(0.05,avH*(state.calib||1));
     const sched=cmB!=null?Math.round(cmB):capacityFor(ds,dayIdx,tm,rec)+injectionAgents(dayIdx,tm)+traineeAt(ds,dayIdx,tm); // 🎓 same as the matrix
@@ -10603,8 +10696,8 @@ function trendDayStat(ds){
   // productivity & occupancy are computed from it instead of the scheduling model:
   //   productivity = answered calls ÷ net login hours
   //   occupancy    = handled workload (answered × AHT) ÷ (net login hours × 3600)
-  const netHrs=loginHrs>0?loginHrs:schedHrs*availShare(S);
-  const prodN=loginHrs>0?(answered>0?ansL:volL):(answered>0?answered:vol);
+  const netHrs=loginHrs>0?loginHrs:(fc?0:schedHrs*availShare(S));
+  const prodN=netHrs>0?(loginHrs>0?(answered>0?ansL:volL):(answered>0?answered:vol)):0;
   const netProd=netHrs>0?prodN/netHrs:0;
   let occWork=loginHrs>0?(answered>0?workL:workVL):(answered>0?handledWork:work);
   const occDen=loginHrs>0?loginHrs*3600:cap;
@@ -11075,18 +11168,20 @@ function renderTrends(){
     tr.appendChild(dth);
     const dayTd=document.createElement("td"); dayTd.textContent=dayNames[dayIdx]??""; tr.appendChild(dayTd);
     const volTd=plain(Math.round(d.vol).toLocaleString());
-    if(d.forecast){ volTd.style.cursor="pointer"; volTd.classList.add("cell");
-      volTd.addEventListener("click",e=>openTrendEditor(e,ds,Math.round(d.vol),Math.round(d.aht))); }
+    if(d.forecast){ volTd.style.cursor="pointer"; volTd.classList.add("cell"); volTd.tabIndex=0; volTd.setAttribute("role","button");
+      volTd.addEventListener("click",e=>openTrendEditor(e,ds,Math.round(d.vol),Math.round(d.aht)));
+      volTd.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openTrendEditor(e,ds,Math.round(d.vol),Math.round(d.aht)); } }); }
     tr.appendChild(volTd);
     tr.appendChild(tintIf(d.ar,isAr));
     const ahtTd=plain(fmtSec(d.aht));
-    if(d.forecast){ ahtTd.style.cursor="pointer"; ahtTd.classList.add("cell");
-      ahtTd.addEventListener("click",e=>openTrendEditor(e,ds,Math.round(d.vol),Math.round(d.aht))); }
+    if(d.forecast){ ahtTd.style.cursor="pointer"; ahtTd.classList.add("cell"); ahtTd.tabIndex=0; ahtTd.setAttribute("role","button");
+      ahtTd.addEventListener("click",e=>openTrendEditor(e,ds,Math.round(d.vol),Math.round(d.aht)));
+      ahtTd.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openTrendEditor(e,ds,Math.round(d.vol),Math.round(d.aht)); } }); }
     tr.appendChild(ahtTd);
     tr.appendChild(plain(Math.round(d.grossH).toLocaleString()));
     if(hasNet) tr.appendChild(plain(d.netH>0?Math.round(d.netH).toLocaleString():"—"));
     tr.appendChild(plain(d.netProd.toFixed(1)));
-    tr.appendChild(tinted(d.occ,d.occ>=.65&&d.occ<=.92?"tier-good":"tier-warn"));
+    { const occTd=tinted(d.occ,d.occ>=.65&&d.occ<=.92?"tier-good":(d.occ<.5||d.occ>.95?"tier-warn":"")); occTd.title=lang==="he"?"טווח תעסוקה בריא: 65%–92%":"Healthy occupancy band: 65%–92%"; tr.appendChild(occTd); }
     tr.appendChild(tintIf(d.tsf,!isAr));
     if(show60) tr.appendChild(plain(pct(d.tsf60)));
     tr.appendChild(goalCell(isAr?d.ar:d.tsf));
@@ -11123,12 +11218,13 @@ function renderTrends(){
     tr.appendChild(plain(Math.round(g.gross).toLocaleString()));
     if(hasNet) tr.appendChild(plain(g.netH>0?Math.round(g.netH).toLocaleString():"—"));
     tr.appendChild(plain(g.prod.toFixed(1)));
-    tr.appendChild(tinted(g.occ,g.occ>=.65&&g.occ<=.92?"tier-good":"tier-warn"));
+    { const occTd=tinted(g.occ,g.occ>=.65&&g.occ<=.92?"tier-good":(g.occ<.5||g.occ>.95?"tier-warn":"")); occTd.title=lang==="he"?"טווח תעסוקה בריא: 65%–92%":"Healthy occupancy band: 65%–92%"; tr.appendChild(occTd); }
     tr.appendChild(tintIf(g.tsf,!isAr));
     if(show60) tr.appendChild(plain(pct(g.tsf60)));
     tr.appendChild(goalCell(isAr?g.ar:g.tsf));
-    tr.dataset.k=g.k;
+    tr.dataset.k=g.k; tr.tabIndex=0; tr.setAttribute("role","button");
     tr.addEventListener("click",()=>drill(g));
+    tr.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); drill(g); } });
     return tr;
   };
   const drill=g=>{ // drill: the period's own days; the breadcrumb leads back
@@ -11139,7 +11235,19 @@ function renderTrends(){
       document.querySelectorAll("#trGroup button").forEach(b=>b.classList.toggle("active",b.dataset.g==="day"));
       renderTrends(); window.scrollTo(0,0); }
   };
+  { const tb=document.getElementById("trBrief");
+    if(tb){ if(T.vol>0){ const avgM=isAr?T.arW/T.vol:T.tsfW/T.vol;
+        tb.hidden=false; tb.textContent=(avgM>=S.target/100?"✓ ":"⚠ ")+(lang==="he"
+          ?`${T.met}/${T.days} ימים ביעד · ממוצע ${primName()}: ${pct(avgM)} (יעד ${S.target}%)`
+          :`${T.met}/${T.days} days on target · avg ${primName()}: ${pct(avgM)} (target ${S.target}%)`);
+      }else tb.hidden=true; } }
   const list=G==="day"?rowsData:groupTrendRows(rowsData,G), builder=G==="day"?buildRow:buildGroupRow;
+  if(!list.length){
+    const er=document.createElement("tr"), td=document.createElement("td"); td.colSpan=NCOL; td.style.cssText="padding:18px;text-align:center;color:var(--muted)";
+    td.innerHTML=(lang==="he"?"אין תאריכים בטווח שנבחר. ":"No dates in the selected range. ")+`<button type="button" class="linklike" id="trRstRng">${lang==="he"?"איפוס טווח":"Reset range"}</button>`;
+    er.appendChild(td); tbody.appendChild(er);
+    const rb=td.querySelector("#trRstRng"); if(rb) rb.addEventListener("click",()=>{ state.trendFrom=null; state.trendTo=null; const f=document.getElementById("trFrom"), to=document.getElementById("trTo"); if(f) f.value=""; if(to) to.value=""; renderTrends(); });
+  }
   // 📊 the same periods as charts: click a period = open it (week/month → its days; a day → its row)
   renderTrendDash(list,G,src=>{ if(G!=="day"){ drill(src); return; }
     const row=document.querySelector(`#trendsTable tr[data-ds="${src.ds}"]`);
@@ -11152,7 +11260,10 @@ function renderTrends(){
         back.addEventListener("click",trendBack);
         const sep=document.createElement("span"); sep.textContent="›";
         const cur=document.createElement("b"); cur.textContent=c.label; cur.style.color="var(--ink)";
-        cb.append(back,sep,cur); } } }
+        const mxBtn=document.createElement("button"); mxBtn.type="button"; mxBtn.className="linklike"; mxBtn.style.marginInlineStart="auto";
+        mxBtn.textContent=lang==="he"?"📅 פתיחה במטריצה ←":"📅 Open in Matrix →";
+        mxBtn.addEventListener("click",()=>{ const w=sundayOf(state.trendFrom); if(w){ state.week=w; const sel=document.getElementById("weekSelect"); if(sel) sel.value=w; } showPage("matrix"); });
+        cb.append(back,sep,cur,mxBtn); } } }
   /* chunked materialization: 150 rows at a time keeps the DOM small on
      multi-year ranges; totals above already cover the entire range */
   const CHUNK=150;
@@ -11183,10 +11294,10 @@ function renderTrends(){
   // guidance only when there's something to act on (forecast rows in range)
   { const h=document.getElementById("trHint");
     if(h){ const anyFc=rowsData.some(r=>r.forecast)&&state._trHelp; h.style.display=anyFc?"":"none";
-      const hb=document.getElementById("trHelpBtn"); if(hb){ hb.style.display=rowsData.some(r=>r.forecast)?"":"none"; hb.classList.toggle("on",!!state._trHelp); }
+      const hb=document.getElementById("trHelpBtn"); if(hb){ hb.style.display=rowsData.some(r=>r.forecast)?"":"none"; hb.classList.toggle("on",!!state._trHelp); hb.setAttribute("aria-expanded",String(!!state._trHelp)); }
       if(anyFc){ h.innerHTML=`💡 ${t("trHint")} `;
         const a=document.createElement("button"); a.className="linklike"; a.textContent=t("trHintLink");
-        a.addEventListener("click",()=>{ showPage("settings"); openEvents(); });
+        a.addEventListener("click",()=>{ openEvents(); });
         h.appendChild(a); } } }
   syncLens("trends");
   syncCu("trends",rowsData.filter(r=>r.forecast).map(r=>r.ds));
@@ -11258,9 +11369,13 @@ function openTrendEditor(e,ds,curVol,curAht){
   const wb=document.getElementById("ceWhyBtn"); if(wb){ wb.hidden=false; wb.onclick=()=>{ ce.style.display="none"; openFcExplain(ds); }; }
   ce.style.display="block";
   placeEditor(e.currentTarget.getBoundingClientRect());
+  document.getElementById("ceVol").focus(); document.getElementById("ceVol").select();
 }
 function applyTrendEdit(ds,newVol,newAht){
   const sd=sourceDay(ds); if(!sd) return;
+  const prevSim=state.simDays.has(ds)?new Map([...state.simDays.get(ds)].map(([k,v])=>[k,{...v}])):null;
+  state.undoStack.push({trend:true,ds,prevSim});
+  if(state.undoStack.length>200) state.undoStack.shift();
   const clone=new Map(); for(const [k,v] of sd.src) clone.set(k,{...v});
   let curVol=0,curAhtW=0;
   for(const r of clone.values()){ curVol+=r.volume; curAhtW+=r.aht*r.volume; }
@@ -11275,7 +11390,8 @@ function applyTrendEdit(ds,newVol,newAht){
     }
   }
   state.simDays.set(ds,clone);
-  state.fcCache.clear(); memo.clear();
+  state.fcCache.clear();
+  saveData();
   renderAll();
 }
 
@@ -11662,6 +11778,7 @@ let coData=null;
 function renderOutlook(plan){
   const el=document.getElementById("coChart"), tip=document.getElementById("coTip");
   el.innerHTML=""; tip.style.display="none";
+  if(plan&&!plan.fromData&&!state.days.size&&!(state.cohorts&&state.cohorts.length)){ coData=null; return; }
   const base=(plan&&plan.hc>0)?plan.hc:state.settings.headcount;
   const skillF=plan?plan.skillF:null;
   if(base<=0){ coData=null; return; }
@@ -11771,14 +11888,22 @@ function recruitPlan(){
   return {skillF,sel,basis,hc,fileHc,fullN,overridden,fromData:!!pool||overridden};
 }
 function openHcInlineEdit(){
-  const host=document.getElementById("kpiHc"), btn=document.getElementById("kpiHcEdit");
+  const host=document.getElementById("kpiHc"), btn=document.getElementById("kpiHcEdit"), ov=document.getElementById("kpiHcOvr");
   if(!host||host.querySelector("input")) return;
   const plan=recruitPlan(), S=state.settings;
   const cur=plan.hc>0?plan.hc:(+S.headcount||0);
   const inp=document.createElement("input");
   inp.type="number"; inp.min="1"; inp.max="2000"; inp.step="1"; inp.className="kpiHcIn"; inp.value=cur||"";
+  inp.setAttribute("aria-label",t("kpiHcEdit"));
   host.textContent=""; host.appendChild(inp);
   if(btn) btn.style.display="none";
+  if(ov&&plan.sel.length&&plan.fileHc!=null&&plan.fullN>0){
+    ov.innerHTML=""; const note=document.createElement("span");
+    note.textContent=lang==="he"
+      ?`עריכת ${plan.sel.join(", ")} (${plan.fileHc} בקובץ מתוך ${plan.fullN}) — יעדכן יחסית את כל הצוות`
+      :`Editing ${plan.sel.join(", ")} (${plan.fileHc} of ${plan.fullN} in file) — scales whole team`;
+    ov.appendChild(note);
+  }
   let done=false;
   const finish=commit=>{
     if(done) return; done=true;
@@ -11790,7 +11915,9 @@ function openHcInlineEdit(){
         S.headcount=raw; S.hcOverride=true;
         const sh=document.getElementById("setHc"); if(sh) sh.value=raw;
         if(typeof syncHcUI==="function") syncHcUI();
-        state.fcCache.clear(); memo.clear(); saveState(); renderAll(); return;
+        state.fcCache.clear(); saveState(); renderAll(); return;
+      }else if(inp.value.trim()!==""){
+        showToast(lang==="he"?"מספר הנציגים חייב להיות בין 1 ל-2000":"Headcount must be between 1 and 2000",true);
       }
     }
     renderRecruit();
@@ -11823,10 +11950,10 @@ function renderRecruit(){
           rst.textContent=t("kpiHcReset");
           rst.addEventListener("click",()=>{
             S.hcOverride=false;
-            const fHc=state.iron&&state.iron.emps.size?state.iron.emps.size:(state.roster.length||S.headcount);
+            const fHc=wholeWorkforceHc()||S.headcount;
             S.headcount=fHc; const sh=document.getElementById("setHc"); if(sh) sh.value=fHc;
             if(typeof syncHcUI==="function") syncHcUI();
-            state.fcCache.clear(); memo.clear(); saveState(); renderAll();
+            state.fcCache.clear(); saveState(); renderAll();
           });
           ov.appendChild(rst);
         }
@@ -11997,9 +12124,10 @@ function ironGap(){
   // a rep's base: the roster's contract column → else the IRON hours (Friday by rotation) → else full time
   const baseOf=e=>{ const ir=state.iron&&state.iron.emps.get(e.name);
     if(day!=null){ if(ir&&ir.days&&ir.contracted>0) return ((ir.days[day]&&ir.days[day].h)||0)*(day===5?friP(e.name):1);
+      if(state.iron) return 0; // when iron is loaded, reps absent from iron have 0 iron base (flagged in validation)
       return day===5?0:(e.contracted>0?e.contracted:ft)/5; }
     if(e.contracted>0) return e.contracted;
-    if(!ir||!(ir.contracted>0)) return ft;
+    if(!ir||!(ir.contracted>0)) return state.iron?0:ft;
     let s=0; for(let di=0;di<6;di++) s+=((ir.days[di]&&ir.days[di].h)||0)*(di===5?friP(e.name):1); return r1(s); };
   const inDay=x=>wkSet.has(x.ds)&&(day==null||x.di===day);
   const absBy=new Map(); for(const v of state.vacations||[]) if(inDay(v)) absBy.set(v.name,(absBy.get(v.name)||0)+(v.hours||0));
@@ -12036,7 +12164,11 @@ function renderInternalRoster(){
   under.forEach(e=>{ const m=why.get(e.name); e.why=m?[...m.values()].sort((a,b)=>b.days.size-a.days.size)
     :[{key:"none",label:t("rrNoWhy"),color:"#b9c4d0",days:new Set()}]; });
   if(!under.length){
-    rw.innerHTML=`<div class="banner good" style="display:block">${t("rosterAllOk")}</div>`;
+    const matched=state.roster.some(e=>{ const m=state.rosterMeta.get(e.name)||{}; return wfPass({team:m.team,skill:m.skill,site:m.site}); });
+    if(!matched&&state.roster.length){
+      rw.innerHTML=`<div class="banner tip" style="display:block;text-align:center">${lang==="he"?"אין נציגים התואמים לסינון הנוכחי":"No reps match the current filters"} <button type="button" class="linklike" id="wfClrF">${lang==="he"?"איפוס סינון":"Reset filters"}</button></div>`;
+      const b=document.getElementById("wfClrF"); if(b) b.addEventListener("click",()=>{ state.wfFilter={team:[],site:[],day:""}; state.capSkills=null; renderAll(); });
+    }else rw.innerHTML=`<div class="banner good" style="display:block">${t("rosterAllOk")}</div>`;
     return;
   }
   const fte=Math.round(G.rec/fullTimeWeeklyHours()*10)/10;
@@ -12090,7 +12222,7 @@ function renderInternalRoster(){
       <div style="flex:1;min-width:90px;background:var(--sky-soft);border-radius:5px;height:16px;position:relative;direction:ltr" title="${esc(t("rosterDayTip",{s:e.scheduled,i:e.base}))}">
         <div style="width:${fill.toFixed(0)}%;background:${e.rec>=8?"#c94f2e":e.rec>0.4?"#e3a72f":"#b9c4d0"};height:16px;border-radius:5px"></div>
       </div>
-      ${e.rec>0.4?`<span style="min-width:56px;font-weight:700;color:${e.rec>=8?"var(--crimson)":"#8a6d1a"}">${hU(e.rec,true)}</span>`
+      ${e.rec>0.4?`<span style="min-width:56px;font-weight:700;color:${e.rec>=8?"var(--crimson)":"var(--amber)"}">${hU(e.rec,true)}</span>`
         :`<span class="mini" style="min-width:56px;text-align:center" title="${esc(t("rosterAllAbs"))}">—</span>`}</summary>`;
     det.addEventListener("toggle",()=>{ if(det.open&&!det._filled){ det._filled=true; det.insertAdjacentHTML("beforeend",dayStrip(e)); } }, {once:false});
     rw.appendChild(det);
@@ -12101,7 +12233,7 @@ function renderInternalRoster(){
     more.addEventListener("click",()=>{ state._rosterAll=!state._rosterAll; renderInternalRoster(); });
     rw.appendChild(more);
   }
-  document.getElementById("rosterCopyBtn").addEventListener("click",e2=>{
+  document.getElementById("rosterCopyBtn").addEventListener("click",async e2=>{
     e2.stopPropagation();
     const dS=t("daysShort"), dates=wk?weekDates(wk):[];
     const linesFor=x=>{ const ir=state.iron&&state.iron.emps.get(x.name), sch={};
@@ -12116,8 +12248,8 @@ function renderInternalRoster(){
     const byTeam={}; list.filter(x=>x.rec>0.4).forEach(x=>{ const L=linesFor(x); if(!L.lines.length) return; const tm=(state.rosterMeta.get(x.name)||{}).team||"—"; (byTeam[tm]=byTeam[tm]||[]).push(L); });
     const txt=Object.entries(byTeam).map(([tm,Ls])=>tlMsg(tm,t("rrTlPurpose",{w:wk?isoWeek(wk):""}),Ls.sort((a,b)=>b.tot-a.tot).flatMap(L=>L.lines))).join("\n\n");
     if(!txt){ showToast("ℹ "+t("rrCopyNone"),true); return; }
-    navigator.clipboard&&navigator.clipboard.writeText(txt);
-    showToast("📋 "+t("wfValCopied"),true);
+    try{ await navigator.clipboard.writeText(txt); showToast("📋 "+t("wfValCopied"),true); }
+    catch{ showToast(lang==="he"?"ההעתקה נחסמה בדפדפן":"Clipboard copy blocked by browser",false); }
   });
 }
 
@@ -12127,7 +12259,7 @@ function renderInternalRoster(){
    garbage and made the browser tab hoard RAM. */
 const dirtyPages=new Set();
 const pageRenderers={matrix:()=>renderMatrix(),trends:()=>renderTrends(),recruit:()=>renderRecruit(),
-  workforce:()=>{renderWorkforce();renderScheduler();},scheduler:()=>renderScheduler(),breaks:()=>{renderBreaks();brkSettings();}};
+  workforce:()=>renderWorkforce(),scheduler:()=>renderScheduler(),breaks:()=>{renderBreaks();brkSettings();}};
 function renderDirty(){
   for(const p of [...dirtyPages]){
     const el=document.getElementById("page-"+p);
@@ -12211,7 +12343,8 @@ function downloadBytes(name,bytes,mime){
    fits. A limit typed in ⚙ (settings.brk.cap > 0) is used as is. capWhy = what one fewer / one more would change. */
 const BRK_SOFT=9, BRK_HARD=10, BRK_EPS=0.001;
 function brkAutoCap(ds,over){
-  const run=k=>breakPlan(ds,{...(over||{}),cap:k}), ok=p=>p.placed>=p.people&&p.extra>=p.spareWant, P=[];
+  const day=(over&&over._day)||computeDay(ds), baseOver={...(over||{}),_day:day};
+  const run=k=>breakPlan(ds,{...baseOver,cap:k}), ok=p=>p.placed>=p.people&&p.extra>=p.spareWant, P=[];
   for(let k=1;k<=BRK_HARD;k++) P.push(run(k));
   const soft=P.filter(p=>ok(p)&&p.cap<=BRK_SOFT), p10=P[BRK_HARD-1]; let pick=null;
   if(soft.length){ const best=soft.reduce((a,p)=>(p.arDay||0)>(a.arDay||0)?p:a); pick=soft.find(p=>p.arDay==null||p.arDay>=best.arDay-BRK_EPS);
@@ -12223,28 +12356,29 @@ function brkAutoCap(ds,over){
   return pick;
 }
 function breakPlan(ds,over){
-  const di=fromISO(ds).getDay(), c={...brkCfg(di),...(over||{})}, day=computeDay(ds), wk=sundayOf(ds), S=state.settings;
-  if(!(+c.cap>0)) return brkAutoCap(ds,over);
+  const di=fromISO(ds).getDay(), c={...brkCfg(di),...(over||{})}, day=(over&&over._day)||computeDay(ds), wk=sundayOf(ds), S=state.settings;
+  if(!(+c.cap>0)) return brkAutoCap(ds,{...(over||{}),_day:day});
   const sidur=state.rosterDates.has(ds)||sidurRowsOn(ds).length>0||!!nowSidOn(ds);
-  const present=null; // nothing to type: the sidur per half-hour, else today's team (the iron)
   const rows={}; if(day) day.rows.forEach(r=>{ if(r.rec&&!r.closed&&!r.exc&&!r.nodata) rows[r.tm]=r; });
   const hasFc=Object.keys(rows).length>0, step=Math.max(5,+c.step||20), cap=Math.max(1,+c.cap||6);
+  const isClosedDay=di===6||(day&&day.rows.length>0&&day.rows.every(r=>r.closed||r.exc));
   const sc=state.capSkills, inSc=sk=>{ sk=String(sk||"").trim(); return !sc||!sc.length||!sk||sc.includes(sk); };
   // the reps on shift (answering skills) — each with their shift(s): the sidur, else today's team (the iron's weekday)
   const span=(s,e)=>{ const a=toMinW(s), b=toMinW(e); return [a,b>a?b:b+1440]; };
   let reps=[];
-  const sr=sidurRowsOn(ds).filter(r=>inSc(r.skill||(state.rosterMeta.get(r.name)||{}).skill));
-  if(sr.length){ const by=new Map(); for(const r of sr){ const o=by.get(r.name)||{name:r.name,h:0,iv:[]}; o.h+=r.h; o.iv.push(span(r.s,r.e)); by.set(r.name,o); } reps=[...by.values()]; }
-  else if(state.iron){ let half=0; for(const [n,e] of ironEmpsFor(ds)){ const w=e.days&&e.days[di];
-    if(!w||!w.h||!inSc((state.rosterMeta.get(n)||{}).skill||e.skill)) continue;
-    const k=di===5?friW(n,wk):1; if(!k||(k<1&&half++%2)) continue; reps.push({name:n,h:w.h,iv:ironParts(w).map(([a,b])=>span(a,b))}); } } // Friday ½ → every other one · a split shift: its parts
-  if(!reps.length){ const n=Math.round(Object.values(rows).reduce((x,r)=>x+r.sched*0.5,0)/8); reps=Array.from({length:n},()=>({h:8,iv:[[0,2880]]})); } // no names: the file's staffing ÷ 8h
-  const base=reps.length; if(present!=null&&present>=0&&base) reps=Array.from({length:Math.round(present)},(_,i)=>({...reps[i%base],name:null})); // no sidur + "present today"
-  const scale=base?reps.length/base:1;
+  if(!isClosedDay){
+    const sr=sidurRowsOn(ds).filter(r=>inSc(r.skill||(state.rosterMeta.get(r.name)||{}).skill));
+    if(sr.length){ const by=new Map(); for(const r of sr){ const o=by.get(r.name)||{name:r.name,h:0,iv:[]}; o.h+=r.h; o.iv.push(span(r.s,r.e)); by.set(r.name,o); } reps=[...by.values()]; }
+    else if(state.iron){ let half=0; for(const [n,e] of ironEmpsFor(ds)){ const w=e.days&&e.days[di];
+      if(!w||!w.h||!inSc((state.rosterMeta.get(n)||{}).skill||e.skill)) continue;
+      const k=di===5?friW(n,wk):1; if(!k||(k<1&&half++%2)) continue; reps.push({name:n,h:w.h,iv:ironParts(w).map(([a,b])=>span(a,b))}); } } // Friday ½ → every other one · a split shift: its parts
+    if(!reps.length){ const n=Math.round(Object.values(rows).reduce((x,r)=>x+r.sched*0.5,0)/8); reps=Array.from({length:n},()=>({h:8,iv:[[0,2880]]})); } // no names: the file's staffing ÷ 8h
+  }
+  const scale=1;
   /* the day's answered calls with b reps on the phones in half-hour h — the matrix's math (Erlang + the slot's
      measured anchor), b fractional → interpolated between whole agents */
   const eff=Math.max(0.05,availShare(S)*(state.calib||1)), useAr=S.primaryMetric!=="tsf";
-  const H={}; for(const r of Object.values(rows)) H[r.tm]={r,B:r.sched*scale,R:0,m:new Map(),bias:((state.slotBias||{})[di+"|"+r.tm]||{}),eff:r.eff||eff}; // ⏱ the half hour's own no-shows
+  const H={}; for(const r of Object.values(rows)) H[r.tm]={r,B:r.sched*scale,R:0,m:new Map(),bias:(day&&day.forecast?((state.slotBias||{})[di+"|"+r.tm]||{}):{}),eff:r.eff||eff}; // ⏱ the half hour's own no-shows
   const val=(h,b)=>{ const e=Math.max(0,b*h.eff), a=Math.floor(e), f=e-a;
     const g=k=>{ let v=h.m.get(k); if(v==null){ const p=evalInterval(h.r.rec.volume,h.r.rec.aht,k,S,h.r.rec.mpt);
       const x=Math.min(1,Math.max(0,useAr?p.ar+(h.bias.ar||0):p.tsf+(S.tsfT===30?(h.bias.t30||0):0))); v=x*h.r.rec.volume; h.m.set(k,v); } return v; };
@@ -12299,14 +12433,14 @@ function breakPlan(ds,over){
   sp.forEach(s=>wts(s.m,step).forEach(([h,w])=>{ h.R-=w; }));
   slots.forEach(s=>{ const t=wts(s.m,step).reduce((a,[h])=>!a||h.B-h.R<a.B-a.R?h:a,null); s.known=!!t; s.on=t?t.B:null; s.left=t?t.B-t.R:null; s.need=t?t.r.reqEff:null;
     s.vol=wts(s.m,step).reduce((a,[h,w])=>a+h.r.rec.volume*w,0); }); // the calls expected while this slot's break runs (the day's shape, on the sheet)
-  return {ds,c,cap,step,spare,slots,hasFc,present,sidur,people,placed,outside,nP,spareWant,extra,room:slots.length*cap,avgMin:avgD,
+  return {ds,c,cap,step,spare,slots,hasFc,present:null,sidur,people,placed,outside,nP,spareWant,extra,room:slots.length*cap,avgMin:avgD,
     arDay:vol?ans/vol:null,arNoBrk:vol?ans0/vol:null};
 }
 /* when not every rep fits: the smallest change that fits everyone — an earlier first break, a later last
    break, or more per slot — each with the day's answer rate it gives */
 function brkAlts(ds,bp){
-  const c=bp.c, out=[], ok=p=>p.placed>=p.people, [op,cl]=brkOpen(fromISO(ds).getDay());
-  for(let k=1;k<=6;k++){ const v=brkTm(brkMin(c.start)-k*bp.step); if(brkMin(v)<op) break; const p=breakPlan(ds,{start:v}); if(ok(p)){ out.push({k:"start",v,icon:"🕘",lab:t("brkAltStart",{s:v}),p}); break; } }
+  const c=bp.c, out=[], ok=p=>p.placed>=p.people, [op,cl]=brkOpen(fromISO(ds).getDay()), day=computeDay(ds);
+  for(let k=1;k<=6;k++){ const v=brkTm(brkMin(c.start)-k*bp.step); if(brkMin(v)<op) break; const p=breakPlan(ds,{start:v,_day:day}); if(ok(p)){ out.push({k:"start",v,icon:"🕘",lab:t("brkAltStart",{s:v}),p}); break; } }
   for(let k=1;k<=12;k++){ const v=brkTm(brkMin(c.end)+k*bp.step); if(brkMin(v)>cl-bp.step) break; const p=breakPlan(ds,{end:v}); if(ok(p)){ out.push({k:"end",v,icon:"🕓",lab:t("brkAltEnd",{e:v}),p}); break; } }
   for(let v=bp.cap+1;v<=30;v++){ const p=breakPlan(ds,{cap:v}); if(ok(p)){ out.push({k:"cap",v,icon:"👥",lab:t("brkAltCap",{c:v}),p}); break; } }
   return out;
@@ -12315,10 +12449,12 @@ function brkAlts(ds,bp){
 function dayAR(ds){ const c=computeDay(ds); if(!c) return null; let v=0,a=0;
   for(const r of c.rows){ if(!r.rec||r.closed||r.exc||r.nodata||!r.perf) continue; v+=r.rec.volume; a+=primVal(r.perf)*r.rec.volume; }
   return v>0?a/v:null; }
-function brkDay(){ // the day on screen: the one you picked, else today, else the sidur's first day
+function brkDay(){ // the day on screen: the one you picked, else today (if it has sidur rows or no sidur is loaded), else the sidur's first day
   if(state.brkDate) return state.brkDate;
-  const today=iso(new Date()); if(computeDay(today)) return today;
-  const w=wfWeek()||state.week; return w||today;
+  const today=iso(new Date()), w=wfWeek();
+  if(w&&!sidurRowsOn(today).length) return w;
+  if(computeDay(today)) return today;
+  return w||state.week||today;
 }
 function renderBreaks(){
   const box=document.getElementById("brkBox"); if(!box) return;
@@ -12329,9 +12465,12 @@ function renderBreaks(){
   { const el=document.getElementById("brkWk"), wk=nowSidOn(ds)?state.nowSidur.wk:state.rosterMeta.size||state.schedRows.length?wfWeek():null; // a day of this week's kept sidur: its week
     el.style.display=wk?"":"none";
     if(wk){ const inWk=weekDates(wk).includes(ds);
+      el.style.display=inWk?"none":"";
       el.textContent=t("schWkFix",{w:isoWeek(wk),a:fmtDs(wk),b:fmtDs(addDays(wk,5))});
       el.classList.toggle("off",!inWk); el.style.cursor=inWk?"":"pointer"; el.title=inWk?t("brkWkIn"):t("brkWkGo");
-      el.onclick=inWk?null:()=>{ state.brkDate=wk; renderBreaks(); }; } }
+      el.tabIndex=inWk?-1:0; el.setAttribute("role",inWk?"status":"button");
+      el.onclick=inWk?null:()=>{ state.brkDate=wk; renderBreaks(); };
+      el.onkeydown=inWk?null:e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); state.brkDate=wk; renderBreaks(); } }; } }
   renderScopeMenu("brkScopeWrap","brkScopeBtn","brkScopeMenu","wfScopeHint",
     sc=>"🎧 "+(!sc||!sc.length?t("skillScopeAll"):(sc.length===1?sc[0]:t("skillScopeN",{n:sc.length}))));
   // the day's answer at a glance: who has a place · the day's answer rate; red → the ways out, one click each
@@ -12354,6 +12493,9 @@ function renderBreaks(){
     if(st!=="ok"&&!bp.capAuto) hero+=`<button type="button" class="brkTile alt" data-alt="capAuto"><span class="mini">${t("brkTryL")}</span><span class="brkBig">🤖 ${t("brkAltAuto")}</span><span class="mini">${t("brkCapWhy")}</span></button>`; // a typed limit that is too tight: one click back to the chosen one
     if(state._brkUndo) hero+=`<button type="button" class="undoPill" id="brkUndo">↶ ${esc(state._brkUndo.lab)}</button>`;
     hero+=`</div>`;
+  }else{
+    box.innerHTML=`<div class="banner tip" style="display:block;text-align:center">${lang==="he"?"אין נציגים משובצים לתאריך זה (יום סגור או ללא איוש). בחרו תאריך אחר.":"No reps scheduled on this date (closed day or missing staffing). Pick another date."}</div>`;
+    return;
   }
   // the sheet: a row per slot — its seats (filled = places), fewer than the procedure tinted, none = everyone answers
   const seat=bp.cap<=8?16:Math.max(5,Math.floor(140/bp.cap)-3); // any cap fits the row
@@ -12520,8 +12662,24 @@ function brkSettings(){ // ⚙ the procedure's rules: first / last break (Friday
     +f("spare","brkSpare",`<input type="number" min="0" max="50" step="5" class="hpIn" data-k="spare" value="${c.spare??10}" style="width:56px">`,t("brkSpareTip"))
     +`<p class="hpHint">${t("brkHoursHint")}</p>`;
   box.querySelectorAll("[data-k]").forEach(inp=>inp.addEventListener("change",()=>{ const k=inp.dataset.k, b=state.settings.brk=state.settings.brk||{};
-    if(k==="cap"&&!(+inp.value>0)) delete b.cap; else b[k]=inp.type==="number"?+inp.value:inp.value; // an empty limit = chosen automatically
-    state._brkUndo=null; saveState(); renderBreaks(); if(k==="cap") brkSettings(); }));
+    if(inp.type==="number"){
+      if(k==="cap"&&!(+inp.value>0)) delete b.cap;
+      else{
+        const lo=+inp.min||0, hi=+inp.max||100, v=Math.round(+inp.value);
+        const cl=isFinite(v)?Math.min(hi,Math.max(lo,v)):lo;
+        if(cl!==v){ inp.value=cl; showToast(lang==="he"?`הערך הוגבל לטווח ${lo}–${hi}`:`Value clamped to ${lo}–${hi}`,true); }
+        b[k]=cl;
+      }
+    }else{
+      const next={...brkCfg(),[k]:inp.value};
+      if((k==="start"||k==="end")&&brkMin(next.start)>=brkMin(next.end)){
+        showToast(lang==="he"?"שעת סיום חייבת להיות אחרי שעת התחלה":"End time must be after start time",true);
+        inp.value=brkCfg()[k]; return;
+      }
+      b[k]=inp.value;
+    }
+    saveState(); renderBreaks();
+    if(k==="cap"){ const capIn=box.querySelector('[data-k="cap"]'); if(capIn) capIn.placeholder="🤖 "+((state._brkPlan||{}).cap||""); } }));
 }
 /* 📅 the loaded sidur's week + where it stands in time (this week · next week · n weeks ago / ahead) — the header chip
    on every page; a click goes to Home to load another. Iron without a sidur says so; nothing loaded = no chip. */
@@ -12830,12 +12988,14 @@ function ceNum(id){ const v=+document.getElementById(id).value; return isFinite(
 /* live mirror of the cell while editing: scheduled · needed · primary metric (before → after) */
 function ceRenderLive(){
   const c=ceCtx; if(!c||c.trend||!c.base) return;
-  const S=state.settings, effShare=Math.max(0.05,availShare(S)*(state.calib||1));
+  const S=state.settings, effShare=effShareAt(c.ds,c.tm,S);
   const vol=ceNum("ceVol");
   const aht=Math.max(1,Math.round(Math.min(7200,toDurationSec(document.getElementById("ceAht").value)||0)||c.base.aht));
-  const sched=ceNum("ceAg")+injectionAgents(c.dayIdx,c.tm);
+  const sched=ceNum("ceAg")+injectionAgents(c.dayIdx,c.tm)+traineeAt(c.ds,c.dayIdx,c.tm);
   const req=Math.round(requiredAgents(vol,aht,S.target,S,c.base.mpt)/effShare);
-  const m=primVal(evalInterval(vol,aht,Math.max(0,Math.round(sched*effShare)),S,c.base.mpt));
+  const p=evalInterval(vol,aht,Math.max(0,Math.round(sched*effShare)),S,c.base.mpt);
+  const bi=c.forecast&&state.slotBias&&state.slotBias[c.dayIdx+"|"+c.tm];
+  const m=Math.min(1,Math.max(0,primVal(p)+(bi?(S.primaryMetric==="tsf"?(S.tsfT===30?bi.t30||0:0):(bi.ar||0)):0)));
   const col=v=>v>=S.target/100?"var(--emerald)":v>=S.target/100-0.1?"var(--amber)":"var(--crimson)";
   const cell=(s,r,v)=>`${t("ceSched")} <b>${Math.round(s)}</b> · ${t("ceNeed")} <b>${r}</b> · ${primName()} <b style="color:${col(v)}">${pct(v)}</b>`;
   const changed=vol!==c.base.vol||aht!==c.base.aht||sched!==c.base.sched;
@@ -12871,22 +13031,27 @@ function openEditor(e,ds,tm,dayIdx){
   document.getElementById("ceVol").value=rec.volume;
   document.getElementById("ceAht").value=fmtSec(rec.aht); // durations edit as mm:ss, never raw seconds
   // sidur cells: the count is editable as a WHAT-IF (simulated here only; the sidur and the scheduler stay as-is)
+  document.getElementById("ceAgRow").style.display="";
   document.getElementById("ceAg").value=roster?(wi!=null?wi:sidurN):rec.agents;
   document.getElementById("ceAg").style.display="";
   const ro=document.getElementById("ceAgRO"); ro.style.display="none";
   document.getElementById("ceVolH").textContent=t(sd.forecast?"ceHintVolFc":"ceHintVolAct");
-  const wb=document.getElementById("ceWhyBtn"); if(wb){ wb.hidden=!sd.forecast; wb.onclick=()=>{ ce.style.display="none"; openFcExplain(ds); }; }
+  const wb=document.getElementById("ceWhyBtn"); if(wb){ wb.hidden=!sd.forecast; wb.onclick=()=>{ closeEditor(); openFcExplain(ds); }; }
   document.getElementById("ceAgH").textContent=roster?t("ceHintAgWhatIf",{n:sidurN}):t("ceHintAgFile");
   ["ceLive","ceAgH"].forEach(id=>document.getElementById(id).style.display="");
   document.getElementById("ceFutRow").style.display="";
-  document.getElementById("ceFut").checked=true;
+  document.getElementById("ceFut").checked=!!sd.forecast;
   ceRenderLive();
   ce.style.display="block";
   placeEditor(e.currentTarget.getBoundingClientRect());
   document.getElementById("ceVol").focus(); document.getElementById("ceVol").select(); // type-to-edit, fewer clicks
 }
-["ceVol","ceAht","ceAg"].forEach(id=>document.getElementById(id).addEventListener("input",ceRenderLive));
-document.getElementById("ceCancel").addEventListener("click",()=>{ce.style.display="none";ceCtx=null;});
+["ceVol","ceAht","ceAg"].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener("input",ceRenderLive);
+  el.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); document.getElementById("ceApply").click(); } });
+});
+document.getElementById("ceCancel").addEventListener("click",closeEditor);
 document.getElementById("ceApply").addEventListener("click",()=>{
   if(!ceCtx) return;
   if(ceCtx.trend){
@@ -12962,15 +13127,19 @@ function revertCell(ds,tm){
 }
 function undoEdit(){
   const u=state.undoStack.pop(); if(!u) return;
+  if(u.trend){
+    if(u.prevSim) state.simDays.set(u.ds,u.prevSim); else state.simDays.delete(u.ds);
+    state.fcCache.clear(); saveData(); renderAll(); return;
+  }
   const dayMap=u.forecast?state.simDays.get(u.ds):state.days.get(u.ds);
   if(dayMap&&dayMap.has(u.tm)) dayMap.set(u.tm,{...u.prev});
   if(u.volAdj){ state.volAdj=state.volAdj.filter(a=>a!==u.volAdj); } // undo the forward propagation too
   if(!state.undoStack.some(x=>x.ds===u.ds&&x.tm===u.tm)) state.edits.delete(u.ds+"|"+u.tm);
-  state.fcCache.clear();
+  state.fcCache.clear(); saveData();
   renderAll();
 }
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){ ce.style.display="none"; ceCtx=null;
+  if(e.key==="Escape"){ closeEditor();
     document.getElementById("modalBg").classList.remove("show"); }
   // e.code is layout-independent — Ctrl+Z must work on Hebrew keyboards too (item 12)
   if((e.ctrlKey||e.metaKey)&&(e.code==="KeyZ"||e.key.toLowerCase()==="z")&&!e.target.closest("input,textarea")){
@@ -13082,10 +13251,10 @@ function shareMonths(o){
    the month-on-month change, the best month and the forecast range were all in the rows already). Today: the courses. */
 function shareInsights(M){
   const out=[];
-  // the courses that join inside the months ahead are already IN the forecast (projected headcount) — one line, all of them
+  // the courses that join inside the months ahead are already IN the forecast only when capLens==="real"
   const ahead=M.filter(g=>g.tag!=="act");
-  if(ahead.length){ const a0=ahead[0].from, z=ahead[ahead.length-1].to;
-    const cs=(state.cohorts||[]).filter(c=>{ const fd=cohortFloorDate(c); return fd>=a0&&fd<=z; });
+  if(ahead.length&&state.settings.capLens!=="today"){ const a0=ahead[0].from, z=ahead[ahead.length-1].to, sf=typeof scopeHc==="function"?scopeHc().skillF:null;
+    const cs=(state.cohorts||[]).filter(c=>{ const fd=cohortFloorDate(c); return fd>=a0&&fd<=z&&(!sf||typeof cohortMatchesSkill!=="function"||cohortMatchesSkill(c,sf)); });
     if(cs.length){ const n=Math.round(cs.reduce((s,c)=>s+cohortEffective(c),0)), last=cs.map(cohortFloorDate).sort().pop();
       out.push(cs.length===1?t("insCourse1",{c:cs[0].name,d:fmtDs(last),n}):t("insCourses",{k:cs.length,d:fmtDs(last),n})); } }
   return out;
@@ -13303,14 +13472,14 @@ document.addEventListener("click",e=>{
   document.querySelectorAll(".splitbtn.open").forEach(w=>{
     if(head&&w===head.parentElement) return;
     if(inMenu&&w.contains(inMenu)&&!t0.closest(".menu button")) return;
-    w.classList.remove("open");
+    w.classList.remove("open"); const b=w.querySelector(":scope > button"); if(b) b.setAttribute("aria-expanded","false");
   });
-  if(head){ const w=head.parentElement; w.classList.toggle("open"); if(w.classList.contains("open")) fitMenu(w.querySelector(".menu")); }
+  if(head){ const w=head.parentElement; const on=w.classList.toggle("open"); head.setAttribute("aria-expanded",String(on)); if(on) fitMenu(w.querySelector(".menu")); }
 });
 /* a menu that opens past the window edge slides back in — every dropdown, both directions */
 function fitMenu(m){ if(!m) return; m.style.transform=""; const r=m.getBoundingClientRect(), W=document.documentElement.clientWidth;
   let dx=0; if(r.right>W-8) dx=W-8-r.right; if(r.left+dx<8) dx=8-r.left; if(dx) m.style.transform=`translateX(${Math.round(dx)}px)`; }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelectorAll(".splitbtn.open").forEach(w=>w.classList.remove("open")); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelectorAll(".splitbtn.open").forEach(w=>{ w.classList.remove("open"); const b=w.querySelector(":scope > button"); if(b) b.setAttribute("aria-expanded","false"); }); });
 
 /* 🤖 THE ANALYST'S MODEL CHOICE, AUTOMATIC: after each forecast load every volume / AHT / patience model is backtested on
    this file's own history (the same test and ranking as "🧪 Backtest models") and the most accurate one is used.
@@ -14602,7 +14771,7 @@ document.getElementById("holTableBtn").addEventListener("click",()=>{
   document.getElementById("modalBg").classList.add("show");
 });
 /* your own dates: a list (✕ removes) + one add row — name · from · to · level. A change recomputes at once. */
-function holChanged(){ state._holVer=(state._holVer||0)+1; saveState(); state.fcCache.clear(); memo.clear(); rebuildLearningSeries(); renderAll(); }
+function holChanged(){ state._holVer=(state._holVer||0)+1; if(extCalTag._c) extCalTag._c.clear(); saveState(); state.fcCache.clear(); rebuildLearningSeries(); renderAll(); }
 function renderCustomHol(mL){
   const list=state.settings.customHol||(state.settings.customHol=[]);
   const sec=document.createElement("li"); sec.className="holSec"; sec.textContent=t("holOwnSec"); mL.appendChild(sec);
@@ -14929,7 +15098,13 @@ $lg("lgSc").addEventListener("click",e=>{ const b=e.target.closest("button[data-
   const up=()=>{ if(LG.drag>=0){ LG.drag=-1; lgFcDraw(); } }; box.addEventListener("pointerup",up); box.addEventListener("pointercancel",up); }
 
 const bind=(id,key)=>{ const el=document.getElementById(id); el.value=state.settings[key];
-  el.addEventListener("change",()=>{ state.settings[key]=parseFloat(el.value)||0; memo.clear();
+  el.addEventListener("change",()=>{
+    let v=parseFloat(el.value);
+    const lo=el.min!==""&&isFinite(+el.min)?+el.min:-Infinity, hi=el.max!==""&&isFinite(+el.max)?+el.max:Infinity;
+    if(!isFinite(v)) v=state.settings[key];
+    const clamped=Math.min(hi,Math.max(lo,v));
+    if(clamped!==v) showToast(lang==="he"?`הערך הוגבל לטווח ${lo}–${hi}`:`Value clamped to ${lo}–${hi}`,true);
+    state.settings[key]=clamped; el.value=clamped;
     // headcount & attrition now scale forecast-day agents (hcScale) → invalidate the forecast cache
     if(key==="headcount"||key==="attrition") state.fcCache.clear();
     // κ was fitted at the previous availability — refit so effective agents stay aligned with measured AR
@@ -14953,13 +15128,14 @@ function syncMptUI(){
   src.textContent=grayed?t("mptFromFile"):t("mptOverrideOn");
 }
 document.getElementById("setMpt").addEventListener("change",e=>{
-  const v=toDurationSec(e.target.value);
-  if(isFinite(v)&&v>=0&&v<=7200) state.settings.mpt=Math.round(v);
-  memo.clear(); syncMptUI(); renderAll();
+  const v=toDurationSec(e.target.value), minV=state.settings.mode==="normal"?5:0;
+  if(isFinite(v)&&v>=minV&&v<=7200){ state.settings.mpt=Math.round(v); calibrateModel(); computeSlotBias(); }
+  else showToast(lang==="he"?"פורמט זמן לא תקין (דק׳:שנ׳, מינימום 0:05)":"Invalid duration (mm:ss, min 0:05)",true);
+  syncMptUI(); renderAll();
 });
 document.getElementById("mptOvr").addEventListener("click",()=>{
   state.settings.mptOverride=!state.settings.mptOverride;
-  memo.clear(); syncMptUI(); renderAll();
+  calibrateModel(); computeSlotBias(); syncMptUI(); renderAll();
 });
 /* headcount grays when a named sidur or iron drives it; manual override always possible */
 function syncHcUI(){
@@ -14967,20 +15143,21 @@ function syncHcUI(){
   const hasFile=(state.rosterNamed&&state.roster.length>0)||(state.iron&&state.iron.emps.size>0);
   const synced=hasFile&&!state.settings.hcOverride;
   el.disabled=synced; el.style.opacity=synced?".45":"1";
+  el.title=synced?(lang==="he"?"נקבע לפי הקובץ הטעון — לחץ ׳עריכה ידנית׳ לשינוי":"Driven by loaded file — click Override to edit"):"";
   ov.style.display=hasFile?"inline":"none";
   ov.textContent=t(synced?"mptOvr":"mptUseFile");
 }
 document.getElementById("hcOvr").addEventListener("click",()=>{
   state.settings.hcOverride=!state.settings.hcOverride;
   if(!state.settings.hcOverride){
-    const fHc=(state.iron&&state.iron.emps.size)?state.iron.emps.size:(state.roster.length||state.settings.headcount);
+    const fHc=wholeWorkforceHc()||state.settings.headcount;
     state.settings.headcount=fHc;
     document.getElementById("setHc").value=fHc;
   }
-  state.fcCache.clear(); memo.clear(); syncHcUI(); saveState(); renderAll();
+  state.fcCache.clear(); syncHcUI(); saveState(); renderAll();
 });
 const modeSel=document.getElementById("setMode"); modeSel.value=state.settings.mode;
-modeSel.addEventListener("change",()=>{ state.settings.mode=modeSel.value; memo.clear(); renderAll(); });
+modeSel.addEventListener("change",()=>{ state.settings.mode=modeSel.value; calibrateModel(); computeSlotBias(); renderAll(); });
 const primSel=document.getElementById("setPrimary"); primSel.value=state.settings.primaryMetric;
 primSel.addEventListener("change",()=>{ state.settings.primaryMetric=primSel.value;
   state.policyApplied=false; refreshDynamicLabels(); renderAll(); });
@@ -14993,12 +15170,14 @@ document.querySelectorAll(".selSeg").forEach(g=>g.addEventListener("click",e=>{ 
 const winBind=(id,key)=>{ const el=document.getElementById(id); el.value=state.settings[key];
   el.addEventListener("change",()=>{
     const st=state.settings;
-    st[key]=parseInt(el.value); if(!Number.isInteger(st[key])) st[key]=key==="friEnd"?13:(key==="dayStart"?8:18);
+    const rawVal=parseInt(el.value);
+    st[key]=rawVal; if(!Number.isInteger(st[key])) st[key]=key==="friEnd"?13:(key==="dayStart"?8:18);
     if(st.dayEnd<=st.dayStart) st.dayEnd=st.dayStart+1;
     st.friEnd=Math.min(Math.max(st.friEnd,st.dayStart),st.dayEnd); // Friday close stays inside the day window
+    if(st[key]!==rawVal) showToast(lang==="he"?"שעות הפעילות הותאמו לטווח תקין":"Opening hours adjusted to a valid range",true);
     ["setDayStart","setDayEnd","setFriEnd"].forEach((iid,ix)=>{
       document.getElementById(iid).value=st[["dayStart","dayEnd","friEnd"][ix]]; });
-    buildTimes(); state.fcCache.clear(); memo.clear(); renderAll();
+    buildTimes(); state.fcCache.clear(); renderAll();
   }); };
 winBind("setDayStart","dayStart"); winBind("setDayEnd","dayEnd"); winBind("setFriEnd","friEnd");
 
@@ -15024,8 +15203,9 @@ function crsSnap(msg){ state._crsUndo={prev:JSON.stringify(state.cohorts),msg}; 
 /* what to bring: the course file's basic shape — a mini table in the drop box + a ready template to fill */
 function crsTemplateRows(){
   const d=iso(new Date());
+  const s1=lang==="he"?"ב\"ש 1":"Beer Sheva 1", s2=lang==="he"?"רחובות 2":"Rehovot 2";
   return [[t("cohName"),t("cohStart"),t("cohDurS"),t("cohCount"),t("repReq"),t("cohYieldS")],
-    [t("courseDefault")+" ב\"ש 1",fmtDx(addDays(d,14)),12,"",12,85],[t("courseDefault")+" רחובות 2",fmtDx(addDays(d,42)),12,"",7,80]]; // courses ahead: a target; the reps come on the first day
+    [t("courseDefault")+" "+s1,fmtDx(addDays(d,14)),12,"",12,85],[t("courseDefault")+" "+s2,fmtDx(addDays(d,42)),12,"",7,80]]; // courses ahead: a target; the reps come on the first day
 }
 function renderCrsSample(){
   const box=document.getElementById("crsSample"); if(!box) return;
@@ -15055,25 +15235,29 @@ function renderCohortTable(){
   const sel=state._cohSel=state._cohSel||new Set(); [...sel].forEach(i=>{ if(!state.cohorts[i]) sel.delete(i); });
   const bulk=sel.size?`<div class="cohBulk"><b>${t("crsSelN",{n:sel.size})}</b> <label class="mini">${t("cohYieldS")} <input type="number" min="10" max="100" id="cohBulkY" class="hpIn" style="width:58px"></label> <button type="button" class="btn ghost applymini" id="cohBulkYGo">${t("crsBulkApply")}</button> <button type="button" class="btn ghost applymini" id="cohBulkDel">🗑 ${t("crsBulkDelB")}</button> <button type="button" class="linklike" id="cohBulkNone">${t("crsSelNone")}</button></div>`:"";
   cl.innerHTML=bulk+`<div class="tablewrap"><table class="cohT"><thead><tr><th><input type="checkbox" id="cohAll"${sel.size&&sel.size===state.cohorts.length?" checked":""} title="${esc(t("crsSelAll"))}"></th><th>${t("cohName")}</th><th>${t("cohSite")}</th><th>${t("cohCount")}</th><th>${t("repReq")}</th><th>${t("cohStart")}</th><th>${t("cohDurS")}</th><th>${t("cohYieldS")}</th><th>${t("cohFloor")}</th><th>${t("cohReps")}</th><th></th></tr></thead><tbody>`
-    +rows.map(([i,c])=>`<tr data-i="${i}"${ovl[i]?` class="ovl" title="${esc(ovl[i].why==="site"?t("crsOverlapSite",{n:ovl[i].n,s:ovl[i].s,k:siteAtOnce(ovl[i].s)}):t("crsOverlapRule",{n:ovl[i].n,s:ovl[i].s}))}"`:""}><td><input type="checkbox" class="cohSel" data-i="${i}"${sel.has(i)?" checked":""}></td><td><input class="cohIn" data-k="name" value="${esc(c.name)}"></td>`
-      +`<td><select class="cohIn cohSite" data-k="site">${[""].concat(SITES.map(s=>s[0])).map(s=>`<option value="${esc(s)}"${courseSite(c)===s?" selected":""}>${esc(s||t("hpOther"))}</option>`).join("")}</select></td>`
+    +rows.map(([i,c])=>`<tr data-i="${i}"${ovl[i]?` class="ovl" title="${esc(ovl[i].why==="site"?t("crsOverlapSite",{n:ovl[i].n,s:ovl[i].s,k:siteAtOnce(ovl[i].s)}):t("crsOverlapRule",{n:ovl[i].n,s:ovl[i].s}))}"`:""}><td><input type="checkbox" class="cohSel" aria-label="${esc(c.name)}" data-i="${i}"${sel.has(i)?" checked":""}></td><td><input class="cohIn" aria-label="${esc(t("cohName"))}" data-k="name" value="${esc(c.name)}"></td>`
+      +`<td><select class="cohIn cohSite" aria-label="${esc(t("cohSite"))}" data-k="site">${[""].concat(SITES.map(s=>s[0])).map(s=>`<option value="${esc(s)}"${courseSite(c)===s?" selected":""}>${esc(s||t("hpOther"))}</option>`).join("")}</select></td>`
       +(()=>{ const fut=c.start>iso(new Date()), val=c.count!=null&&c.count!==""?c.count:"";
-        return `<td><input class="cohIn n" type="number" min="0" max="500" data-k="count" value="${val}" placeholder="${fut?0:crsReps(c)}" title="${esc(fut?t("cohCountFut"):t("cohCountH",{n:crsReps(c)}))}"></td>`; })()
-      +(()=>{ const m=siteMax(courseSite(c)); return `<td><input class="cohIn n" type="number" min="1" max="500" data-k="req" value="${c.req||""}" placeholder="${m}" title="${esc(t("cohReqH",{n:m}))}"></td>`; })()
-      +`<td><input class="cohIn" type="date" data-k="start" value="${c.start}"></td>`
-      +`<td><input class="cohIn n" type="number" min="1" max="180" data-k="duration" value="${c.duration}"></td>`
-      +`<td><input class="cohIn n" type="number" min="10" max="100" data-k="yield" value="${c.yield}"></td>`
+        return `<td><input class="cohIn n" type="number" min="0" max="500" aria-label="${esc(t("cohCount"))}" data-k="count" value="${val}" placeholder="${fut?0:crsReps(c)}" title="${esc(fut?t("cohCountFut"):t("cohCountH",{n:crsReps(c)}))}"></td>`; })()
+      +(()=>{ const m=siteMax(courseSite(c)); return `<td><input class="cohIn n" type="number" min="1" max="500" aria-label="${esc(t("repReq"))}" data-k="req" value="${c.req||""}" placeholder="${m}" title="${esc(t("cohReqH",{n:m}))}"></td>`; })()
+      +`<td><input class="cohIn" type="date" aria-label="${esc(t("cohStart"))}" data-k="start" value="${c.start}"></td>`
+      +`<td><input class="cohIn n" type="number" min="1" max="180" aria-label="${esc(t("cohDurS"))}" data-k="duration" value="${c.duration}"></td>`
+      +`<td><input class="cohIn n" type="number" min="10" max="100" aria-label="${esc(t("cohYieldS"))}" data-k="yield" value="${c.yield}"></td>`
       +`<td class="cohFl">${fmtDs(cohortFloorDate(c))}</td><td><b>${Math.round(cohortEffective(c))}</b></td>`
       +`<td><button class="xbtn" type="button" data-x="${i}" title="${esc(t("remove"))}">✕</button></td></tr>`).join("")+`</tbody></table></div>`;
   cl.querySelectorAll(".cohIn").forEach(inp=>inp.addEventListener("change",()=>{
     const c=state.cohorts[+inp.closest("tr").dataset.i]; if(!c) return; const k=inp.dataset.k, v=inp.value;
+    crsSnap(c.name);
     if(k==="name"){ if(v.trim()) c.name=v.trim(); }
     else if(k==="site") c.site=v;
     else if(k==="start"){ if(v) c.start=v; }
     else if(k==="req"){ if(+v>0) c.req=Math.round(+v); else delete c.req; }
-    else if(k==="count"){ if(v.trim()!==""&&isFinite(+v)&&+v>=0) c.count=Math.round(+v); else delete c.count; } // actual reps (0 allowed; emptied = not typed)
-    else if(+v>0) c[k]=k==="yield"?Math.min(100,Math.max(10,Math.round(+v))):Math.round(+v);
-    cohortsChanged(); }));
+    else if(k==="count"){ if(v.trim()!==""&&isFinite(+v)&&+v>=0) c.count=Math.round(+v); else if(v.trim()==="") delete c.count; else showToast(lang==="he"?"מספר נציגים לא תקין":"Invalid rep count",false); } // actual reps (0 allowed; emptied = not typed)
+    else if(+v>0){ const cl=k==="yield"?Math.min(100,Math.max(10,Math.round(+v))):Math.round(+v);
+      if(cl!==Math.round(+v)) showToast(lang==="he"?"הערך הוגבל לטווח 10–100%":"Value clamped to 10–100%",true);
+      c[k]=cl; }
+    else showToast(lang==="he"?"יש להזין ערך חיובי":"Please enter a positive number",false);
+    cohortsChanged(true); }));
   cl.querySelectorAll(".cohSel").forEach(x=>x.addEventListener("change",()=>{ const i=+x.dataset.i; x.checked?sel.add(i):sel.delete(i); renderCohortTable(); }));
   { const all=cl.querySelector("#cohAll"); if(all) all.addEventListener("change",()=>{ sel.clear(); if(all.checked) state.cohorts.forEach((_,i)=>sel.add(i)); renderCohortTable(); });
     const none=cl.querySelector("#cohBulkNone"); if(none) none.addEventListener("click",()=>{ sel.clear(); renderCohortTable(); });
@@ -15136,7 +15320,8 @@ function wiScenario(){ const v=id=>+(document.getElementById(id)||{}).value||0;
   return s.ahtCut||s.attrCut||s.shrinkCut||s.absCut?s:null; }
 function hirePlan(sc){
   const S=state.settings, kb=JSON.stringify([state._serVer,state._crsVer||0,state._holVer||0,state.cohorts,S.headcount,!!S.hcOverride,S.attrition,S.target,S.hpMode,S.primaryMetric,S.defYield,
-    S.siteMax,S.siteLen,siteRules(), // siteRules() — the rules made on first use (S.siteRules was still empty here: every first open computed the plan twice)S.capSkills,state.capSkills,S.recruitBasis,S.capLens,state.maxDate,state.horizonISO,iso(new Date()),state.iron?state.iron.emps.size:0,state.rosterCap.size,planTo(),S.siteAtOnce,
+    S.siteMax,S.siteLen,siteRules(), // siteRules() — the rules made on first use (S.siteRules was still empty here: every first open computed the plan twice)
+    S.capSkills,state.capSkills,S.recruitBasis,S.capLens,state.maxDate,state.horizonISO,iso(new Date()),state.iron?state.iron.emps.size:0,state.rosterCap.size,planTo(),S.siteAtOnce,
     state.iron&&state.iron.wk,(S.ironHist||[]).map(h=>h.wk+h.at).join(), // the iron in effect on future days (ironEmpsFor)
     S.shrinkage,S.absence,S.mode,S.mpt,S.tsfT,state.calib,state.agWhatIf.size,state.trainees]), k=JSON.stringify(sc||null)+kb;
   const C=state._hpCs=state._hpCs||new Map(); if(C.has(k)) return C.get(k); // the real plan and one scenario at a time
@@ -15307,7 +15492,7 @@ function renderHirePlan(){
   const box=document.getElementById("hirePlan"); if(!box) return;
   document.querySelectorAll(".cohT tr.hl").forEach(r=>r.classList.remove("hl"));
   const S=state.settings, sc=wiScenario(), p=hirePlan(sc), pb=sc?hirePlan(null):null;
-  if(!p){ box.innerHTML=""; return; }
+  if(!p){ box.innerHTML=!state.days.size&&(state.iron||state.roster.length)?`<div class="hpTitle">🎯 ${t("hpQ")}</div><p class="hpSub">${lang==="he"?"טענו קובץ תחזית כדי לחשב פערי גיוס והמלצות קורסים.":"Load a demand forecast to project hiring gaps and course recommendations."}</p>`:""; return; }
   if(!p.months.length){ // the forecast stops before the coming months: the box says so, quietly
     box.innerHTML=`<div class="hpTitle">🎯 ${t("hpQ")}</div><p class="hpSub">${t("hpNoFc",{d:state.horizonISO?fmtD(state.horizonISO):"—"})}</p>`; return; }
   const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -15350,14 +15535,14 @@ function renderHirePlan(){
   const rows=p.courses.filter(x=>p.add.get(x.i)).map(x=>{ const n=p.add.get(x.i), full=x.count+n>=siteMax(x.site);
     return `<label class="hpRow" data-ci="${x.i}"><input type="checkbox" checked data-a="${x.i}"><span class="hpNm">${esc(x.c.name)}</span><span class="mini">${esc(x.site||t("hpOther"))} · ${t("cohFloor")} ${d5(x.floor)}</span><span><bdi class="hpPlus">+${n}</bdi> · ${t("hpTotal",{n:x.count+n})}${full?" "+t("hpFull"):""} · <span class="hpFor">${t("hpFor",{m:mLbl(p.addFor.get(x.i))})}</span></span></label>`; });
   p.sug.forEach((s,k)=>rows.push(`<label class="hpRow sug"><input type="checkbox" checked data-s="${k}"><span class="hpNm">➕ ${t("hpNew")} · ${esc(s.site)}</span><span class="mini">${t("cohStart")} ${d5(s.start)} · ${t("cohFloor")} ${d5(s.floor)}</span><span>${t("repReq")} <b>${s.count}</b> · <span class="hpFor">${t("hpFor",{m:mLbl(s.for)})}</span></span></label>`));
-  if(rows.length) html+=`<div class="hpList">${rows.join("")}</div><button type="button" class="btn navy applymini" id="hpApply">${t(sc?"hpApplyScen":"hpApply")}</button>`;
+  if(rows.length) html+=`<div class="hpList">${rows.join("")}</div><button type="button" class="btn navy" id="hpApply">${t(sc?"hpApplyScen":"hpApply")}</button>`;
   // how it works (3 steps) + the one limit you may want to change: class size per location
   const sites=[...new Set(SITES.map(s=>s[0]).concat(state.cohorts.map(courseSite).filter(Boolean)))];
-  html+=`<details class="hpLim"><summary>${t("hpHow")}</summary><ol class="hpSteps"><li>${t("hpStep1")}</li><li>${t("hpStep2")}</li><li>${t("hpStep3")}</li></ol></details>`
+  html+=`<details class="hpLim"><summary>${t("hpHow").replace(/^\?\s*/,"")}</summary><ol class="hpSteps"><li>${t("hpStep1")}</li><li>${t("hpStep2")}</li><li>${t("hpStep3")}</li></ol></details>`
     +`<details class="hpLim"${state._hpRules?" open":""}><summary>${t("hpLimits")}</summary><table class="hpRules"><thead><tr><th></th><th>${t("hpClass")}</th><th>${t("hpDays")}</th><th>${t("hpAtOnce")}</th></tr></thead><tbody>`
-    +sites.map(s=>`<tr><th>${esc(s)}</th><td><input type="number" min="1" max="60" class="hpIn" style="width:52px" data-site="${esc(s)}" value="${siteMax(s)}"></td>`
-      +`<td><input type="number" min="1" max="120" class="hpIn" style="width:52px" data-len="${esc(s)}" value="${siteLen(s)}"></td>`
-      +`<td><input type="number" min="1" max="9" class="hpIn" style="width:46px" data-once="${esc(s)}" value="${siteAtOnce(s)}"></td></tr>`).join("")
+    +sites.map(s=>`<tr><th>${esc(s)}</th><td><input type="number" min="1" max="60" class="hpIn" style="width:52px" aria-label="${esc(s+" "+t("hpClass"))}" data-site="${esc(s)}" value="${siteMax(s)}"></td>`
+      +`<td><input type="number" min="1" max="120" class="hpIn" style="width:52px" aria-label="${esc(s+" "+t("hpDays"))}" data-len="${esc(s)}" value="${siteLen(s)}"></td>`
+      +`<td><input type="number" min="1" max="9" class="hpIn" style="width:46px" aria-label="${esc(s+" "+t("hpAtOnce"))}" data-once="${esc(s)}" value="${siteAtOnce(s)}"></td></tr>`).join("")
     +`</tbody></table><div class="hpRuleBox"><b class="mini">${t("hpPairsT")}</b>`
     +(siteRulesClean(sites).length?siteRules():[[]]).map((r,ri)=>`<div class="hpRule" data-r="${ri}">${sites.map(s=>`<button type="button" class="hpChip${r.includes(s)?" on":""}" data-loc="${esc(s)}">${esc(s)}</button>`).join("")}`
       +(siteRules().length?`<button type="button" class="xbtn" data-rx="${ri}" title="${esc(t("remove"))}">✕</button>`:"")+`</div>`).join("")
@@ -15366,7 +15551,7 @@ function renderHirePlan(){
   box.querySelector(".hpMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||b.classList.contains("active")) return; S.hpMode=b.dataset.m; saveState(); renderAll(); });
   box.querySelector(".ouWrap").querySelectorAll(".rdyCol").forEach(b=>b.addEventListener("click",()=>{ state._hpMonth=state._hpMonth===b.dataset.k?null:b.dataset.k; renderHirePlan(); }));
   const ap=box.querySelector("#hpApply");
-  if(ap){ const sync=()=>{ ap.disabled=!box.querySelector(".hpList input:checked"); };
+  if(ap){ const sync=()=>{ ap.disabled=!box.querySelector(".hpList input:checked"); ap.title=ap.disabled?(lang==="he"?"בחרו לפחות קורס אחד להחלה":"Select at least one course to apply"):""; }; sync();
     box.querySelectorAll(".hpList input").forEach(c=>c.addEventListener("change",sync));
     ap.addEventListener("click",()=>{
       const prev=JSON.stringify(state.cohorts); let n=0;
@@ -15499,8 +15684,18 @@ function rcReportHtml(){
       b+=sec(t("repKpi"),tbl([t("kpiHc")+" — "+scN,t("kpiMaxDef")],[[hcCell,sg(t("noData"))]],1),"repHowKpi");
     }
   }
-  if(on.has("traj")){ const li=[...document.querySelectorAll("#trajList > li")].filter(x=>!x.querySelector("details,summary")).map(x=>x.innerText.trim()).filter(Boolean).slice(0,3);
-    if(li.length) b+=sec(t("repTraj"),`<ul>${li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`,"repHowTraj"); }
+  if(on.has("traj")){
+    const tLines=[];
+    if(hpBase&&hpBase.months.length){
+      const m0=hpBase.months[0], mZ=hpBase.months[hpBase.months.length-1];
+      tLines.push(lang==="he"
+        ?`צפי מצבה: ${Math.round(m0.H0)} היום ← ${Math.round(mZ.E0)} ב-${mL(mZ.m)} (דרישה: ${mZ.N})`
+        :`Headcount trajectory: ${Math.round(m0.H0)} today → ${Math.round(mZ.E0)} by ${mL(mZ.m)} (need: ${mZ.N})`);
+      if(hpBase.total>0) tLines.push(lang==="he"?`נדרש גיוס נוסף של +${hpBase.total} נציגים להשגת היעד`:`Additional +${hpBase.total} recruits needed to meet target`);
+      else tLines.push(lang==="he"?"הקורסים הקיימים מספיקים להשגת היעד":"Existing courses are sufficient to meet target");
+    }
+    if(tLines.length) b+=sec(t("repTraj"),`<ul>${tLines.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`,"repHowTraj");
+  }
   if(on.has("mon")&&state.maxDate){ // = Date Trends grouped by month, capped cleanly at planTo()'s month (matches header 📅 Until)
     const ptEnd=iso(new Date(+pt.slice(0,4),+pt.slice(5,7),0));
     const end=state.horizonISO?(ptEnd<state.horizonISO?ptEnd:state.horizonISO):state.maxDate;
@@ -15990,7 +16185,7 @@ function saveData(){
       schedRows:state.schedRows, valErr:state.validationErrors,
       capSkills:state.capSkills, capSkillMap:state.rosterCapSkill, skillList:state.skillList,
       un:state.unallocRows, schedSkills:state.schedSkills, ironDraft:state.ironDraft||null, emptyUn:state._emptyUn||null, emptyVac:state._emptyVac||null,
-      week:state.week, wfFilter:state.wfFilter, cons:state.weeklyConstraints,
+      week:state.week, matrixView:state.matrixView, trendFrom:state.trendFrom, trendTo:state.trendTo, brkDate:state.brkDate, wfFilter:state.wfFilter, cons:state.weeklyConstraints,
       schedOut:state._schedOut, schedExt:state.appliedExtensions, schedLocks:[...(state.schedLocks||[])], schedLockTL:[...(state.schedLockTL||[])], schedDeclined:state.schedDeclined||{}, agWhatIf:[...state.agWhatIf], trainees:state.trainees||{}, brkAdj:state.brkAdj||{}, brkPresent:state.brkPresent||{} }));
     srcSaved(["fc","sidur","cons"],true);
   }catch(e){ // the browser is full: never leave an OLDER copy behind to come back on the next open (it did — the update
@@ -16030,6 +16225,10 @@ function loadData(){
     // non-data preferences that belong to this dataset: chosen week, workforce
     // filters and manually entered constraints all survive a refresh
     if(s.week) state._restoredWeek=s.week;
+    if(s.matrixView) state.matrixView=s.matrixView;
+    if(s.trendFrom) state.trendFrom=s.trendFrom;
+    if(s.trendTo) state.trendTo=s.trendTo;
+    if(s.brkDate) state.brkDate=s.brkDate;
     if(s.wfFilter){ state.wfFilter={day:"",...s.wfFilter,skill:[]}; // day key may be absent in older saves; skills = the 🎧 list now
       // older saves hold one string per list → the multi-select array form
       for(const k of ["team","skill","site"]){ const v=state.wfFilter[k]; state.wfFilter[k]=Array.isArray(v)?v:(v?[v]:[]); } }
@@ -16062,7 +16261,7 @@ document.getElementById("confirmNo").addEventListener("click",()=>{
   document.getElementById("modalBg2").style.display="none";
 });
 document.getElementById("confirmYes").addEventListener("click",()=>{
-  try{ localStorage.removeItem(PERSIST); localStorage.removeItem(PERSIST_DATA); localStorage.removeItem(PERSIST_NOW); localStorage.removeItem(PERSIST_CM); localStorage.removeItem(PERSIST_IN); localStorage.removeItem(PERSIST_SRC); sessionStorage.removeItem("wfmSimApiSecrets"); }catch(e){}
+  try{ localStorage.removeItem(PERSIST); localStorage.removeItem(PERSIST_DATA); localStorage.removeItem(PERSIST_NOW); localStorage.removeItem(PERSIST_CM); localStorage.removeItem(PERSIST_IN); localStorage.removeItem(PERSIST_SRC); localStorage.removeItem("wfmTeamBase"); localStorage.removeItem("wfmTeamAt"); localStorage.removeItem("wfmAnalyst"); sessionStorage.removeItem("wfmSimApiSecrets"); if(typeof indexedDB!=="undefined") indexedDB.deleteDatabase("wfmSim"); }catch(e){}
   location.reload();
 });
 
