@@ -1006,8 +1006,6 @@ details.drl>summary:hover{background:var(--sky-soft)}
 .drlWho b{color:var(--muted);font-weight:700}
 .dropzone .status .iss{display:block;margin-top:3px;color:var(--amber);font-weight:700;font-size:.8rem} /* first-use help steps aside once the portal holds data */
 @media (min-width:1180px){ #page-matrix .tbBar,#page-workforce .tbBar,#page-scheduler .tbBar,#page-scheduler .toolbar{flex-wrap:nowrap;gap:6px} #page-matrix .tbBar .btn,#page-matrix .tbBar .seg button,#page-workforce .tbBar .btn,#page-workforce .tbBar .seg button,#page-scheduler .tbBar .btn,#page-scheduler .tbBar .seg button{padding:5px 8px;font-size:.82rem;white-space:nowrap} }
-.execBrief{margin:0 0 8px;padding:6px 12px;border-radius:8px;background:#f4f7fb;border:1px solid var(--border);font-size:.82rem;color:var(--navy);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.execBrief[hidden]{display:none}
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-80px);background:var(--emerald);color:#fff;padding:10px 22px;border-radius:999px;font-size:.875rem;font-weight:700;z-index:210;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90%;text-align:center;pointer-events:auto;cursor:pointer}
 #toast.show{transform:translateX(-50%) translateY(0)}
 details.danger{border:1.5px solid var(--crimson);border-radius:8px;padding:8px 12px;margin-top:12px}
@@ -1125,7 +1123,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
     </div>
     <!-- 📁 the data folder: picked once on this computer, then read by itself (shown only where the browser can) -->
     <!-- the files are in → ONE next step of the week (stage ②: next week's demand) — Peak-End: the first stage ends on a clear way forward -->
-    <div class="execBrief" id="homeBrief" hidden></div>
     <p class="homeNext" id="homeNext" hidden><button type="button" class="btn navy" data-goto="matrix" data-i18n="homeNext">Open the weekly matrix</button></p>
     <div class="homeConn">
       <p class="fdRow" id="fdRow" hidden><button type="button" class="linklike" id="fdPick"></button><button type="button" class="xbtn" id="fdOff" hidden>✕</button></p>
@@ -1138,7 +1135,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       <!-- ONE row, three zones, always in this order (Date Trends shares zone ③):
            ① when — the week and where it stands vs today · ② how the numbers read · ③ the forecast's assumptions + tools.
            Rare tools live in ⋯; an edit state is one chip; on a narrow screen ③'s switches keep their place and icon. -->
-      <div class="execBrief" id="mxBrief" hidden></div>
       <div class="toolbar tbBar" style="align-items:center">
         <span class="tbZone">
           <button class="btn ghost wknav" id="wkPrev" title="◀">‹</button>
@@ -1268,7 +1264,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       <h2><span data-i18n="trendsTitle">Date Trends — history &amp; forward projection</span>
         <!-- the guidance line is opt-in: a quiet "?" reveals it, nothing nags by default -->
         <button class="linklike trHelp" id="trHelpBtn" type="button" aria-expanded="false" data-i18n-title="trHelpTip" title="How to adjust the forecast">i</button></h2>
-      <div class="execBrief" id="trBrief" hidden></div>
       <div class="toolbar tbBar">
         <!-- one control for the time grain; each grain opens on its own sensible window -->
         <span class="tbZone"><div class="seg" id="trGroup"><button type="button" data-g="day" class="active" data-i18n="trGDay">Days</button><button type="button" data-g="week" data-i18n="trGWeek">Weeks</button><button type="button" data-g="month" data-i18n="trGMonth">Months</button></div>
@@ -1429,7 +1424,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       <div id="wfReady"></div>
       <p class="mini" id="wfReadyNoFc" style="display:none;text-align:center" data-i18n="wfReadyNoFc">With a forecast, shortage and surplus appear here.</p>
     </div>
-    <div class="execBrief" id="wfBrief" hidden></div>
     <div class="kpis" id="wfKpis">
       <div class="kpi"><div class="n" id="wfKpiUtil">—</div><div class="l"><span data-i18n="wfKpiUtil">Roster-to-Iron Utilization</span> <span class="info" data-tipkey="tipWfUtil" tabindex="0">i</span></div></div>
       <div class="kpi"><div class="n" id="wfKpiLeak">—</div><div class="l"><span data-i18n="wfKpiLeak">of the iron is on leave</span> <span class="info" data-tipkey="tipWfLeak" tabindex="0">i</span></div><div class="kSub" id="wfKpiLeakS"></div></div>
@@ -1492,7 +1486,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       <h2><span data-i18n="schTitle">How do we cover this week's gaps?</span> <span class="info" data-tipkey="tipSch" tabindex="0">i</span></h2>
       <!-- TWO jobs, one page: Mode 1 REPAIRS the current sidur; Mode 2 CONSTRUCTS a fresh
            baseline from the iron base. Only the input row + a couple of blocks differ. -->
-      <div class="execBrief" id="schBrief" hidden></div>
       <div class="toolbar tbBar" style="margin:0 0 8px">
         <div class="seg" id="schModeSeg">
           <button data-mode="optimizeCurrent" class="active" data-i18n="schMode1">⚡ Fine-tune current schedule</button>
@@ -6110,11 +6103,6 @@ function renderWorkforce(){
   document.getElementById("wfKpiRec").textContent=G?hU(G.rec,true):t("noData");
   document.getElementById("wfKpiRecS").textContent=G&&G.n?t("wfRecSub",{n:G.n}):"";
   { const rt=document.getElementById("wfKpiRecT"); if(rt){ const act=!!(G&&G.rec>0.4); rt.tabIndex=act?0:-1; rt.style.cursor=act?"pointer":"default"; rt.setAttribute("role",act?"button":"region"); } }
-  { const wb=document.getElementById("wfBrief");
-    if(wb){ if(W.ironTotal>0){ const u=Math.round(W.sched/W.ironTotal*100); wb.hidden=false;
-        wb.textContent=G&&G.rec>0.4?(lang==="he"?`💡 ${u}% מהברזל בסידור · ניתן להחזיר עד ${hU(G.rec,true)} (${G.n} נציגים)`:`💡 ${u}% of iron in the sidur · up to ${hU(G.rec,true)} recoverable (${G.n} reps)`)
-          :(lang==="he"?`✓ ${u}% מהברזל בסידור · אין שעות חסרות להחזרה`:`✓ ${u}% of iron in the sidur · no recoverable hours missing`);
-      }else wb.hidden=true; } }
   // micro target-bars: fill = level, color = status vs operational thresholds
   const setKpiBar=(id,frac,tier)=>{
     const host=document.getElementById(id); if(!host) return;
@@ -7417,13 +7405,6 @@ function renderScheduler(){
     if(wn){ wn.style.display=n?"":"none";
       if(n){ wn.innerHTML="ℹ️ "+t("schWiNote",{n})+" "; const b=document.createElement("button"); b.className="linklike";
         b.textContent=t("wiExport"); b.addEventListener("click",()=>exportWhatIf(schWeek())); wn.appendChild(b); } } }
-  { const sb=document.getElementById("schBrief"), wk=schWeek();
-    if(sb){ if(wk&&state.days.size&&weekShifts>0){
-        let shH=0; weekDates(wk).forEach(ds=>{ const c=computeDay(ds); if(c) c.rows.forEach(r=>{ if(r.rec&&!r.closed&&!r.exc&&!r.nodata) shH+=Math.max(0,r.reqEff-r.sched)*0.5; }); });
-        sb.hidden=false; sb.textContent=shH>=0.5
-          ?(lang==="he"?`💡 שבוע ${isoWeek(wk)}: חוסר בסיסי של ${hU(shH)} לפני שיבוץ — לחצו להרצה לסגירת הפערים`:`💡 Week ${isoWeek(wk)}: ${hU(shH)} baseline shortage — click Run to close gaps`)
-          :(lang==="he"?`✓ שבוע ${isoWeek(wk)}: כל השבוע מכוסה כבר בסידור הנוכחי`:`✓ Week ${isoWeek(wk)}: already fully covered by the current sidur`);
-      }else sb.hidden=true; } }
   applySchedMode(); // show/hide the mode-specific blocks + relabel shared titles
   // paint a persisted result once, so a refresh keeps the optimized sidur visible
   if(state._schedRestore&&state._schedOut){ state._schedRestore=false; renderSchedulerResults(state._schedOut);
@@ -8950,15 +8931,10 @@ function updatePortalStatus(){
   }else{ fs.style.display="none"; fs.textContent=""; }
   const hasRo=!!(state.rosterCap.size||state.rosterCapWeekly.size||state.rosterMeta.size); // a sidur with no hours is still loaded
   document.getElementById("dzForecast").classList.toggle("loaded",!!state.days.size);
-  { const hn=document.getElementById("homeNext"), hnb=hn&&hn.querySelector("button"), hb=document.getElementById("homeBrief");
+  { const hn=document.getElementById("homeNext"), hnb=hn&&hn.querySelector("button");
     hn.hidden=!state.days.size&&!hasRo;
     if(hnb){ hnb.dataset.goto=state.days.size?"matrix":"workforce";
-      hnb.textContent=state.days.size?t("homeNext"):t("tabWorkforce"); }
-    if(hb){ if(state.days.size&&hasRo){ const wk=sidurWeek();
-        hb.hidden=false; hb.textContent=lang==="he"
-          ?`✓ המערכת מוכנה — תחזית (${state.days.size} ימים) + סידור${wk?" שבוע "+isoWeek(wk):""}. המשיכו למטריצה לבדיקת כיסוי.`
-          :`✓ Ready — forecast (${state.days.size} days) + sidur${wk?" week "+isoWeek(wk):""}. Open Matrix to review coverage.`;
-      }else hb.hidden=true; } }
+      hnb.textContent=state.days.size?t("homeNext"):t("tabWorkforce"); } }
   renderFcExtras();
   const rs=document.getElementById("roStatus");
   document.getElementById("dzRoster").classList.toggle("loaded",hasRo);
@@ -9099,8 +9075,10 @@ function evWorkDays(start,n){ const out=[]; let d=start,g=0; // working days fro
   while(out.length<n&&g++<120){ if(fromISO(d).getDay()!==6&&!(state.holidayDates&&state.holidayDates.get(d)==="closed")) out.push(d); d=addDays(d,1); } return out; }
 function evDayTot(){ const k=state._serVer+"|"+state.days.size+"|"+state.maxDate; if(state._edt&&state._edt.k===k) return state._edt.m;
   const m=new Map(); for(const [ds,d] of state.days){ let v=0; for(const r of d.values()) v+=r.volume||0; if(v>0) m.set(ds,v); } state._edt={k,m}; return m; }
-function evSkip(){ const s=new Set(); for(const ev of state.settings.demandEvents||[]){ if(!ev.start) continue; // every planned day — never "usual"
-  if(ev.kind!=null) evWorkDays(ev.start,5).forEach(d=>s.add(d)); else eventDays(ev).forEach(x=>s.add(x.ds)); } return s; }
+function evSkip(){ const s=new Set(), K=new Map((state.settings.evKinds||[]).map(k=>[k.id,k]));
+  for(const ev of state.settings.demandEvents||[]){ if(!ev.start) continue; // every planned day — never "usual"
+    if(ev.kind!=null){ const k=K.get(ev.kind); const span=Math.max(5,(k&&+k.len||3)+(k&&k.rolling?2:0)); evWorkDays(ev.start,span).forEach(d=>s.add(d)); }
+    else eventDays(ev).forEach(x=>s.add(x.ds)); } return s; }
 /* a usual day for ds: the median of the same weekday ±5 weeks (no holiday, no event, not painted out), on ds's billing day */
 function evUsual(ds,skip){ const T=evDayTot(), dom=d=>domFactorAt(d,false), v=[];
   for(let w=-5;w<=5;w++){ if(!w) continue; const d=addDays(ds,7*w), x=T.get(d); if(!x||holOdd(d)||state.exceptions.has(d)||skip.has(d)) continue; v.push(x/dom(d)); }
@@ -9108,31 +9086,41 @@ function evUsual(ds,skip){ const T=evDayTot(), dom=d=>domFactorAt(d,false), v=[]
 /* the kind's wave: fx[i] = the rise on the i-th working day from a date · n = past dates it was measured on · src learn |
    saved | guess · meas = each past date's own rise that day */
 function evKindFx(k,otherPct){
-  const skip=evSkip(), T=evDayTot(), R=[], meas={};
+  const skip=evSkip(), T=evDayTot(), R=[], meas={}, maxD=Math.max(8,(+k.len||3)+(k.rolling?3:0));
   for(const e of (state.settings.demandEvents||[]).filter(e=>e.kind===k.id&&e.start<=state.maxDate)){
-    const r=evWorkDays(e.start,8).map(d=>{ const x=d<=state.maxDate&&T.get(d), u=x?evUsual(d,skip):null;
+    const r=evWorkDays(e.start,maxD).map(d=>{ const x=d<=state.maxDate&&T.get(d), u=x?evUsual(d,skip):null;
       if(!u) return null;
       const pB=otherPct?(otherPct.get(d)||0):0; // residual attribution: strip overlapping event lift so concurrent waves don't inflate each other
       return pB>0.25?null:Math.max(0,(x/u)/(1+pB)-1); });
     if(r[0]!=null){ R.push(r); meas[e.start]=r[0]; } }
-  if(R.length){ const fx=[]; for(let i=0;i<8;i++){ const v=R.map(r=>r[i]).filter(x=>x!=null).sort((a,b)=>a-b); if(!v.length) break; const m=v[v.length>>1]; if(m<0.03) break; fx.push(m); }
+  if(R.length){ const fx=[]; for(let i=0;i<maxD;i++){ const v=R.map(r=>r[i]).filter(x=>x!=null).sort((a,b)=>a-b); if(!v.length) break; const m=v[v.length>>1]; if(m<0.03) break; fx.push(m); }
     const f=fx.length?fx.map(x=>Math.round(x*1000)/1000):[0]; k.learned={fx:f,n:R.length}; return {fx:f,n:R.length,src:"learn",meas}; }
   if(k.learned&&k.learned.n) return {fx:k.learned.fx,n:k.learned.n,src:"saved",meas}; // the file no longer holds those dates: what they taught
-  return {fx:evGuess(k.size,k.len),n:0,src:"guess",meas}; }
-function evGuess(size,len){ const p=EV_SIZE[size]||EV_SIZE.m, L=+len||3; return Array.from({length:L},(_,i)=>Math.round(p*Math.pow(0.6,i)*1000)/1000); } // fading 60% a day
-/* Pre-seed known LTC provider-change waves (Dec 27 TV commercials + Jan 1 policy letters) once when loaded history spans late 2026 / Jan 2027 */
+  return {fx:evGuess(k.size,k.len,k.rolling),n:0,src:"guess",meas}; }
+function evGuess(size,len,rolling){ const p=EV_SIZE[size]||EV_SIZE.m, L=+len||3;
+  if(rolling){ // rolling multi-day campaign (e.g. full week TV ads / staggered postal mailing): builds, sustains across L workdays, then 2-day tail
+    const out=[]; for(let i=0;i<L;i++){ const w=i===0?0.75:i<=2?1:Math.max(0.6,1-0.1*(i-2)); out.push(Math.round(p*w*1000)/1000); }
+    out.push(Math.round(p*0.35*1000)/1000,Math.round(p*0.18*1000)/1000); return out;
+  }
+  return Array.from({length:L},(_,i)=>Math.round(p*Math.pow(0.6,i)*1000)/1000); } // fading 60% a day
+/* Pre-seed LTC provider-change waves when loaded history spans late 2026 / Jan 2027:
+   - TV commercials starting 2026-12-27: rolling full-week campaign (6 workdays + 2-day tail)
+   - January policy letters (exact date TBD): pre-registered rolling event kind ready for 1-click dating once known (no guessed date) */
 function seedLtcEvents(){
-  const S=state.settings; if(!state.maxDate||S._evSeed26) return;
+  const S=state.settings; if(!state.maxDate||S._evSeed26v2) return;
   if(state.maxDate<"2026-11-01"||state.maxDate>"2027-01-31") return;
-  S._evSeed26=1; if(!Array.isArray(S.evKinds)) S.evKinds=[]; if(!Array.isArray(S.demandEvents)) S.demandEvents=[];
-  const addSeed=(name,ds,size,len)=>{
-    if(S.demandEvents.some(e=>e.start===ds)) return;
+  const hadV1=!!S._evSeed26;
+  S._evSeed26=1; S._evSeed26v2=1; if(!Array.isArray(S.evKinds)) S.evKinds=[]; if(!Array.isArray(S.demandEvents)) S.demandEvents=[];
+  const ensureKind=(name,size,len,rolling)=>{
     let k=S.evKinds.find(x=>x.name===name);
-    if(!k){ k={id:evNewId(),name,size,len}; S.evKinds.push(k); }
-    S.demandEvents.push({id:evNewId(),kind:k.id,start:ds});
+    if(!k){ k={id:evNewId(),name,size,len,rolling:!!rolling}; S.evKinds.push(k); }
+    else if(hadV1&&!(k.learned&&k.learned.n)){ k.len=len; k.rolling=!!rolling; }
+    return k;
   };
-  addSeed("פרסומות טלוויזיה — ביטוח סיעודי","2026-12-27","m",5);
-  addSeed("מכתבי פוליסות חדשות — ביטוח סיעודי","2027-01-01","m",5);
+  const kTv=ensureKind("פרסומות טלוויזיה — ביטוח סיעודי","m",6,true);
+  if(!S.demandEvents.some(e=>e.start==="2026-12-27")) S.demandEvents.push({id:evNewId(),kind:kTv.id,start:"2026-12-27"});
+  const kMail=ensureKind("מכתבי פוליסות חדשות — ביטוח סיעודי","m",6,true);
+  if(hadV1) S.demandEvents=S.demandEvents.filter(e=>!(e.kind===kMail.id&&e.start==="2027-01-01")); // remove earlier guessed Jan 1 date (date TBD)
 }
 /* date → {extra calls (exact form), pct (share of the day, kinds), names}; memoized on the events, the calendar and the file */
 function evMap(){ const S=state.settings, evs=S.demandEvents||[];
@@ -10290,10 +10278,10 @@ function renderMatrix(){
 function renderMatrixBody(){
   renderSkillScope();
   const tbl=document.getElementById("matrixTable"); tbl.innerHTML="";
-  if(ensureEmptyState("matrix")){ const mb=document.getElementById("mxBrief"); if(mb) mb.hidden=true; return; }
+  if(ensureEmptyState("matrix")) return;
   if(!state.week){
     tbl.innerHTML=`<tbody><tr><td style="padding:18px;text-align:center;color:var(--muted)">${t("emptyState")}</td></tr></tbody>`;
-    const mb=document.getElementById("mxBrief"); if(mb) mb.hidden=true; return;
+    return;
   }
   // no standing sentence above the grid: when all is well, say nothing. Only an ACTIONABLE
   // problem earns a chip in the toolbar — what's wrong on hover, where to fix it on click.
@@ -10483,15 +10471,6 @@ function renderMatrixBody(){
   tbl.appendChild(tbody);
   { const l=document.getElementById("mxRetLeg"); if(l) l.style.display=tbl.querySelector(".retPill,.retCauseTag")?"":"none"; }
   { const l=document.getElementById("mxWhoLeg"); if(l) l.style.display=tbl.querySelector(".whoLnk")?"":"none"; } // 👥 the key, only when the names exist // the ↩ key, only with its marks
-  { const mb=document.getElementById("mxBrief");
-    if(mb){
-      const totV=cum.reduce((a,x)=>a+x.vol,0), totA=cum.reduce((a,x)=>a+x.acc,0);
-      if(totV>0){ const avgM=totA/totV, tgt=state.settings.target/100;
-        mb.hidden=false;
-        mb.innerHTML=`<span>${avgM>=tgt?"✓":"⚠"} <b>${pct(avgM)}</b> ${primName()} (${lang==="he"?"יעד":"target"} ${state.settings.target}%) · ${shortCount?(lang==="he"?`${shortCount} אינטרוולים בחוסר (שיא −${maxDef} נציגים)`:`${shortCount} short intervals (peak −${maxDef} reps)`):(lang==="he"?"כל האינטרוולים מכוסים":"all intervals covered")}</span>`
-          +(state._optView?` <button type="button" class="linklike" onclick="showPage('scheduler')">${lang==="he"?"⚡ עריכה בשיבוץ האוטומטי ←":"⚡ Edit in Auto-Scheduler →"}</button>`:"");
-      }else mb.hidden=true;
-    } }
   // frame today's column top-to-bottom (box-shadow, so tier colors stay intact)
   if(todayIdx>=0) tbody.querySelectorAll("tr").forEach(tr=>{ const c=tr.children[todayIdx+1]; if(c) c.classList.add("todayCol"); });
   state._mxDay=todayDs; mxTimeMarks();
@@ -11314,12 +11293,6 @@ function renderTrends(){
       document.querySelectorAll("#trGroup button").forEach(b=>b.classList.toggle("active",b.dataset.g==="day"));
       renderTrends(); window.scrollTo(0,0); }
   };
-  { const tb=document.getElementById("trBrief");
-    if(tb){ if(T.vol>0){ const avgM=isAr?T.arW/T.vol:T.tsfW/T.vol;
-        tb.hidden=false; tb.textContent=(avgM>=S.target/100?"✓ ":"⚠ ")+(lang==="he"
-          ?`${T.met}/${T.days} ימים ביעד · ממוצע ${primName()}: ${pct(avgM)} (יעד ${S.target}%)`
-          :`${T.met}/${T.days} days on target · avg ${primName()}: ${pct(avgM)} (target ${S.target}%)`);
-      }else tb.hidden=true; } }
   const list=G==="day"?rowsData:groupTrendRows(rowsData,G), builder=G==="day"?buildRow:buildGroupRow;
   if(!list.length){
     const er=document.createElement("tr"), td=document.createElement("td"); td.colSpan=NCOL; td.style.cssText="padding:18px;text-align:center;color:var(--muted)";
