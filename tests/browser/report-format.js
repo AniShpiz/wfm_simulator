@@ -36,8 +36,12 @@ const APP = path.join(__dirname, "..", "..", "index.html").replace(/\\/g, "/");
     state.settings.repSec = {}; state.settings.repPreset = "brief"; // default Executive Brief: concise, no redundant out/rules/formulas
     const brief = rcReportHtml();
     state.settings.repPreset = "full"; // Full Analysis: includes outlook & course rules too
-    return [g, brief, rcReportHtml(), state.cohorts[4].name];
-  }).then(([g, brief, all, nm]) => { globalThis.BRIEF = brief; globalThis.ALL = all; globalThis.NM = nm; return g; });
+    const full = rcReportHtml();
+    // Regression guard: enabling ALL sections (including traj!) must never throw
+    state.settings.repSec = { kpi: true, traj: true, mon: true, plan: true, gantt: true, wi: true, shadow: true, out: true, rules: true };
+    const withTraj = rcReportHtml();
+    return [g, brief, full, state.cohorts[4].name, withTraj];
+  }).then(([g, brief, all, nm, withTraj]) => { globalThis.BRIEF = brief; globalThis.ALL = all; globalThis.NM = nm; globalThis.WITH_TRAJ = withTraj; return g; });
   const MARKS = /[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/;
   // Word has no isolates (LRI\u2026PDI = boxes); it does keep the RLM, which holds "5:00 \u2192 4:09" and "4%" together
   const ISO = new RegExp("[" + String.fromCharCode(0x2066) + "-" + String.fromCharCode(0x2069) + "]");
@@ -55,7 +59,9 @@ const APP = path.join(__dirname, "..", "..", "index.html").replace(/\\/g, "/");
   ok(/>פתיחת קורס<.*>ימי הקורס<.*>דרישת גיוס<.*>נציגים בקורס<.*>פער \(דרישה פחות נציגים\)<.*>סטטוס זמן</.test(L), "the course list: start, days, target, reps in course, gap, status");
   ok(/>קורס אוקטובר<\/td><td[^>]*>12\/10\/2026<\/td><td[^>]*>12<\/td><td[^>]*>12<\/td><td[^>]*>11<\/td><td[^>]*>1<\/td><td[^>]*>היסטורי</.test(L), "a row: target = class size (12), gap = 12 \u2212 11 = 1, historical");
   ok(/>קורס נובמבר<\/td><td[^>]*>02\/11\/2026<\/td><td[^>]*>12<\/td><td[^>]*>10<\/td><td[^>]*>9<\/td><td[^>]*>1<\/td>/.test(L), "a course's own recruiting target wins over the class size (10, gap 1)");
-  ok(/>פעיל</.test(L) && />עתידי</.test(L) && />סה״כ</.test(L), "active, future, one total row");
+  ok(/>פעיל</.test(L) && />עתידי</.test(L) && />סה״כ לגיוס \(פעילים \+ עתידיים\)</.test(L), "active, future, active+upcoming total row");
+  ok(/סה״כ לגיוס \(פעילים \+ עתידיים\)<\/td><td[^>]*>54<\/td><td[^>]*>45<\/td><td[^>]*>9<\/td><td[^>]*>1 פעילים \+ 4 עתידיים</.test(L), "summary row totals ONLY active + upcoming courses (target 54, reps 45, remaining gap 9 — excluding historical)");
+  ok(WITH_TRAJ && WITH_TRAJ.length > 1000, "all sections enabled (including traj) render cleanly without ReferenceError");
   ok(/>קורס מרץ<\/td><td[^>]*>07\/03\/2027<\/td><td[^>]*>12<\/td><td[^>]*>8<\/td><td[^>]*>0<\/td><td[^>]*>8<\/td>/.test(L), "a course not recruited yet: its target, 0 reps, the whole target still to recruit");
   ok(!/<td[^>]*>\u2014<\/td>/.test(L), "no bare dashes in the list");
   ok(/<p class="n1">קורס מרץ<\/p><p class="n2">רחובות \u00b7 8<\/p>/.test(ALL), "\u2026and the Gantt counts it at its target (רחובות \u00b7 8)");
