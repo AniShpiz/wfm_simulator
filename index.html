@@ -690,9 +690,31 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 #modal:has(#mList .whoTeam){max-width:980px}
 #mMsg:has(.whoTop){position:sticky;top:-18px;z-index:2;background:#fff;margin:0 -18px 8px;padding:8px 18px;border-bottom:1px solid var(--border)}
 .whoTop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:.8rem;color:var(--ink)}
+.whoTop[hidden]{display:none}
+#mList li.whoActLi{display:block!important;border:none;padding:0;background:transparent}
 .whoFind{width:190px;padding:5px 9px;border:1px solid var(--border);border-radius:8px;font:inherit}
 .whoKey{display:inline-flex;align-items:center;gap:5px;color:var(--muted)} .whoKey i{display:inline-block;width:16px;height:7px;border-radius:4px;background:#9fb3c8} .whoKey i.nw{width:5px;height:11px;border-radius:2px;background:var(--navy);margin-inline-start:6px}
 .whoGap{font-weight:700;color:var(--navy);margin-inline-start:auto} .whoGap.bad{color:var(--crimson)} .whoGap[hidden],.whoTop .btn[hidden]{display:none}
+.whoTabs{margin:0 0 8px}
+.whoStatBar{display:flex;flex-wrap:wrap;gap:10px 18px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:#f8fafd;margin-bottom:10px;font-size:.82rem;font-variant-numeric:tabular-nums}
+.whoStatBar span{display:flex;flex-direction:column;gap:1px} .whoStatBar small{font-size:.72rem;color:var(--muted)} .whoStatBar b{font-size:.95rem;color:var(--navy)} .whoStatBar b.bad{color:var(--crimson)} .whoStatBar b.ok{color:var(--emerald)}
+.whoSimRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;margin-bottom:10px;font-size:.8rem}
+.whoSimRow .hpChip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.whoActSec{margin:8px 0} .whoActSec h4{font-size:.8rem;color:var(--navy);margin:0 0 5px;display:flex;align-items:center;gap:6px}
+.whoCandList{display:flex;flex-wrap:wrap;gap:5px} .whoCand{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--border);border-radius:7px;background:#fafcfe;font-size:.76rem}
+.whoCand small{color:var(--muted)}
+.wfIvRow{border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:#fff}
+.wfIvRow>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;font-size:.82rem}
+.wfIvRow>summary::-webkit-details-marker{display:none}
+.wfIvRow>summary::before{content:"▾";color:var(--muted);font-size:.75rem;transition:transform .15s}
+.wfIvRow:not([open])>summary::before{transform:rotate(-90deg)} [dir=rtl] .wfIvRow:not([open])>summary::before{transform:rotate(90deg)}
+.wfIvBad{background:#fdecec;color:#a51c1c;font-weight:700;padding:1px 7px;border-radius:999px;font-size:.75rem;display:inline-block;direction:ltr;unicode-bidi:isolate}
+.wfIvOk{background:#eaf7f0;color:#0f6b43;font-weight:700;padding:1px 7px;border-radius:999px;font-size:.75rem;display:inline-block}
+.wfIvDet{padding:6px 12px 10px;border-top:1px solid #eef2f7;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:.78rem}
+.wfIvCol h4{font-size:.76rem;color:var(--navy);margin:0 0 4px} .wfIvCol ul{margin:0;padding-inline-start:16px} .wfIvCol li{margin:2px 0}
+.rrSort{margin-inline-start:8px;font-size:.75rem}
+.rrHit{background:#fdecec;color:#a51c1c;border:1px solid #f2c0c0;border-radius:999px;padding:1px 7px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.rrTip{background:#fff7e0;color:#7a4f00;border:1px solid #efd38a;border-radius:999px;padding:1px 7px;font-size:.72rem;font-weight:700;white-space:nowrap}
 #mList li.whoTeam{display:block;list-style:none} #mList li.whoTeam[hidden]{display:none}
 .whoTH{display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 2px 5px;border-bottom:1px solid #eef2f7;font-size:.875rem}
 .whoN{font-size:.72rem;color:var(--muted);background:#eef2f7;border-radius:999px;padding:0 7px;font-variant-numeric:tabular-nums} .whoTM{color:var(--crimson);font-weight:700;font-variant-numeric:tabular-nums}
@@ -1439,7 +1461,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
            already per-weekday, so this only re-scopes the aggregation) -->
       <span class="tbZone"><label id="wfDayLbl" data-i18n="wfDayL">Day</label><div class="seg" id="wfDaySeg" aria-labelledby="wfDayLbl" style="max-width:100%"></div>
       <span class="mini" id="wfWeekLbl"></span></span>
-      <span class="tbZone tbEnd"><button type="button" class="btn navy" onclick="showPage('scheduler')" data-i18n="tabScheduler">Auto-Scheduler</button></span>
+      <span class="tbZone tbEnd"><span class="splitbtn" id="wfRepWrap"><button type="button" class="btn ghost" data-i18n="wfRepBtn">📧 Manager brief</button><span class="menu pad rcRepM" id="wfRepMenu"></span></span><button type="button" class="btn navy" onclick="showPage('scheduler')" data-i18n="tabScheduler">Auto-Scheduler</button></span>
     </div>
     <!-- a sidur with no hours yet: one picture instead of utilization KPIs + treemap (renderReadiness) -->
     <div class="card" id="wfReadyCard" style="display:none">
@@ -1496,6 +1518,11 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
       <span class="foldSum friSum"></span></h2></summary>
       <div style="margin:6px 0 4px"><span class="seg friEverySeg"><button type="button" data-v="2" data-i18n="friEv2">Every other Friday</button><button type="button" data-v="1" data-i18n="friEv1">Every Friday</button></span></div>
       <div class="friBody"></div>
+    </details>
+    <!-- 🎯 short vs surplus interval windows — where to shift reps & recover iron hours (renderWfIntervals) -->
+    <details class="card foldCard" id="wfIvCard" style="display:none">
+      <summary><h2><span data-i18n="wfIvTitle">Short vs surplus intervals — where to move &amp; recover</span> <span class="info" data-tipkey="tipWfIv">i</span> <span class="foldSum" id="wfIvSum"></span></h2></summary>
+      <div id="wfIvBody"></div>
     </details>
     <div class="card">
       <h2><span data-i18n="rosterTitle">Below their iron — who and why</span></h2>
@@ -2387,7 +2414,7 @@ en:{
   fcAuditWarn:"Data audit:", auditImp:"{n} intervals with more answered than offered calls (AR>100% — capped)", auditAht:"{n} intervals with AHT outside 1–60 min", auditFar:"{n} dates more than ~13 months from today — check the date column format",
   mxViewOrig:"Current", mxViewOpt:"Optimized",
   exTitle:"How the sidur was moved", exHow:"Each shift keeps its length and slides up to 2 hours — out of surplus, toward where reps were missing.",
-  exSum:"This day: {n} shifts moved from {from} to {to} — the day’s shortage fell from {a} to {b} rep-hours.", exNone:"No shift needed moving on this day.",
+  exSum:"This day: {n} shifts moved from {from} to {to} — the day’s shortage fell from {a} to {b} rep-hours.", exSumSame:"This day: {n} shifts moved from {from} to {to} — balance/skill rules improved (shortage stayed {b} rep-hours).", exSumSkill:"This day: {n} shifts moved from {from} to {to} to meet skill coverage rules (total shortage {a} → {b} rep-hours).", exNone:"No shift needed moving on this day.",
   exBefore:"before", exAfter:"after ✓", exReplayTip:"Play again", schPrepT:"⚙ Before running", prepReq:"Required", friReqT:"Last Friday — who worked", friRotT:"Friday rotation", prepReqFri:"Required: last Friday", conPerRepL:"Up to", conPerRepR:"constraints per rep a week (vacation not counted)", conTplBtn:"⬇ template for the managers", conTplNone:"No reps to list — load an iron or a sidur first", conTplT:"Constraints — week {w} ({a}–{b}) · up to {p} changes per rep (vacation not counted)", conXlT:"Too many changes", conXlErr:"Up to {p} changes per rep a week (vacation not counted). A red row = over the limit.", conCutN:"{n} reps above {p} — only their first {p} days count; not applied", schConCut:"{c} beyond the limit of {p} not applied", conTplHow:"Each cell = the rep's shift from the iron. Can't come → delete it · only part of it → change the hours · vacation → write vacation. Leave the rest as is.", conTplTeam:"Team manager", conTplName:"Rep name", conTplFile:"constraints week {w}", conTplSheet:"Constraints w{w}", conOverRep:"{n} reps above {p} constraints", conOverDay:"{d}: {n} reps limited, the teams' total for the day is {q}", schConReps:"{r} reps", schConBad:"{b} cells not understood — left out", schPrepCon:"{n} constraints", schPrepRules:"{n} coverage rules", exLgMiss:"short (darker = more)", exLgOver:"surplus", exLgOk:"balanced", exLgShift:"shift (×n identical)", exLgWas:"where it was", exMoreLanes:"+{n} more move patterns — see who moved", exCellGap:"short {b} → {a}", exWho:"Who moved ({n})", exReplay:"▶ Replay", exMore:"+{n} more moved shifts on this day", exOpen:"How this day's shifts moved",
   exCellTip:"{b} in the current sidur → {a} after optimizing",
   mxOptHint:"One click: see this week with the sidur optimized to cover demand. Your sidur stays as it is.", mxOptDone:"{m} shifts moved — previewing the optimized sidur",
@@ -2640,7 +2667,21 @@ en:{
   trShowMore:"Show {k} more days ({r} remaining) ▼",
   mxSum:"Daily",
   mxOffGrid:"incl. {n} calls outside the shift window (not shown as grid rows)",
-  rrNoWhy:"No status in the sidur — shorter shifts", rrWhyL:"Why:", rrWhyTip:"{n} reps — click to add to the filter (again = remove)", rrWhyAll:"✕ everyone", trCauseL:"a day that sends calls back", trCauseTip:"↩ sends back to the next days", retCauseTip:"↩ about {n} of this day's calls come back over the next days (lost calls / extra abandonment)", btNoBias:"no lean either way", btHigh:"forecasts {d}% too high on average", btLow:"forecasts {d}% too low on average", btDays:"{n} days tested", btErr:"off by {e}% on average", btInUse:"✓ in use", btBetter:"more accurate: {m}", btOthers:"{n} more models", rtBtT:"↩ Abandoned callers who call again", rtBtRes:"tested on {n} days after high abandonment — the next days' error: without {a}% · with {b}% (learned: {p}% call again)", rtBtGuard:"on your history it does worse ({n} days: without {a}% · with {b}%) — so it steps aside by itself", rtBtNone:"no day with high abandonment in your history to test it on yet", rtBtNoAns:"your file has no answered calls — it needs them to see abandonment", modelAuto:"🤖 Automatic — {m}", modelAutoHz:"🤖 Automatic — by how far ahead", modelHzL:"Week 1: {a} · weeks 2–4: {b} · weeks 6–13: {c} (from the data's last week — each won its own test)", trFresh:"new calls", trRetL:"↩ returning calls (estimated · forecast ahead)", trRetTip:"↩ of them returning (estimated)", trRetTipFc:"↩ of them returning (forecast)", fmRetryK:"Abandoners who call again", optTag:"optional", tipRetryK:"Empty = learned from your file. If your repeat-contacts measurement knows how many abandoned callers call again, enter it — the model stops guessing that part.", retryAuto:"auto {p}", retryAutoNone:"auto", noCoursesYet:"No active courses yet", wfGoSched:"⚡ Open Auto-Scheduler", icTitle:"What changed in the iron?", tipIc:"Each week's iron is kept on this computer (the latest file of that week · the last 12 changes) and compared with the week before: hours down or up, days removed or added, shifts moved within the same hours. Loading this week's and next week's files in turn changes nothing. The small line by each team = its iron hours week by week.", icSum:"vs week {w}: {n} reps · {h}", wkN:"week {w}", ic_down:"fewer hours", ic_del:"day removed", ic_up:"more hours", ic_add:"day added", ic_move:"shift moved", ic_new:"new in the iron", ic_gone:"left the iron", icTeamN:"{n} reps", icTlBtn:"📱 To the team manager", icTlPurpose:"Iron changes vs week {w} — please confirm:", icTrendTip:"The team's iron hours, week by week:", rrLgBig:"8h+ can come back", rrLgSome:"less than 8h", rrLgLeave:"the whole gap is leave", rrLgDay:"Days (open a rep):", rrLgFull:"full day", rrLgShort:"shorter shift", rrLgMiss:"missing day", rrLgRot:"not their Friday", rrCopyNone:"Nothing to add for the chosen reasons", rrShort:"shorter shift", rrTlPurpose:"Week {w}, below their iron — what can be added, day by day (in the sidur / iron):", rrFriOff:"off this Friday (every other Friday)",
+  rrNoWhy:"No status in the sidur — shorter shifts", rrWhyL:"Why:", rrWhyTip:"{n} reps — click to add to the filter (again = remove)", rrWhyAll:"✕ everyone", trCauseL:"a day that sends calls back", trCauseTip:"↩ sends back to the next days", retCauseTip:"↩ about {n} of this day's calls come back over the next days (lost calls / extra abandonment)", btNoBias:"no lean either way", btHigh:"forecasts {d}% too high on average", btLow:"forecasts {d}% too low on average", btDays:"{n} days tested", btErr:"off by {e}% on average", btInUse:"✓ in use", btBetter:"more accurate: {m}", btOthers:"{n} more models", rtBtT:"↩ Abandoned callers who call again", rtBtRes:"tested on {n} days after high abandonment — the next days' error: without {a}% · with {b}% (learned: {p}% call again)", rtBtGuard:"on your history it does worse ({n} days: without {a}% · with {b}%) — so it steps aside by itself", rtBtNone:"no day with high abandonment in your history to test it on yet", rtBtNoAns:"your file has no answered calls — it needs them to see abandonment", modelAuto:"🤖 Automatic — {m}", modelAutoHz:"🤖 Automatic — by how far ahead", modelHzL:"Week 1: {a} · weeks 2–4: {b} · weeks 6–13: {c} (from the data's last week — each won its own test)", trFresh:"new calls", trRetL:"↩ returning calls (estimated · forecast ahead)", trRetTip:"↩ of them returning (estimated)", trRetTipFc:"↩ of them returning (forecast)", fmRetryK:"Abandoners who call again", optTag:"optional", tipRetryK:"Empty = learned from your file. If your repeat-contacts measurement knows how many abandoned callers call again, enter it — the model stops guessing that part.", retryAuto:"auto {p}", retryAutoNone:"auto", noCoursesYet:"No active courses yet", wfGoSched:"⚡ Open Auto-Scheduler",
+  wfRepBtn:"📧 Manager brief", wfRepTitle:"Weekly Schedule Optimization Brief", wfRepMail:"📧 Copy for Email", wfRepMailOk:"Brief copied — paste directly into Outlook / Gmail", wfRepMailFail:"Clipboard blocked — use Word or PDF instead", wfRepWordOk:"Brief Word file downloaded", wfRepFile:"weekly-roster-brief",
+  wfSecIron:"Iron changes (manager compliance)", wfSecFri:"Friday rotation & extra candidates", wfSecRec:"Recoverable hours (by short intervals)", wfSecVac:"Vacations impact & cancel candidates", wfSecIv:"Short vs surplus intervals",
+  wfIvTitle:"Short vs surplus intervals — where to move & recover", tipWfIv:"Red deficit windows paired with same-day green surplus windows. Expand any window to see who can slide ±2h, who has missing iron hours there, and which vacations hit that window on negative-headroom days.",
+  wfIvSumTxt:"{n} short windows · worst: {d} {w} (−{k} reps)", wfIvAllOk:"No interval deficits this week",
+  wfIvSurp:"Surplus same day:", wfIvNoSurp:"No surplus window this day", wfIvColMove:"🔁 Slide from surplus (±2h)", wfIvColRec:"⏱ Missing iron in this window", wfIvColVac:"🏖 Vacations hitting this window", wfIvNone:"None",
+  rrSortIv:"🎯 By short intervals", rrSortRec:"⏱ By hours to recover", rrHitsBadge:"🎯 covers {h} short hrs ({w})", rrFriSwap:"💡 Mid-week vacation — ask for Friday?",
+  wfBrIronOk:"No unauthorized iron changes vs previous week.", wfBrFriExtra:"Extra Friday candidates (mid-week vacation, off Friday)", wfBrVacSafe:"Positive headroom — do not cancel", wfBrVacCut:"Negative headroom — review/cancel", wfBrActHead:"Bottom line & action items",
+  whoTabAtt:"👥 Who should be on?", whoTabAct:"⚡ Intraday control", whoStatSched:"Scheduled", whoStatNeed:"Needed", whoStatGap:"Gap", whoStatPerf:"Projected",
+  whoSurpOk:"✓ Surplus window: up to +{k} reps can step off phones (training / 1:1 / briefing) and stay on target ({t}%).",
+  whoShortNeed:"⚠ Short by {k} reps — pull early/late shifts or recover missing iron:",
+  whoSimL:"Quick what-if:", whoApplyWi:"✓ Apply to Matrix", whoAppliedWi:"Applied to Matrix (Ctrl+Z to undo)",
+  whoPullLate:"⏱ Extend shift (ending right before)", whoPullEarly:"⏱ Start early (starting right after)", whoPullIron:"📋 Missing iron covering this slot",
+  whoTlAct:"📋 Request from team managers", whoTlActPurp:"Intraday support needed {d} {a}–{b} ({m} {x} → target {t}%):",
+  icTitle:"What changed in the iron?", tipIc:"Each week's iron is kept on this computer (the latest file of that week · the last 12 changes) and compared with the week before: hours down or up, days removed or added, shifts moved within the same hours. Loading this week's and next week's files in turn changes nothing. The small line by each team = its iron hours week by week.", icSum:"vs week {w}: {n} reps · {h}", wkN:"week {w}", ic_down:"fewer hours", ic_del:"day removed", ic_up:"more hours", ic_add:"day added", ic_move:"shift moved", ic_new:"new in the iron", ic_gone:"left the iron", icTeamN:"{n} reps", icTlBtn:"📱 To the team manager", icTlPurpose:"Iron changes vs week {w} — please confirm:", icTrendTip:"The team's iron hours, week by week:", rrLgBig:"8h+ can come back", rrLgSome:"less than 8h", rrLgLeave:"the whole gap is leave", rrLgDay:"Days (open a rep):", rrLgFull:"full day", rrLgShort:"shorter shift", rrLgMiss:"missing day", rrLgRot:"not their Friday", rrCopyNone:"Nothing to add for the chosen reasons", rrShort:"shorter shift", rrTlPurpose:"Week {w}, below their iron — what can be added, day by day (in the sidur / iron):", rrFriOff:"off this Friday (every other Friday)",
   wfIronT:"Iron vs sidur — by day", tipWfIron:"Per day, in reps: the iron (light) vs the sidur (navy) vs the forecast need (orange tick); Friday by the rotation. Click a day to see its hours.",
   ibTipIron:"Iron: {n} reps ({h}h)", ibTipFri:"Friday by rotation (every other Friday)", ibTipSched:"Sidur: {n} reps ({h}h)", ibTipUtil:"{p}% of the iron hours are in the sidur", ibTipSchedH:"In the sidur {a}",
   ibLgIron:"Reps in the iron", ibLgSched:"Reps in the sidur", ibLgNeed:"Needed by the forecast", ibNarrow:"Filtered view — the forecast need shows for the whole center only.", ibPickHint:"Click a day — its hours",
@@ -3065,7 +3106,7 @@ he:{
   fcAuditWarn:"בקרת נתונים:", auditImp:"{n} אינטרוולים עם יותר שיחות נענות מנכנסות (מענה>100% — נחסם)", auditAht:"{n} אינטרוולים עם אורך שיחה מחוץ לטווח 1–60 דק'", auditFar:"{n} תאריכים רחוקים מהיום ביותר מ־13 חודשים — בדקו את פורמט עמודת התאריך",
   mxViewOrig:"נוכחי", mxViewOpt:"מיטבי",
   exTitle:"איך הסידור הוזז", exHow:"כל משמרת שומרת על אורכה ומחליקה עד שעתיים — מהעודף, אל המקום שבו חסרו נציגים.",
-  exSum:"ביום הזה: {n} משמרות הוזזו מ־{from} אל {to} — החוסר של היום ירד מ־{a} ל־{b} שעות נציג.", exNone:"ביום הזה לא היה צורך להזיז משמרות.",
+  exSum:"ביום הזה: {n} משמרות הוזזו מ־{from} אל {to} — החוסר של היום ירד מ־{a} ל־{b} שעות נציג.", exSumSame:"ביום הזה: {n} משמרות הוזזו מ־{from} אל {to} — האיזון וחוקי המיומנות שופרו (החוסר נשאר {b} שעות נציג).", exSumSkill:"ביום הזה: {n} משמרות הוזזו מ־{from} אל {to} כדי לעמוד בחוקי מיומנות (החוסר הכללי: {a} ← {b} שעות נציג).", exNone:"ביום הזה לא היה צורך להזיז משמרות.",
   exBefore:"לפני", exAfter:"אחרי ✓", exReplayTip:"הפעלה מחדש", schPrepT:"⚙ לפני ההרצה", prepReq:"חובה", friReqT:"שישי שעבר — מי עבד", friRotT:"סבב שישי", prepReqFri:"חובה: שישי שעבר", conPerRepL:"עד", conPerRepR:"אילוצים לנציג בשבוע (חופש לא נספר)", conTplBtn:"⬇ תבנית למנהלות", conTplNone:"אין נציגים לרשימה — טענו קודם ברזל או סידור", conTplT:"אילוצים — שבוע {w} ({a}–{b}) · עד {p} שינויים לנציג (חופש לא נספר)", conXlT:"יותר מדי שינויים", conXlErr:"עד {p} שינויים לנציג בשבוע (חופש לא נספר). שורה אדומה = מעל המותר.", conCutN:"{n} נציגים מעל {p} — נכנסים רק {p} הימים הראשונים; לא נכנסו", schConCut:"{c} מעבר למותר ({p}) לא נכנסו", conTplHow:"בכל תא — המשמרת של הנציג/ה מהברזל. לא יכול/ה לבוא ← מוחקים · יכול/ה רק חלק ← משנים את השעות · חופש ← כותבים חופש. שאר התאים — לא נוגעים.", conTplTeam:"מנהל/ת צוות", conTplName:"שם הנציג/ה", conTplFile:"אילוצים שבוע {w}", conTplSheet:"אילוצים שבוע {w}", conOverRep:"{n} נציגים מעל {p} אילוצים", conOverDay:"{d}: {n} נציגים מוגבלים, סך הצוותים ליום הוא {q}", schConReps:"{r} נציגים", schConBad:"{b} תאים לא הובנו — לא נכנסו", schPrepCon:"{n} אילוצים", schPrepRules:"{n} כללי כיסוי", exLgMiss:"חסר (כהה = יותר)", exLgOver:"עודף", exLgOk:"מאוזן", exLgShift:"משמרת (×מספר זהות)", exLgWas:"איפה הייתה", exMoreLanes:"+{n} דפוסי הזזה נוספים — ראו מי הוזז", exCellGap:"חסר {b} ← {a}", exWho:"מי הוזז ({n})", exReplay:"▶ הפעלה מחדש", exMore:"+{n} משמרות נוספות הוזזו ביום הזה", exOpen:"איך המשמרות של היום הוזזו",
   exCellTip:"{b} בסידור הנוכחי ← {a} אחרי הכוונון",
   mxOptHint:"לחיצה אחת: השבוע הזה עם סידור מכוונן לכיסוי הביקוש. הסידור שלכם לא משתנה.", mxOptDone:"{m} משמרות הוזזו — מוצג הסידור המיטבי",
@@ -3318,7 +3359,21 @@ he:{
   trShowMore:"הצג עוד {k} ימים (נותרו {r}) ▼",
   mxSum:"יומי",
   mxOffGrid:"כולל {n} שיחות מחוץ לחלון המשמרת (לא מוצגות כשורות בגריד)",
-  rrNoWhy:"אין סטטוס בסידור — משמרות קצרות", rrWhyL:"למה:", rrWhyTip:"{n} נציגים — לחיצה מוסיפה לסינון (שוב = מוריד)", rrWhyAll:"✕ כולם", trCauseL:"יום ששולח שיחות חזרה", trCauseTip:"↩ שולח חזרה לימים הבאים", retCauseTip:"↩ כ־{n} משיחות היום הזה חוזרות בימים הבאים (שיחות שאבדו / נטישה עודפת)", btNoBias:"בלי נטייה לשום כיוון", btHigh:"חוזה בממוצע {d}% יותר מדי", btLow:"חוזה בממוצע {d}% פחות מדי", btDays:"נבדקו {n} ימים", btErr:"סוטה בממוצע ב־{e}%", btInUse:"✓ בשימוש", btBetter:"מדויק יותר: {m}", btOthers:"עוד {n} מודלים", rtBtT:"↩ נוטשים שחוזרים", rtBtRes:"נבדק על {n} ימים אחרי נטישה גבוהה — הטעות בימים שאחריהם: בלי {a}% · עם {b}% (נלמד: {p}% חוזרים)", rtBtGuard:"בהיסטוריה שלכם זה מחמיר ({n} ימים: בלי {a}% · עם {b}%) — ולכן הוא לא מופעל, אוטומטית", rtBtNone:"עדיין אין בהיסטוריה יום עם נטישה גבוהה לבדוק עליו", rtBtNoAns:"בקובץ אין שיחות נענות — בלעדיהן אין איך לראות נטישה", modelAuto:"🤖 אוטומטי — {m}", modelAutoHz:"🤖 אוטומטי — לפי כמה רחוק", modelHzL:"שבוע 1: {a} · שבועות 2–4: {b} · שבועות 6–13: {c} (מהשבוע האחרון בנתונים — כל אחד ניצח בבדיקה שלו)", trFresh:"שיחות חדשות", trRetL:"↩ שיחות חוזרות (הערכה · תחזית בהמשך)", trRetTip:"↩ מהן חוזרות (הערכה)", trRetTipFc:"↩ מהן חוזרות (תחזית)", fmRetryK:"נוטשים שחוזרים", optTag:"לא חובה", tipRetryK:"ריק = נלמד מהקובץ שלכם. אם מדידת הפניות החוזרות (סמ״ט) יודעת כמה מהנוטשים מתקשרים שוב — הזינו, והמודל יפסיק לנחש את החלק הזה.", retryAuto:"אוטו׳ {p}", retryAutoNone:"אוטומטי", noCoursesYet:"עדיין אין קורסים", wfGoSched:"⚡ פתיחת שיבוץ אוטומטי", icTitle:"מה השתנה בברזל?", tipIc:"הברזל של כל שבוע נשמר במחשב שלכם (הקובץ האחרון של אותו שבוע · 12 השינויים האחרונים) ומושווה לשבוע שלפניו: שעות שירדו או עלו, ימים שהוסרו או נוספו, משמרות שזזו באותן שעות. טעינה לסירוגין של קובץ השבוע ושל שבוע הבא לא משנה כלום. הקו הקטן ליד כל צוות = שעות הברזל שלו, שבוע אחרי שבוע.", icSum:"לעומת שבוע {w}: {n} נציגים · {h}", wkN:"שבוע {w}", ic_down:"פחות שעות", ic_del:"יום הוסר", ic_up:"יותר שעות", ic_add:"יום נוסף", ic_move:"משמרת זזה", ic_new:"חדש בברזל", ic_gone:"יצא מהברזל", icTeamN:"{n} נציגים", icTlBtn:"📱 למנהל/ת הצוות", icTlPurpose:"שינויים בברזל לעומת שבוע {w} — נא לאשר:", icTrendTip:"שעות הברזל של הצוות, שבוע אחרי שבוע:", rrLgBig:"8+ ש׳ אפשר להחזיר", rrLgSome:"פחות מ־8 ש׳", rrLgLeave:"כל הפער היעדרות", rrLgDay:"ימים (בפתיחת נציג):", rrLgFull:"יום מלא", rrLgShort:"משמרת קצרה", rrLgMiss:"יום חסר", rrLgRot:"לא בתורו בשישי", rrCopyNone:"אין מה להוסיף בסיבות שנבחרו", rrShort:"משמרת קצרה", rrTlPurpose:"שבוע {w}, מתחת לברזל — מה אפשר להוסיף, יום אחרי יום (בסידור / בברזל):", rrFriOff:"לא בשישי הזה (שישי לסירוגין)",
+  rrNoWhy:"אין סטטוס בסידור — משמרות קצרות", rrWhyL:"למה:", rrWhyTip:"{n} נציגים — לחיצה מוסיפה לסינון (שוב = מוריד)", rrWhyAll:"✕ כולם", trCauseL:"יום ששולח שיחות חזרה", trCauseTip:"↩ שולח חזרה לימים הבאים", retCauseTip:"↩ כ־{n} משיחות היום הזה חוזרות בימים הבאים (שיחות שאבדו / נטישה עודפת)", btNoBias:"בלי נטייה לשום כיוון", btHigh:"חוזה בממוצע {d}% יותר מדי", btLow:"חוזה בממוצע {d}% פחות מדי", btDays:"נבדקו {n} ימים", btErr:"סוטה בממוצע ב־{e}%", btInUse:"✓ בשימוש", btBetter:"מדויק יותר: {m}", btOthers:"עוד {n} מודלים", rtBtT:"↩ נוטשים שחוזרים", rtBtRes:"נבדק על {n} ימים אחרי נטישה גבוהה — הטעות בימים שאחריהם: בלי {a}% · עם {b}% (נלמד: {p}% חוזרים)", rtBtGuard:"בהיסטוריה שלכם זה מחמיר ({n} ימים: בלי {a}% · עם {b}%) — ולכן הוא לא מופעל, אוטומטית", rtBtNone:"עדיין אין בהיסטוריה יום עם נטישה גבוהה לבדוק עליו", rtBtNoAns:"בקובץ אין שיחות נענות — בלעדיהן אין איך לראות נטישה", modelAuto:"🤖 אוטומטי — {m}", modelAutoHz:"🤖 אוטומטי — לפי כמה רחוק", modelHzL:"שבוע 1: {a} · שבועות 2–4: {b} · שבועות 6–13: {c} (מהשבוע האחרון בנתונים — כל אחד ניצח בבדיקה שלו)", trFresh:"שיחות חדשות", trRetL:"↩ שיחות חוזרות (הערכה · תחזית בהמשך)", trRetTip:"↩ מהן חוזרות (הערכה)", trRetTipFc:"↩ מהן חוזרות (תחזית)", fmRetryK:"נוטשים שחוזרים", optTag:"לא חובה", tipRetryK:"ריק = נלמד מהקובץ שלכם. אם מדידת הפניות החוזרות (סמ״ט) יודעת כמה מהנוטשים מתקשרים שוב — הזינו, והמודל יפסיק לנחש את החלק הזה.", retryAuto:"אוטו׳ {p}", retryAutoNone:"אוטומטי", noCoursesYet:"עדיין אין קורסים", wfGoSched:"⚡ פתיחת שיבוץ אוטומטי",
+  wfRepBtn:"📧 סיכום למנהלת", wfRepTitle:"סיכום שבועי לאופטימיזציית סידור — המלצות למנהלת המוקד", wfRepMail:"📧 העתקה למייל", wfRepMailOk:"הסיכום הועתק — הדביקו ישירות ב-Outlook / Gmail", wfRepMailFail:"ההעתקה נחסמה — השתמשו ב-Word או PDF", wfRepWordOk:"קובץ Word של הסיכום הורד", wfRepFile:"סיכום-סידור-למנהלת",
+  wfSecIron:"מעקב שינויי ברזל (מנהלות צוותים)", wfSecFri:"סבב שישי ומועמדים לאקסטרה", wfSecRec:"מאיפה לגרד שעות (לפי אינטרוואלים חסרים)", wfSecVac:"חופשות, השפעה והמלצות לביטול", wfSecIv:"אינטרוואלים חסרים מול עודף",
+  wfIvTitle:"אינטרוואלים חסרים מול עודף — איפה להעביר ומאיפה לגרד", tipWfIv:"חלונות החוסר האדומים של השבוע לצד חלונות העודף הירוקים באותו יום. פתיחת חלון מראה מי יכול לזוז ±2 ש׳, למי יש שעות ברזל חסרות באותו חלון ואילו חופשות פוגעות בו בימים עם פער.",
+  wfIvSumTxt:"{n} חלונות חוסר · הכי חמור: {d} {w} (−{k} נציגים)", wfIvAllOk:"אין אינטרוואלים חסרים השבוע",
+  wfIvSurp:"עודף באותו יום:", wfIvNoSurp:"אין חלון עודף ביום הזה", wfIvColMove:"🔁 הזזה מעודף באותו יום (±2 ש׳)", wfIvColRec:"⏱ שעות ברזל חסרות בחלון", wfIvColVac:"🏖 חופשות שפוגעות בחלון", wfIvNone:"אין",
+  rrSortIv:"🎯 לפי אינטרוואלים חסרים", rrSortRec:"⏱ לפי שעות להחזרה", rrHitsBadge:"🎯 מכסה {h} ש׳ חסרות ({w})", rrFriSwap:"💡 חופש אמצע שבוע — לשאול על שישי?",
+  wfBrIronOk:"לא זוהו שינויי ברזל מול השבוע הקודם.", wfBrFriExtra:"מועמדים לאקסטרה בשישי (בחופש אמצע שבוע ולא משובצים בשישי)", wfBrVacSafe:"מרווח חיובי — לא לגעת", wfBrVacCut:"פער שלילי — מומלץ לבחון ביטול", wfBrActHead:"שורה תחתונה והמלצות לביצוע",
+  whoTabAtt:"👥 מי אמור לעבוד?", whoTabAct:"⚡ ניהול תוך-יומי", whoStatSched:"משובצים", whoStatNeed:"נדרשים", whoStatGap:"פער", whoStatPerf:"צפי",
+  whoSurpOk:"✓ חלון עודף: אפשר להוציא עד +{k} נציגים להדרכה / משוב / תדריך ועדיין לעמוד ביעד ({t}%).",
+  whoShortNeed:"⚠ חסרים {k} נציגים — אפשרויות מיידיות לחיזוק החלון:",
+  whoSimL:"סימולציית בזק:", whoApplyWi:"✓ החל במטריצה", whoAppliedWi:"הוחל כ-What-If במטריצה (Ctrl+Z לביטול)",
+  whoPullLate:"⏱ הארכת משמרת (מסיימים רגע לפני)", whoPullEarly:"⏱ הקדמת משמרת (מתחילים רגע אחרי)", whoPullIron:"📋 מתחת לברזל בחלון הזה",
+  whoTlAct:"📋 בקשה למנהלות צוות", whoTlActPurp:"חיזוק תוך-יומי נדרש {d} {a}–{b} ({m} {x} מול יעד {t}%):",
+  icTitle:"מה השתנה בברזל?", tipIc:"הברזל של כל שבוע נשמר במחשב שלכם (הקובץ האחרון של אותו שבוע · 12 השינויים האחרונים) ומושווה לשבוע שלפניו: שעות שירדו או עלו, ימים שהוסרו או נוספו, משמרות שזזו באותן שעות. טעינה לסירוגין של קובץ השבוע ושל שבוע הבא לא משנה כלום. הקו הקטן ליד כל צוות = שעות הברזל שלו, שבוע אחרי שבוע.", icSum:"לעומת שבוע {w}: {n} נציגים · {h}", wkN:"שבוע {w}", ic_down:"פחות שעות", ic_del:"יום הוסר", ic_up:"יותר שעות", ic_add:"יום נוסף", ic_move:"משמרת זזה", ic_new:"חדש בברזל", ic_gone:"יצא מהברזל", icTeamN:"{n} נציגים", icTlBtn:"📱 למנהל/ת הצוות", icTlPurpose:"שינויים בברזל לעומת שבוע {w} — נא לאשר:", icTrendTip:"שעות הברזל של הצוות, שבוע אחרי שבוע:", rrLgBig:"8+ ש׳ אפשר להחזיר", rrLgSome:"פחות מ־8 ש׳", rrLgLeave:"כל הפער היעדרות", rrLgDay:"ימים (בפתיחת נציג):", rrLgFull:"יום מלא", rrLgShort:"משמרת קצרה", rrLgMiss:"יום חסר", rrLgRot:"לא בתורו בשישי", rrCopyNone:"אין מה להוסיף בסיבות שנבחרו", rrShort:"משמרת קצרה", rrTlPurpose:"שבוע {w}, מתחת לברזל — מה אפשר להוסיף, יום אחרי יום (בסידור / בברזל):", rrFriOff:"לא בשישי הזה (שישי לסירוגין)",
   wfIronT:"ברזל מול סידור — לפי יום", tipWfIron:"לכל יום, בנציגים: הברזל (בהיר) מול הסידור (כחול כהה) מול מה שהתחזית דורשת (קו כתום); שישי לפי הסבב. לחיצה על יום מראה את השעות.",
   ibTipIron:"ברזל: {n} נציגים ({h} ש׳)", ibTipFri:"שישי לפי סבב (לסירוגין)", ibTipSched:"סידור: {n} נציגים ({h} ש׳)", ibTipUtil:"{p}% משעות הברזל נכנסו לסידור", ibTipSchedH:"בסידור {a}",
   ibLgIron:"נציגים בברזל", ibLgSched:"נציגים בסידור", ibLgNeed:"נדרשים לפי התחזית", ibNarrow:"תצוגה מסוננת — הצורך מהתחזית מוצג רק לכל המוקד.", ibPickHint:"לחיצה על יום — לפי שעות",
@@ -5839,6 +5894,342 @@ function renderIronChanges(){
     const lines=xs.flatMap(x=>x.days.length?x.days.map(d=>"• "+x.n+" — "+dS[d.di]+": "+fromTo(d)+(d.k==="move"?"":" ("+hU(d.dh,d.dh>0)+")")):["• "+x.n+" — "+t("ic_"+x.kinds[0])]);
     navigator.clipboard&&navigator.clipboard.writeText(tlMsg(tm,t("icTlPurpose",{w:isoWeek(C.from)}),lines)); showToast("📋 "+t("waCopied",{team:tm}),true); }));
 }
+/* ============ INTERVAL & WORKFORCE AUDIT ENGINE (Single Source of Truth — DESGIN Rule 36) ============
+   Feeds: (1) Workforce #wfIvCard (short vs surplus windows + 3-bucket rescue),
+          (2) Workforce #rosterWrap sort by short-interval coverage + smart Friday-swap hints,
+          (3) Weekly Schedule Optimization Manager Brief (Email HTML / PDF / Word). */
+function wfIntervalAudit(fullWeek){
+  const wk=wfWeek(); if(!wk) return null;
+  const dates=weekDates(wk), wkSet=new Set(dates), S=state.settings, tgt=S.target/100;
+  const pickDay=(!fullWeek&&state.wfFilter.day!=="")?+state.wfFilter.day:null;
+  const dShort=t("daysShort"), dFull=t("days"), r1=v=>Math.round(v*10)/10;
+  const metaOf=n=>{ const m=state.rosterMeta.get(n)||{}, e=(state.iron&&state.iron.emps.get(n))||{}; return {team:m.team||e.team||"",skill:(m.skill||e.skill||"").trim(),site:m.site||e.site||""}; };
+  const pass=n=>wfPass(metaOf(n));
+  const fri=addDays(wk,5), onFri=new Set(state.schedRows.filter(r=>r.ds===fri&&r.h>0&&pass(r.name)).map(r=>r.name));
+  const friP=name=>{ const w=friW(name,wk); return w===0.5?(onFri.has(name)?1:0):w; };
+  const active=n=>(state.rosterMeta.has(n)||(state.iron&&state.iron.emps.has(n)))&&!repLeft(n,wk);
+  const redSlots=new Map(), windows=[], surplusByDay=new Map(), dayHr=new Map();
+  // 1) Red deficit windows & same-day green surplus windows from computeDay (exact same reqEff/sched as Matrix & explainDay)
+  if(state.series){
+    for(let di=0;di<6;di++){
+      const ds=dates[di], c=computeDay(ds); if(!c) continue;
+      const rows=c.rows.filter(r=>r.rec&&!r.closed&&!r.exc&&!r.nodata); if(!rows.length) continue;
+      let vol=0, pSum=0, defRepHrs=0;
+      const red=[], surp=[];
+      for(const r of rows){
+        const v=r.rec.volume||0; vol+=v; pSum+=primVal(r.perf)*v;
+        const g=Math.round(r.reqEff-r.sched), sp=Math.floor(r.sched-r.reqEff);
+        if(g>=1){ redSlots.set(di+"|"+r.tm,g); defRepHrs+=g*0.5; red.push({tm:r.tm,g}); }
+        else if(r.sched-r.reqEff>=1.5){ surp.push({tm:r.tm,s:Math.max(1,sp)}); }
+      }
+      const m0=vol?pSum/vol:1;
+      dayHr.set(di,{ds,di,m0,below:m0<tgt,defRepHrs:r1(defRepHrs),peakDef:red.reduce((m,x)=>Math.max(m,x.g),0)});
+      const group=(arr,valK)=>{ const out=[];
+        for(const x of arr){ const last=out[out.length-1];
+          if(last&&addHalf(last.slots[last.slots.length-1])===x.tm){ last.slots.push(x.tm); last.to=addHalf(x.tm); last.peak=Math.max(last.peak,x[valK]); last.sum+=x[valK]; }
+          else out.push({di,ds,from:x.tm,to:addHalf(x.tm),peak:x[valK],sum:x[valK],slots:[x.tm]}); }
+        return out; };
+      const sw=group(surp,"s"); surplusByDay.set(di,sw);
+      if(pickDay==null||pickDay===di) group(red,"g").forEach(w=>windows.push({...w,hrsDef:r1(w.slots.length*0.5),repHrsDef:r1(w.sum*0.5),surplus:sw,moves:[],recs:[],vacs:[]}));
+    }
+  }
+  // 2) Scheduled slots & mid-week vacations per rep
+  const schSlots=new Map(); // "name|di" -> Set(tm)
+  for(const r of state.schedRows){ if(!wkSet.has(r.ds)||!(r.h>0)||!r.s||!r.e) continue;
+    const k=r.name+"|"+r.di, s=schSlots.get(k)||new Set(); halfHoursBetween(r.s,r.e).forEach(tm=>s.add(tm)); schSlots.set(k,s); }
+  const vacDays=new Map(), leaveDays=new Map(); // name -> Set(di)
+  for(const v of state.vacations||[]){ if(!wkSet.has(v.ds)) continue;
+    if(!leaveDays.has(v.name)) leaveDays.set(v.name,new Set()); leaveDays.get(v.name).add(v.di);
+    if(v.type==="vacation"){ if(!vacDays.has(v.name)) vacDays.set(v.name,new Set()); vacDays.get(v.name).add(v.di); } }
+  // 3) Per-rep red-interval coverage for under-iron reps + mid-week vacation Friday-swap insight
+  const savedDay=state.wfFilter.day;
+  if(fullWeek) state.wfFilter.day="";
+  const G=state.roster.length?ironGap():{list:[],rec:0,abs:0,n:0};
+  if(fullWeek) state.wfFilter.day=savedDay;
+  const repImpact=new Map();
+  for(const e of G.list){
+    const ir=state.iron&&state.iron.emps.get(e.name), lds=leaveDays.get(e.name)||new Set(), vds=vacDays.get(e.name)||new Set();
+    let redHits=0, redWeight=0, bestWin=null, bestN=0;
+    const missSlots=new Map(); // di -> Set(tm)
+    if(ir&&ir.days){
+      for(let di=0;di<6;di++){
+        if(pickDay!=null&&pickDay!==di) continue;
+        if(lds.has(di)) continue;
+        const w=ir.days[di]; if(!w||!(w.h>0)) continue;
+        if(di===5&&friP(e.name)===0) continue;
+        const sch=schSlots.get(e.name+"|"+di)||new Set();
+        const dayGapH=(w.h||0)-sch.size*0.5;
+        if(dayGapH<0.4) continue; // rep already worked full iron hours on this day (merely shifted) — not recoverable hours
+        const ms=new Set();
+        for(const [a,b] of ironParts(w)) for(const tm of halfHoursBetween(a,b)) if(!sch.has(tm)) ms.add(tm);
+        if(!ms.size) continue;
+        missSlots.set(di,ms);
+        let dayHits=0; const hitTms=[];
+        for(const tm of ms){ const g=redSlots.get(di+"|"+tm); if(g){ dayHits++; redWeight+=g; hitTms.push(tm); } }
+        const capDayHits=Math.min(dayHits,Math.round(dayGapH*2));
+        redHits+=capDayHits;
+        if(capDayHits>bestN){ bestN=capDayHits; hitTms.sort(); bestWin=dShort[di]+" "+hitTms[0]+"–"+addHalf(hitTms[hitTms.length-1]); }
+      }
+    }
+    const midVac=[...vds].filter(d=>d<5).sort();
+    const friSwap=midVac.length>0&&!onFri.has(e.name)&&active(e.name);
+    const cappedRedHrs=r1(Math.min(e.rec,redHits*0.5));
+    repImpact.set(e.name,{redHits,redHrs:cappedRedHrs,redWeight,bestWin,missSlots,midVac,friSwap});
+  }
+  // 4) Populate 3-bucket rescues on every red window: slide ±2h from surplus · missing iron · vacations on negative-headroom days
+  const mins=x=>{ const[a,b]=String(x).split(":").map(Number); return a*60+b; }, toTm=m=>pad(Math.floor(m/60))+":"+pad(m%60);
+  for(const w of windows){
+    const wSet=new Set(w.slots), surpSet=new Set(w.surplus.flatMap(s=>s.slots));
+    const dayStartM=state.settings.dayStart*60, dayEndM=(w.di===5?state.settings.friEnd:state.settings.dayEnd)*60;
+    // 4a) Slide ±2h from same-day surplus
+    if(surpSet.size){
+      const cands=[];
+      for(const r of state.schedRows){
+        if(r.ds!==w.ds||!r.s||!r.e||!pass(r.name)) continue;
+        const orig=halfHoursBetween(r.s,r.e);
+        const inSurp=orig.filter(tm=>surpSet.has(tm)).length; if(inSurp<2) continue;
+        const o0=mins(r.s), dur=mins(r.e)-o0; if(dur<60) continue;
+        const curHit=orig.filter(tm=>wSet.has(tm)).length;
+        let best=null;
+        for(let off=-120;off<=120;off+=30){ if(!off) continue; const ns=o0+off, ne=ns+dur;
+          if(ns<dayStartM||ne>dayEndM) continue;
+          const nsTm=toTm(ns), neTm=toTm(ne), sl=halfHoursBetween(nsTm,neTm);
+          const gain=sl.filter(tm=>wSet.has(tm)).length-curHit;
+          const lostRed=orig.filter(tm=>!sl.includes(tm)&&redSlots.has(w.di+"|"+tm)).length;
+          if(gain>=2&&lostRed===0&&(!best||gain>best.gain)) best={name:r.name,team:metaOf(r.name).team||"—",from:r.s+"–"+r.e,to:nsTm+"–"+neTm,gain}; }
+        if(best) cands.push(best);
+      }
+      w.moves=cands.sort((a,b)=>b.gain-a.gain).slice(0,5);
+    }
+    // 4b) Under-iron reps whose missing iron hits this window
+    const recHits=[];
+    for(const e of G.list){ if(e.rec<=0.4) continue; const imp=repImpact.get(e.name), ms=imp&&imp.missSlots.get(w.di); if(!ms) continue;
+      const h=[...ms].filter(tm=>wSet.has(tm)).length; if(h>=1) recHits.push({name:e.name,team:metaOf(e.name).team||"—",hrs:r1(h*0.5),rec:e.rec}); }
+    w.recs=recHits.sort((a,b)=>b.hrs-a.hrs||b.rec-a.rec).slice(0,6);
+    // 4c) Vacations hitting this window on negative-headroom / peak-deficit days
+    const hr=dayHr.get(w.di), vacHits=[];
+    if(hr&&(hr.below||w.peak>=2)){
+      for(const v of state.vacations||[]){
+        if(v.ds!==w.ds||v.type!=="vacation"||!pass(v.name)) continue;
+        const ir=state.iron&&state.iron.emps.get(v.name), iw=ir&&ir.days&&ir.days[w.di]; if(!iw) continue;
+        const sl=ironParts(iw).flatMap(([a,b])=>halfHoursBetween(a,b));
+        const h=sl.filter(tm=>wSet.has(tm)).length; if(h>=1) vacHits.push({name:v.name,team:metaOf(v.name).team||"—",hrs:r1(h*0.5),sh:ironParts(iw).map(([a,b])=>a+"–"+b).join("+")});
+      }
+    }
+    w.vacs=vacHits.sort((a,b)=>b.hrs-a.hrs).slice(0,6);
+  }
+  windows.sort((a,b)=>b.repHrsDef-a.repHrsDef||b.peak-a.peak);
+  // 5) Friday rotation + smart extra-Friday candidates (reps on mid-week vacation not scheduled Friday)
+  const last=friLast(wk), every=state.settings.friEvery||2, ironFri=[];
+  if(state.iron) for(const [n,e] of state.iron.emps) if(e.days&&e.days[5]&&e.days[5].h>0&&pass(n)) ironFri.push(n);
+  const ironFriSet=new Set(ironFri), stFri=new Map();
+  (state.vacations||[]).forEach(v=>{ if(v.ds===fri&&!stFri.has(v.name)) stFri.set(v.name,t("wf_"+v.type)); });
+  (state.unallocRows||[]).forEach(u=>{ if(u.ds===fri&&u.status&&!stFri.has(u.name)) stFri.set(u.name,u.status); });
+  const friBoth=last&&every===2?[...onFri].filter(n=>last.has(n)&&pass(n)):[];
+  const friDue=last?ironFri.filter(n=>!last.has(n)&&!onFri.has(n)&&active(n)):[];
+  const friExtra=[];
+  for(const [n,vds] of vacDays){
+    if(!pass(n)||onFri.has(n)||!active(n)||stFri.has(n)) continue;
+    const mid=[...vds].filter(d=>d<5).sort(); if(!mid.length) continue;
+    friExtra.push({name:n,team:metaOf(n).team||"—",days:mid.map(d=>dShort[d]).join(", "),hasIronFri:ironFriSet.has(n),workedLast:!!(last&&last.has(n))});
+  }
+  friExtra.sort((a,b)=>(b.hasIronFri-a.hasIronFri)||(a.workedLast-b.workedLast)||a.name.localeCompare(b.name,"he"));
+  // 6) Daily vacation summary & ranked cancellation candidates (negative headroom days only)
+  const vacByDay=[], cancelCands=[];
+  for(let di=0;di<6;di++){
+    const ds=dates[di], vs=(state.vacations||[]).filter(v=>v.ds===ds&&v.type==="vacation"&&pass(v.name));
+    const hrs=r1(vs.reduce((s,v)=>s+(v.hours||0),0)), hr=dayHr.get(di);
+    const bad=!!(hr&&(hr.below||hr.peakDef>=2));
+    vacByDay.push({di,ds,day:dFull[di],short:dShort[di],n:vs.length,hrs,below:bad,m0:hr?hr.m0:null,peakDef:hr?hr.peakDef:0,defRepHrs:hr?hr.defRepHrs:0});
+    if(bad&&vs.length){
+      for(const v of vs){
+        const ir=state.iron&&state.iron.emps.get(v.name), iw=ir&&ir.days&&ir.days[di];
+        const sl=iw?ironParts(iw).flatMap(([a,b])=>halfHoursBetween(a,b)):[];
+        const hits=sl.filter(tm=>redSlots.has(di+"|"+tm));
+        if(hits.length){ hits.sort();
+          cancelCands.push({di,ds,day:dShort[di],name:v.name,team:metaOf(v.name).team||"—",redHrs:r1(hits.length*0.5),win:hits[0]+"–"+addHalf(hits[hits.length-1]),sh:iw?ironParts(iw).map(([a,b])=>a+"–"+b).join("+"):""}); }
+      }
+    }
+  }
+  cancelCands.sort((a,b)=>b.redHrs-a.redHrs||a.di-b.di);
+  return {wk,dates,redSlots,windows,surplusByDay,dayHr,G,repImpact,
+    fri:{date:fri,on:onFri.size,ironN:ironFri.length,hasLast:!!last,both:friBoth,due:friDue,extra:friExtra,stFri,metaOf},
+    vac:{byDay:vacByDay,totN:new Set((state.vacations||[]).filter(v=>wkSet.has(v.ds)&&v.type==="vacation"&&pass(v.name)).map(v=>v.name)).size,
+      totH:r1(vacByDay.reduce((s,x)=>s+x.hrs,0)),cancelCands}};
+}
+function renderWfIntervals(){
+  const card=document.getElementById("wfIvCard"), box=document.getElementById("wfIvBody"), sum=document.getElementById("wfIvSum");
+  if(!card||!box) return;
+  const A=state.series&&wfWeek()&&!sidurEmpty()?wfIntervalAudit(false):null;
+  const on=!!(A&&A.windows.length);
+  card.style.display=on?"":"none";
+  if(!on){ if(sum) sum.textContent=""; box.innerHTML=""; return; }
+  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"), dFull=t("days");
+  const top=A.windows[0];
+  sum.textContent=t("wfIvSumTxt",{n:A.windows.length,d:dFull[top.di],w:"\u2066"+top.from+"–"+top.to+"\u2069",k:top.peak});
+  box.innerHTML=A.windows.slice(0,10).map((w,idx)=>{
+    const surpTxt=w.surplus.length?w.surplus.map(s=>`<span class="wfIvOk" dir="ltr">${s.from}–${s.to} (+${s.peak})</span>`).join(" "):`<span class="mini">${esc(t("wfIvNoSurp"))}</span>`;
+    const li=(arr,fn)=>arr.length?`<ul>${arr.map(fn).join("")}</ul>`:`<span class="mini">${esc(t("wfIvNone"))}</span>`;
+    return `<details class="wfIvRow"${idx===0?" open":""}><summary><b>${esc(dFull[w.di])} <span dir="ltr">${w.from}–${w.to}</span></b>`
+      +`<span class="wfIvBad">−${w.peak}</span><span class="mini">(${hU(w.repHrsDef)})</span>`
+      +`<span class="mini" style="margin-inline-start:auto">${esc(t("wfIvSurp"))}</span> ${surpTxt}</summary>`
+      +`<div class="wfIvDet">`
+      +`<div class="wfIvCol"><h4>${esc(t("wfIvColMove"))}</h4>${li(w.moves,m=>`<li><b>${esc(m.name)}</b> <small>(${esc(m.team)})</small> <span dir="ltr">${m.from} → ${m.to}</span></li>`)}</div>`
+      +`<div class="wfIvCol"><h4>${esc(t("wfIvColRec"))}</h4>${li(w.recs,r=>`<li><b>${esc(r.name)}</b> <small>(${esc(r.team)})</small> · ${hU(r.hrs,true)}</li>`)}</div>`
+      +`<div class="wfIvCol"><h4>${esc(t("wfIvColVac"))}</h4>${li(w.vacs,v=>`<li><b>${esc(v.name)}</b> <small>(${esc(v.team)})</small> · ${hU(v.hrs)} <span dir="ltr">(${v.sh})</span></li>`)}</div>`
+      +`</div></details>`;
+  }).join("");
+}
+/* ============ WEEKLY SCHEDULE OPTIMIZATION BRIEF FOR CALL-CENTER MANAGER (100% Unslopped) ============ */
+const WF_REP_SECS=[["ironChg","wfSecIron"],["fri","wfSecFri"],["rec","wfSecRec"],["vac","wfSecVac"],["iv","wfSecIv"]];
+function wfRepSecs(){ const s=state.settings.wfRepSec||{}; return WF_REP_SECS.map(x=>x[0]).filter(k=>k in s?s[k]!==false:true); }
+function renderWfRepMenu(){
+  const m=document.getElementById("wfRepMenu"); if(!m) return;
+  const on=new Set(wfRepSecs());
+  m.innerHTML=`<div class="brkExpH">${t("repPick")}</div>`
+    +WF_REP_SECS.map(([k,l])=>`<label><input type="checkbox" data-wsec="${k}"${on.has(k)?" checked":""}> ${t(l)}</label>`).join("")
+    +`<div class="brkExpF" style="flex-wrap:wrap"><button type="button" data-wrep="mail" style="flex:1 1 100%;background:var(--navy);color:#fff;border-color:var(--navy)">${t("wfRepMail")}</button><button type="button" data-wrep="pdf">🖨 PDF</button><button type="button" data-wrep="word">📄 Word</button></div>`;
+}
+{ const m=document.getElementById("wfRepMenu"), w=document.getElementById("wfRepWrap");
+  if(m&&w){
+    document.querySelector("#wfRepWrap > button").addEventListener("click",renderWfRepMenu);
+    m.addEventListener("change",e=>{ const x=e.target.closest("[data-wsec]"); if(!x) return; (state.settings.wfRepSec=state.settings.wfRepSec||{})[x.dataset.wsec]=x.checked; saveState(); });
+    m.addEventListener("click",e=>{
+      const b=e.target.closest("[data-wrep]"); if(b){ e.preventDefault(); e.stopPropagation(); w.classList.remove("open"); wfReport(b.dataset.wrep); return; }
+      const l=e.target.closest("label"); if(l&&!e.target.closest("input")){ e.preventDefault(); const x=l.querySelector("input"); if(x){ x.checked=!x.checked; x.dispatchEvent(new Event("change",{bubbles:true})); } }
+    });
+  }
+}
+function wfReportHtml(forEmail){
+  const rtl=lang==="he", dir=rtl?"rtl":"ltr", align=rtl?"right":"left", endA=rtl?"left":"right";
+  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  const ltr=v=>`<span dir="ltr" style="display:inline-block;unicode-bidi:isolate">${esc(v)}</span>`;
+  const on=new Set(wfRepSecs()), A=wfIntervalAudit(true), W=computeWorkforce(), C=state.iron?ironChanges():null;
+  const wk=A?A.wk:wfWeek(), wkLbl=wk?t("weekOpt",{w:isoWeek(wk),a:fmtD(wk),b:fmtD(addDays(wk,5))}):"—";
+  const dFull=t("days"), dS=t("daysShort");
+  const utilP=W.ironTotal>0&&W.sched>0?Math.round(Math.min(1.5,W.sched/W.ironTotal)*100)+"%":"—";
+  const recH=A?A.G.rec:0, recN=A?A.G.n:0, badDays=A?A.vac.byDay.filter(d=>d.below&&d.n>0).length:0;
+  const chgDrops=C?C.list.filter(x=>x.dh<-0.1||x.kinds.includes("del")||x.kinds.includes("move")).length:0;
+  // Inline-styled micro-bar (renders identically in Outlook, Gmail, Word & PDF)
+  const bar=(pctW,col)=>`<table cellpadding="0" cellspacing="0" border="0" style="width:76px;height:8px;background:#e8eef5;border-collapse:collapse;display:inline-table;vertical-align:middle"><tr><td style="width:${Math.max(4,Math.min(100,Math.round(pctW)))}%;height:8px;background:${col};font-size:1px;line-height:1px">&nbsp;</td><td style="height:8px;font-size:1px;line-height:1px">&nbsp;</td></tr></table>`;
+  const thS=`padding:6px 8px;border-bottom:2px solid #0d2a4d;background:#f4f7fb;color:#0d2a4d;font-weight:700;font-size:12px;text-align:${align};white-space:nowrap`;
+  const tdS=`padding:5px 8px;border-bottom:1px solid #e6edf5;font-size:12px;color:#1e293b;text-align:${align};vertical-align:top`;
+  const h3S=`margin:18px 0 6px;font-size:14px;font-weight:700;color:#0d2a4d;border-bottom:1px solid #cbd5e1;padding-bottom:3px`;
+  const tbl=(head,rows)=>`<table cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:4px 0 10px"><thead><tr>${head.map(h=>`<th style="${thS}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td style="${tdS}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  // Bottom-line executive actions (max 4 ultra-crisp bullets)
+  const acts=[];
+  if(chgDrops) acts.push(rtl?`<b>מעקב ברזל:</b> ${chgDrops} נציגים עם ירידת שעות/הזזה בברזל מול שבוע קודם — לבדיקה מול מנהלות הצוותים.`:`<b>Iron audit:</b> ${chgDrops} reps with reduced/moved iron vs last week — verify with team managers.`);
+  if(A&&A.fri.due.length) acts.push(rtl?`<b>שישי (${fmtDs(A.fri.date)}):</b> ${A.fri.due.length} נציגים בתורם ולא שובצו${A.fri.extra.length?` · ${A.fri.extra.length} מועמדים לאקסטרה (בחופש אמצע שבוע)`:""}.`:`<b>Friday (${fmtDs(A.fri.date)}):</b> ${A.fri.due.length} due and unscheduled${A.fri.extra.length?` · ${A.fri.extra.length} extra candidates (mid-week vacation)`:""}.`);
+  if(A&&recH>0.4){ const topW=A.windows[0]; acts.push(rtl?`<b>שעות להחזרה:</b> ${hU(recH,true)} אצל ${recN} נציגים${topW?` — עדיפות לכיסוי ${dFull[topW.di]} ${ltr(topW.from+"–"+topW.to)} (${ltr("−"+topW.peak)})`:""}.`:`<b>Recoverable hours:</b> ${hU(recH,true)} across ${recN} reps${topW?` — prioritize ${dFull[topW.di]} ${ltr(topW.from+"–"+topW.to)} (${ltr("−"+topW.peak)})`:""}.`); }
+  if(A&&A.vac.cancelCands.length) acts.push(rtl?`<b>חופשות:</b> ${A.vac.totN} נציגים (${hU(A.vac.totH)}) · ${A.vac.cancelCands.length} ימי חופשה פוגעים ישירות באינטרוואלים אדומים (${badDays} ימים שליליים).`:`<b>Vacations:</b> ${A.vac.totN} reps (${hU(A.vac.totH)}) · ${A.vac.cancelCands.length} vacation-days directly hit red deficit intervals (${badDays} short days).`);
+  let body="";
+  // 4-cell hairline summary strip (unslopped: zero heavy boxes, crisp tabular numbers)
+  body+=`<table cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:8px 0 12px;border:1px solid #cbd5e1"><tr>`
+    +[
+      [rtl?"ניצול ברזל":"Iron utilization",utilP,recH>0.4?hU(recH,true)+" "+(rtl?"להחזרה":"recoverable"):"",W.ironTotal&&W.sched/W.ironTotal<0.85?"#b91c1c":"#0d2a4d"],
+      [rtl?"חלונות חוסר":"Short windows",A?String(A.windows.length):"—",A&&A.windows[0]?dS[A.windows[0].di]+" "+A.windows[0].from+"–"+A.windows[0].to+" ("+"−"+A.windows[0].peak+")":t("wfIvAllOk"),A&&A.windows.length?"#b91c1c":"#15803d"],
+      [rtl?"חופשות השבוע":"Vacations",A?A.vac.totN+" "+(rtl?"נציגים":"reps"):"—",A?hU(A.vac.totH)+(badDays?" · "+badDays+" "+(rtl?"ימים שליליים":"short days"):""):"",badDays?"#b91c1c":"#0d2a4d"],
+      [rtl?"שישי · שינויי ברזל":"Friday · Iron",A&&A.fri.hasLast?(rtl?"חסרים בשישי: ":"Due Fri: ")+A.fri.due.length:(rtl?"בשישי: ":"On Fri: ")+(A?A.fri.on:"—"),chgDrops?(rtl?"שינויי ברזל: ":"Iron drops: ")+chgDrops:t("wfBrIronOk"),(A&&A.fri.due.length)||chgDrops?"#b91c1c":"#15803d"]
+    ].map(([l,v,s,c])=>`<td style="width:25%;padding:8px 10px;border-inline-end:1px solid #e2e8f0;vertical-align:top;text-align:${align}"><div style="font-size:11px;color:#64748b">${esc(l)}</div><div style="font-size:16px;font-weight:700;color:${c};margin:2px 0">${esc(v)}</div><div style="font-size:11px;color:#475569">${esc(s)}</div></td>`).join("")
+    +`</tr></table>`;
+  if(acts.length) body+=`<div style="background:#f8fafc;border-inline-start:3px solid #0d2a4d;padding:8px 12px;margin:0 0 12px;font-size:12.5px;line-height:1.55"><div style="font-weight:700;color:#0d2a4d;margin-bottom:4px">${esc(t("wfBrActHead"))}</div><ul style="margin:0;padding-inline-start:18px">${acts.map(a=>`<li style="margin:2px 0">${a}</li>`).join("")}</ul></div>`;
+  // Section 1: Iron changes (manager compliance)
+  if(on.has("ironChg")){
+    body+=`<h3 style="${h3S}">${esc(t("wfSecIron"))}</h3>`;
+    if(!C||!C.list.length) body+=`<p style="margin:4px 0 8px;font-size:12px;color:#15803d">✓ ${esc(t("wfBrIronOk"))}</p>`;
+    else{
+      const arr=rtl?" ← ":" → ", teamOf=x=>(state.rosterMeta.get(x.n)||{}).team||x.t||"—";
+      const rows=C.list.slice().sort((a,b)=>a.dh-b.dh).slice(0,20).map(x=>{
+        const det=x.days.length?x.days.map(d=>`${dS[d.di]}: ${ltr((d.from||"—")+arr+(d.to||"—"))}`).join("<br>"):esc(t("ic_"+x.kinds[0]));
+        const col=x.dh<-0.1?"#b91c1c":x.dh>0.1?"#15803d":"#6b46c1";
+        return [`<b>${esc(teamOf(x))}</b>`,esc(x.n),det,`<b style="color:${col}">${ltr((x.dh>0?"+":"")+hU(x.dh))}</b>`];
+      });
+      body+=tbl([rtl?"מנהלת צוות":"Team Manager",rtl?"נציג/ה":"Rep",rtl?"שינוי מול שבוע קודם":"Change vs prior week",rtl?"פער":"Delta"],rows);
+    }
+  }
+  // Section 2: Friday rotation & extra candidates
+  if(on.has("fri")&&A){
+    body+=`<h3 style="${h3S}">${esc(t("wfSecFri"))} (${fmtDs(A.fri.date)})</h3>`;
+    const fRows=[];
+    if(A.fri.due.length) fRows.push([`<b style="color:#b91c1c">${esc(t("fri_due"))} (${A.fri.due.length})</b>`,A.fri.due.slice(0,18).map(n=>`${esc(n)} <span style="color:#64748b">(${esc(A.fri.metaOf(n).team||"—")}${A.fri.stFri.has(n)?" · "+esc(A.fri.stFri.get(n)):""})</span>`).join(" · ")]);
+    if(A.fri.both.length) fRows.push([`<b style="color:#92400e">${esc(t("fri_both"))} (${A.fri.both.length})</b>`,A.fri.both.slice(0,12).map(n=>`${esc(n)} <span style="color:#64748b">(${esc(A.fri.metaOf(n).team||"—")})</span>`).join(" · ")]);
+    if(A.fri.extra.length) fRows.push([`<b style="color:#0d2a4d">${esc(t("wfBrFriExtra"))} (${A.fri.extra.length})</b>`,A.fri.extra.slice(0,14).map(x=>`${esc(x.name)} <span style="color:#64748b">(${esc(x.team)} · ${rtl?"חופש":"vac"} ${esc(x.days)}${x.hasIronFri?(rtl?" · ברזל שישי":" · Fri iron"):""})</span>`).join(" · ")]);
+    if(fRows.length) body+=tbl([rtl?"קבוצה":"Group",rtl?"נציגים והמלצה":"Reps & context"],fRows);
+    else body+=`<p style="margin:4px 0 8px;font-size:12px;color:#15803d">✓ ${esc(t("friSumNow",{n:A.fri.on}))}</p>`;
+  }
+  // Section 3: Recoverable hours sorted by red-interval coverage
+  if(on.has("rec")&&A){
+    body+=`<h3 style="${h3S}">${esc(t("wfSecRec"))}</h3>`;
+    const recs=A.G.list.filter(e=>e.rec>0.4).map(e=>({...e,imp:A.repImpact.get(e.name)||{redHits:0,redHrs:0,bestWin:null,friSwap:false}}))
+      .sort((a,b)=>b.imp.redHits-a.imp.redHits||b.rec-a.rec).slice(0,15);
+    if(!recs.length) body+=`<p style="margin:4px 0 8px;font-size:12px;color:#15803d">✓ ${esc(t("rosterAllOk"))}</p>`;
+    else{
+      const rows=recs.map(e=>{
+        const tm=(state.rosterMeta.get(e.name)||{}).team||"—", fill=e.base>0?e.scheduled/e.base*100:0;
+        const notes=[];
+        if(e.imp.redHits>0) notes.push(`<b style="color:#b91c1c">${esc(e.imp.bestWin||"")}</b> (${hU(e.imp.redHrs)} ${rtl?"בחוסר":"in deficit"})`);
+        if(e.imp.friSwap) notes.push(`<span style="color:#92400e">${esc(t("rrFriSwap"))}</span>`);
+        if(!notes.length) notes.push(`<span style="color:#64748b">${rtl?"השלמה להיקף ברזל":"Restore to iron hours"}</span>`);
+        return [`<b>${esc(e.name)}</b>`,esc(tm),`${bar(fill,e.rec>=8?"#b91c1c":"#d97706")} <span style="font-size:11px;color:#475569">${ltr(e.scheduled+"/"+e.base)}</span>`,`<b style="color:#b91c1c">${hU(e.rec,true)}</b>`,notes.join("<br>")];
+      });
+      body+=tbl([rtl?"נציג/ה":"Rep",rtl?"צוות":"Team",rtl?"סידור / ברזל":"Sidur / Iron",rtl?"להחזרה":"Recover",rtl?"השפעה על אינטרוואלים והמלצה":"Interval impact & recommendation"],rows);
+    }
+  }
+  // Section 4: Vacations impact & cancellation recommendations
+  if(on.has("vac")&&A){
+    body+=`<h3 style="${h3S}">${esc(t("wfSecVac"))}</h3>`;
+    const dRows=A.vac.byDay.filter(d=>d.n>0||d.below).map(d=>[
+      `<b>${esc(d.day)}</b> <span style="color:#64748b">${fmtDs(d.ds)}</span>`,
+      `${d.n} (${hU(d.hrs)})`,
+      d.peakDef>0?`<b style="color:#b91c1c">${ltr("−"+d.peakDef)}</b> (${hU(d.defRepHrs)})`:`<span style="color:#15803d">✓</span>`,
+      d.below?`<b style="color:#b91c1c">${esc(t("wfBrVacCut"))}</b>`:`<span style="color:#15803d">${esc(t("wfBrVacSafe"))}</span>`
+    ]);
+    if(dRows.length) body+=tbl([rtl?"יום":"Day",rtl?"בחופש":"On vacation",rtl?"פער שיא":"Peak gap",rtl?"המלצה":"Recommendation"],dRows);
+    if(A.vac.cancelCands.length){
+      const cRows=A.vac.cancelCands.slice(0,10).map(c=>[
+        `<b>${esc(c.day)}</b>`,esc(c.name),esc(c.team),`<b style="color:#b91c1c">${hU(c.redHrs)}</b>`,ltr(c.win)+(c.sh&&c.sh!==c.win?` <span style="color:#64748b">(${ltr(c.sh)})</span>`:"")
+      ]);
+      body+=`<div style="font-size:12px;font-weight:700;color:#b91c1c;margin:6px 0 3px">${rtl?"מועמדים ממוקדים לבחינת ביטול/הזזת חופשה (פוגעים ישירות בחלון אדום):":"Targeted vacation review candidates (directly overlapping red windows):"}</div>`
+        +tbl([rtl?"יום":"Day",rtl?"נציג/ה":"Rep",rtl?"צוות":"Team",rtl?"שעות בחוסר":"Red hrs",rtl?"חלון אדום שנפגע":"Red window hit"],cRows);
+    }
+  }
+  // Section 5: Short vs surplus intervals
+  if(on.has("iv")&&A&&A.windows.length){
+    body+=`<h3 style="${h3S}">${esc(t("wfSecIv"))}</h3>`;
+    const iRows=A.windows.slice(0,8).map(w=>[
+      `<b>${esc(dFull[w.di])}</b> ${ltr(w.from+"–"+w.to)}`,
+      `<b style="color:#b91c1c">${ltr("−"+w.peak)}</b> <span style="color:#64748b">(${hU(w.repHrsDef)})</span>`,
+      w.surplus.length?w.surplus.map(s=>`<span style="color:#15803d">${ltr(s.from+"–"+s.to+" (+"+s.peak+")")}</span>`).join(" · "):`<span style="color:#64748b">—</span>`,
+      w.moves.length?w.moves.slice(0,3).map(m=>`${esc(m.name)} (${ltr(m.from+" → "+m.to)})`).join("<br>"):(w.recs.length?w.recs.slice(0,3).map(r=>`${esc(r.name)} (${hU(r.hrs,true)})`).join(" · "):"—")
+    ]);
+    body+=tbl([rtl?"חלון חוסר":"Short window",rtl?"פער":"Gap",rtl?"חלון עודף באותו יום":"Same-day surplus",rtl?"הזזה / השלמה מומלצת":"Recommended move / recovery"],iRows);
+  }
+  const title=t("wfRepTitle"), sub=wkLbl+" · "+t("repSub",{d:fmtDx(iso(new Date()))});
+  const inner=`<div dir="${dir}" style="font-family:Arial,'Segoe UI',sans-serif;color:#1e293b;max-width:760px;line-height:1.45;text-align:${align}"><h2 style="margin:0 0 2px;font-size:18px;color:#0d2a4d">${esc(title)}</h2><p style="margin:0 0 10px;font-size:12px;color:#64748b">${esc(sub)}</p>${body}</div>`;
+  if(forEmail) return inner;
+  return `<!DOCTYPE html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4 portrait;margin:12mm}body{font-family:Arial,'Segoe UI',sans-serif;margin:0;padding:12px;color:#1e293b}table{page-break-inside:auto}tr{page-break-inside:avoid}</style></head><body>${inner}</body></html>`;
+}
+async function wfReport(fmt){
+  try{
+    if(fmt==="mail"){
+      const html=wfReportHtml(true);
+      const tmp=document.createElement("div"); tmp.innerHTML=html; const plain=(tmp.innerText||tmp.textContent||"").trim();
+      let copied=false;
+      if(navigator.clipboard&&window.ClipboardItem){
+        try{ await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([plain],{type:"text/plain"})})]); copied=true; }catch{}
+      }
+      if(!copied&&navigator.clipboard&&navigator.clipboard.writeText){ try{ await navigator.clipboard.writeText(plain); copied=true; }catch{} }
+      if(!copied){ const box=document.createElement("div"); box.contentEditable="true"; box.innerHTML=html; box.style.cssText="position:fixed;left:-9999px;top:0"; document.body.appendChild(box);
+        const r=document.createRange(); r.selectNodeContents(box); const s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        try{ copied=document.execCommand("copy"); }catch{} s.removeAllRanges(); box.remove(); }
+      showToast((copied?"📧 "+t("wfRepMailOk"):"⚠ "+t("wfRepMailFail")),copied);
+      return;
+    }
+    const html=wfReportHtml(false), name=t("wfRepFile")+" "+iso(new Date());
+    if(fmt==="word"){ downloadFile(name+".doc",html,"application/msword"); showToast("📄 "+t("wfRepWordOk"),true); }
+    else printDoc(html,184);
+  }catch(err){ console.error("wfReport failed:",err); showToast("⚠ "+t("repErr"),false); }
+}
 function renderValidation(){
   const wrap=document.getElementById("wfValWrap"); wrap.innerHTML="";
   { const s=document.getElementById("valSum"), n=state.validationErrors.length; if(s) s.textContent=n?t("valSumN",{n}):""; }
@@ -6169,6 +6560,8 @@ function renderWorkforce(){
   renderImpactMatrix();
   renderValidation();
   renderIronChanges();
+  renderWfIntervals();
+  { const w=document.getElementById("wfRepWrap"); if(w) w.style.display=(state.iron||state.roster.length)?"":"none"; }
   renderInternalRoster();
 }
 /* the "can come back" tile opens its list: one click from the number to the names */
@@ -6423,7 +6816,7 @@ function optimizeSidur(){
     const cost=()=>{
       let cst=0;
       for(const tm of tms){
-        cst+=Math.max(0,req[tm]-staff[tm]);
+        cst+=Math.max(0,Math.round(req[tm])-staff[tm])+0.001*Math.max(0,req[tm]-staff[tm]);
         for(const {r,w} of ruleW) if((!r.from||tm>=r.from)&&(!r.to||tm<r.to))
           cst+=w*Math.max(0,r.min-((skl[tm]||{})[r.skill]||0));
       }
@@ -6964,7 +7357,10 @@ function buildExplain(ex){
   lanes.forEach(l=>{ lo=Math.min(lo,mins(l.os),mins(l.s)); hi=Math.max(hi,mins(l.oe),mins(l.e)); });
   const axis=[]; for(let m=lo;m<hi;m+=30) axis.push(toTm(m));
   const N=axis.length, X=tm=>(mins(tm)-lo)/30/N*100;
-  const sum=ex.moved.length?t("exSum",{n:ex.moved.length,from:ex.from||"—",to:ex.to||"—",a:fmt1(ex.shortB),b:fmt1(ex.shortA)}):t("exNone");
+  const sum=!ex.moved.length?t("exNone")
+    :ex.shortA<ex.shortB-0.01?t("exSum",{n:ex.moved.length,from:ex.from||"—",to:ex.to||"—",a:fmt1(ex.shortB),b:fmt1(ex.shortA)})
+    :Math.abs(ex.shortA-ex.shortB)<=0.01?t("exSumSame",{n:ex.moved.length,from:ex.from||"—",to:ex.to||"—",b:fmt1(ex.shortA)})
+    :t("exSumSkill",{n:ex.moved.length,from:ex.from||"—",to:ex.to||"—",a:fmt1(ex.shortB),b:fmt1(ex.shortA)});
   box.innerHTML=`<p class="exSum">${sum}</p><p class="exHow">${t("exHow")}</p>
     <div class="exLegend"><span><i class="exK sh"></i>${t("exLgMiss")}</span><span><i class="exK ov"></i>${t("exLgOver")}</span><span><i class="exK ok"></i>${t("exLgOk")}</span>
       <span><i class="exK bar"></i>${t("exLgShift")}</span><span><i class="exK ghost"></i>${t("exLgWas")}</span>
@@ -12273,10 +12669,13 @@ function renderInternalRoster(){
     const o=m.get(key)||{key,label,color,days:new Set()}; o.days.add(di); m.set(key,o); };
   for(const v of state.vacations||[]) if(wkSet.has(v.ds)) addWhy(v.name,"t:"+v.type,t("wf_"+v.type),WF_COLORS[v.type]||"#999",v.di);
   for(const u of state.unallocRows||[]) if(wkSet.has(u.ds)) addWhy(u.name,"s:"+u.status,u.status||t("wfNoStatus"),statusColor(u.status,stOrder),u.di);
-  // the same list the "can come back" KPI adds up (ironGap): hours that can come back first, emptiest bar
-  // first — then the reps whose whole gap is an absence (nothing to bring back)
-  const G=ironGap(), under=G.list.slice()
-    .sort((a,b)=>((b.rec>0.4)-(a.rec>0.4))||(a.scheduled/a.base)-(b.scheduled/b.base)||b.rec-a.rec);
+  // the same list the "can come back" KPI adds up (ironGap) + interval deficit coverage from wfIntervalAudit
+  const A=state.series&&wk?wfIntervalAudit(false):null, hasIv=!!(A&&A.redSlots.size);
+  const sortMode=(state._rrSort==="rec"||!hasIv)?"rec":"iv";
+  const G=ironGap(), under=G.list.slice().map(e=>({...e,imp:A&&A.repImpact.get(e.name)||{redHits:0,redHrs:0,bestWin:null,friSwap:false}}))
+    .sort((a,b)=>sortMode==="iv"
+      ?((b.rec>0.4)-(a.rec>0.4))||(b.imp.redHits-a.imp.redHits)||(b.imp.redWeight-a.imp.redWeight)||b.rec-a.rec
+      :((b.rec>0.4)-(a.rec>0.4))||(a.scheduled/a.base)-(b.scheduled/b.base)||b.rec-a.rec);
   under.forEach(e=>{ const m=why.get(e.name); e.why=m?[...m.values()].sort((a,b)=>b.days.size-a.days.size)
     :[{key:"none",label:t("rrNoWhy"),color:"#b9c4d0",days:new Set()}]; });
   if(!under.length){
@@ -12289,11 +12688,13 @@ function renderInternalRoster(){
   }
   const fte=Math.round(G.rec/fullTimeWeeklyHours()*10)/10;
   const head=document.createElement("div");
-  head.style.cssText="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px";
+  head.style.cssText="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px";
   head.innerHTML=`<span style="font-size:1.5rem;font-weight:700;color:var(--navy)">${hU(G.rec,true)}</span>
     <span class="mini">${t("rosterRecov",{n:G.n,f:fte})}${G.abs>0.4?" · "+t("rosterAbs",{h:hU(G.abs)}):""}</span>
+    ${hasIv?`<div class="seg rrSort" id="rrSortSeg"><button type="button" data-s="iv" class="${sortMode==="iv"?"active":""}">${t("rrSortIv")}</button><button type="button" data-s="rec" class="${sortMode==="rec"?"active":""}">${t("rrSortRec")}</button></div>`:""}
     <button class="linklike" id="rosterCopyBtn" style="margin-inline-start:auto">📋 ${t("rosterCopyBtn")}</button>`;
   rw.appendChild(head);
+  { const ss=head.querySelector("#rrSortSeg"); if(ss) ss.addEventListener("click",e=>{ const b=e.target.closest("button[data-s]"); if(!b) return; state._rrSort=b.dataset.s; renderInternalRoster(); }); }
   // what the colors mean — the bar (what can come back) and, once a rep opens, the day cells
   rw.insertAdjacentHTML("beforeend",`<div class="legend rdyLeg top rrLeg"><span><i style="background:#c94f2e"></i>${t("rrLgBig")}</span><span><i style="background:#e3a72f"></i>${t("rrLgSome")}</span><span><i style="background:#b9c4d0"></i>${t("rrLgLeave")}</span>`
     +`<span class="rrLgSep">${t("rrLgDay")}</span><span><i style="background:var(--emerald-bg);box-shadow:inset 0 0 0 1px #9fd3b4"></i>${t("rrLgFull")}</span><span><i style="background:var(--amber-bg);box-shadow:inset 0 0 0 1px #e8c77a"></i>${t("rrLgShort")}</span><span><i style="background:var(--crimson-bg);box-shadow:inset 0 0 0 1px #e3a0a0"></i>${t("rrLgMiss")}</span><span>↻ ${t("rrLgRot")}</span></div>`);
@@ -12331,7 +12732,9 @@ function renderInternalRoster(){
     const meta=state.rosterMeta.get(e.name)||{};
     const det=document.createElement("details"); det.className="drl";
     const fill=Math.min(100,e.scheduled/e.base*100);
-    const whyHtml=e.why.slice(0,3).map(w=>`<span class="rrTag"><i style="background:${w.color}"></i>${esc(w.label)}${w.days.size>1?" ×"+w.days.size:""}</span>`).join("");
+    const whyHtml=e.why.slice(0,3).map(w=>`<span class="rrTag"><i style="background:${w.color}"></i>${esc(w.label)}${w.days.size>1?" ×"+w.days.size:""}</span>`).join("")
+      +(e.rec>0.4&&e.imp&&e.imp.redHits>0?`<span class="rrHit">${esc(t("rrHitsBadge",{h:e.imp.redHrs,w:e.imp.bestWin||""}))}</span>`:"")
+      +(e.imp&&e.imp.friSwap?`<span class="rrTip">${esc(t("rrFriSwap"))}</span>`:"");
     det.innerHTML=`<summary title="${t("rosterRowTip")}"><span style="min-width:150px;font-weight:700">${esc(e.name)}</span>
       <span class="mini" style="min-width:88px">${esc(meta.team||"")}</span>
       <span class="rrTags">${whyHtml}</span>
@@ -14632,6 +15035,78 @@ function openWho(ds,tm){
   mL.querySelectorAll(".whoTH input").forEach(cb=>cb.addEventListener("change",()=>{ // the whole team at once (a team in training, a team meeting)
     cb.closest(".whoTeam").querySelectorAll(".whoRep input").forEach(c=>{ c.checked=cb.checked; cb.checked?miss.add(c.dataset.n):miss.delete(c.dataset.n); }); paint(); }));
   paint();
+  // ⚡ Tab 2: Intraday Interval Control Console (surplus off-phone capacity · live ±N What-If · early/late shift pulls · iron rescue)
+  if(row){
+    const tabs=document.createElement("div"); tabs.className="seg whoTabs";
+    tabs.innerHTML=`<button type="button" data-t="att" class="active">${esc(t("whoTabAtt"))}</button><button type="button" data-t="act">${esc(t("whoTabAct"))}</button>`;
+    msg.prepend(tabs);
+    const actLi=document.createElement("li"); actLi.className="whoActLi"; actLi.hidden=true;
+    const sched0=Math.round(row.sched||0), need0=Math.round(row.reqEff||0), gap0=sched0-need0, fEff=row.sched>0?row.agents/row.sched:availShare(S);
+    const simAt=d=>{ const ag=Math.max(0,Math.round((sched0+d)*fEff)); const b=evalInterval(row.rec.volume,row.rec.aht,row.agents,S,row.rec.mpt)[mk], a=evalInterval(row.rec.volume,row.rec.aht,ag,S,row.rec.mpt)[mk]; return Math.max(0,Math.min(1,row.perf[mk]+a-b)); };
+    let safeOff=0; if(gap0>0){ while(safeOff<gap0&&simAt(-(safeOff+1))*100>=S.target) safeOff++; }
+    // Live intraday rescue lists on this exact date & half-hour
+    const onSet=new Set(W.reps.map(r=>r.name)), metaOf=n=>state.rosterMeta.get(n)||(state.iron&&state.iron.emps.get(n))||{};
+    const inSc=n=>{ const m=metaOf(n); return !state.capSkills||!state.capSkills.length||!m.skill||state.capSkills.includes(m.skill); };
+    const late=[], early=[], ironMiss=[];
+    for(const r of state.schedRows){
+      if(r.ds!==ds||!r.s||!r.e||onSet.has(r.name)||!inSc(r.name)) continue;
+      const sm=toMinW(r.s), em=toMinW(r.e), tmLab=metaOf(r.name).team||t("whoNoTeam");
+      if(em===m0||em===m0-30) late.push({name:r.name,team:tmLab,sh:r.s+"–"+r.e});
+      else if(sm===m0+30||sm===m0+60) early.push({name:r.name,team:tmLab,sh:r.s+"–"+r.e});
+    }
+    const awayDay=new Set(); (state.vacations||[]).forEach(v=>{ if(v.ds===ds) awayDay.add(v.name); });
+    if(state.iron) for(const [n,e] of state.iron.emps){
+      if(onSet.has(n)||awayDay.has(n)||!inSc(n)||repLeft(n,sundayOf(ds))) continue;
+      const iw=e.days&&e.days[di]; if(!iw) continue;
+      if(di===5&&friW(n,sundayOf(ds))===0) continue;
+      if(ironParts(iw).some(([a,b])=>halfHoursBetween(a,b).includes(tm))) ironMiss.push({name:n,team:metaOf(n).team||t("whoNoTeam"),sh:ironParts(iw).map(([a,b])=>a+"–"+b).join("+")});
+    }
+    const candBox=(title,arr)=>!arr.length?"":`<div class="whoActSec"><h4>${esc(title)} <span class="whoN">${arr.length}</span></h4><div class="whoCandList">${arr.slice(0,14).map(x=>`<span class="whoCand"><b>${esc(x.name)}</b> <small>${esc(x.team)} · <span dir="ltr">${esc(x.sh)}</span></small></span>`).join("")}</div></div>`;
+    let simD=0;
+    actLi.innerHTML=`<div class="whoStatBar">`
+      +`<span><small>${esc(t("whoStatSched"))}</small><b>${sched0}</b></span>`
+      +`<span><small>${esc(t("whoStatNeed"))}</small><b>${need0}</b></span>`
+      +`<span><small>${esc(t("whoStatGap"))}</small><b dir="ltr" class="${gap0<0?"bad":gap0>0?"ok":""}">${gap0>0?"+"+gap0:gap0<0?"−"+Math.abs(gap0):"0"}</b></span>`
+      +`<span><small>${esc(t("whoStatPerf"))} (${esc(mName)})</small><b class="${row.perf[mk]*100<S.target?"bad":"ok"}">${pct(row.perf[mk])}</b></span></div>`
+      +(gap0>0?`<p class="mini" style="color:var(--emerald);font-weight:700;margin:0 0 8px">${esc(t("whoSurpOk",{k:Math.max(1,safeOff||gap0),t:S.target}))}</p>`
+        :gap0<0?`<p class="mini" style="color:var(--crimson);font-weight:700;margin:0 0 8px">${esc(t("whoShortNeed",{k:Math.abs(gap0)}))}</p>`:"")
+      +`<div class="whoSimRow"><b>${esc(t("whoSimL"))}</b>`
+      +[-2,-1,0,1,2,3].map(d=>`<button type="button" class="hpChip${d===0?" on":""}" data-d="${d}" dir="ltr">${d>0?"+"+d:d<0?"−"+Math.abs(d):"0"}</button>`).join("")
+      +`<span id="whoSimRes" style="font-weight:700;margin-inline-start:6px"></span>`
+      +`<button type="button" class="btn navy" id="whoApplyWi" style="margin-inline-start:auto;padding:4px 10px;font-size:.78rem" hidden>${esc(t("whoApplyWi"))}</button></div>`
+      +candBox(t("whoPullLate"),late)+candBox(t("whoPullEarly"),early)+candBox(t("whoPullIron"),ironMiss)
+      +((late.length||early.length||ironMiss.length)?`<div style="margin-top:10px"><button type="button" class="btn ghost" id="whoTlActBtn">${esc(t("whoTlAct"))}</button></div>`:"");
+    mL.appendChild(actLi);
+    const updSim=()=>{
+      const res=actLi.querySelector("#whoSimRes"), app=actLi.querySelector("#whoApplyWi");
+      actLi.querySelectorAll(".whoSimRow [data-d]").forEach(b=>b.classList.toggle("on",+b.dataset.d===simD));
+      if(simD===0){ res.textContent=""; app.hidden=true; return; }
+      const y=simAt(simD); res.textContent=pct(row.perf[mk])+" → "+pct(y); res.style.color=y*100>=S.target?"var(--emerald)":"var(--crimson)"; app.hidden=false;
+    };
+    actLi.querySelectorAll(".whoSimRow [data-d]").forEach(b=>b.addEventListener("click",()=>{ simD=+b.dataset.d; updSim(); }));
+    actLi.querySelector("#whoApplyWi").addEventListener("click",()=>{
+      const nextN=Math.max(0,sched0+simD);
+      state.agWhatIf.set(ds+"|"+tm,nextN); memo.clear(); saveData(); renderAll();
+      document.getElementById("modalBg").classList.remove("show"); showToast("⚡ "+t("whoAppliedWi"),true);
+    });
+    const tlBtn=actLi.querySelector("#whoTlActBtn");
+    if(tlBtn) tlBtn.addEventListener("click",()=>{
+      const by=new Map();
+      const push=(arr,lbl)=>arr.forEach(x=>{ (by.get(x.team)||by.set(x.team,[]).get(x.team)).push("• "+x.name+" — "+lbl+" ("+x.sh+")"); });
+      push(late,t("whoPullLate")); push(early,t("whoPullEarly")); push(ironMiss,t("whoPullIron"));
+      const txt=[...by].map(([team,lines])=>tlMsg(team,t("whoTlActPurp",{d:dl,a:tm,b:addHalf(tm),m:mName,x:pct(row.perf[mk]),t:S.target}),lines)).join("\n\n");
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+      showToast("📋 "+t("whoCopied"),true);
+    });
+    tabs.addEventListener("click",e=>{
+      const b=e.target.closest("button[data-t]"); if(!b) return;
+      const isAct=b.dataset.t==="act";
+      tabs.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
+      top.hidden=isAct;
+      mL.querySelectorAll(".whoTeam").forEach(li=>li.hidden=isAct);
+      actLi.hidden=!isAct;
+    });
+  }
   document.getElementById("modalBg").classList.add("show");
 }
 /* ---- 📊 Intraday profile matrix: see the weights, what the window choice changes, pin a share ---- */
