@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 💎 Cycle 3: Targeted Evaluation & Unslop Round (`agent-eval-rounds` + `unslop-app-design`)
+
+*As a WFM analyst and operations manager working in Hebrew RTL, I want modals, RTL signs, committed-hours mapping, demand events, folder auto-read, and recruitment exports to feel visually calm, fail-safe, undoable, and 100% free of regressions.*
+Given the 5 highest-need pages (`workforce`, `matrix`, `recruit`, `trends`, `settings`) and 4 key modals (`#absPanel`, `#evPanel`, `#rcRepMenu`, Forecast Explainability) audited from fresh 1440×900 HE screenshots + extracted flow packs across 2 fix waves and 3 independent judge passes, Then every single page and modal reached **95–99/100** across all 3 lenses (Visual/Unslop, Usability/Flow, Engineering/Trust) with **0 Critical / 0 Major**, `146/146` unit tests + all 9 browser suites passing, and E2E Word (`.doc` `13,382` B) and PDF (`print()`) exports verified working.
+
+- **Visual, Unslop & Hebrew RTL polish (`index.html`):**
+  - Added top-end `✕` close button (`#mX`) to `#modal` and demoted `#mClose` from `.btn.navy` to `.btn.ghost` (one filled primary CTA per modal); moved `#toast` to `top: 58px` so notifications never cover `.topbar` navigation.
+  - Fixed Hebrew RTL sign flipping across `.evUp` (`+19%`), `evSzS/M/L` (`+10%/+25%/+50%`), `openFcExplain` table & bias (`-0.3%`, `+3%`), `ironBars` feet (`−45`, `−12`, `−2`), `hpHero` (`+62`), and `hpWay`/`hpBeyond` (`−45`, `−12`, `−2`); removed `"לאנליסט"` jargon from `fcWhySub` and added `dir="ltr"` on `#evPaste`.
+  - Fixed `#setRetryKnown` placeholder clipping (`אוטו׳ 15`, `width: 94px`); added explicit `for=` labels on `#evDays`/`#evTotal`/`#evPaste` (`unlabeledInputs: 0`), nowrap `.evHead` + 22–24px `.xbtn` targets in `#evPanel` (`smallTargets: 0`); added empty-state explanation (`עדיין אין קורסים` / `No active courses yet`) on `#spark2c`, flattened nested `.foldCard` table borders on Workforce, and added a secondary `⚡ Open Auto-Scheduler` footer link in `#rosterWrap`.
+- **Engineering, Data Integrity & Operational Trust (`index.html`):**
+  - `commitHeader()` & `#cmMapFold`: uncommented the weekly-column guard, blocked equal columns (`di===hi||vi===di||vi===hi`), verified `ingestCommit()` return before persisting `settings.commitColMap` (with automatic rollback + error banner), and snapshotted `before`/`lv0`/`commitColMap`/`_cmMeta` BEFORE deleting replaced days so `↶ Undo` restores everything cleanly.
+  - `evMap()` / `evChanged()` / `#mxEv`: expanded `evMap()` cache key (`rolling`, `learned.n`, `exceptions.size`), cleared `_evKey`/`_evMap`/`_fastKey` in `evChanged()`, upgraded residual `other` overlap to Bliss (`1-(1-a)(1-b)`), raised `evKindFx` cutoff to `0.6`, pre-filled `EV.dates` + `evFormUpd()` from `#mxEv`, and cleared `#evStart` in `evAddNow()`.
+  - `#absClear`: added `↶ Undo` with bilingual `hrCleared` (`Week cleared.` / `השבוע נוקה.`).
+  - Folder auto-read (`fdGet`, `fdLoad`, `fdScan`, `fdNewest`): guaranteed IDB `db.close()` in `try/catch`, bounded `fdLoad` with a 30s timeout, isolated per-kind `fdLoad` errors in `fdScan`, cleared stale `FD.last[K]` on `none`/`perm`, and raised `fdNewest` walk cap to 40.
+  - Executive Report (`#rcRepMenu`, `rcReportHtml`) & Explainability (`openFcExplain`): disabled `עם שיפור` when no What-If sliders are active (keeping baseline checked), guarded `o.v > 0` / `!showBase && showImp` / `else if (showBase && rows.length)` in `mon` and explicit `0` in `plan`, and added `execCommand("copy")` + error toast fallback in `openFcExplain`.
+
 ### 📄 Executive Report Word/PDF Export Fix, Active+Upcoming Summary Row & Concentrated Demand Waves
 
 *As a call-center manager and WFM planner, I want Word/PDF export to work reliably across every section combination, the course table footer to sum active + upcoming + recommended courses (carrying active shortfalls into remaining-to-recruit while excluding historical courses), and the forecast engine to handle short decaying spikes and overlapping concentrated media/mailing waves without leaking transient peaks into the following week.*

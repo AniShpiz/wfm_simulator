@@ -62,8 +62,10 @@ Companion docs (read the one matching your task before editing):
   first** (rule 34: persona from DESGIN's table + Given/When/Then), **measured** (rule 35: `tests/browser/design-rules.js`
   passes before a merge), **single source of numerical truth** (rule 36), **zero-click executive brief** (rule 37),
   **zero-touch inference** (rule 38), **truth tables & idempotency** (rule 39), **bounded caches & measured speed**
-  (rule 40), and **browser storage budget (~5.2M `localStorage` ceiling — compact `daysPack` v2, zero persisted caches,
-  layered keys so a big history file NEVER wipes sidur/iron/settings)** (rule 41).
+  (rule 40), **browser storage budget (~5.2M `localStorage` ceiling — compact `daysPack` v2, zero persisted caches,
+  layered keys so a big history file NEVER wipes sidur/iron/settings)** (rule 41), and **active connection visibility
+  (every live folder/API connection shows a calm `.connPill` indicator in-place and is centralized in Settings
+  `#setConnCard`, never running invisibly in the background)** (rule 42).
 - Keep the project single-file and offline-capable. Do not add dependencies.
 - Never send user data to external services. Parsing and analytics remain in-browser.
 - Maintain bilingual behavior. Any new user-facing string must be added to both EN and HE in `I18N` and wired via `data-i18n`/`t()`.
