@@ -2134,7 +2134,7 @@ en:{
   reviewExclMsg:"Days the model leaves out of learning: holidays, and unusually low days (war, outage). Bring any day back to learning with one click.",
   hol_closed:"Holiday (closed)", hol_eve:"Holiday eve / partial", hol_chm:"Chol HaMoed", hol_vac:"Working holiday (learns from past years)",
   exclNote:"— excluded from learning", facNote:"— modeled at ≈{p}% of normal",
-  anomWord:"Anomaly", anomNote:"— {p}% of normal (auto-flagged)",
+  anomWord:"Anomaly", anomNote:"— {p}% of normal (auto-flagged)", outageIvrWord:"IVR router outage", outageIvrNote:"— excluded from future demand learning",
   unExclude:"Keep in learning", reExclude:"Re-exclude", noExcl:"No holidays or anomalies in the loaded range.",
   btVol:"Call volume", btAht:"Call length", btBest:"most accurate",
   btNoData:"Not enough history to backtest (5+ weeks per slot needed).",
@@ -2826,7 +2826,7 @@ he:{
   reviewExclMsg:"ימים שהמודל משאיר מחוץ ללמידה: חגים, וימים נמוכים באופן חריג (מלחמה, תקלה). כל יום אפשר להחזיר ללמידה בלחיצה.",
   hol_closed:"חג (סגור)", hol_eve:"ערב חג / יום חלקי", hol_chm:"חול המועד", hol_vac:"חג שעובדים בו (לומד מהשנים הקודמות)",
   exclNote:"— הוחרג מהלמידה", facNote:"— ממודל כ-≈{p}% מיום רגיל",
-  anomWord:"חריגה", anomNote:"— {p}% מהרגיל (סומן אוטומטית)",
+  anomWord:"חריגה", anomNote:"— {p}% מהרגיל (סומן אוטומטית)", outageIvrWord:"תקלה בנתב", outageIvrNote:"— מוחרג מחישובי הביקוש העתידיים",
   unExclude:"השאר בלמידה", reExclude:"החרג מחדש", noExcl:"אין חגים או חריגות בטווח הטעון.",
   btVol:"נפח שיחות", btAht:"משך שיחה", btBest:"המדויק ביותר",
   btNoData:"אין מספיק היסטוריה לבדיקה (נדרשים 5+ שבועות למשבצת).",
@@ -8810,6 +8810,11 @@ function calExtFactor(ds){
   if(h<1&&e<1) return Math.min(h,e);
   return h*e;
 }
+/* Known operational outage days excluded by default from future demand learning (measured actuals still display,
+   and any day can be returned to learning via Settings → Review excluded days using the standard ds|__keep override):
+   - 2026-12-22, 2026-12-23, 2026-12-24: IVR router outage (Dec 22–23 + half Dec 24) caused inflated call volume. */
+const KNOWN_OUTAGES=new Set(["2026-12-22","2026-12-23","2026-12-24"]);
+const isKnownOutage=ds=>KNOWN_OUTAGES.has(ds)&&!(state.exceptions&&state.exceptions.has(ds+"|__keep"));
 /* Fixed Hebrew-date holidays that materially change call-center demand in Israel.
    Keyed by Hebrew month name (as Intl emits them) + day. Level:
      'closed' = office effectively shut → EXCLUDED from learning (near-zero, no shape).
@@ -8987,9 +8992,9 @@ function rebuildLearningSeries(){
   const holLvl=ds=>state.holidayDates.get(ds)||null;
   const isHolidayExcluded=ds=>{ if(kept(ds)) return false; const l=holLvl(ds); return l&&HOLIDAY_EXCLUDE(l); };
   const isFactored=ds=>{ if(kept(ds)) return false; const l=holLvl(ds); return l&&l!=="vac"&&HOLIDAY_FACTORED(l); }; // 🕎 Hanukkah keeps teaching the regular series
-  // fully excluded from ALL learning: painted, closed-holidays, detected anomalies
+  // fully excluded from ALL learning: painted, closed-holidays, detected anomalies, known operational outages
   const isExcluded=ds=>state.exceptions.has(ds)||isHolidayExcluded(ds)||(state.anomalyDates.has(ds)&&!kept(ds))
-    ||(evMap().has(ds)&&!kept(ds)); // (↩ comeback days stay in — without their comeback calls, state.cuAmt) // a planned event's surge must not teach the normal baseline
+    ||isKnownOutage(ds)||(evMap().has(ds)&&!kept(ds)); // (↩ comeback days stay in — without their comeback calls, state.cuAmt) // a planned event's surge must not teach the normal baseline
   // days that teach the NORMAL baseline/series: everything except excluded AND factored
   const teachesNormal=ds=>!isExcluded(ds)&&!isFactored(ds);
   const dayTot=new Map();
@@ -9164,12 +9169,12 @@ function rebuildLearningSeries(){
   if(state.settings.autoHolidays!==false){
     const extBase=(ds,tag)=>{ const v=[];
       for(let w=-5;w<=5;w++){ if(!w) continue; const d=addDays(ds,7*w);
-        if(holLvl(d)||extCalTag(d)===tag||state.anomalyDates.has(d)) continue;
+        if(holLvl(d)||extCalTag(d)===tag||state.anomalyDates.has(d)||isKnownOutage(d)) continue;
         const x=dayTot.get(d); if(x) v.push(x/domOf(d)); }
       return v.length>=3?median(v):null; };
     const extObs={};
     for(const ds of keys){
-      const di=fromISO(ds).getDay(); if(di>5||holLvl(ds)||state.anomalyDates.has(ds)||state.exceptions.has(ds)) continue;
+      const di=fromISO(ds).getDay(); if(di>5||holLvl(ds)||state.anomalyDates.has(ds)||state.exceptions.has(ds)||isKnownOutage(ds)) continue;
       const tag=extCalTag(ds); if(!tag) continue;
       const tot=dayTot.get(ds); if(!(tot>0)) continue;
       const b=extBase(ds,tag)||weekdayBase[di]; if(!(b>0)) continue;
@@ -9606,7 +9611,7 @@ function evSurges(){ const S=state.settings; if(!state.maxDate||!state.days.size
   const key=[state._serVer,state.days.size,state.maxDate,evMap()&&state._evKey,(S.evDismiss||[]).join(),S.cuOn].join("|");
   if(state._evsC&&state._evsC.k===key) return state._evsC.v;
   const T=evDayTot(), E=evMap(), skip=evSkip(), no=new Set(S.evDismiss||[]), from=addDays(state.maxDate,-120), all=[];
-  for(const [ds,x] of T){ if(ds<from||fromISO(ds).getDay()>5||holOdd(ds)||state.exceptions.has(ds)||skip.has(ds)) continue;
+  for(const [ds,x] of T){ if(ds<from||fromISO(ds).getDay()>5||holOdd(ds)||state.exceptions.has(ds)||isKnownOutage(ds)||skip.has(ds)) continue;
     const u=evUsual(ds,skip); if(u) all.push({ds,r:x/u-1,x,u}); }
   const med=a=>a.length?a.slice().sort((p,q)=>p-q)[a.length>>1]:0, rs=all.map(a=>a.r), m0=med(rs), gate=Math.max(0.15,m0+4*1.4826*med(rs.map(r=>Math.abs(r-m0))));
   const hit=new Set(all.filter(a=>a.r>=gate).map(a=>a.ds));
@@ -9821,7 +9826,7 @@ function fastState(){
   const domOf=d=>domFactorAt(d,true); // billing calendar from before the window
   // working days with calls, newest last; closed holidays and painted exceptions say nothing
   const all=[];
-  for(const ds of [...state.days.keys()].sort()){ const di=fromISO(ds).getDay(); if(di>5||state.exceptions.has(ds)) continue;
+  for(const ds of [...state.days.keys()].sort()){ const di=fromISO(ds).getDay(); if(di>5||state.exceptions.has(ds)||isKnownOutage(ds)) continue;
     const lvl=state.holidayDates.get(ds); if(lvl==="closed") continue;
     if((state.anomalyDates.get(ds)||{}).dir==="low") continue; // ↩ a lost day says nothing about the level (independent of future cuOn display toggle)
     let vol=0,ab=0,vA=0; for(const r of state.days.get(ds).values()){ vol+=r.volume||0; if(r.answered>0){ ab+=Math.max(0,r.volume-r.answered); vA+=r.volume; } }
@@ -15176,6 +15181,7 @@ function renderProfile(){
 function profEvt(ds){ // what the day was: its name (the holiday's own name) and its kind (what such days share)
   const lvl=state.holidayDates&&state.holidayDates.get(ds); if(lvl) return {n:holidayName(ds)||t("hol_"+lvl),ty:t("hol_"+lvl)};
   if(state.anomalyDates&&state.anomalyDates.get(ds)) return {n:t("anomWord"),ty:t("anomWord")};
+  if(anOn()&&isKnownOutage(ds)) return {n:t("outageIvrWord"),ty:t("outageIvrWord")};
   const ev=evMap().get(ds); if(ev) return {n:ev.names.join(" + "),ty:t("profEvPlan")};
   return state.exceptions.has(ds)?{n:t("profEvExc"),ty:t("profEvExc")}:null; }
 function profHist(){
@@ -15391,6 +15397,8 @@ document.getElementById("reviewExclBtn").addEventListener("click",()=>{
     rows.push({ds,tag:"⚠ "+t("anomWord"),note:t("anomNote",{p:Math.round((info.ratio||0)*100)})});
   for(const [ds,ev] of evMap()) if(state.days.has(ds)) // 📣 planned-event days that already happened
     rows.push({ds,tag:"📣 "+ev.names.join(" + "),note:t("exclEvNote")});
+  if(anOn()) for(const ds of KNOWN_OUTAGES) if(state.days.has(ds)) // ⚠ default known operational outages — UI mention gated to Analyst Mode only
+    rows.push({ds,tag:"⚠ "+t("outageIvrWord"),note:t("outageIvrNote")});
   rows.sort((a,b)=>a.ds<b.ds?1:-1); // newest first
   if(!rows.length){ const li=document.createElement("li"); li.textContent=t("noExcl"); mL.appendChild(li); }
   rows.slice(0,120).forEach(r=>{

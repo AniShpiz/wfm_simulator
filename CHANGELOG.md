@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### ⚠ Default IVR Router Outage Exclusion (Dec 22–24, 2026)
+
+*As a WFM analyst loading updated history files containing December 2026, I want the IVR router outage days (`2026-12-22`, `2026-12-23`, `2026-12-24`) excluded by default from future demand learning — even without manual entry — while keeping any visible label/mention strictly inside Analyst Mode (`anOn()`).*
+Given a history file containing `2026-12-22`–`2026-12-24` with inflated volume, When `rebuildLearningSeries()`, `fastState()`, and `evSurges()` run, Then `KNOWN_OUTAGES` / `isKnownOutage()` excludes those 3 days from `state.series`, `domFactor`, `extFactor`, `fastState`, and `evSurges` silently in normal mode, and surfaces them in Settings → **Review excluded days** (`reviewExclBtn`) and intraday over-time events (`profEvt`) only when Analyst Mode is enabled (`anOn()`).
+
 ### ⚡ Interval Management (Planning + Intraday), Unslopped Weekly Manager Brief & Scheduler Rounding Fix
 
 *As a WFM analyst managing daily intervals and sending a weekly schedule-optimization email to the call-center manager, I want to rank under-iron reps by red-interval coverage, inspect intraday rescue/off-phone actions directly on any Matrix half-hour, export an ultra-concise visual manager brief (iron changes, Friday rotation + mid-week vacation extra candidates, recoverable hours, vacations impact & cancel recommendations, short vs surplus intervals) directly into Outlook/Gmail/PDF/Word, and trust that the Auto-Scheduler explanation never reports a shortage increase as a drop.*
