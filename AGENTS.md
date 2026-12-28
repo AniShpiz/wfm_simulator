@@ -650,6 +650,13 @@ After changing ingestion, workforce, or scheduler logic:
   copy/branch they're running before debugging.
 - Prefer minimal, localized edits. In this codebase, broad refactors are high-risk.
 
+## 🏢 Modular Generic Israeli WFM (`WFM_PROFILE`, Auto-DOM, Hourly/Outbound, Multi-Niche Swaps)
+
+- **Multi-center profiles (`WFM_BUILTIN_PROFILES`, `activeProfile()`, `wfmKey()`, `switchCenter()`):** Default `clalit_mushlam` preserves exact legacy `wfmSim*` keys, sites, default skills, Dec 22–24 outages, and LTC seed events; `generic_il` and custom centers (`#setCenterCard` / `#centerPanel`, Profile Pack JSON v2 export/import) run in completely isolated `localStorage` / `sessionStorage` / `IndexedDB` / `wfm-config.js` namespaces with dynamic branding (`#centerChip` silent on single default center).
+- **2-Pass Auto-DOM & broad ingestion (`calcDom`, `SYN`, `buildForecastGrid`, `walkRosterExtras`):** Zero hardcoded billing dates (`autoBill` threshold `|median − 1| ≥ 6%`, `n ≥ 4`); 15-min agent averaging; `abandoned`/`arPct` → `answered`; outbound dialer synonyms; adaptive high-AHT audit ceiling; generic `statusCol` leave fallback when entry-hour cell is blank.
+- **Commercial & queue modes (`queueMode`, `commercialMode`, `queueConcurrency`, `profileRampDays`, `friEvery`):** `outbound` occupancy-capped math (`evalInterval`/`requiredAgents`), `concurrency` multiplier, `AHT > 1800s` cross-interval load spillover (`computeDay`), `hourly` mode (min SLA floor stays red; zero `.overm` overstaffed flags & zero course cuts), configurable `rampDays`, and `friEvery` = `0 | 1 | 2 | 3`.
+- **Multi-queue niches & cross-skilling swaps (`state.queues`, `selectQueue`, `computeNicheSwaps`, `#mxQueueSeg`, `#wfSwapCard`):** Unified CSV (`SYN.queue`) + separate niche append (`#fcAddNicheBtn`), prioritizing cross-skilled reps in Workforce `#wfSwapCard` and `openWho` Tab 2 (100% hidden on single-queue centers). Test: `tests/browser/generic-profiles.js`.
+
 ## Git / PR conventions
 
 - Branch from `main`; do not commit directly to `main`.
