@@ -995,6 +995,12 @@ details.foldCard:not([open])>summary h3::before{transform:rotate(-90deg)} [dir=r
 .mxFlag{border:1px solid;cursor:pointer;font-weight:700}
 .mxFlag.warn{background:#fff6e0;color:#8a5a00;border-color:#f0cf7a}
 .mxFlag.rec{background:var(--sky-soft);color:var(--navy);border-color:#c4e2f9;font-weight:400}
+.mxFlag.good{background:#e6f6ef;color:#0a5c3c;border-color:#9fd9bf;font-weight:700}
+.mxSubBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-2px 0 8px}
+.mxSubBar[hidden]{display:none}
+#mxQueueSeg{display:inline-flex;flex-direction:row;flex-wrap:nowrap;white-space:nowrap;align-items:center}
+#mxQueueSeg button{min-height:28px;padding:4px 11px;white-space:nowrap}
+#centerPanel .frow input[type=text],#centerPanel .frow select{width:260px;max-width:100%}
 /* optimized preview = a mode shown by the toggle + a frame that takes no space (no layout jump) */
 #page-matrix > .card:first-child.optView .tablewrap{box-shadow:inset 0 0 0 2px #8a5fd0;border-radius:6px}
 #matrixViewSeg button.pending{color:#6b46c1}
@@ -1190,7 +1196,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <span class="pill wkctx" id="wkCtx" style="display:none"></span>
         </span>
         <span class="tbZone">
-          <div class="seg" id="mxQueueSeg" style="display:none"></div>
           <div class="splitbtn" id="skillScopeWrap" style="display:none">
             <button class="btn ghost" id="skillScopeBtn"></button>
             <div class="menu pad" id="skillScopeMenu" style="min-width:230px"></div>
@@ -1207,7 +1212,6 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <!-- the week's edits: ONE chip, only while there are some — what was changed + its actions -->
           <div class="splitbtn edChip" id="mxEdits" hidden><button class="btn ghost" type="button" id="mxEditsBtn"></button>
             <div class="menu"><button type="button" id="wiExport" data-i18n="wiExport">⬇ What-if changes</button><button type="button" id="resetEdits" data-i18n="resetEdits">↺ Reset to Original Forecast</button></div></div>
-          <span id="mxFlags" style="display:contents"></span>
         </span>
         <span class="tbZone tbEnd">
           <!-- 🎓 trainees answering this week (the instructor's number) — counted at a share inside a window you set -->
@@ -1250,6 +1254,10 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
               <button class="btn navy wide" id="expGo" style="margin-top:8px" data-i18n="expGo">⬇ Export CSV</button>
             </div></div>
         </span>
+      </div>
+      <div class="mxSubBar" id="mxSubBar" hidden>
+        <div class="seg" id="mxQueueSeg" style="display:none"></div>
+        <span id="mxFlags" style="display:contents"></span>
       </div>
       <div class="banner good" id="decayBanner"></div>
       <div class="tablewrap"><table id="matrixTable"></table></div>
@@ -2756,7 +2764,7 @@ en:{
   ctrModalT:"🏢 Call Center Profile", ctrModalNew:"🏢 New Call Center", ctrNameL:"Center name", ctrNamePh:"e.g. Sales North",
   ctrSitesL:"Sites / branches (comma-separated)", ctrSitesPh:"Optional — auto-detected from files",
   ctrQueueL:"Queue type", ctrQIn:"Inbound calls", ctrQOut:"Outbound / dialer",
-  ctrCommL:"Commercial model", ctrCSla:"SLA / Answer-rate target", ctrCHr:"Hourly-paid (+ min SLA floor)",
+  ctrCommL:"Commercial model", ctrCSla:"SLA / Answer-rate target", ctrCHr:"Hourly-paid (+ SLA floor)",
   ctrIsoNote:"Each center keeps its own completely isolated history, roster, courses, and settings in this browser.",
   ctrSave:"Save & switch", ctrDel:"🗑 Delete center", ctrMeta:"{q} · {c} · {s} · isolated storage",
   ctrSitesN:"{n} sites", ctrSitesAuto:"auto-detected sites", ctrChipTip:"Active call center profile — click to switch or manage in Settings",
@@ -2769,6 +2777,7 @@ en:{
   whoHourlyOk:"💰 Hourly-paid: {k} reps above SLA floor ({t}%) — billable hours (or safely available for 1:1 / coaching).",
   qAll:"All niches", qAddBtn:"+ Add file as another niche", qAddPrompt:"Name for this niche / queue:", qAdded:"Added niche: {n} ({d} days)",
   wfSwapTitle:"🔄 Cross-niche swaps (הצרחות) — surplus → deficit", tipWfSwap:"When your center runs multiple niches, this pairs deficit windows in one niche with simultaneous surplus in another niche and prioritizes cross-skilled reps.",
+  wfSwapCol:"Transfer (from → to)",
   wfSwapSum:"{n} swap windows · top: {d} {w} ({from} → {to}, {k} reps)", wfSwapCopy:"📋 Copy swap message to TLs", wfSwapCopied:"Swap message copied",
   wfSwapPurp:"Cross-niche transfer (הצרחה) for week {w} — balancing deficit niches from simultaneous surplus:",
   wfSwapCross:"cross-skilled", wfSwapSame:"surplus niche", whoSwapHint:"🔄 Cross-niche swap available from {q} (+{s} surplus): {reps}"
@@ -3468,7 +3477,7 @@ he:{
   ctrModalT:"🏢 הגדרות פרופיל מוקד", ctrModalNew:"🏢 פתיחת מוקד חדש", ctrNameL:"שם המוקד", ctrNamePh:"למשל: מוקד מכירות צפון",
   ctrSitesL:"אתרים / שלוחות (מופרדים בפסיק)", ctrSitesPh:"אופציונלי — נלמד אוטומטית מהקבצים",
   ctrQueueL:"סוג תור", ctrQIn:"שיחות נכנסות", ctrQOut:"שיחות יוצאות / חייגן",
-  ctrCommL:"מודל עסקי", ctrCSla:"יעד מענה / SLA", ctrCHr:"תמחור שעתי (+ רצפת מענה מינימלית)",
+  ctrCommL:"מודל עסקי", ctrCSla:"יעד מענה / SLA", ctrCHr:"תמחור שעתי (+ רצפת SLA)",
   ctrIsoNote:"לכל מוקד מרחב אחסון מבודד לחלוטין בדפדפן (היסטוריה, סידור, קורסים והגדרות נפרדים).",
   ctrSave:"שמירה ומעבר למוקד", ctrDel:"🗑 מחיקת מוקד", ctrMeta:"{q} · {c} · {s} · אחסון מבודד",
   ctrSitesN:"{n} אתרים", ctrSitesAuto:"אתרים מזוהים מהקובץ", ctrChipTip:"פרופיל המוקד הפעיל — לחיצה למעבר או ניהול בהגדרות",
@@ -3481,6 +3490,7 @@ he:{
   whoHourlyOk:"💰 מודל שעתי: {k} נציגים מעל רצפת המענה ({t}%) — שעות הכנסה (או פנויים בבטחה ל־1:1 / משוב).",
   qAll:"כל הנישות", qAddBtn:"+ הוסף קובץ כנישה נוספת", qAddPrompt:"שם הנישה / התור החדש:", qAdded:"נוספה נישה: {n} ({d} ימים)",
   wfSwapTitle:"🔄 הצרחות בין נישות — מעודף לחוסר", tipWfSwap:"במוקד עם כמה נישות/תורים, המנוע מאתר אינטרוולים שבהם נישה אחת בחוסר ובמקביל נישה אחרת בעודף, ומציג נציגים מתאימים להצרחה (עם עדיפות לדו-מיומנותיים).",
+  wfSwapCol:"הצרחה (מקור ← יעד)",
   wfSwapSum:"{n} חלונות הצרחה · הבולט: {d} {w} ({from} ← {to}, {k} נציגים)", wfSwapCopy:"📋 העתקת הודעת הצרחות למנהלות", wfSwapCopied:"הודעת ההצרחות הועתקה",
   wfSwapPurp:"המלצות הצרחה בין נישות לשבוע {w} — העברת נציגים מנישה עודפת לנישה חסרה:",
   wfSwapCross:"דו-מיומנותי", wfSwapSame:"בעודף בנישה", whoSwapHint:"🔄 הצרחה זמינה מנישת {q} (+{s} בעודף): {reps}"
@@ -3665,7 +3675,8 @@ const reqMemo=new Map();
 function requiredAgentsMemo(volume,ahtSec,targetPct,S,mptIv){
   const qm=(S&&S.queueMode)||(typeof queueMode==="function"?queueMode():"inbound");
   const conc=Math.max(1,+((S&&S.concurrency)||(typeof queueConcurrency==="function"?queueConcurrency():1)));
-  const extra=(qm!=="inbound"||conc>1)?`|${qm}|${conc}`:"";
+  const occK=qm==="outbound"?Math.round((typeof targetOcc==="function"?targetOcc():0.85)*1000):"";
+  const extra=(qm!=="inbound"||conc>1)?`|${qm}|${conc}|${occK}`:"";
   const v10=Math.round(volume*10), k=`${v10}|${Math.round(ahtSec)}|${targetPct}|${S.primaryMetric}|${S.tsfT}|${S.mode}|${S.mpt}|${S.mptOverride?1:0}|${mptIv==null?"":Math.round(mptIv)}${extra}`;
   let r=reqMemo.get(k);
   if(r==null){ r=requiredAgents(v10/10,ahtSec,targetPct,S,mptIv); if(reqMemo.size>=30000) reqMemo.delete(reqMemo.keys().next().value); reqMemo.set(k,r); }
@@ -4313,16 +4324,25 @@ const WFM_BUILTIN_PROFILES={
     queueMode:"inbound", commercialMode:"sla"
   }
 };
-function wfmSanitizeId(s){ return String(s||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,32)||("c_"+Date.now().toString(36)); }
+function wfmSanitizeId(s){
+  const raw=String(s||"").trim(), clean=raw.toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,28);
+  if(clean&&clean!=="__proto__"&&clean!=="constructor"&&clean!=="prototype") return clean;
+  let h=5381; for(let i=0;i<raw.length;i++) h=((h<<5)+h+raw.charCodeAt(i))>>>0;
+  return "c_"+(h?h.toString(36):Date.now().toString(36));
+}
 function getCustomProfiles(){ try{ const a=JSON.parse(localStorage.getItem(WFM_PROFILES_KEY)||"[]"); return Array.isArray(a)?a.filter(x=>x&&x.id):[]; }catch(e){ return []; } }
 function saveCustomProfiles(arr){ try{ localStorage.setItem(WFM_PROFILES_KEY,JSON.stringify(arr)); }catch(e){} }
 function getProfiles(){
-  const map={};
+  const map=Object.create(null);
+  const badId=id=>!id||id==="__proto__"||id==="constructor"||id==="prototype";
   for(const [k,v] of Object.entries(WFM_BUILTIN_PROFILES)) map[k]=v;
-  if(typeof window!=="undefined"&&window.WFM_PROFILE&&window.WFM_PROFILE.id){
+  if(typeof window!=="undefined"&&window.WFM_PROFILE&&!badId(window.WFM_PROFILE.id)&&!WFM_BUILTIN_PROFILES[window.WFM_PROFILE.id]){
     map[window.WFM_PROFILE.id]={...WFM_BUILTIN_PROFILES.generic_il,...window.WFM_PROFILE,fromConfig:true};
   }
-  for(const p of getCustomProfiles()) map[p.id]={...WFM_BUILTIN_PROFILES.generic_il,...p,builtin:false};
+  for(const p of getCustomProfiles()){
+    if(badId(p.id)||WFM_BUILTIN_PROFILES[p.id]) continue; // never allow custom profile to hijack builtin wfmSim* keys
+    map[p.id]={...WFM_BUILTIN_PROFILES.generic_il,...p,builtin:false};
+  }
   return map;
 }
 function activeCenterId(){
@@ -4967,9 +4987,11 @@ function buildForecastGrid(grid,hd){
   // custom metric columns = headers that did not WIN a mapping. Race losers keep
   // their data as extras (e.g. "זמן המתנה ממוצע" loses 'interval' to the real time
   // column but is a legitimate ASA metric) — the 4-column cap bounds any noise.
-  let occScale=1;
+  let occScale=1, arScale=1;
   if(map.occup!=null){ const v=[]; for(let r=hr+1;r<grid.length;r++){ const x=toNum((grid[r]||[])[map.occup]); if(isFinite(x)&&x>0) v.push(x); }
     v.sort((a,b)=>a-b); if(v.length&&v[Math.floor(v.length/2)]<=1.5) occScale=100; } // median ≤ 1.5 → a 0–1 column
+  if(map.arPct!=null){ const v=[]; for(let r=hr+1;r<grid.length;r++){ const x=toNum((grid[r]||[])[map.arPct]); if(isFinite(x)&&x>0) v.push(x); }
+    v.sort((a,b)=>a-b); if(v.length&&v[Math.floor(v.length/2)]>1.5) arScale=0.01; } // column-level scale (0-100 vs 0-1)
   const known=new Set(Object.values(map));
   const extras=[];
   (raw||[]).forEach((cell,c)=>{ const nm=String(cell??"").trim();
@@ -4987,9 +5009,9 @@ function buildForecastGrid(grid,hd){
     if(map.login!=null){ const lg=toNum(row[map.login]); if(isFinite(lg)&&lg>=0) acc.login+=lg; } // actual net login hours
     if(map.loginG!=null){ const lg=toNum(row[map.loginG]); if(isFinite(lg)&&lg>=0) acc.loginG=(acc.loginG||0)+lg; } // gross, when the file has both
     if(map.fcFile!=null){ const f=toNum(row[map.fcFile]); if(isFinite(f)&&f>=0) acc.fcFile=(acc.fcFile||0)+f; }
-    if(map.answered!=null){ const an=toNum(row[map.answered]); if(isFinite(an)&&an>=0) acc.answered=(acc.answered||0)+an; }
-    else if(map.abandoned!=null){ const ab=toNum(row[map.abandoned]); if(isFinite(ab)&&ab>=0) acc.answered=(acc.answered||0)+Math.max(0,vol-ab); }
-    else if(map.arPct!=null){ const ap=toNum(row[map.arPct]); if(isFinite(ap)&&ap>=0){ const r0=ap<=1.05?ap:ap/100; acc.answered=(acc.answered||0)+Math.min(vol,Math.max(0,vol*r0)); } }
+    if(map.answered!=null){ const an=toNum(row[map.answered]); if(isFinite(an)&&an>=0){ acc.answered=(acc.answered||0)+an; acc.hasAns=true; } }
+    else if(map.abandoned!=null){ const ab=toNum(row[map.abandoned]); if(isFinite(ab)&&ab>=0){ acc.answered=(acc.answered||0)+Math.max(0,vol-ab); acc.hasAns=true; } }
+    else if(map.arPct!=null){ const ap=toNum(row[map.arPct]); if(isFinite(ap)&&ap>=0){ const r0=Math.min(1,Math.max(0,ap*arScale)); acc.answered=(acc.answered||0)+Math.min(vol,vol*r0); acc.hasAns=true; } }
     if(map.ans30!=null){ const a3=toNum(row[map.ans30]); if(isFinite(a3)&&a3>=0) acc.ans30=(acc.ans30||0)+a3; } // measured answered-within-30s count
     if(map.occup!=null){ const oc=toNum(row[map.occup])*occScale; // the column's own scale (0.79 or 79 → 79%)
       if(isFinite(oc)&&oc>0&&oc<=300) acc.occupW=(acc.occupW||0)+oc*vol; } // file's MEASURED occupancy % (ACD intervals can exceed 100%)
@@ -5042,7 +5064,7 @@ function buildForecastGrid(grid,hd){
         if(a.login>0) rec.login=Math.round(a.login*100)/100;
         if(a.loginG>0) rec.loginG=Math.round(a.loginG*100)/100;
         if(a.fcFile>0) rec.fcFile=a.fcFile;
-        if(a.answered>0) rec.answered=Math.round(a.answered);
+        if(a.hasAns||a.answered>0) rec.answered=Math.round(a.answered||0);
         // physical invariant: answered-within-30s can never exceed answered
         if(a.ans30>0) rec.ans30=Math.min(Math.round(a.ans30),rec.answered||Math.round(a.ans30));
         if(a.occupW>0) rec.occup=Math.round(a.occupW/a.vol*10)/10; // measured occupancy %, survives half-hour split as-is
@@ -5452,6 +5474,7 @@ function friW(name,wk){
     const h=state.settings.friHist||{}, p2=wk&&addDays(wk,-9), prev2=p2&&h[p2]?new Set(h[p2]):null;
     if((last&&last.has(name))||(prev2&&prev2.has(name))) return 0;
     if(last&&prev2) return 1;
+    if(last||prev2) return 0.5;
     return 1/3;
   }
   if(!last) return 0.5;
@@ -8794,16 +8817,16 @@ function nextPaint(){ return new Promise(res=>requestAnimationFrame(()=>requestA
 function ingestFile(f,hint){
   const name=(f.name||"").toLowerCase();
   if(!/\.(csv|tsv|txt|json|xlsx|xlsm|xls)$/.test(name)){
-    ingestFail(hint,{code:"type"}); return;
+    state._addNicheName=null; ingestFail(hint,{code:"type"}); return;
   }
   beginBusy(t("processingName",{n:f.name}));
   const r=new FileReader();
   r.onload=()=>{ (async()=>{
     try{ await nextPaint(); ingestSuccess(ingestRows(await bytesToGrid(r.result),hint),hint); }
     catch(err){ ingestFail(hint,err); }
-    finally{ endBusy(); }
+    finally{ state._addNicheName=null; endBusy(); }
   })(); };
-  r.onerror=()=>{ ingestFail(hint,{code:"read"}); endBusy(); };
+  r.onerror=()=>{ state._addNicheName=null; ingestFail(hint,{code:"read"}); endBusy(); };
   r.readAsArrayBuffer(f);
 }
 function portalEls(kind){
@@ -10800,25 +10823,25 @@ function computeDay(ds){
   const effShare=Math.max(0.05,availShare(S)*kappa);
   const rows=[];
   const dayExc=state.exceptions.has(ds);
-  // High-AHT interval spillover (AHT > 1800s, e.g. 30-45 min calls): smooth cross-boundary load into the next half-hour
+  // High-AHT interval spillover (AHT > 1800s, e.g. 30-45 min calls): conserve workload in call-seconds across adjacent half-hours
   // Zero-change fast path when all calls are <= 30 min (alpha = 0).
-  let carryVol=0;
+  let carrySec=0;
   for(let ti=0;ti<TIMES.length;ti++){
     const tm=TIMES[ti];
-    if(dayIdx===5&&tm>=friLimit()){ carryVol=0; rows.push({tm,closed:true}); continue; }
+    if(dayIdx===5&&tm>=friLimit()){ carrySec=0; rows.push({tm,closed:true}); continue; }
     // holiday/exception override: the block renders but registers flat zeros
     if(dayExc||state.exceptions.has(ds+"|"+tm)){
-      carryVol=0;
+      carrySec=0;
       rows.push({tm,exc:true,rec:{volume:0,aht:300,agents:0},sched:0,agents:0,req:0,reqEff:0,
                  perf:{tsf:0,tsf30:0,tsf60:0,ar:0,occ:0}});
       continue;
     }
     const rec=sd.src.get(tm);
-    if(!rec){ carryVol=0; rows.push({tm,nodata:true}); continue; }
+    if(!rec){ carrySec=0; rows.push({tm,nodata:true}); continue; }
     const nextTm=TIMES[ti+1], hasNext=!!(nextTm&&!(dayIdx===5&&nextTm>=friLimit())&&!state.exceptions.has(ds+"|"+nextTm)&&sd.src.get(nextTm));
     const spillA=(rec.aht>1800&&hasNext)?Math.min(0.5,(rec.aht-1800)/(2*rec.aht)):0;
-    const effVol=rec.volume*(1-spillA)+carryVol;
-    carryVol=rec.volume*spillA;
+    const effVol=rec.volume*(1-spillA)+(rec.aht>0?carrySec/rec.aht:0);
+    carrySec=rec.volume*rec.aht*spillA;
     // ⏱ no-shows by the hour (absAt): what happened on a history day — on the committed hours — the forecast ahead
     const aH=absAt(ds,tm), cmB=aH!=null&&!sd.forecast?commitAt(ds,tm):null, avH=hrAvail(ds,tm,S,aH), effRow=avH==null?effShare:Math.max(0.05,avH*kappa); // ☕ + unavailable time by the hour
     const sched=cmB!=null?Math.round(cmB):capacityFor(ds,dayIdx,tm,rec)+injectionAgents(dayIdx,tm)+traineeAt(ds,dayIdx,tm); // 🎓 this week's trainees, at their share
@@ -10831,7 +10854,7 @@ function computeDay(ds){
       /* DATA INTEGRITY: historical cells show what actually happened — the file's
          measured AR / TSF30 — never a model recomputation of the past */
       const meas={};
-      if(rec.answered>0) meas.ar=Math.min(1,rec.answered/rec.volume);
+      if(rec.answered!=null&&rec.volume>0) meas.ar=Math.min(1,rec.answered/rec.volume);
       if(rec.ans30>0){ meas.tsf30=Math.min(1,rec.ans30/rec.volume);
         if(S.tsfT===30) meas.tsf=meas.tsf30; }
       if(meas.ar!=null||meas.tsf30!=null) perf={...perf,...meas};
@@ -10845,7 +10868,7 @@ function computeDay(ds){
         if(S.tsfT===30) perf.tsf=t30; else perf.tsf=Math.min(ar2,perf.tsf);
       }
     }
-    rows.push({tm,rec,sched,agents,req,perf,abs:aH,unav:unavAt(ds,tm),eff:effRow});
+    rows.push({tm,rec,effVol,sched,agents,req,perf,abs:aH,unav:unavAt(ds,tm),eff:effRow});
   }
   let saved=0,drops=0;
   if(P.enabled&&state.policyApplied){ // dips only after the optimizer engine has run (item 3)
@@ -10859,7 +10882,7 @@ function computeDay(ds){
       const prevDropped=(i-1>=0)&&rows[i-1].dropped;
       if(spike&&!prevDropped&&drops<P.maxDrops&&(i-lastDrop)>=gapIv){
         // same scheduled-units conversion as req — the dip comparison must be like-for-like
-        const reqLow=Math.round(requiredAgentsMemo(r.rec.volume,r.rec.aht,P.floor,state.settings,r.rec.mpt)/(r.eff||effShare));
+        const reqLow=Math.round(requiredAgentsMemo(r.effVol??r.rec.volume,r.rec.aht,P.floor,state.settings,r.rec.mpt)/(r.eff||effShare));
         if(reqLow<r.req){ r.dropped=true; r.reqEff=reqLow; saved+=(r.req-reqLow)*0.5; drops++; lastDrop=i; }
       }
       if(!r.dropped) r.reqEff=r.req;
@@ -11028,6 +11051,7 @@ function renderMatrixBody(){
     if(!(state.calib&&state.calib!==1)) chip(t("mxFlagCal"),t("mxFlagCalTip"),"rec",()=>document.getElementById("fcInput").click());
     if(typeof isHourlyMode==="function"&&isHourlyMode()) chip(t("mxHourlyFlag",{t:state.settings.target}),t("mxHourlyTip"),"good",()=>document.getElementById("tab-settings").click());
     if(typeof isOutboundMode==="function"&&isOutboundMode()) chip(t("mxOutboundFlag",{o:Math.round(targetOcc()*100)}),t("mxOutboundTip"),"rec",()=>document.getElementById("tab-settings").click());
+    if(typeof syncMxSubBar==="function") syncMxSubBar();
   }
   const dates=weekDates(state.week), dayNames=t("days");
   let totSaved=0,totDrops=0,shortCount=0;
@@ -11435,7 +11459,7 @@ function trendDayStat(ds){
     let perf=evalInterval(rec.volume,rec.aht,agents,S,rec.mpt);
     if(!fc){ // measured history beats the model (same rule as the matrix)
       const meas={};
-      if(rec.answered>0) meas.ar=Math.min(1,rec.answered/rec.volume);
+      if(rec.answered!=null&&rec.volume>0) meas.ar=Math.min(1,rec.answered/rec.volume);
       if(rec.ans30>0){ meas.tsf30=Math.min(1,rec.ans30/rec.volume);
         if(S.tsfT===30) meas.tsf=meas.tsf30; }
       if(meas.ar!=null||meas.tsf30!=null) perf={...perf,...meas};
@@ -17172,10 +17196,11 @@ function daysUnpack(p){ const out={}, H=new Set(p.H||[]);
 function saveData(){
   let payload=null;
   try{
-    const days=daysPack();
     const queuesPack=(state.queues&&state.queues.size>=2)?Object.fromEntries([...state.queues].map(([k,q])=>[k,{id:q.id,name:q.name,days:daysPack(q.days)}])):null;
+    // Multi-queue storage optimization: when queuesPack holds every niche, omit duplicate combined days (rebuilt on load)
+    const days=queuesPack?{v:2,F:[],X:[],d:{}}:daysPack();
     localStorage.setItem(PERSIST_DATA,JSON.stringify(payload={
-      days, queues:queuesPack, activeQueue:state.activeQueue||null, roster:state.roster, rosterNamed:state.rosterNamed,
+      days, queues:queuesPack, activeQueue:queuesPack?(state.activeQueue||null):null, roster:state.roster, rosterNamed:state.rosterNamed,
       cap:Object.fromEntries(state.rosterCap), capW:Object.fromEntries(state.rosterCapWeekly),
       extraCols:state.extraCols, extraFmt:state.extraFmt, weekly:!!state._rosterWeekly,
       exceptions:[...state.exceptions], volAdj:state.volAdj,
@@ -17192,7 +17217,7 @@ function saveData(){
     // seemed lost); the folder reads the newest file again next time
     try{ localStorage.removeItem(PERSIST_DATA); }catch(_){}
     // …but the sidur, the iron, the constraints and the rest never go down with a big history file: saved without the days
-    let rest=false; if(payload) try{ localStorage.setItem(PERSIST_DATA,JSON.stringify({...payload,days:{v:2,F:[],X:[],d:{}},queues:null})); rest=true; }
+    let rest=false; if(payload) try{ localStorage.setItem(PERSIST_DATA,JSON.stringify({...payload,days:{v:2,F:[],X:[],d:{}},queues:null,activeQueue:null})); rest=true; }
       catch(_){ try{ localStorage.removeItem(PERSIST_DATA); }catch(__){} if(typeof showToast==="function") showToast(lang==="he"?"אחסון הדפדפן מלא — נתוני השבוע לא נשמרו אוטומטית":"Browser storage full — workspace data could not be saved",false); }
     srcSaved(["fc"],false); srcSaved(["sidur","cons"],rest); }
   inputsSave(); // ✎ what the user typed is saved apart — it survives even when the data above doesn't fit
@@ -17202,7 +17227,8 @@ function loadData(){
     const s=JSON.parse(localStorage.getItem(PERSIST_DATA)||"null");
     if(!s){ inputsLoad(false); return false; }
     const D=s.days&&s.days.v===2?daysUnpack(s.days):(s.days||{}); // 💾 compact (v2) or a save from before (an object per half hour)
-    const hasDays=Object.keys(D).length;
+    const hasQueues=!!(s.queues&&typeof s.queues==="object"&&Object.keys(s.queues).length>=2);
+    const hasDays=Object.keys(D).length||hasQueues;
     const hasRoster=(s.schedRows&&s.schedRows.length)||s.iron||(s.cap&&Object.keys(s.cap).length)||(s.meta&&Object.keys(s.meta).length);
     if(!hasDays&&!hasRoster){ inputsLoad(false); return false; } // a sidur-only workspace is still a workspace
     // stage unpacked structures locally before committing to state (atomic on parse/unpack error)
@@ -17213,13 +17239,17 @@ function loadData(){
       emps:new Map(Object.entries(s.iron.emps||{}).map(([n,v])=>[n,{...v,missing:new Set(v.missing||[])}]))}:null;
     const stMeta=new Map(Object.entries(s.meta||{}));
     const stAgWi=new Map(Array.isArray(s.agWhatIf)?s.agWhatIf:[]);
-    state.days=stDays;
-    state.queues=new Map(); state.activeQueue=s.activeQueue||null;
-    if(s.queues&&typeof s.queues==="object"){
+    state.queues=new Map();
+    if(hasQueues){
       for(const [qk,qv] of Object.entries(s.queues)){
         const qD=qv&&qv.days&&qv.days.v===2?daysUnpack(qv.days):(qv&&qv.days||{});
         state.queues.set(qk,{id:qv.id||qk,name:qv.name||qk,days:new Map(Object.entries(qD).map(([ds,o])=>[ds,new Map(Object.entries(o))]))});
       }
+      state.activeQueue=(s.activeQueue&&state.queues.has(s.activeQueue))?s.activeQueue:null;
+      state.days=state.activeQueue?state.queues.get(state.activeQueue).days:combineQueuesDays(state.queues);
+    }else{
+      state.activeQueue=null;
+      state.days=stDays;
     }
     applyTimeBase(); // ⏱ the login in use (a save from before = net)
     state.roster=s.roster||[]; state.rosterNamed=!!s.rosterNamed;
@@ -17308,7 +17338,8 @@ function renderCenterUI(){
   }
   const sel=document.getElementById("setCenterSel"), meta=document.getElementById("setCenterMeta"), eb=document.getElementById("ctrEditBtn");
   if(sel){
-    sel.innerHTML=Object.values(map).map(x=>`<option value="${x.id}"${x.id===p.id?" selected":""}>${String(profileLabel(x)).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</option>`).join("");
+    const escA=v=>String(v??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    sel.innerHTML=Object.values(map).map(x=>`<option value="${escA(x.id)}"${x.id===p.id?" selected":""}>${escA(profileLabel(x))}</option>`).join("");
   }
   if(meta){
     const sCnt=allKnownSites().length;
@@ -17333,11 +17364,15 @@ function combineQueuesDays(qMap){
       if(!tmp.has(ds)) tmp.set(ds,new Map());
       const tdm=tmp.get(ds);
       for(const [tm,r] of dm){
-        const a=tdm.get(tm)||{vol:0,ahtW:0,ag:0,ans:0,a30:0,lg:0,lgG:0,mptW:0,mptN:0};
+        const a=tdm.get(tm)||{vol:0,ahtW:0,ag:0,ans:0,hasAns:false,a30:0,lg:0,lgG:0,fcF:0,occW:0,occV:0,mptW:0,mptN:0,ex:{},exN:{}};
         const v=r.volume||0; a.vol+=v; a.ahtW+=(r.aht||300)*v; a.ag+=r.agents||0;
-        if(r.answered>0) a.ans+=r.answered; if(r.ans30>0) a.a30+=r.ans30;
+        if(r.answered!=null){ a.ans+=r.answered; a.hasAns=true; }
+        if(r.ans30>0) a.a30+=r.ans30;
         if(r.login>0) a.lg+=r.login; if(r.loginG>0) a.lgG+=r.loginG;
+        if(r.fcFile>0) a.fcF+=r.fcFile;
+        if(r.occup>0&&v>0){ a.occW+=r.occup*v; a.occV+=v; }
         if(r.mpt>0){ a.mptW+=r.mpt*v; a.mptN+=v; }
+        if(r.extras) for(const [ek,ev] of Object.entries(r.extras)){ if(isFinite(ev)){ a.ex[ek]=(a.ex[ek]||0)+ev; a.exN[ek]=(a.exN[ek]||0)+1; } }
         tdm.set(tm,a);
       }
     }
@@ -17346,16 +17381,26 @@ function combineQueuesDays(qMap){
     const fin=new Map();
     for(const [tm,a] of tdm){
       const rec={volume:Math.round(a.vol),aht:a.vol>0?Math.max(1,Math.round(a.ahtW/a.vol)):300,agents:Math.round(a.ag)};
-      if(a.ans>0) rec.answered=Math.round(a.ans);
-      if(a.a30>0) rec.ans30=Math.min(Math.round(a.a30),rec.answered||Math.round(a.a30));
+      if(a.hasAns) rec.answered=Math.round(a.ans);
+      if(a.a30>0) rec.ans30=Math.min(Math.round(a.a30),rec.answered!=null?rec.answered:Math.round(a.a30));
       if(a.lg>0) rec.login=Math.round(a.lg*100)/100;
       if(a.lgG>0) rec.loginG=Math.round(a.lgG*100)/100;
+      if(a.fcF>0) rec.fcFile=a.fcF;
+      if(a.occV>0) rec.occup=Math.round(a.occW/a.occV*10)/10;
       if(a.mptN>0) rec.mpt=Math.round(a.mptW/a.mptN);
+      const exK=Object.keys(a.ex); if(exK.length){ rec.extras={}; exK.forEach(k=>{ rec.extras[k]=a.ex[k]/a.exN[k]; }); }
       fin.set(tm,rec);
     }
     out.set(ds,fin);
   }
   return out;
+}
+function syncMxSubBar(){
+  const bar=document.getElementById("mxSubBar"); if(!bar) return;
+  const seg=document.getElementById("mxQueueSeg"), fl=document.getElementById("mxFlags");
+  const hasQ=!!(seg&&seg.style.display!=="none"&&seg.children.length);
+  const hasF=!!(fl&&fl.children.length);
+  bar.hidden=!hasQ&&!hasF;
 }
 function selectQueue(qId){
   if(!state.queues||state.queues.size<2) return;
@@ -17368,11 +17413,12 @@ function selectQueue(qId){
 }
 function renderMatrixQueueSeg(){
   const seg=document.getElementById("mxQueueSeg"); if(!seg) return;
-  if(!state.queues||state.queues.size<2){ seg.style.display="none"; seg.innerHTML=""; return; }
+  if(!state.queues||state.queues.size<2){ seg.style.display="none"; seg.innerHTML=""; syncMxSubBar(); return; }
   const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
   seg.style.display="inline-flex";
   seg.innerHTML=`<button type="button" data-q="" class="${!state.activeQueue?"active":""}">${esc(t("qAll"))}</button>`
     +[...state.queues.values()].map(q=>`<button type="button" data-q="${esc(q.id)}" class="${state.activeQueue===q.id?"active":""}">${esc(q.name)}</button>`).join("");
+  syncMxSubBar();
 }
 { const seg=document.getElementById("mxQueueSeg");
   if(seg) seg.addEventListener("click",e=>{ const b=e.target.closest("button[data-q]"); if(!b) return; selectQueue(b.dataset.q||null); });
@@ -17381,63 +17427,91 @@ function renderMatrixQueueSeg(){
     addB.addEventListener("click",e=>{ e.stopPropagation(); addIn.value=""; addIn.click(); });
     addIn.addEventListener("change",()=>{
       const f=addIn.files&&addIn.files[0]; if(!f) return;
-      const defName=f.name.replace(/\.[^.]+$/,"").trim()||("Niche "+(state.queues.size+1));
-      const nm=(typeof window!=="undefined"&&window.prompt?window.prompt(t("qAddPrompt"),defName):defName);
-      if(!nm||!nm.trim()) return;
-      state._addNicheName=nm.trim();
+      const base=f.name.replace(/\.[^.]+$/,"").trim()||("Niche "+(state.queues.size+1));
+      let nm=base, k=2; while(state.queues&&state.queues.has(nm)) nm=base+" "+(k++);
+      state._addNicheName=nm;
       ingestFile(f,"forecast");
     });
   }
 }
+function nicheSkillTokens(skillText){
+  return String(skillText||"").toLowerCase().split(/[,;/+|]+/).map(x=>x.trim()).filter(Boolean);
+}
 function nicheSkillMatch(skillText,qName){
-  const s=String(skillText||"").toLowerCase(), q=String(qName||"").toLowerCase().trim();
-  if(!s||!q) return false;
-  return s===q||s.includes(q)||q.includes(s);
+  const q=String(qName||"").toLowerCase().trim();
+  if(!q) return false;
+  return nicheSkillTokens(skillText).includes(q);
 }
 function nicheSlotDemand(q,ds,tm){
+  if(state.exceptions&&(state.exceptions.has(ds)||state.exceptions.has(ds+"|"+tm))) return null;
   const dm=q.days.get(ds);
   if(dm&&dm.has(tm)) return dm.get(tm);
-  // Forecast fallback: median of recent same-weekday slot in this niche
-  const di=fromISO(ds).getDay(), vols=[], ahts=[];
-  for(const [d2,m2] of q.days){ if(fromISO(d2).getDay()===di&&m2.has(tm)){ const r=m2.get(tm); if(r.volume>0){ vols.push(r.volume); ahts.push(r.aht||300); } } }
-  if(!vols.length) return null;
-  vols.sort((a,b)=>a-b); ahts.sort((a,b)=>a-b);
+  // Forecast fallback: median of recent <=6 non-exception same-weekday observations in this niche
+  const di=fromISO(ds).getDay(), hist=[];
+  for(const [d2,m2] of q.days){
+    if(state.exceptions&&(state.exceptions.has(d2)||state.exceptions.has(d2+"|"+tm))) continue;
+    if(fromISO(d2).getDay()===di&&m2.has(tm)){ const r=m2.get(tm); if(r.volume>0) hist.push({d:d2,v:r.volume,a:r.aht||300}); }
+  }
+  if(!hist.length) return null;
+  hist.sort((a,b)=>a.d<b.d?-1:1);
+  const recent=hist.slice(-6), vols=recent.map(x=>x.v).sort((a,b)=>a-b), ahts=recent.map(x=>x.a).sort((a,b)=>a-b);
   return {volume:vols[vols.length>>1],aht:ahts[ahts.length>>1],agents:0};
 }
 function nicheSlotState(ds,tm){
   if(!state.queues||state.queues.size<2) return [];
-  const S=state.settings, eff=Math.max(0.05,availShare(S)*(state.calib||1));
+  const S=state.settings, aH=typeof absAt==="function"?absAt(ds,tm):null, avH=typeof hrAvail==="function"?hrAvail(ds,tm,S,aH):null;
+  const eff=Math.max(0.05,(avH!=null?avH:availShare(S))*(state.calib||1));
   const rcs=(state.rosterCapSkill&&state.rosterCapSkill[ds+"|"+tm])||{};
+  // Assign each skill bucket to its PRIMARY (first matching) niche token so cross-skilled reps are NEVER double-counted
+  const schedByQ=new Map();
+  const qList=[...state.queues.values()];
+  for(const [sk,cnt] of Object.entries(rcs)){
+    const toks=nicheSkillTokens(sk);
+    let primary=null;
+    for(const tk of toks){ const hit=qList.find(q=>q.name.toLowerCase().trim()===tk); if(hit){ primary=hit.id; break; } }
+    if(primary) schedByQ.set(primary,(schedByQ.get(primary)||0)+cnt);
+  }
   const out=[];
-  for(const q of state.queues.values()){
+  for(const q of qList){
     const rec=nicheSlotDemand(q,ds,tm); if(!rec||!(rec.volume>0)) continue;
     const req=Math.round(requiredAgentsMemo(rec.volume,rec.aht,S.target,S,rec.mpt)/eff);
-    let sched=0;
-    for(const [sk,cnt] of Object.entries(rcs)) if(nicheSkillMatch(sk,q.name)) sched+=cnt;
-    if(!sched&&rec.agents>0) sched=Math.round(rec.agents);
+    let sched=schedByQ.get(q.id)||0;
+    if(!sched&&!Object.keys(rcs).length&&rec.agents>0) sched=Math.round(rec.agents);
     out.push({qId:q.id,name:q.name,req,sched,gap:sched-req,vol:rec.volume});
   }
   return out;
 }
 function nicheSwapsAt(ds,tm,targetQId){
   const slots=nicheSlotState(ds,tm); if(slots.length<2) return [];
-  const defs=slots.filter(s=>s.gap<=-1&&(!targetQId||s.qId===targetQId));
-  const surps=slots.filter(s=>s.gap>=1);
+  const defs=slots.filter(s=>s.gap<=-1&&(!targetQId||s.qId===targetQId)).sort((a,b)=>a.gap-b.gap);
+  const surps=slots.filter(s=>s.gap>=1).sort((a,b)=>b.gap-a.gap);
   if(!defs.length||!surps.length) return [];
+  const remDef=new Map(defs.map(d=>[d.qId,Math.abs(d.gap)]));
+  const remSurp=new Map(surps.map(sp=>[sp.qId,sp.gap]));
   const onRows=sidurRowsOn(ds).filter(r=>r.s&&r.e&&halfHoursBetween(r.s,r.e).includes(tm));
+  const usedCands=new Set();
+  const qNameSet=new Set([...state.queues.values()].map(q=>q.name.toLowerCase().trim()));
   const res=[];
   for(const d of defs){
     for(const sp of surps){
       if(sp.qId===d.qId) continue;
+      const avail=remSurp.get(sp.qId)||0, need0=remDef.get(d.qId)||0;
+      const take=Math.min(need0,avail);
+      if(take<1) continue;
       const cands=[];
       for(const r of onRows){
+        if(usedCands.has(r.name)) continue;
         const meta=state.rosterMeta.get(r.name)||{}, sk=r.skill||meta.skill||"";
-        if(!nicheSkillMatch(sk,sp.name)) continue;
-        const cross=nicheSkillMatch(sk,d.name);
+        const toks=nicheSkillTokens(sk), priTok=toks.find(tk=>qNameSet.has(tk));
+        // Primary matching niche must be the surplus niche (exact mirror of nicheSlotState)
+        if(priTok!==sp.name.toLowerCase().trim()) continue;
+        const cross=toks.includes(d.name.toLowerCase().trim());
         cands.push({name:r.name,team:r.team||meta.team||"—",shift:r.s+"–"+r.e,cross});
       }
       cands.sort((a,b)=>(b.cross?1:0)-(a.cross?1:0)||a.name.localeCompare(b.name,"he"));
-      res.push({ds,tm,fromQ:sp.name,toQ:d.name,need:Math.min(Math.abs(d.gap),sp.gap),surplus:sp.gap,deficit:Math.abs(d.gap),cands});
+      cands.slice(0,take).forEach(c=>usedCands.add(c.name));
+      remSurp.set(sp.qId,avail-take); remDef.set(d.qId,need0-take);
+      res.push({ds,tm,fromQ:sp.name,toQ:d.name,need:take,surplus:avail,deficit:need0,cands});
     }
   }
   return res;
@@ -17471,17 +17545,18 @@ function renderWfSwaps(){
   card.style.display=swaps.length?"":"none";
   if(!swaps.length){ if(sum) sum.textContent=""; box.innerHTML=""; return; }
   const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"), dFull=t("days"), top=swaps[0];
+  const arr=lang==="he"?"←":"→";
   sum.textContent=t("wfSwapSum",{n:swaps.length,d:dFull[top.di],w:"\u2066"+top.fromTm+"–"+top.toTm+"\u2069",from:top.fromQ,to:top.toQ,k:top.need});
   box.innerHTML=`<div style="margin:6px 0 8px"><button type="button" class="btn ghost" id="wfSwapCopyBtn">${esc(t("wfSwapCopy"))}</button></div>`
-    +`<div class="tablewrap"><table class="cohT"><thead><tr><th>${esc(t("fldDay"))}</th><th>${esc(t("thInterval"))}</th><th>${esc(t("qAll"))}</th><th>${esc(t("uReps"))}</th><th>${esc(t("wfIvColMove"))}</th></tr></thead><tbody>`
+    +`<div class="tablewrap"><table class="cohT"><thead><tr><th>${esc(t("fldDay"))}</th><th>${esc(t("thInterval"))}</th><th>${esc(t("wfSwapCol"))}</th><th>${esc(t("uReps"))}</th><th>${esc(t("wfIvColMove"))}</th></tr></thead><tbody>`
     +swaps.slice(0,12).map(s=>`<tr><td><b>${esc(dFull[s.di])}</b> <small>${fmtDs(s.ds)}</small></td><td dir="ltr">${s.fromTm}–${s.toTm}</td>`
-      +`<td><span class="wfIvOk">${esc(s.fromQ)}</span> → <span class="wfIvBad">${esc(s.toQ)}</span></td>`
+      +`<td><span class="wfIvOk">${esc(s.fromQ)}</span> ${arr} <span class="wfIvBad">${esc(s.toQ)}</span></td>`
       +`<td><b>${s.need}</b></td>`
       +`<td style="text-align:start">${s.cands.length?s.cands.slice(0,4).map(c=>`<b>${esc(c.name)}</b> <small>(${esc(c.cross?t("wfSwapCross"):t("wfSwapSame"))}, ${esc(c.team)})</small>`).join(" · "):"—"}</td></tr>`).join("")
     +`</tbody></table></div>`;
   const cp=box.querySelector("#wfSwapCopyBtn");
   if(cp) cp.addEventListener("click",()=>{
-    const lines=swaps.slice(0,10).map(s=>`• ${dFull[s.di]} ${fmtDs(s.ds)} ${s.fromTm}–${s.toTm}: ${s.need} ${t("uReps")} (${s.fromQ} → ${s.toQ})`+(s.cands.length?" — "+s.cands.slice(0,3).map(c=>c.name).join(", "):""));
+    const lines=swaps.slice(0,10).map(s=>`• ${dFull[s.di]} ${fmtDs(s.ds)} ${s.fromTm}–${s.toTm}: ${s.need} ${t("uReps")} (${s.fromQ} ${arr} ${s.toQ})`+(s.cands.length?" — "+s.cands.slice(0,3).map(c=>c.name).join(", "):""));
     const txt=tlMsg(lang==="he"?"מנהלות צוות":"Team Leaders",t("wfSwapPurp",{w:isoWeek(wk)}),lines);
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
     showToast("📋 "+t("wfSwapCopied"),true);
