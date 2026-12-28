@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 🏢 Modular Generic Israeli WFM Foundation (`WFM_PROFILE` + In-App Center Switcher + 2-Pass Auto-DOM)
+
+*As an operations analyst running multiple Israeli call centers with different billing calendars, sites, skills, and roster export formats, I want to switch between completely isolated center workspaces in-app and learn day-of-month demand spikes purely from the data — without breaking or degrading anything in the existing Clalit Mushlam / Tikshuv center.*
+Given the `clalit_mushlam` default profile and new `generic_il` / custom center profiles, When switching or creating a center in Settings (`#setCenterCard` / `#centerPanel`) or loading any multi-month call history, Then storage (`localStorage`, `sessionStorage`, `IndexedDB`, and `wfm-config.js`) is strictly isolated per center (`wfmSim*` unchanged on `clalit_mushlam`), Clalit-specific presets (`knownOutages`, `seedLtcEvents`, default skills/sites, footer attribution) are gated cleanly to `clalit_mushlam`, `walkRosterExtras()` supports both Tikshuv entry-cell statuses and generic `statusCol` absences (`"חופשה"`/`"מחלה"`), and 2-pass `Auto-DOM` (`|median − 1| ≥ 6%`) replaces hardcoded `inBillWin(8..14, 23..29)` — improving all 3 horizon winners on real 4-year data (`mixed` 5.31% → 5.29%, `prophet2` H1 6.08% → 6.04%, `prophet2` H2 5.82% → 5.76%).
+
+- **Multi-center profile registry (`WFM_BUILTIN_PROFILES`, `activeProfile`, `wfmKey`, `switchCenter`):** Built-in `clalit_mushlam` (exact legacy `wfmSim*` keys) + clean `generic_il` + user-created custom centers with JSON Export/Import, isolated storage namespaces, and dynamic branding (`#centerChip` hidden when on single default center per Rule 26).
+- **Dynamic sites, skills & generic roster status (`allKnownSites`, `siteColor`, `walkRosterExtras`):** Auto-discovers sites from uploaded rosters/iron/cohorts, removes hardcoded Clalit Gantt key on non-Clalit centers, and honors non-`"פעיל"` `statusCol` leave values when entry-hour cells are blank.
+- **2-Pass Auto-DOM (`calcDom`):** Automatically detects any recurring day-of-month demand pattern (billing on the 1st, 11th, 25th, or none at all) with zero hardcoded calendar dates.
+- **Tests:** Added [tests/browser/generic-profiles.js](tests/browser/generic-profiles.js); verified `146/146` unit tests + `design-rules.js` (0 violations) + `smoke.js` + `team-settings.js` + `report-format.js` + `recruit-reconcile.js` + `wf-brief-and-intervals.js` + `api-connectors.js` + `forecast-horizons.js`.
+
 ### 🌙 Fix Survival Bias in Localized Holiday Factor Learning (`extFactor`)
 
 *As a WFM analyst forecasting minor Israeli and Islamic working holidays (Purim, Shushan Purim, Eid al-Fitr, Eid al-Adha, Tisha B'Av, Lag BaOmer), I want strong real holiday dips to teach their own `extFactor` instead of being discarded by `detectAnomalies()` before `extFactor` runs.*
