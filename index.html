@@ -9167,19 +9167,22 @@ function rebuildLearningSeries(){
      and the file's own past shows a real (≥4%) effect. Zero hardcoding; non-Israeli / synthetic centers stay at 1. */
   state.extFactor={}; state.extFactorN={};
   if(state.settings.autoHolidays!==false){
+    const rawTot=ds=>{ const dm=state.days.get(ds); if(!dm) return 0; let s=0; for(const r of dm.values()) s+=r.volume||0; return s; };
     const extBase=(ds,tag)=>{ const v=[];
       for(let w=-5;w<=5;w++){ if(!w) continue; const d=addDays(ds,7*w);
-        if(holLvl(d)||extCalTag(d)===tag||state.anomalyDates.has(d)||isKnownOutage(d)) continue;
-        const x=dayTot.get(d); if(x) v.push(x/domOf(d)); }
-      return v.length>=3?median(v):null; };
+        if(!state.days.has(d)||holLvl(d)||extCalTag(d)===tag||state.exceptions.has(d)||isKnownOutage(d)) continue;
+        const x=rawTot(d); if(x>0) v.push(x/domOf(d)); }
+      if(v.length<3) return null;
+      const m0=median(v), clean=v.filter(x=>x>=0.55*m0&&x<=1.45*m0);
+      return clean.length>=2?median(clean):m0; };
     const extObs={};
     for(const ds of keys){
-      const di=fromISO(ds).getDay(); if(di>5||holLvl(ds)||state.anomalyDates.has(ds)||state.exceptions.has(ds)||isKnownOutage(ds)) continue;
+      const di=fromISO(ds).getDay(); if(di>5||holLvl(ds)||state.exceptions.has(ds)||isKnownOutage(ds)) continue;
       const tag=extCalTag(ds); if(!tag) continue;
-      const tot=dayTot.get(ds); if(!(tot>0)) continue;
+      const tot=rawTot(ds); if(!(tot>0)) continue; // read raw volume so anomaly-flagged holiday dips (Purim, Eid al-Fitr) still teach their own factor
       const b=extBase(ds,tag)||weekdayBase[di]; if(!(b>0)) continue;
       const r=(tot/domOf(ds))/b;
-      if(r>0.15&&r<1.4) (extObs[tag]=extObs[tag]||[]).push(r);
+      if(r>0.30&&r<1.4) (extObs[tag]=extObs[tag]||[]).push(r);
     }
     for(const [tag,arr] of Object.entries(extObs)){
       if(arr.length>=2){ const f=(arr.length*median(arr)+1.5)/(arr.length+1.5); if(Math.abs(f-1)>=0.04){ state.extFactor[tag]=f; state.extFactorN[tag]=arr.length; } }

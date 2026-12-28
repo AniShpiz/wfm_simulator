@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 🌙 Fix Survival Bias in Localized Holiday Factor Learning (`extFactor`)
+
+*As a WFM analyst forecasting minor Israeli and Islamic working holidays (Purim, Shushan Purim, Eid al-Fitr, Eid al-Adha, Tisha B'Av, Lag BaOmer), I want strong real holiday dips to teach their own `extFactor` instead of being discarded by `detectAnomalies()` before `extFactor` runs.*
+Given multi-year history (`2023–2026`), When `rebuildLearningSeries()` computes `state.extFactor`, Then it reads raw day totals against a trimmed local ±5-week baseline (`0.55..1.45×` median) with a `0.30 < r < 1.40` shutdown guard — restoring Purim (`n: 0 → 4`, −4.8 pp WAPE), Shushan Purim (`n: 0 → 3`, −6.5 pp WAPE), and full 10-day Eid al-Fitr coverage (`n: 3 → 10`) without polluting the normal weekday series.
+
 ### ⚠ Default IVR Router Outage Exclusion (Dec 22–24, 2026)
 
 *As a WFM analyst loading updated history files containing December 2026, I want the IVR router outage days (`2026-12-22`, `2026-12-23`, `2026-12-24`) excluded by default from future demand learning — even without manual entry — while keeping any visible label/mention strictly inside Analyst Mode (`anOn()`).*
