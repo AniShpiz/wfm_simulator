@@ -1156,6 +1156,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <p class="pre fcMin"><b data-i18n="fcMinL">Minimum:</b> <span data-i18n="fcMin">date · interval · inbound calls · AHT</span></p>
         <!-- optional columns, each a chip; hover = what it adds; ✓ once the loaded file has it -->
         <div class="xChips" id="fcExtras"></div>
+        <div id="fcNicheRow" hidden style="margin-top:6px"><button type="button" class="linklike" id="fcAddNicheBtn" data-i18n="qAddBtn">+ Add file as another niche</button><input type="file" id="fcNicheInput" accept=".csv,.tsv,.txt,.json,.xlsx,.xlsm,.xls" style="display:none"></div>
         <input type="file" id="fcInput" accept=".csv,.tsv,.txt,.json,.xlsx,.xlsm,.xls" style="display:none">
       </div>
       <div class="dropzone" id="dzRoster" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){if(event.target===this){event.preventDefault();document.getElementById('roInput').click();}}">
@@ -1189,6 +1190,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <span class="pill wkctx" id="wkCtx" style="display:none"></span>
         </span>
         <span class="tbZone">
+          <div class="seg" id="mxQueueSeg" style="display:none"></div>
           <div class="splitbtn" id="skillScopeWrap" style="display:none">
             <button class="btn ghost" id="skillScopeBtn"></button>
             <div class="menu pad" id="skillScopeMenu" style="min-width:230px"></div>
@@ -1517,13 +1519,18 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
     <details class="card foldCard friCard" id="wfFriIn" data-wk="wf" style="display:none">
       <summary><h2><span data-i18n="friT">Friday — last week vs this week</span> <span class="info" data-tipkey="tipFri">i</span>
       <span class="foldSum friSum"></span></h2></summary>
-      <div style="margin:6px 0 4px"><span class="seg friEverySeg"><button type="button" data-v="2" data-i18n="friEv2">Every other Friday</button><button type="button" data-v="1" data-i18n="friEv1">Every Friday</button></span></div>
+      <div style="margin:6px 0 4px"><span class="seg friEverySeg"><button type="button" data-v="2" data-i18n="friEv2">Every other Friday</button><button type="button" data-v="1" data-i18n="friEv1">Every Friday</button><button type="button" data-v="3" data-i18n="friEv3">1 in 3</button><button type="button" data-v="0" data-i18n="friEv0">No Fridays</button></span></div>
       <div class="friBody"></div>
     </details>
     <!-- 🎯 short vs surplus interval windows — where to shift reps & recover iron hours (renderWfIntervals) -->
     <details class="card foldCard" id="wfIvCard" style="display:none">
       <summary><h2><span data-i18n="wfIvTitle">Short vs surplus intervals — where to move &amp; recover</span> <span class="info" data-tipkey="tipWfIv">i</span> <span class="foldSum" id="wfIvSum"></span></h2></summary>
       <div id="wfIvBody"></div>
+    </details>
+    <!-- 🔄 Multi-niche cross-skilling swaps (הצרחות) — silent on single-queue centers (Rule 26) -->
+    <details class="card foldCard" id="wfSwapCard" style="display:none">
+      <summary><h2><span data-i18n="wfSwapTitle">🔄 Cross-niche swaps (הצרחות) — surplus → deficit</span> <span class="info" data-tipkey="tipWfSwap">i</span> <span class="foldSum" id="wfSwapSum"></span></h2></summary>
+      <div id="wfSwapBody"></div>
     </details>
     <div class="card">
       <h2><span data-i18n="rosterTitle">Below their iron — who and why</span></h2>
@@ -1567,7 +1574,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <div class="prepSec friCard" id="wfFriCard" data-wk="sch" style="display:none">
           <h3><span class="reqTag" data-i18n="prepReq">Required</span> <span data-fri-t data-i18n="friReqT">Last Friday — who worked</span> <span class="info" data-tipkey="tipFri" tabindex="0">i</span>
             <span class="foldSum friSum"></span>
-            <span class="seg friEverySeg"><button type="button" data-v="2" data-i18n="friEv2">Every other Friday</button><button type="button" data-v="1" data-i18n="friEv1">Every Friday</button></span></h3>
+            <span class="seg friEverySeg"><button type="button" data-v="2" data-i18n="friEv2">Every other Friday</button><button type="button" data-v="1" data-i18n="friEv1">Every Friday</button><button type="button" data-v="3" data-i18n="friEv3">1 in 3</button><button type="button" data-v="0" data-i18n="friEv0">No Fridays</button></span></h3>
           <div class="friBody"></div>
         </div>
         <div class="prepSec">
@@ -1881,6 +1888,8 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
           <div class="frow"><label for="ctrSitesIn" data-i18n="ctrSitesL">Sites / branches (comma-separated)</label><input type="text" id="ctrSitesIn" style="width:240px" data-i18n-ph="ctrSitesPh" placeholder="Optional — auto-detected from files"></div>
           <div class="frow"><label for="ctrQueueIn" data-i18n="ctrQueueL">Queue type</label><select id="ctrQueueIn" style="width:240px"><option value="inbound" data-i18n="ctrQIn">Inbound calls</option><option value="outbound" data-i18n="ctrQOut">Outbound / dialer</option></select></div>
           <div class="frow"><label for="ctrCommIn" data-i18n="ctrCommL">Commercial model</label><select id="ctrCommIn" style="width:240px"><option value="sla" data-i18n="ctrCSla">SLA / Answer-rate target</option><option value="hourly" data-i18n="ctrCHr">Hourly-paid (+ min SLA floor)</option></select></div>
+          <div class="frow"><label for="ctrConcIn" data-i18n="ctrConcL">Concurrent chats/calls per rep</label><span class="fld ltr"><input type="number" id="ctrConcIn" min="1" max="6" step="1" value="1" style="width:74px"><i>×</i></span></div>
+          <div class="frow"><label for="ctrRampIn" data-i18n="ctrRampL">New-hire ramp-up days</label><span class="fld"><input type="number" id="ctrRampIn" min="1" max="180" step="5" value="30" style="width:74px"><i data-i18n="uDays">days</i></span></div>
           <p class="mini" id="ctrModalHint" style="margin:6px 0 8px" data-i18n="ctrIsoNote">Each center keeps its own completely isolated history, roster, courses, and settings in this browser.</p>
           <div class="frow acts" style="border:none;padding-top:4px"><button type="button" class="btn navy" id="ctrSaveBtn" data-i18n="ctrSave">Save &amp; switch</button><button type="button" class="btn ghost" id="ctrDelBtn" data-i18n="ctrDel" hidden>🗑 Delete center</button></div>
         </div>
@@ -2752,7 +2761,17 @@ en:{
   ctrSave:"Save & switch", ctrDel:"🗑 Delete center", ctrMeta:"{q} · {c} · {s} · isolated storage",
   ctrSitesN:"{n} sites", ctrSitesAuto:"auto-detected sites", ctrChipTip:"Active call center profile — click to switch or manage in Settings",
   ctrNeedName:"Enter a center name", ctrSaved:"Profile saved", ctrDeleted:"Center deleted", ctrImpOk:"Imported profile: {n}", ctrImpErr:"Invalid profile JSON",
-  ctrBuiltinNote:"Built-in preset — duplicate via + New center to customize"
+  ctrBuiltinNote:"Built-in preset — duplicate via + New center to customize",
+  ctrConcL:"Concurrent chats/calls per rep", ctrRampL:"New-hire ramp-up days", uDays:"days",
+  friEv3:"1 in 3", friEv0:"No Fridays",
+  mxHourlyFlag:"💰 Hourly-paid · min SLA ≥ {t}% · no hour cap", mxHourlyTip:"Commercial model is hourly-paid: intervals below target stay red; intervals above target are billable revenue (never flagged as overstaffed).",
+  mxOutboundFlag:"📞 Outbound dialer · occ cap {o}%", mxOutboundTip:"Outbound dialer queue: required staffing is sized by contact workload ÷ target occupancy (no inbound wait queue).",
+  whoHourlyOk:"💰 Hourly-paid: {k} reps above SLA floor ({t}%) — billable hours (or safely available for 1:1 / coaching).",
+  qAll:"All niches", qAddBtn:"+ Add file as another niche", qAddPrompt:"Name for this niche / queue:", qAdded:"Added niche: {n} ({d} days)",
+  wfSwapTitle:"🔄 Cross-niche swaps (הצרחות) — surplus → deficit", tipWfSwap:"When your center runs multiple niches, this pairs deficit windows in one niche with simultaneous surplus in another niche and prioritizes cross-skilled reps.",
+  wfSwapSum:"{n} swap windows · top: {d} {w} ({from} → {to}, {k} reps)", wfSwapCopy:"📋 Copy swap message to TLs", wfSwapCopied:"Swap message copied",
+  wfSwapPurp:"Cross-niche transfer (הצרחה) for week {w} — balancing deficit niches from simultaneous surplus:",
+  wfSwapCross:"cross-skilled", wfSwapSame:"surplus niche", whoSwapHint:"🔄 Cross-niche swap available from {q} (+{s} surplus): {reps}"
 },
 he:{
   appTitle:"סימולטור WFM — מתכנן קיבולת וגיוס",
@@ -3454,7 +3473,17 @@ he:{
   ctrSave:"שמירה ומעבר למוקד", ctrDel:"🗑 מחיקת מוקד", ctrMeta:"{q} · {c} · {s} · אחסון מבודד",
   ctrSitesN:"{n} אתרים", ctrSitesAuto:"אתרים מזוהים מהקובץ", ctrChipTip:"פרופיל המוקד הפעיל — לחיצה למעבר או ניהול בהגדרות",
   ctrNeedName:"יש להזין שם מוקד", ctrSaved:"הפרופיל נשמר", ctrDeleted:"המוקד נמחק", ctrImpOk:"יובא פרופיל: {n}", ctrImpErr:"קובץ פרופיל JSON לא תקין",
-  ctrBuiltinNote:"פרופיל מובנה — ניתן לפתוח עותק מותאם דרך + מוקד חדש"
+  ctrBuiltinNote:"פרופיל מובנה — ניתן לפתוח עותק מותאם דרך + מוקד חדש",
+  ctrConcL:"שיחות / צ׳אטים במקביל לנציג", ctrRampL:"ימי חניכה לעובד חדש (Ramp-Up)", uDays:"ימים",
+  friEv3:"1 מ־3", friEv0:"ללא שישי",
+  mxHourlyFlag:"💰 מודל שעתי · רצפת מענה ≥ {t}% · ללא תקרת שעות", mxHourlyTip:"מודל מסחרי שעתי: אינטרוול מתחת ליעד נשאר אדום; מעל היעד אלה שעות הכנסה (לעולם לא מסומן כעודף/בזבוז).",
+  mxOutboundFlag:"📞 תור יוצא / חייגן · תקרת תעסוקה {o}%", mxOutboundTip:"תור שיחות יוצאות: דרישת הנציגים מחושבת לפי עומס שיחות ÷ תקרת תעסוקה (ללא תור המתנה נכנס).",
+  whoHourlyOk:"💰 מודל שעתי: {k} נציגים מעל רצפת המענה ({t}%) — שעות הכנסה (או פנויים בבטחה ל־1:1 / משוב).",
+  qAll:"כל הנישות", qAddBtn:"+ הוסף קובץ כנישה נוספת", qAddPrompt:"שם הנישה / התור החדש:", qAdded:"נוספה נישה: {n} ({d} ימים)",
+  wfSwapTitle:"🔄 הצרחות בין נישות — מעודף לחוסר", tipWfSwap:"במוקד עם כמה נישות/תורים, המנוע מאתר אינטרוולים שבהם נישה אחת בחוסר ובמקביל נישה אחרת בעודף, ומציג נציגים מתאימים להצרחה (עם עדיפות לדו-מיומנותיים).",
+  wfSwapSum:"{n} חלונות הצרחה · הבולט: {d} {w} ({from} ← {to}, {k} נציגים)", wfSwapCopy:"📋 העתקת הודעת הצרחות למנהלות", wfSwapCopied:"הודעת ההצרחות הועתקה",
+  wfSwapPurp:"המלצות הצרחה בין נישות לשבוע {w} — העברת נציגים מנישה עודפת לנישה חסרה:",
+  wfSwapCross:"דו-מיומנותי", wfSwapSame:"בעודף בנישה", whoSwapHint:"🔄 הצרחה זמינה מנישת {q} (+{s} בעודף): {reps}"
 }};
 let lang="en";
 /* ⏱ a label that names the login says the base in use (DESGIN rule 23): written for net, read as gross while TB_GROSS */
@@ -3581,32 +3610,41 @@ function evalInterval(volume,ahtSec,agents,S,mptIv){
   // trivial states short-circuit BEFORE the cache: zero eviction pressure
   if(agents<=0) return {tsf:0,tsf30:0,tsf60:0,ar:0,occ:volume>0?1:0};
   if(volume<=0||!(ahtSec>0)) return {tsf:1,tsf30:1,tsf60:1,ar:1,occ:0};
+  const qm=(S&&S.queueMode)||(typeof queueMode==="function"?queueMode():"inbound");
+  const conc=Math.max(1,+((S&&S.concurrency)||(typeof queueConcurrency==="function"?queueConcurrency():1)));
+  if(qm==="outbound"){
+    const occCap=typeof targetOcc==="function"?targetOcc():0.85;
+    const u=(volume*ahtSec)/(1800*conc), occ=Math.min(1,u/agents);
+    const cov=Math.min(1,(agents*occCap)/Math.max(1e-9,u));
+    return {tsf:cov,tsf30:cov,tsf60:cov,ar:cov,occ};
+  }
+  const effA=conc>1?agents*conc:agents;
   // per-interval MPT from the file wins unless the user explicitly overrides it
   const mpt=(!S.mptOverride&&mptIv!=null&&isFinite(mptIv)&&mptIv>0)?mptIv:S.mpt;
-  const key=`${volume}|${ahtSec}|${agents}|${S.mode}|${mpt}|${S.tsfT}`;
+  const key=`${volume}|${ahtSec}|${effA}|${S.mode}|${mpt}|${S.tsfT}`;
   const hit=memo.get(key);
   if(hit){ memo.delete(key); memo.set(key,hit); return hit; } // LRU refresh
   const lambda=volume/1800, mu=1/ahtSec;
   let r;
   if(S.mode==="clinic"||!mpt||mpt<=0){
     // no-abandonment queue: classic Erlang C throughout
-    r={tsf:erlangC_TSF(lambda,mu,agents,S.tsfT,ahtSec),
-       tsf30:erlangC_TSF(lambda,mu,agents,30,ahtSec),
-       tsf60:erlangC_TSF(lambda,mu,agents,60,ahtSec),
-       ar:(agents>lambda/mu)?1:Math.min(1,(agents*mu)/lambda),
-       occ:Math.min(1,(volume*ahtSec)/(agents*1800))};
+    r={tsf:erlangC_TSF(lambda,mu,effA,S.tsfT,ahtSec),
+       tsf30:erlangC_TSF(lambda,mu,effA,30,ahtSec),
+       tsf60:erlangC_TSF(lambda,mu,effA,60,ahtSec),
+       ar:(effA>lambda/mu)?1:Math.min(1,(effA*mu)/lambda),
+       occ:Math.min(1,(volume*ahtSec)/(effA*1800))};
   }else{
     // abandonment queue: ONE Erlang A core drives AR and every TSF window —
     // no more Erlang C / Erlang A mismatch, and B + Kummer compute once
     const theta=1/mpt;
-    const core=erlangA(lambda,mu,theta,agents);
-    r={tsf:erlangA_TSF(core,lambda,mu,theta,agents,S.tsfT),
-       tsf30:erlangA_TSF(core,lambda,mu,theta,agents,30),
-       tsf60:erlangA_TSF(core,lambda,mu,theta,agents,60),
+    const core=erlangA(lambda,mu,theta,effA);
+    r={tsf:erlangA_TSF(core,lambda,mu,theta,effA,S.tsfT),
+       tsf30:erlangA_TSF(core,lambda,mu,theta,effA,30),
+       tsf60:erlangA_TSF(core,lambda,mu,theta,effA,60),
        ar:core.answerRate,
        // occupancy = SERVED workload only: abandoned callers never reach an agent,
        // so offered×AHT overstated busy-time by ~1/AR and produced impossible >85% days
-       occ:Math.min(1,(volume*ahtSec*(1-core.pAb))/(agents*1800))};
+       occ:Math.min(1,(volume*ahtSec*(1-core.pAb))/(effA*1800))};
   }
   if(memo.size>=MEMO_LIMIT) memo.delete(memo.keys().next().value); // evict LRU
   memo.set(key,r);
@@ -3625,14 +3663,23 @@ function availShare(S){
    cache by every input it reads (volume rounded to 0.1 call) */
 const reqMemo=new Map();
 function requiredAgentsMemo(volume,ahtSec,targetPct,S,mptIv){
-  const v10=Math.round(volume*10), k=`${v10}|${Math.round(ahtSec)}|${targetPct}|${S.primaryMetric}|${S.tsfT}|${S.mode}|${S.mpt}|${S.mptOverride?1:0}|${mptIv==null?"":Math.round(mptIv)}`;
+  const qm=(S&&S.queueMode)||(typeof queueMode==="function"?queueMode():"inbound");
+  const conc=Math.max(1,+((S&&S.concurrency)||(typeof queueConcurrency==="function"?queueConcurrency():1)));
+  const extra=(qm!=="inbound"||conc>1)?`|${qm}|${conc}`:"";
+  const v10=Math.round(volume*10), k=`${v10}|${Math.round(ahtSec)}|${targetPct}|${S.primaryMetric}|${S.tsfT}|${S.mode}|${S.mpt}|${S.mptOverride?1:0}|${mptIv==null?"":Math.round(mptIv)}${extra}`;
   let r=reqMemo.get(k);
   if(r==null){ r=requiredAgents(v10/10,ahtSec,targetPct,S,mptIv); if(reqMemo.size>=30000) reqMemo.delete(reqMemo.keys().next().value); reqMemo.set(k,r); }
   return r;
 }
-/* Staffing search against the Primary Target Metric (TSF or Answer Rate) */
+/* Staffing search against the Primary Target Metric (TSF or Answer Rate; Outbound uses occupancy-capped workload) */
 function requiredAgents(volume,ahtSec,targetPct,S,mptIv){
   if(!(volume>0)||!(ahtSec>0)||!(targetPct>0)) return 0;
+  const qm=(S&&S.queueMode)||(typeof queueMode==="function"?queueMode():"inbound");
+  const conc=Math.max(1,+((S&&S.concurrency)||(typeof queueConcurrency==="function"?queueConcurrency():1)));
+  if(qm==="outbound"){
+    const occCap=typeof targetOcc==="function"?targetOcc():0.85;
+    return Math.max(1,Math.ceil((volume*ahtSec)/(1800*conc*occCap)));
+  }
   const lambda=volume/1800, mu=1/ahtSec, u=lambda/mu;
   const mpt=(!S.mptOverride&&mptIv!=null&&isFinite(mptIv)&&mptIv>0)?mptIv:S.mpt;
   const useAr=S.primaryMetric==="ar";
@@ -3647,9 +3694,9 @@ function requiredAgents(volume,ahtSec,targetPct,S,mptIv){
     }else{
       perf=useAr?((m>u)?1:Math.min(1,(m*mu)/lambda)):erlangC_TSF(lambda,mu,m,S.tsfT,ahtSec);
     }
-    if(perf>=targetPct/100||(targetPct>=100&&perf>=0.99999)) return m;
+    if(perf>=targetPct/100||(targetPct>=100&&perf>=0.99999)) return conc>1?Math.max(1,Math.ceil(m/conc)):m;
   }
-  return m;
+  return conc>1?Math.max(1,Math.ceil(m/conc)):m;
 }
 
 /* =====================================================================
@@ -4317,11 +4364,19 @@ function siteColor(s,idx){
   const list=allKnownSites(), i=idx!=null?idx:Math.max(0,list.indexOf(s));
   return WFM_SITE_PALETTE[i%WFM_SITE_PALETTE.length];
 }
+function queueMode(){ const p=typeof activeProfile==="function"?activeProfile():null; return (p&&p.queueMode)||"inbound"; }
+function commercialMode(){ const p=typeof activeProfile==="function"?activeProfile():null; return (p&&p.commercialMode)||"sla"; }
+function isHourlyMode(){ return commercialMode()==="hourly"; }
+function isOutboundMode(){ return queueMode()==="outbound"; }
+function queueConcurrency(){ const p=typeof activeProfile==="function"?activeProfile():null; return Math.max(1,+(p&&p.concurrency)||1); }
+function targetOcc(){ const p=typeof activeProfile==="function"?activeProfile():null; return Math.min(0.98,Math.max(0.4,+(p&&p.targetOcc)||0.85)); }
+function profileRampDays(){ const p=typeof activeProfile==="function"?activeProfile():null; return Math.max(1,+(p&&p.rampDays)||30); }
 
 /* ---------------- State ---------------- */
 function pad(n){return String(n).padStart(2,"0");}
 const state={
   days:new Map(), simDays:new Map(),
+  queues:new Map(), activeQueue:null, // multi-niche support: Map(qId -> {id, name, days})
   series:null, fcCache:new Map(),
   extraCols:[], extraFmt:{},    // custom metric columns detected in the forecast file
   minDate:null,maxDate:null,dataDepthDays:0,horizonDays:92,horizonISO:null,
@@ -4759,19 +4814,22 @@ const SYN={
   start:["start","start time","shift start","from","clock in","התחלה","משעה","שעת התחלה","תחילת משמרת","כניסה","שעת כניסה"],
   end:["end","end time","shift end","to","until","clock out","סיום","עד","עד שעה","שעת סיום","סוף משמרת","יציאה","שעת יציאה"],
   interval:["interval","time","half hour","period","slot","אינטרוול","שעה","חצי שעה","רבע שעה","זמן","מרווח","פרק זמן"],
-  volume:["volume","calls","incoming calls","calls offered","offered","nco","calls received","total calls","שיחות","שיחות נכנסות","נכנסות","נפח","כמות שיחות","סה כ שיחות","שיחות שהתקבלו"],
+  volume:["volume","calls","incoming calls","calls offered","offered","nco","calls received","total calls","outbound","outbound calls","dials","dial attempts","attempts","leads","שיחות","שיחות נכנסות","נכנסות","שיחות יוצאות","יוצאות","חיוגים","ניסיונות חיוג","לידים","נפח","כמות שיחות","סה כ שיחות","שיחות שהתקבלו"],
   aht:["aht","aht sec","avg handle time","average handle time","average handling time","handle time","talk time","avg talk time","avg duration","average duration","call duration","אורך שיחה","אורך שיחה ממוצע","זמן טיפול","זמן טיפול ממוצע","זמן שיחה ממוצע","משך שיחה","ממוצע משך שיחה","משך שיחה ממוצע","ממוצע משך","משך טיפול","אחט"],
   agents:["agents","agent count","scheduled agents","reps","representatives","staff","staffing","scheduled","headcount","capacity","positions","fte","עמדות","נציגים","מצבה","משובצים","מאוישים","כמות נציגים","מספר נציגים","שעות שיבוץ","שיבוץ"],
   mpt:["mpt","patience","mean patience time","abandon time","avg abandon","avg abandon delay","abandon delay","זמן סבלנות","סבלנות","זמן נטישה","המתנה עד לנטישה","המתנה לנטישה","ממוצע המתנה עד לנטישה"],
   login:["login hours","net login","net login hours","logged in hours","logged hours","net hours","שעות לוגין","שעות לוגין נטו","שעות לוגין ברוטו","לוגין נטו","לוגין","שעות נטו"],
   ans30:["answered within 30","answered in 30","service level calls","נענות תוך 30","שיחות נענות תוך 30"],
-  answered:["answered","answered calls","calls answered","calls handled","handled calls","שיחות נענות","נענות","שיחות שנענו"],
+  answered:["answered","answered calls","calls answered","calls handled","handled calls","contacts","connected","right party contacts","rpc","שיחות נענות","נענות","שיחות שנענו","קשרים","שיחות קשר","שיחות שהתחברו"],
+  abandoned:["abandoned","abandoned calls","calls abandoned","aband","dropped","שיחות נטושות","נטושות","שיחות שננטשו"],
+  arPct:["answer rate","answer pct","ar pct","service rate","contact rate","אחוז מענה","שיעור מענה","אחוז קשר"],
   occup:["occupancy","utilization","occupancy rate","אחוז תעסוקה","תעסוקה"],
   name:["name","employee","employee name","agent name","rep name","representative","full name","worker","שם","נציג","עובד","שם עובד","שם נציג","שם מלא"],
   contracted:["contracted","contract hours","contract","scope","שעות חוזיות","חוזי","היקף משרה","היקף"],
   team:["team","team leader","team lead","מנהל צוות","מנהלת צוות","ראש צוות","צוות"],
   skill:["skill","capability","מיומנות","כישור"],
-  site:["site","queue","center","מוקד","אתר"],
+  site:["site","center","מוקד","אתר"],
+  queue:["queue","queue name","niche","subqueue","sub queue","skill group","department","נישה","תור","שם תור","קבוצת תור","מחלקה"],
   status:["status","סטאטוס","סטטוס","מצב"],
   empid:["employee id","id","emp id","ת ז","ת ז נציג","תעודת זהות","מספר עובד"],
   ctype:["constraint","constraint type","type","סוג","סוג אילוץ","אילוץ"]
@@ -4779,7 +4837,7 @@ const SYN={
 /* ans30 MUST precede volume: the count column "שיחות נענות תוך 30 שניות" contains
    "שיחות" and would otherwise be stolen by the volume substring match — leaving the
    PERCENT column to map as ans30 (percents summed as call counts = corrupt TSF30). */
-const SYN_ORDER=["date","day","start","end","interval","ans30","volume","aht","agents","mpt","login","answered","occup","team","skill","site","status","empid","ctype","name","contracted"];
+const SYN_ORDER=["date","day","start","end","interval","ans30","volume","aht","agents","mpt","login","answered","abandoned","arPct","occup","team","skill","site","queue","status","empid","ctype","name","contracted"];
 function normHeader(s){
   return String(s??"").toLowerCase()
     .replace(/[‎‏‪-‮⁦-⁩]/g,"") // invisible bidi marks
@@ -4917,7 +4975,29 @@ function buildForecastGrid(grid,hd){
   (raw||[]).forEach((cell,c)=>{ const nm=String(cell??"").trim();
     if(nm&&!known.has(c)&&extras.length<4)
       extras.push({name:nm,col:c,isDur:/זמן|משך|המתנה|duration|time|delay/i.test(nm),isPct:/אחוז|%|percent|rate/i.test(nm)}); });
-  const days=new Map(); let ok=0,skipped=0; const skippedRows=[];
+  const days=new Map(), qBuckets=new Map(); let ok=0,skipped=0, hasSub30=false; const skippedRows=[];
+  const addAcc=(targetMap,ds,tm,tm0,vol,aht,row)=>{
+    if(!targetMap.has(ds)) targetMap.set(ds,new Map());
+    const dm=targetMap.get(ds);
+    const acc=dm.get(tm)||{vol:0,ahtW:0,agents:0,agTms:new Set(),mptW:0,mptN:0,login:0,ex:{},exN:{}};
+    acc.vol+=vol; acc.ahtW+=aht*vol;
+    const ag=map.agents!=null?toNum(row[map.agents]):NaN;
+    if(isFinite(ag)&&ag>=0){ acc.agents+=ag; acc.agTms.add(tm0); }
+    if(map.mpt!=null){ const mp=toDurationSec(row[map.mpt]); if(isFinite(mp)&&mp>0){ acc.mptW+=mp*vol; acc.mptN+=vol; } }
+    if(map.login!=null){ const lg=toNum(row[map.login]); if(isFinite(lg)&&lg>=0) acc.login+=lg; } // actual net login hours
+    if(map.loginG!=null){ const lg=toNum(row[map.loginG]); if(isFinite(lg)&&lg>=0) acc.loginG=(acc.loginG||0)+lg; } // gross, when the file has both
+    if(map.fcFile!=null){ const f=toNum(row[map.fcFile]); if(isFinite(f)&&f>=0) acc.fcFile=(acc.fcFile||0)+f; }
+    if(map.answered!=null){ const an=toNum(row[map.answered]); if(isFinite(an)&&an>=0) acc.answered=(acc.answered||0)+an; }
+    else if(map.abandoned!=null){ const ab=toNum(row[map.abandoned]); if(isFinite(ab)&&ab>=0) acc.answered=(acc.answered||0)+Math.max(0,vol-ab); }
+    else if(map.arPct!=null){ const ap=toNum(row[map.arPct]); if(isFinite(ap)&&ap>=0){ const r0=ap<=1.05?ap:ap/100; acc.answered=(acc.answered||0)+Math.min(vol,Math.max(0,vol*r0)); } }
+    if(map.ans30!=null){ const a3=toNum(row[map.ans30]); if(isFinite(a3)&&a3>=0) acc.ans30=(acc.ans30||0)+a3; } // measured answered-within-30s count
+    if(map.occup!=null){ const oc=toNum(row[map.occup])*occScale; // the column's own scale (0.79 or 79 → 79%)
+      if(isFinite(oc)&&oc>0&&oc<=300) acc.occupW=(acc.occupW||0)+oc*vol; } // file's MEASURED occupancy % (ACD intervals can exceed 100%)
+    extras.forEach(e=>{
+      const v=e.isDur?toDurationSec(row[e.col]):toNum(row[e.col]);
+      if(isFinite(v)){ acc.ex[e.name]=(acc.ex[e.name]||0)+v; acc.exN[e.name]=(acc.exN[e.name]||0)+1; } });
+    dm.set(tm,acc);
+  };
   for(let r=hr+1;r<grid.length;r++){
     const row=grid[r]; if(!row) continue;
     const ds=normDateAny(row[map.date]);
@@ -4934,25 +5014,14 @@ function buildForecastGrid(grid,hd){
       }
       continue;
     }
+    const mm=+tm0.slice(3,5); if(mm!==0&&mm!==30) hasSub30=true;
     const tm=bucket30(tm0);
-    if(!days.has(ds)) days.set(ds,new Map());
-    const dm=days.get(ds);
-    const acc=dm.get(tm)||{vol:0,ahtW:0,agents:0,mptW:0,mptN:0,login:0,ex:{},exN:{}};
-    acc.vol+=vol; acc.ahtW+=aht*vol;
-    const ag=map.agents!=null?toNum(row[map.agents]):NaN;
-    if(isFinite(ag)&&ag>=0) acc.agents+=ag;
-    if(map.mpt!=null){ const mp=toDurationSec(row[map.mpt]); if(isFinite(mp)&&mp>0){ acc.mptW+=mp*vol; acc.mptN+=vol; } }
-    if(map.login!=null){ const lg=toNum(row[map.login]); if(isFinite(lg)&&lg>=0) acc.login+=lg; } // actual net login hours
-    if(map.loginG!=null){ const lg=toNum(row[map.loginG]); if(isFinite(lg)&&lg>=0) acc.loginG=(acc.loginG||0)+lg; } // gross, when the file has both
-    if(map.fcFile!=null){ const f=toNum(row[map.fcFile]); if(isFinite(f)&&f>=0) acc.fcFile=(acc.fcFile||0)+f; }
-    if(map.answered!=null){ const an=toNum(row[map.answered]); if(isFinite(an)&&an>=0) acc.answered=(acc.answered||0)+an; }
-    if(map.ans30!=null){ const a3=toNum(row[map.ans30]); if(isFinite(a3)&&a3>=0) acc.ans30=(acc.ans30||0)+a3; } // measured answered-within-30s count
-    if(map.occup!=null){ const oc=toNum(row[map.occup])*occScale; // the column's own scale (0.79 or 79 → 79%)
-      if(isFinite(oc)&&oc>0&&oc<=300) acc.occupW=(acc.occupW||0)+oc*vol; } // file's MEASURED occupancy % (ACD intervals can exceed 100%)
-    extras.forEach(e=>{
-      const v=e.isDur?toDurationSec(row[e.col]):toNum(row[e.col]);
-      if(isFinite(v)){ acc.ex[e.name]=(acc.ex[e.name]||0)+v; acc.exN[e.name]=(acc.exN[e.name]||0)+1; } });
-    dm.set(tm,acc); ok++;
+    addAcc(days,ds,tm,tm0,vol,aht,row);
+    if(map.queue!=null){
+      const qn=String(row[map.queue]??"").trim();
+      if(qn){ if(!qBuckets.has(qn)) qBuckets.set(qn,new Map()); addAcc(qBuckets.get(qn),ds,tm,tm0,vol,aht,row); }
+    }
+    ok++;
   }
   if(!days.size||ok<1) throw {code:"nodata",skipped};
   // minutes-vs-seconds heuristic: a median "AHT" under 25 is almost surely minutes
@@ -4960,40 +5029,66 @@ function buildForecastGrid(grid,hd){
   for(const dm of days.values()) for(const a of dm.values()) allAht.push(a.ahtW/a.vol);
   allAht.sort((x,y)=>x-y);
   const ahtScale=(allAht.length&&allAht[Math.floor(allAht.length/2)]<25)?60:1;
-  // finalize + normalize hourly exports into half-hour blocks
-  const out=new Map();
-  for(const [ds,dm] of days){
-    const fin=new Map();
-    const hourly=[...dm.keys()].every(tm=>tm.endsWith(":00"))&&dm.size>1;
-    for(const [tm,a] of dm){
-      const rec={volume:Math.round(a.vol),aht:Math.max(1,Math.round(a.ahtW/a.vol*ahtScale)),agents:Math.round(a.agents)};
-      if(a.mptN>0) rec.mpt=Math.round(a.mptW/a.mptN);
-      if(a.login>0) rec.login=Math.round(a.login*100)/100;
-      if(a.loginG>0) rec.loginG=Math.round(a.loginG*100)/100;
-      if(a.fcFile>0) rec.fcFile=a.fcFile;
-      if(a.answered>0) rec.answered=Math.round(a.answered);
-      // physical invariant: answered-within-30s can never exceed answered
-      if(a.ans30>0) rec.ans30=Math.min(Math.round(a.ans30),rec.answered||Math.round(a.ans30));
-      if(a.occupW>0) rec.occup=Math.round(a.occupW/a.vol*10)/10; // measured occupancy %, survives half-hour split as-is
-      const ex={}; let hasEx=false;
-      for(const k in a.ex){ ex[k]=a.ex[k]/a.exN[k]; hasEx=true; }
-      if(hasEx) rec.extras=ex;
-      if(hourly){ // split the hour across two half-hour blocks — exact halves, no rounding leak
-        const half={...rec,volume:a.vol/2};
-        if(rec.login) half.login=rec.login/2; if(rec.loginG) half.loginG=rec.loginG/2; if(rec.fcFile) half.fcFile=rec.fcFile/2;
-        if(rec.answered) half.answered=rec.answered/2;
-        if(rec.ans30) half.ans30=rec.ans30/2;
-        if(rec.extras) half.extras={...rec.extras};
-        fin.set(tm,half); fin.set(addHalf(tm),{...half,extras:half.extras?{...half.extras}:undefined});
-      }else fin.set(tm,rec);
+  // finalize + normalize hourly / 15-min exports into half-hour blocks
+  const finalizeDays=rawDays=>{
+    const outMap=new Map();
+    for(const [ds,dm] of rawDays){
+      const fin=new Map();
+      const hourly=[...dm.keys()].every(tm=>tm.endsWith(":00"))&&dm.size>1;
+      for(const [tm,a] of dm){
+        const agDiv=(hasSub30&&a.agTms&&a.agTms.size>1)?a.agTms.size:1;
+        const rec={volume:Math.round(a.vol),aht:Math.max(1,Math.round(a.ahtW/a.vol*ahtScale)),agents:Math.round(a.agents/agDiv)};
+        if(a.mptN>0) rec.mpt=Math.round(a.mptW/a.mptN);
+        if(a.login>0) rec.login=Math.round(a.login*100)/100;
+        if(a.loginG>0) rec.loginG=Math.round(a.loginG*100)/100;
+        if(a.fcFile>0) rec.fcFile=a.fcFile;
+        if(a.answered>0) rec.answered=Math.round(a.answered);
+        // physical invariant: answered-within-30s can never exceed answered
+        if(a.ans30>0) rec.ans30=Math.min(Math.round(a.ans30),rec.answered||Math.round(a.ans30));
+        if(a.occupW>0) rec.occup=Math.round(a.occupW/a.vol*10)/10; // measured occupancy %, survives half-hour split as-is
+        const ex={}; let hasEx=false;
+        for(const k in a.ex){ ex[k]=a.ex[k]/a.exN[k]; hasEx=true; }
+        if(hasEx) rec.extras=ex;
+        if(hourly){ // split the hour across two half-hour blocks — exact halves, no rounding leak
+          const half={...rec,volume:a.vol/2};
+          if(rec.login) half.login=rec.login/2; if(rec.loginG) half.loginG=rec.loginG/2; if(rec.fcFile) half.fcFile=rec.fcFile/2;
+          if(rec.answered) half.answered=rec.answered/2;
+          if(rec.ans30) half.ans30=rec.ans30/2;
+          if(rec.extras) half.extras={...rec.extras};
+          fin.set(tm,half); fin.set(addHalf(tm),{...half,extras:half.extras?{...half.extras}:undefined});
+        }else fin.set(tm,rec);
+      }
+      outMap.set(ds,fin);
     }
-    out.set(ds,fin);
+    return outMap;
+  };
+  const out=finalizeDays(days);
+  // Multi-niche mode: either 2+ distinct values in a queue/niche column, OR explicitly appending a separate niche file
+  if(state._addNicheName){
+    const nm=state._addNicheName; state._addNicheName=null;
+    if(!state.queues||!(state.queues instanceof Map)) state.queues=new Map();
+    if(!state.queues.size&&state.days&&state.days.size){
+      const baseNm=lang==="he"?"תור ראשי":"Primary Queue";
+      state.queues.set(baseNm,{id:baseNm,name:baseNm,days:state.days});
+    }
+    state.queues.set(nm,{id:nm,name:nm,days:out});
+    state.activeQueue=null;
+    state.days=typeof combineQueuesDays==="function"?combineQueuesDays(state.queues):out;
+  }else if(qBuckets.size>=2){
+    state.queues=new Map();
+    for(const [qn,qRaw] of qBuckets) state.queues.set(qn,{id:qn,name:qn,days:finalizeDays(qRaw)});
+    state.activeQueue=null;
+    state.days=out;
+  }else{
+    if(state.queues instanceof Map) state.queues.clear();
+    state.activeQueue=null;
+    state.days=out;
   }
-  state.days=out; if(typeof applyTimeBase==="function") applyTimeBase(); state.simDays.clear(); state.fcCache.clear(); memo.clear();
+  if(typeof applyTimeBase==="function") applyTimeBase(); state.simDays.clear(); state.fcCache.clear(); memo.clear();
   state.edits.clear(); state.undoStack=[]; state.pristine.clear(); state.volAdj=[]; // demo/previous data fully overridden
   state.extraCols=extras.map(e=>e.name);
   state.extraFmt={}; extras.forEach(e=>state.extraFmt[e.name]=e.isPct?"pct":(e.isDur?"sec":"num"));
-  return {type:"forecast",days:out.size,rows:ok,skipped,skippedRows};
+  return {type:"forecast",days:state.days.size,rows:ok,skipped,skippedRows,queues:state.queues?state.queues.size:0};
 }
 
 /* ---- Roster / iron-constraints builder: named shifts, dated intervals,
@@ -5349,8 +5444,17 @@ function wfIronHours(e,name,wk){ const d=state.wfFilter.day; return d===""?ironW
    — names only, the last 12 Fridays (~10 KB). */
 function friLast(wk){ const h=state.settings.friHist||{}, p=wk&&addDays(wk,-2); return p&&h[p]?new Set(h[p]):null; }
 function friW(name,wk){
-  if((state.settings.friEvery||2)===1||!wk) return 1;
-  const last=friLast(wk); if(!last) return 0.5;
+  const ev=state.settings.friEvery;
+  if(ev===0) return 0; // closed on Fridays (B2B / gov / Sun-Thu centers)
+  if((ev||2)===1||!wk) return 1;
+  const last=friLast(wk);
+  if(ev===3){
+    const h=state.settings.friHist||{}, p2=wk&&addDays(wk,-9), prev2=p2&&h[p2]?new Set(h[p2]):null;
+    if((last&&last.has(name))||(prev2&&prev2.has(name))) return 0;
+    if(last&&prev2) return 1;
+    return 1/3;
+  }
+  if(!last) return 0.5;
   return last.has(name)?0:1;
 }
 function ironDayH(name,e,di,wk){ const h=(e&&e.days&&e.days[di]&&e.days[di].h)||0; return di===5&&h?h*friW(name,wk):h; }
@@ -5570,7 +5674,7 @@ function renderFriCard(card,wk){
   const box=card.querySelector(".friBody"); if(!box) return;
   const on=!!(wk&&state.rosterMeta.size&&(state.iron||state.schedRows.length));
   card.style.display=on?"":"none"; if(!on) return;
-  const every=state.settings.friEvery||2;
+  const every=state.settings.friEvery??2;
   card.querySelectorAll(".friEverySeg button").forEach(b=>b.classList.toggle("active",+b.dataset.v===every));
   const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
   const fri=addDays(wk,5), prev=addDays(wk,-2), last=friLast(wk), wkSet=new Set(weekDates(wk));
@@ -5578,7 +5682,7 @@ function renderFriCard(card,wk){
   // the iron has Friday reps and last Friday isn't known yet; it asks for last week's sidur and nothing else
   const req=card.dataset.wk==="sch";
   if(req){ const fr=state.settings.schedMode==="generateIron"&&!!state.iron&&[...state.iron.emps.values()].some(e=>e.days&&e.days[5]&&e.days[5].h>0);
-    const need=fr&&every===2&&!last, pick=fr&&every===1; // required: last Friday unknown · your pick "every Friday": the switch stays
+    const need=fr&&(every===2||every===3)&&!last, pick=fr&&(every===1||every===0); // required: last Friday unknown · your pick "every/no Friday": the switch stays
     card.style.display=need||pick?"":"none"; card.dataset.need=need?"1":""; card.querySelector(".friSum").textContent="";
     card.querySelector(".reqTag").style.display=need?"":"none";
     const tl=card.querySelector("[data-fri-t]"); if(tl){ tl.dataset.i18n=need?"friReqT":"friRotT"; tl.textContent=t(tl.dataset.i18n); }
@@ -6143,7 +6247,7 @@ function wfIntervalAudit(fullWeek){
   }
   windows.sort((a,b)=>b.repHrsDef-a.repHrsDef||b.peak-a.peak);
   // 5) Friday rotation + smart extra-Friday candidates (reps on mid-week vacation not scheduled Friday)
-  const last=friLast(wk), every=state.settings.friEvery||2, ironFri=[];
+  const last=friLast(wk), every=state.settings.friEvery??2, ironFri=[];
   if(state.iron) for(const [n,e] of state.iron.emps) if(e.days&&e.days[5]&&e.days[5].h>0&&pass(n)) ironFri.push(n);
   const ironFriSet=new Set(ironFri), stFri=new Map();
   (state.vacations||[]).forEach(v=>{ if(v.ds===fri&&!stFri.has(v.name)) stFri.set(v.name,t("wf_"+v.type)); });
@@ -6684,6 +6788,7 @@ function renderWorkforce(){
   renderValidation();
   renderIronChanges();
   renderWfIntervals();
+  if(typeof renderWfSwaps==="function") renderWfSwaps();
   { const w=document.getElementById("wfRepWrap"); if(w) w.style.display=(state.iron||state.roster.length)?"":"none"; }
   renderInternalRoster();
 }
@@ -8807,12 +8912,16 @@ function showToast(msg,ok){
 function auditForecast(){
   const audit={imp:0,aht:0,far:0,measured:0};
   const today=new Date(), MS=86400000;
+  // Adaptive high-AHT upper bound: a center whose median call is 30-45 min (e.g. > 1200s) is not flagged as corrupt
+  const ahts=[]; for(const dm of state.days.values()) for(const r of dm.values()) if(r.aht>0) ahts.push(r.aht);
+  ahts.sort((a,b)=>a-b); const medAht=ahts.length?ahts[ahts.length>>1]:300;
+  const ahtHi=Math.max(3600,medAht>1200?Math.round(medAht*2.5):3600);
   for(const [ds,dm] of state.days){
     const dt=fromISO(ds); if(dt-today>400*MS||dt.getFullYear()<2018) audit.far++;
     for(const r of dm.values()){
       if(r.answered>0) audit.measured++;
       if((r.answered>r.volume)||(r.ans30>r.volume)) audit.imp++;
-      if(r.aht>0&&(r.aht<60||r.aht>3600)) audit.aht++;
+      if(r.aht>0&&(r.aht<60||r.aht>ahtHi)) audit.aht++;
     }
   }
   state.fcAudit=audit;
@@ -9534,6 +9643,7 @@ function updatePortalStatus(){
     fs.style.display="block";
   }else{ fs.style.display="none"; fs.textContent=""; }
   const hasRo=!!(state.rosterCap.size||state.rosterCapWeekly.size||state.rosterMeta.size); // a sidur with no hours is still loaded
+  { const nr=document.getElementById("fcNicheRow"); if(nr) nr.hidden=!state.days.size; }
   document.getElementById("dzForecast").classList.toggle("loaded",!!state.days.size);
   { const hn=document.getElementById("homeNext"), hnb=hn&&hn.querySelector("button");
     hn.hidden=!state.days.size&&!hasRo;
@@ -10690,24 +10800,33 @@ function computeDay(ds){
   const effShare=Math.max(0.05,availShare(S)*kappa);
   const rows=[];
   const dayExc=state.exceptions.has(ds);
-  for(const tm of TIMES){
-    if(dayIdx===5&&tm>=friLimit()){ rows.push({tm,closed:true}); continue; }
+  // High-AHT interval spillover (AHT > 1800s, e.g. 30-45 min calls): smooth cross-boundary load into the next half-hour
+  // Zero-change fast path when all calls are <= 30 min (alpha = 0).
+  let carryVol=0;
+  for(let ti=0;ti<TIMES.length;ti++){
+    const tm=TIMES[ti];
+    if(dayIdx===5&&tm>=friLimit()){ carryVol=0; rows.push({tm,closed:true}); continue; }
     // holiday/exception override: the block renders but registers flat zeros
     if(dayExc||state.exceptions.has(ds+"|"+tm)){
+      carryVol=0;
       rows.push({tm,exc:true,rec:{volume:0,aht:300,agents:0},sched:0,agents:0,req:0,reqEff:0,
                  perf:{tsf:0,tsf30:0,tsf60:0,ar:0,occ:0}});
       continue;
     }
     const rec=sd.src.get(tm);
-    if(!rec){ rows.push({tm,nodata:true}); continue; }
+    if(!rec){ carryVol=0; rows.push({tm,nodata:true}); continue; }
+    const nextTm=TIMES[ti+1], hasNext=!!(nextTm&&!(dayIdx===5&&nextTm>=friLimit())&&!state.exceptions.has(ds+"|"+nextTm)&&sd.src.get(nextTm));
+    const spillA=(rec.aht>1800&&hasNext)?Math.min(0.5,(rec.aht-1800)/(2*rec.aht)):0;
+    const effVol=rec.volume*(1-spillA)+carryVol;
+    carryVol=rec.volume*spillA;
     // ⏱ no-shows by the hour (absAt): what happened on a history day — on the committed hours — the forecast ahead
     const aH=absAt(ds,tm), cmB=aH!=null&&!sd.forecast?commitAt(ds,tm):null, avH=hrAvail(ds,tm,S,aH), effRow=avH==null?effShare:Math.max(0.05,avH*kappa); // ☕ + unavailable time by the hour
     const sched=cmB!=null?Math.round(cmB):capacityFor(ds,dayIdx,tm,rec)+injectionAgents(dayIdx,tm)+traineeAt(ds,dayIdx,tm); // 🎓 this week's trainees, at their share
     // effective agents into the queue math = scheduled × (1−no-shows) × (1−unavailable) × κ
     const agents=Math.max(0,Math.round(sched*effRow));
     // נדרשים displayed in SCHEDULED units so sched-vs-req compare like-for-like
-    const req=Math.round(requiredAgentsMemo(rec.volume,rec.aht,S.target,S,rec.mpt)/effRow);
-    let perf=evalInterval(rec.volume,rec.aht,agents,S,rec.mpt);
+    const req=Math.round(requiredAgentsMemo(effVol,rec.aht,S.target,S,rec.mpt)/effRow);
+    let perf=evalInterval(effVol,rec.aht,agents,S,rec.mpt);
     if(!sd.forecast){
       /* DATA INTEGRITY: historical cells show what actually happened — the file's
          measured AR / TSF30 — never a model recomputation of the past */
@@ -10886,6 +11005,9 @@ function renderMatrix(){
 }
 function renderMatrixBody(){
   renderSkillScope();
+  if(typeof renderMatrixQueueSeg==="function") renderMatrixQueueSeg();
+  { const hOn=typeof isHourlyMode==="function"&&isHourlyMode();
+    document.querySelectorAll(".mxLeg .lgOver,.mxLeg .lgOverSoft").forEach(el=>el.style.display=hOn?"none":""); }
   const tbl=document.getElementById("matrixTable"); tbl.innerHTML="";
   if(ensureEmptyState("matrix")) return;
   if(!state.week){
@@ -10904,6 +11026,8 @@ function renderMatrixBody(){
     // Data-audit findings stay on the Home portal next to the file — they can't be fixed from here.
     // the fix is one click: the chip opens the forecast file picker itself (no detour through Home)
     if(!(state.calib&&state.calib!==1)) chip(t("mxFlagCal"),t("mxFlagCalTip"),"rec",()=>document.getElementById("fcInput").click());
+    if(typeof isHourlyMode==="function"&&isHourlyMode()) chip(t("mxHourlyFlag",{t:state.settings.target}),t("mxHourlyTip"),"good",()=>document.getElementById("tab-settings").click());
+    if(typeof isOutboundMode==="function"&&isOutboundMode()) chip(t("mxOutboundFlag",{o:Math.round(targetOcc()*100)}),t("mxOutboundTip"),"rec",()=>document.getElementById("tab-settings").click());
   }
   const dates=weekDates(state.week), dayNames=t("days");
   let totSaved=0,totDrops=0,shortCount=0;
@@ -11026,8 +11150,8 @@ function renderMatrixBody(){
       else{
         const v=(state.metric==="tsf")?row.perf.tsf:row.perf.ar;
         td.className="cell "+tierMx(v,B);
-        // standardized capacity states: scheduled vs required (item 2)
-        const short=row.sched<row.reqEff, over=row.sched>row.reqEff;
+        // standardized capacity states: scheduled vs required (hourly-paid mode has NO upper cap — surplus = revenue, never overstaffed)
+        const short=row.sched<row.reqEff, over=!(typeof isHourlyMode==="function"&&isHourlyMode())&&row.sched>row.reqEff;
         if(short){ shortCount++; maxDef=Math.max(maxDef,row.reqEff-row.sched); }
         const wiOn=state.agWhatIf.has(ds+"|"+tm);
         const edited=state.edits.has(ds+"|"+tm)||wiOn;
@@ -12096,11 +12220,12 @@ function cohortMatchesSkill(c,skillF){
   if(!rxStr) return true;
   return [...skillF].some(s=>new RegExp(rxStr,"i").test(s)); // untagged course = profile default skill (or all on generic)
 }
-/* 30-day ramp-up after graduation (RECRUIT_PLAN_SPEC.md): 50% on floor day → 100% after 30 days */
+/* configurable ramp-up after graduation (default 30 days: 50% on floor day → 100% after rampDays) */
 function cohortRamp(floorDate,atDate){
   if(!floorDate||atDate<floorDate) return 0;
   const d=Math.round((fromISO(atDate)-fromISO(floorDate))/86400000);
-  return d<0?0:Math.min(1,0.5+0.5*d/30);
+  const rd=typeof profileRampDays==="function"?profileRampDays():30;
+  return d<0?0:Math.min(1,0.5+0.5*d/rd);
 }
 /* ONE headcount projection app-wide (Matrix · Date Trends · Outlook · What-If · hirePlan · Executive Report):
    today's team − linear monthly attrition + graduating courses (incl. active courses with floor > anchor) × 30-day ramp-up. */
@@ -13390,6 +13515,7 @@ document.getElementById("sidurChip").addEventListener("click",e=>{ const k=e.tar
 function renderAll(){
   keepNowSidur(); renderSetSkills(); renderSidurChip(); renderBaseChip(); anChipSync(); absSyncUI(); fdSync(); teamSync();
   if(typeof renderCenterUI==="function") renderCenterUI();
+  if(typeof renderMatrixQueueSeg==="function") renderMatrixQueueSeg();
   dirtyPages.add("matrix"); dirtyPages.add("trends"); dirtyPages.add("recruit");
   dirtyPages.add("workforce"); dirtyPages.add("scheduler"); dirtyPages.add("breaks");
   renderDirty(); saveState(); warmPlan();
@@ -15231,13 +15357,16 @@ function openWho(ds,tm){
       +`<span><small>${esc(t("whoStatNeed"))}</small><b>${need0}</b></span>`
       +`<span><small>${esc(t("whoStatGap"))}</small><b dir="ltr" class="${gap0<0?"bad":gap0>0?"ok":""}">${gap0>0?"+"+gap0:gap0<0?"−"+Math.abs(gap0):"0"}</b></span>`
       +`<span><small>${esc(t("whoStatPerf"))} (${esc(mName)})</small><b class="${row.perf[mk]*100<S.target?"bad":"ok"}">${pct(row.perf[mk])}</b></span></div>`
-      +(gap0>0?`<p class="mini" style="color:var(--emerald);font-weight:700;margin:0 0 8px">${esc(t("whoSurpOk",{k:Math.max(1,safeOff||gap0),t:S.target}))}</p>`
+      +(gap0>0?`<p class="mini" style="color:var(--emerald);font-weight:700;margin:0 0 8px">${esc(t(typeof isHourlyMode==="function"&&isHourlyMode()?"whoHourlyOk":"whoSurpOk",{k:Math.max(1,safeOff||gap0),t:S.target}))}</p>`
         :gap0<0?`<p class="mini" style="color:var(--crimson);font-weight:700;margin:0 0 8px">${esc(t("whoShortNeed",{k:Math.abs(gap0)}))}</p>`:"")
       +`<div class="whoSimRow"><b>${esc(t("whoSimL"))}</b>`
       +[-2,-1,0,1,2,3].map(d=>`<button type="button" class="hpChip${d===0?" on":""}" data-d="${d}" dir="ltr">${d>0?"+"+d:d<0?"−"+Math.abs(d):"0"}</button>`).join("")
       +`<span id="whoSimRes" style="font-weight:700;margin-inline-start:6px"></span>`
       +`<button type="button" class="btn navy" id="whoApplyWi" style="margin-inline-start:auto;padding:4px 10px;font-size:.78rem" hidden>${esc(t("whoApplyWi"))}</button></div>`
       +candBox(t("whoPullLate"),late)+candBox(t("whoPullEarly"),early)+candBox(t("whoPullIron"),ironMiss)
+      +(()=>{ if(!(state.queues&&state.queues.size>=2)||gap0>=0||typeof nicheSwapsAt!=="function") return "";
+        const sw=nicheSwapsAt(ds,tm,state.activeQueue);
+        return sw.length?`<div class="whoActSec"><h4>${esc(t("wfSwapTitle"))}</h4>`+sw.map(x=>`<p class="mini" style="margin:3px 0;color:var(--navy)">${esc(t("whoSwapHint",{q:x.fromQ,s:x.surplus,reps:x.cands.slice(0,4).map(c=>c.name).join(", ")||"—"}))}</p>`).join("")+`</div>`:""; })()
       +((late.length||early.length||ironMiss.length)?`<div style="margin-top:10px"><button type="button" class="btn ghost" id="whoTlActBtn">${esc(t("whoTlAct"))}</button></div>`:"");
     mL.appendChild(actLi);
     const updSim=()=>{
@@ -16343,6 +16472,7 @@ function hirePlanRaw(sc,kb){
     delete mo._ivs; });
   const total=[...add.values()].reduce((a,b)=>a+b,0)+sug.reduce((a,s)=>a+s.count,0);
   const cut=new Map(), slack=months.map(mo=>mo.E1-mo.N);
+  if(!(typeof isHourlyMode==="function"&&isHourlyMode()))
   for(const x of courses.slice().sort((a,b)=>a.start>b.start?-1:1)){ if(add.get(x.i)) continue;
     const room=x.count-(+x.c.count>0?+x.c.count:0); if(room<=0) continue;
     const eff=months.map(mo=>per(x,mo)); if(!eff.some(v=>v>0.02)) continue;
@@ -17019,8 +17149,8 @@ const PERSIST_DATA=typeof wfmKey==="function"?wfmKey("Data"):"wfmSimData";
 /* 💾 the history file, saved COMPACT: the field names once (F, extras X), each half hour a row of values — the same numbers,
    ~3× smaller than an object per half hour (4 years of a 360 export = 5.6M characters → ~1.8M; the browser holds ≈ 5.2M
    for everything). `login` is not stored when the record knows its base (_tb): applyTimeBase sets it again on load. */
-function daysPack(){ const F=[], X=[], fi={}, xi={}, d={}, H=[];
-  for(const [ds,m] of state.days){ const rows=[];
+function daysPack(srcDays){ const F=[], X=[], fi={}, xi={}, d={}, H=[];
+  for(const [ds,m] of (srcDays||state.days)){ const rows=[];
     /* an hourly file: each hour was split into two equal halves on reading — such a day keeps the :00 row only (H) */
     const hourly=m.size>1&&[...m.keys()].every(tm=>{ const a=tm.endsWith(":30")?m.get(tm.slice(0,3)+"00"):m.get(addHalf(tm)); return a&&JSON.stringify(a)===JSON.stringify(m.get(tm)); });
     if(hourly) H.push(ds);
@@ -17043,8 +17173,9 @@ function saveData(){
   let payload=null;
   try{
     const days=daysPack();
+    const queuesPack=(state.queues&&state.queues.size>=2)?Object.fromEntries([...state.queues].map(([k,q])=>[k,{id:q.id,name:q.name,days:daysPack(q.days)}])):null;
     localStorage.setItem(PERSIST_DATA,JSON.stringify(payload={
-      days, roster:state.roster, rosterNamed:state.rosterNamed,
+      days, queues:queuesPack, activeQueue:state.activeQueue||null, roster:state.roster, rosterNamed:state.rosterNamed,
       cap:Object.fromEntries(state.rosterCap), capW:Object.fromEntries(state.rosterCapWeekly),
       extraCols:state.extraCols, extraFmt:state.extraFmt, weekly:!!state._rosterWeekly,
       exceptions:[...state.exceptions], volAdj:state.volAdj,
@@ -17061,7 +17192,7 @@ function saveData(){
     // seemed lost); the folder reads the newest file again next time
     try{ localStorage.removeItem(PERSIST_DATA); }catch(_){}
     // …but the sidur, the iron, the constraints and the rest never go down with a big history file: saved without the days
-    let rest=false; if(payload) try{ localStorage.setItem(PERSIST_DATA,JSON.stringify({...payload,days:{v:2,F:[],X:[],d:{}}})); rest=true; }
+    let rest=false; if(payload) try{ localStorage.setItem(PERSIST_DATA,JSON.stringify({...payload,days:{v:2,F:[],X:[],d:{}},queues:null})); rest=true; }
       catch(_){ try{ localStorage.removeItem(PERSIST_DATA); }catch(__){} if(typeof showToast==="function") showToast(lang==="he"?"אחסון הדפדפן מלא — נתוני השבוע לא נשמרו אוטומטית":"Browser storage full — workspace data could not be saved",false); }
     srcSaved(["fc"],false); srcSaved(["sidur","cons"],rest); }
   inputsSave(); // ✎ what the user typed is saved apart — it survives even when the data above doesn't fit
@@ -17082,7 +17213,15 @@ function loadData(){
       emps:new Map(Object.entries(s.iron.emps||{}).map(([n,v])=>[n,{...v,missing:new Set(v.missing||[])}]))}:null;
     const stMeta=new Map(Object.entries(s.meta||{}));
     const stAgWi=new Map(Array.isArray(s.agWhatIf)?s.agWhatIf:[]);
-    state.days=stDays; applyTimeBase(); // ⏱ the login in use (a save from before = net)
+    state.days=stDays;
+    state.queues=new Map(); state.activeQueue=s.activeQueue||null;
+    if(s.queues&&typeof s.queues==="object"){
+      for(const [qk,qv] of Object.entries(s.queues)){
+        const qD=qv&&qv.days&&qv.days.v===2?daysUnpack(qv.days):(qv&&qv.days||{});
+        state.queues.set(qk,{id:qv.id||qk,name:qv.name||qk,days:new Map(Object.entries(qD).map(([ds,o])=>[ds,new Map(Object.entries(o))]))});
+      }
+    }
+    applyTimeBase(); // ⏱ the login in use (a save from before = net)
     state.roster=s.roster||[]; state.rosterNamed=!!s.rosterNamed;
     state.rosterCap=stCap;
     state.rosterCapWeekly=stCapW;
@@ -17180,6 +17319,173 @@ function renderCenterUI(){
     });
   }
   if(eb){ eb.disabled=!!p.builtin; eb.title=p.builtin?t("ctrBuiltinNote"):""; }
+  // Outbound dialer mode: hide inbound-only MPT & TSF rows in Settings cleanly
+  const outOn=isOutboundMode();
+  ["setTsfT","setMpt"].forEach(id=>{ const el=document.getElementById(id), r=el&&el.closest(".frow"); if(r) r.style.display=outOn?"none":""; });
+}
+
+/* ========= 🔄 PHASE 3: MULTI-QUEUE / NICHES & CROSS-SKILLING SWAP ENGINE (הצרחות) ========= */
+function combineQueuesDays(qMap){
+  const out=new Map(); if(!qMap||!qMap.size) return out;
+  const tmp=new Map();
+  for(const q of qMap.values()){
+    for(const [ds,dm] of q.days){
+      if(!tmp.has(ds)) tmp.set(ds,new Map());
+      const tdm=tmp.get(ds);
+      for(const [tm,r] of dm){
+        const a=tdm.get(tm)||{vol:0,ahtW:0,ag:0,ans:0,a30:0,lg:0,lgG:0,mptW:0,mptN:0};
+        const v=r.volume||0; a.vol+=v; a.ahtW+=(r.aht||300)*v; a.ag+=r.agents||0;
+        if(r.answered>0) a.ans+=r.answered; if(r.ans30>0) a.a30+=r.ans30;
+        if(r.login>0) a.lg+=r.login; if(r.loginG>0) a.lgG+=r.loginG;
+        if(r.mpt>0){ a.mptW+=r.mpt*v; a.mptN+=v; }
+        tdm.set(tm,a);
+      }
+    }
+  }
+  for(const [ds,tdm] of tmp){
+    const fin=new Map();
+    for(const [tm,a] of tdm){
+      const rec={volume:Math.round(a.vol),aht:a.vol>0?Math.max(1,Math.round(a.ahtW/a.vol)):300,agents:Math.round(a.ag)};
+      if(a.ans>0) rec.answered=Math.round(a.ans);
+      if(a.a30>0) rec.ans30=Math.min(Math.round(a.a30),rec.answered||Math.round(a.a30));
+      if(a.lg>0) rec.login=Math.round(a.lg*100)/100;
+      if(a.lgG>0) rec.loginG=Math.round(a.lgG*100)/100;
+      if(a.mptN>0) rec.mpt=Math.round(a.mptW/a.mptN);
+      fin.set(tm,rec);
+    }
+    out.set(ds,fin);
+  }
+  return out;
+}
+function selectQueue(qId){
+  if(!state.queues||state.queues.size<2) return;
+  const target=qId&&state.queues.has(qId)?qId:null;
+  state.activeQueue=target;
+  state.days=target?state.queues.get(target).days:combineQueuesDays(state.queues);
+  if(typeof applyTimeBase==="function") applyTimeBase();
+  state.simDays.clear(); state.fcCache.clear(); memo.clear();
+  afterForecastLoad();
+}
+function renderMatrixQueueSeg(){
+  const seg=document.getElementById("mxQueueSeg"); if(!seg) return;
+  if(!state.queues||state.queues.size<2){ seg.style.display="none"; seg.innerHTML=""; return; }
+  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  seg.style.display="inline-flex";
+  seg.innerHTML=`<button type="button" data-q="" class="${!state.activeQueue?"active":""}">${esc(t("qAll"))}</button>`
+    +[...state.queues.values()].map(q=>`<button type="button" data-q="${esc(q.id)}" class="${state.activeQueue===q.id?"active":""}">${esc(q.name)}</button>`).join("");
+}
+{ const seg=document.getElementById("mxQueueSeg");
+  if(seg) seg.addEventListener("click",e=>{ const b=e.target.closest("button[data-q]"); if(!b) return; selectQueue(b.dataset.q||null); });
+  const addB=document.getElementById("fcAddNicheBtn"), addIn=document.getElementById("fcNicheInput");
+  if(addB&&addIn){
+    addB.addEventListener("click",e=>{ e.stopPropagation(); addIn.value=""; addIn.click(); });
+    addIn.addEventListener("change",()=>{
+      const f=addIn.files&&addIn.files[0]; if(!f) return;
+      const defName=f.name.replace(/\.[^.]+$/,"").trim()||("Niche "+(state.queues.size+1));
+      const nm=(typeof window!=="undefined"&&window.prompt?window.prompt(t("qAddPrompt"),defName):defName);
+      if(!nm||!nm.trim()) return;
+      state._addNicheName=nm.trim();
+      ingestFile(f,"forecast");
+    });
+  }
+}
+function nicheSkillMatch(skillText,qName){
+  const s=String(skillText||"").toLowerCase(), q=String(qName||"").toLowerCase().trim();
+  if(!s||!q) return false;
+  return s===q||s.includes(q)||q.includes(s);
+}
+function nicheSlotDemand(q,ds,tm){
+  const dm=q.days.get(ds);
+  if(dm&&dm.has(tm)) return dm.get(tm);
+  // Forecast fallback: median of recent same-weekday slot in this niche
+  const di=fromISO(ds).getDay(), vols=[], ahts=[];
+  for(const [d2,m2] of q.days){ if(fromISO(d2).getDay()===di&&m2.has(tm)){ const r=m2.get(tm); if(r.volume>0){ vols.push(r.volume); ahts.push(r.aht||300); } } }
+  if(!vols.length) return null;
+  vols.sort((a,b)=>a-b); ahts.sort((a,b)=>a-b);
+  return {volume:vols[vols.length>>1],aht:ahts[ahts.length>>1],agents:0};
+}
+function nicheSlotState(ds,tm){
+  if(!state.queues||state.queues.size<2) return [];
+  const S=state.settings, eff=Math.max(0.05,availShare(S)*(state.calib||1));
+  const rcs=(state.rosterCapSkill&&state.rosterCapSkill[ds+"|"+tm])||{};
+  const out=[];
+  for(const q of state.queues.values()){
+    const rec=nicheSlotDemand(q,ds,tm); if(!rec||!(rec.volume>0)) continue;
+    const req=Math.round(requiredAgentsMemo(rec.volume,rec.aht,S.target,S,rec.mpt)/eff);
+    let sched=0;
+    for(const [sk,cnt] of Object.entries(rcs)) if(nicheSkillMatch(sk,q.name)) sched+=cnt;
+    if(!sched&&rec.agents>0) sched=Math.round(rec.agents);
+    out.push({qId:q.id,name:q.name,req,sched,gap:sched-req,vol:rec.volume});
+  }
+  return out;
+}
+function nicheSwapsAt(ds,tm,targetQId){
+  const slots=nicheSlotState(ds,tm); if(slots.length<2) return [];
+  const defs=slots.filter(s=>s.gap<=-1&&(!targetQId||s.qId===targetQId));
+  const surps=slots.filter(s=>s.gap>=1);
+  if(!defs.length||!surps.length) return [];
+  const onRows=sidurRowsOn(ds).filter(r=>r.s&&r.e&&halfHoursBetween(r.s,r.e).includes(tm));
+  const res=[];
+  for(const d of defs){
+    for(const sp of surps){
+      if(sp.qId===d.qId) continue;
+      const cands=[];
+      for(const r of onRows){
+        const meta=state.rosterMeta.get(r.name)||{}, sk=r.skill||meta.skill||"";
+        if(!nicheSkillMatch(sk,sp.name)) continue;
+        const cross=nicheSkillMatch(sk,d.name);
+        cands.push({name:r.name,team:r.team||meta.team||"—",shift:r.s+"–"+r.e,cross});
+      }
+      cands.sort((a,b)=>(b.cross?1:0)-(a.cross?1:0)||a.name.localeCompare(b.name,"he"));
+      res.push({ds,tm,fromQ:sp.name,toQ:d.name,need:Math.min(Math.abs(d.gap),sp.gap),surplus:sp.gap,deficit:Math.abs(d.gap),cands});
+    }
+  }
+  return res;
+}
+function computeNicheSwaps(wk){
+  if(!wk||!state.queues||state.queues.size<2) return [];
+  const dates=weekDates(wk), raw=[];
+  for(let di=0;di<6;di++){
+    const ds=dates[di];
+    for(const tm of TIMES){
+      if(di===5&&tm>=friLimit()) continue;
+      nicheSwapsAt(ds,tm,null).forEach(x=>raw.push({...x,di}));
+    }
+  }
+  // Group consecutive half-hours for the same (ds, fromQ -> toQ) transfer pair
+  const grouped=[];
+  for(const x of raw){
+    const last=grouped.find(g=>g.ds===x.ds&&g.fromQ===x.fromQ&&g.toQ===x.toQ&&addHalf(g.slots[g.slots.length-1])===x.tm);
+    if(last){
+      last.slots.push(x.tm); last.toTm=addHalf(x.tm); last.need=Math.max(last.need,x.need);
+      const seen=new Set(last.cands.map(c=>c.name));
+      x.cands.forEach(c=>{ if(!seen.has(c.name)){ seen.add(c.name); last.cands.push(c); } });
+    }else grouped.push({ds:x.ds,di:x.di,fromTm:x.tm,toTm:addHalf(x.tm),fromQ:x.fromQ,toQ:x.toQ,need:x.need,slots:[x.tm],cands:x.cands.slice()});
+  }
+  return grouped.sort((a,b)=>(b.need*b.slots.length)-(a.need*a.slots.length));
+}
+function renderWfSwaps(){
+  const card=document.getElementById("wfSwapCard"), box=document.getElementById("wfSwapBody"), sum=document.getElementById("wfSwapSum");
+  if(!card||!box) return;
+  const wk=wfWeek(), swaps=(state.queues&&state.queues.size>=2&&wk)?computeNicheSwaps(wk):[];
+  card.style.display=swaps.length?"":"none";
+  if(!swaps.length){ if(sum) sum.textContent=""; box.innerHTML=""; return; }
+  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"), dFull=t("days"), top=swaps[0];
+  sum.textContent=t("wfSwapSum",{n:swaps.length,d:dFull[top.di],w:"\u2066"+top.fromTm+"–"+top.toTm+"\u2069",from:top.fromQ,to:top.toQ,k:top.need});
+  box.innerHTML=`<div style="margin:6px 0 8px"><button type="button" class="btn ghost" id="wfSwapCopyBtn">${esc(t("wfSwapCopy"))}</button></div>`
+    +`<div class="tablewrap"><table class="cohT"><thead><tr><th>${esc(t("fldDay"))}</th><th>${esc(t("thInterval"))}</th><th>${esc(t("qAll"))}</th><th>${esc(t("uReps"))}</th><th>${esc(t("wfIvColMove"))}</th></tr></thead><tbody>`
+    +swaps.slice(0,12).map(s=>`<tr><td><b>${esc(dFull[s.di])}</b> <small>${fmtDs(s.ds)}</small></td><td dir="ltr">${s.fromTm}–${s.toTm}</td>`
+      +`<td><span class="wfIvOk">${esc(s.fromQ)}</span> → <span class="wfIvBad">${esc(s.toQ)}</span></td>`
+      +`<td><b>${s.need}</b></td>`
+      +`<td style="text-align:start">${s.cands.length?s.cands.slice(0,4).map(c=>`<b>${esc(c.name)}</b> <small>(${esc(c.cross?t("wfSwapCross"):t("wfSwapSame"))}, ${esc(c.team)})</small>`).join(" · "):"—"}</td></tr>`).join("")
+    +`</tbody></table></div>`;
+  const cp=box.querySelector("#wfSwapCopyBtn");
+  if(cp) cp.addEventListener("click",()=>{
+    const lines=swaps.slice(0,10).map(s=>`• ${dFull[s.di]} ${fmtDs(s.ds)} ${s.fromTm}–${s.toTm}: ${s.need} ${t("uReps")} (${s.fromQ} → ${s.toQ})`+(s.cands.length?" — "+s.cands.slice(0,3).map(c=>c.name).join(", "):""));
+    const txt=tlMsg(lang==="he"?"מנהלות צוות":"Team Leaders",t("wfSwapPurp",{w:isoWeek(wk)}),lines);
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+    showToast("📋 "+t("wfSwapCopied"),true);
+  });
 }
 { let _ctrEditId=null;
   const panel=document.getElementById("centerPanel"), sel=document.getElementById("setCenterSel");
@@ -17190,6 +17496,8 @@ function renderCenterUI(){
     document.getElementById("ctrSitesIn").value=p&&Array.isArray(p.sites)?p.sites.map(x=>x.name).join(", "):"";
     document.getElementById("ctrQueueIn").value=(p&&p.queueMode)||"inbound";
     document.getElementById("ctrCommIn").value=(p&&p.commercialMode)||"sla";
+    document.getElementById("ctrConcIn").value=(p&&p.concurrency)||1;
+    document.getElementById("ctrRampIn").value=(p&&p.rampDays)||30;
     const del=document.getElementById("ctrDelBtn"); if(del) del.hidden=!p||!!p.builtin;
     panel.dataset.tkey=p?"ctrModalT":"ctrModalNew";
     document.getElementById("mTitle").textContent=t(panel.dataset.tkey);
@@ -17214,16 +17522,18 @@ function renderCenterUI(){
     const sites=siteNames.map((name,i)=>({name,maxClass:15,color:WFM_SITE_PALETTE[i%WFM_SITE_PALETTE.length]}));
     const queueMode=document.getElementById("ctrQueueIn").value||"inbound";
     const commercialMode=document.getElementById("ctrCommIn").value||"sla";
+    const concurrency=Math.max(1,Math.min(6,Math.round(+document.getElementById("ctrConcIn").value)||1));
+    const rampDays=Math.max(1,Math.min(180,Math.round(+document.getElementById("ctrRampIn").value)||30));
     const list=getCustomProfiles();
     let id=_ctrEditId;
     if(id){
       const idx=list.findIndex(x=>x.id===id);
       const prev=idx>=0?list[idx]:{};
-      const upd={...prev,id,nameHe:nm,nameEn:nm,sites,queueMode,commercialMode};
+      const upd={...prev,id,nameHe:nm,nameEn:nm,sites,queueMode,commercialMode,concurrency,rampDays};
       if(idx>=0) list[idx]=upd; else list.push(upd);
     }else{
       id=wfmSanitizeId(nm); if(WFM_BUILTIN_PROFILES[id]||list.some(x=>x.id===id)) id="c_"+Date.now().toString(36);
-      list.push({id,storagePrefix:"wfmSim_"+id,nameHe:nm,nameEn:nm,attrHe:"סימולטור WFM",attrEn:"WFM Simulator",email:"",sites,defaultAnswerRx:null,defaultCohortSkillRx:null,knownOutages:[],seedLtcEvents:false,queueMode,commercialMode});
+      list.push({id,storagePrefix:"wfmSim_"+id,nameHe:nm,nameEn:nm,attrHe:"סימולטור WFM",attrEn:"WFM Simulator",email:"",sites,defaultAnswerRx:null,defaultCohortSkillRx:null,knownOutages:[],seedLtcEvents:false,queueMode,commercialMode,concurrency,rampDays});
     }
     saveCustomProfiles(list);
     document.getElementById("modalBg").classList.remove("show"); panel.hidden=true;
@@ -17247,7 +17557,7 @@ function renderCenterUI(){
   });
   if(bExp) bExp.addEventListener("click",()=>{
     const p=activeProfile();
-    const out={app:"wfm-simulator-profile",v:1,profile:{...p,builtin:undefined}};
+    const out={app:"wfm-simulator-profile",v:2,profile:{...p,builtin:undefined},settings:teamSet(state.settings),policy:state.policy};
     downloadFile("wfm-profile-"+p.id+".json",JSON.stringify(out,null,2),"application/json");
   });
   if(bImp&&impIn){
@@ -17263,6 +17573,9 @@ function renderCenterUI(){
         const clean={...WFM_BUILTIN_PROFILES.generic_il,...p,id,builtin:false,storagePrefix:"wfmSim_"+id};
         const idx=list.findIndex(x=>x.id===id); if(idx>=0) list[idx]=clean; else list.push(clean);
         saveCustomProfiles(list);
+        if(raw&&raw.settings&&typeof raw.settings==="object"){
+          try{ localStorage.setItem(clean.storagePrefix+"Workspace",JSON.stringify({settings:raw.settings,policy:raw.policy||state.policy,cohorts:[],injections:[],metric:"ar",lang})); }catch(_){}
+        }
         showToast("✅ "+t("ctrImpOk",{n:profileLabel(clean)}),true);
         switchCenter(id);
       }catch(e){ showToast("⚠ "+t("ctrImpErr"),false); }
