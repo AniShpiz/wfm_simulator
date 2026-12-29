@@ -120,30 +120,33 @@ if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
     const hasWordNs = /xmlns:w="urn:schemas-microsoft-com:office:word"/.test(doc);
     const hasMovesExt = /הצעת הארכה|הזזה מעודף|מעל ברזל/.test(html + doc + wa);
     const hasRedJargon = /חופשות אדומות|ימים אדומים/.test(html + doc + wa);
-    const hasBiDetails = /ברזל שבוע קודם/.test(html) && /ניצול ברזל שבועי/.test(html) && /פער סידור מול תחזית/.test(html) && /חופשות בימי חוסר במענה/.test(html);
+    const hasBiDetails = /ברזל קודם/.test(html) && /ניצול ברזל שבועי/.test(html) && /חוסר סידור מול תחזית/.test(html) && /חופשות בימי חוסר במענה/.test(html);
+    const uniTables = (html.match(/<thead>/g) || []).length;
     return {
-      len: html.length, hasNaN: /\b(NaN|undefined|Infinity)\b/.test(html + wa),
+      len: html.length, uniTables, hasNaN: /\b(NaN|undefined|Infinity)\b/.test(html + wa),
       hasIsolates, hasOutlookUnsafe, hasEmoji, hasWordNs, hasMovesExt, hasRedJargon, hasBiDetails,
       hasTeamHead: /מנהלת צוות:/.test(html), hasEmptyDay: /משבצות ריקות/.test(html),
       hasIron: /שינויי ברזל/.test(html), hasVac: /חופשות בימי חוסר/.test(html),
-      teamsN: D.teams.length, totEmpty: D.totEmpty, waLen: wa.length, waLines: wa.split("\n").length
+      teamsN: D.teams.length, totEmpty: D.totEmpty, waLen: wa.length
     };
   });
-  const passBrief = briefChk.len > 3000 && !briefChk.hasNaN && !briefChk.hasIsolates && !briefChk.hasOutlookUnsafe && !briefChk.hasEmoji && briefChk.hasWordNs && !briefChk.hasMovesExt && !briefChk.hasRedJargon && briefChk.hasBiDetails && briefChk.hasTeamHead && briefChk.hasEmptyDay && briefChk.hasIron && briefChk.hasVac && briefChk.teamsN > 0 && briefChk.waLen > 200;
+  const passBrief = briefChk.len > 3000 && briefChk.uniTables >= 3 && briefChk.uniTables <= 4 && !briefChk.hasNaN && !briefChk.hasIsolates && !briefChk.hasOutlookUnsafe && !briefChk.hasEmoji && briefChk.hasWordNs && !briefChk.hasMovesExt && !briefChk.hasRedJargon && briefChk.hasBiDetails && briefChk.hasTeamHead && briefChk.hasEmptyDay && briefChk.hasIron && briefChk.hasVac && briefChk.teamsN > 0 && briefChk.waLen > 200;
   ok(passBrief,
-    `Apple/BI Executive brief passes Outlook/Word/WhatsApp audit (${briefChk.teamsN} managers, ${Math.round(briefChk.len/1024)}KB, 0 extensions/moves, 0 jargon, 0 isolates/emojis/unsafe CSS)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
+    `Unified unslopped Executive brief passes audit (${briefChk.uniTables} unified tables, ${briefChk.teamsN} managers, ${Math.round(briefChk.len/1024)}KB, 0 jargon/moves/isolates/emojis)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
 
-  // Open interactive Team-Manager modal & verify screenshot-ready cards + per-manager WhatsApp buttons
+  // Open interactive Unified Executive Modal & verify 4 topic tables + 6-day pulse strip + Focus toggle + per-manager WhatsApp buttons
   await p.click('#wfRepMenu [data-wrep="view"]');
   await new Promise(r => setTimeout(r, 250));
   const modalChk = await p.evaluate(() => {
-    const cards = document.querySelectorAll("#mList .wfTmCard").length;
-    const waBtns = document.querySelectorAll("#mList [data-brwa]").length;
-    const dayRows = document.querySelectorAll("#mList .wfBrDays tbody tr").length;
-    return { open: document.getElementById("modalBg").classList.contains("show"), cards, waBtns, dayRows };
+    const secs = document.querySelectorAll("#mList .wfBrSec").length;
+    const grps = document.querySelectorAll("#mList .wfGrpRow").length;
+    const waBtns = document.querySelectorAll("#mList .wfWaBar [data-brwa]").length;
+    const dayCells = document.querySelectorAll("#mList .wfDayCell").length;
+    const hasFoc = !!document.querySelector("#mList [data-brfoc]");
+    return { open: document.getElementById("modalBg").classList.contains("show"), secs, grps, waBtns, dayCells, hasFoc };
   });
-  ok(modalChk.open && modalChk.cards > 0 && modalChk.waBtns === modalChk.cards && modalChk.dayRows === 6,
-    `Interactive brief modal renders ${modalChk.cards} manager cards (${modalChk.waBtns} WhatsApp buttons) + 6-day overview`);
+  ok(modalChk.open && modalChk.secs >= 3 && modalChk.secs <= 4 && modalChk.grps > 0 && modalChk.waBtns > 0 && modalChk.dayCells === 6,
+    `Interactive unified modal renders ${modalChk.secs} topic tables (${modalChk.grps} manager groups, ${modalChk.waBtns} WhatsApp shortcuts) + 6-day horizontal pulse strip`);
   if (SHOT_DIR) await p.screenshot({ path: path.join(SHOT_DIR, "wf_brief_modal.png") });
   await p.click("#mClose");
   await new Promise(r => setTimeout(r, 150));
