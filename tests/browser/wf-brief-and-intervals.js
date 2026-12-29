@@ -119,20 +119,20 @@ if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
     const hasEmoji = /[\u{1F300}-\u{1FAFF}]/u.test(html);
     const hasWordNs = /xmlns:w="urn:schemas-microsoft-com:office:word"/.test(doc);
     const hasMovesExt = /הצעת הארכה|הזזה מעודף|מעל ברזל/.test(html + doc + wa);
-    const hasBadJargon = /חופשות אדומות|ימים אדומים|חלונות חוסר|משבצות ריקות|לא הוצגו/.test(html + doc + wa);
-    const hasBiDetails = /ברזל קודם/.test(html) && /ניצול ברזל שבועי/.test(html) && /צפי מענה/.test(html) && /ש' נציג/.test(html) && /חופשות בימים מתחת ליעד המענה/.test(html) && /ימים ללא שיבוץ/.test(html);
+    const hasBadJargon = /חופשות אדומות|ימים אדומים|חלונות חוסר|משבצות ריקות|לא הוצגו|צפי מענה|צפי אחוז מענה/.test(html + doc + wa);
+    const hasBiDetails = /ברזל קודם/.test(html) && /ניצול ברזל שבועי/.test(html) && /חוסר שעות נציג בסידור/.test(html) && /ש' נציג/.test(html) && /חופשות בימי חוסר בסידור/.test(html) && /ימים ללא שיבוץ/.test(html);
     const uniTables = (html.match(/<thead>/g) || []).length;
     return {
       len: html.length, uniTables, hasNaN: /\b(NaN|undefined|Infinity)\b/.test(html + wa),
       hasIsolates, hasOutlookUnsafe, hasEmoji, hasWordNs, hasMovesExt, hasBadJargon, hasBiDetails,
       hasTeamHead: /מנהלת צוות:/.test(html), hasEmptyDay: /ימים ללא שיבוץ/.test(html),
-      hasIron: /שינויי ברזל/.test(html), hasVac: /חופשות בימים מתחת ליעד/.test(html),
-      teamsN: D.teams.length, totEmpty: D.totEmpty, waLen: wa.length, wkAR: D.wkAR, wkDefH: D.wkDefH
+      hasIron: /שינויי ברזל/.test(html), hasVac: /חופשות בימי חוסר בסידור/.test(html),
+      teamsN: D.teams.length, totEmpty: D.totEmpty, waLen: wa.length, wkDefH: D.wkDefH
     };
   });
   const passBrief = briefChk.len > 3000 && briefChk.uniTables >= 3 && briefChk.uniTables <= 4 && !briefChk.hasNaN && !briefChk.hasIsolates && !briefChk.hasOutlookUnsafe && !briefChk.hasEmoji && briefChk.hasWordNs && !briefChk.hasMovesExt && !briefChk.hasBadJargon && briefChk.hasBiDetails && briefChk.hasTeamHead && briefChk.hasEmptyDay && briefChk.hasIron && briefChk.hasVac && briefChk.teamsN > 0 && briefChk.waLen > 200;
   ok(passBrief,
-    `Unified Executive brief passes unit/honesty/Outlook audit (${briefChk.uniTables} tables, wkAR=${briefChk.wkAR}%, def=${briefChk.wkDefH}h, 0 hidden/jargon/moves/isolates/emojis)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
+    `Unified Executive brief passes audit (${briefChk.uniTables} tables, def=${briefChk.wkDefH}h, 0 AR%/hidden/jargon/moves/isolates/emojis)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
 
   // Open interactive Unified Executive Modal & verify 4 topic tables + 6-day AR pulse strip + per-manager WhatsApp buttons
   await p.click('#wfRepMenu [data-wrep="view"]');
