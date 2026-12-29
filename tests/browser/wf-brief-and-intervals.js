@@ -118,17 +118,19 @@ if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
     const hasOutlookUnsafe = /border-inline|padding-inline|unicode-bidi:\s*isolate|display:\s*inline-table/.test(html);
     const hasEmoji = /[\u{1F300}-\u{1FAFF}]/u.test(html);
     const hasWordNs = /xmlns:w="urn:schemas-microsoft-com:office:word"/.test(doc);
+    const hasMovesExt = /הצעת הארכה|הזזה מעודף|מעל ברזל/.test(html + doc + wa);
+    const trCount = (html.match(/<tr/g) || []).length;
     return {
-      len: html.length, hasNaN: /\b(NaN|undefined|Infinity)\b/.test(html + wa),
-      hasIsolates, hasOutlookUnsafe, hasEmoji, hasWordNs,
-      hasTeamHead: /מנהלת צוות:/.test(html), hasEmptyDay: /משבצת ריקה|משבצות ריקות/.test(html),
-      hasIron: /שינוי ברזל/.test(html), hasVac: /חופש/.test(html),
-      teamsN: D.teams.length, totEmpty: D.totEmpty, waLen: wa.length
+      len: html.length, trCount, hasNaN: /\b(NaN|undefined|Infinity)\b/.test(html + wa),
+      hasIsolates, hasOutlookUnsafe, hasEmoji, hasWordNs, hasMovesExt,
+      hasTeamHead: /מנהלת צוות:/.test(html), hasEmptyDay: /משבצות ריקות/.test(html),
+      hasIron: /שינוי ברזל/.test(html), hasVac: /חופשות/.test(html),
+      teamsN: D.teams.length, totEmpty: D.totEmpty, waLen: wa.length, waLines: wa.split("\n").length
     };
   });
-  const passBrief = briefChk.len > 1500 && !briefChk.hasNaN && !briefChk.hasIsolates && !briefChk.hasOutlookUnsafe && !briefChk.hasEmoji && briefChk.hasWordNs && briefChk.hasTeamHead && briefChk.hasEmptyDay && briefChk.hasIron && briefChk.hasVac && briefChk.teamsN > 0 && briefChk.waLen > 200;
+  const passBrief = briefChk.len > 1500 && briefChk.len < 35000 && briefChk.trCount <= 40 && !briefChk.hasNaN && !briefChk.hasIsolates && !briefChk.hasOutlookUnsafe && !briefChk.hasEmoji && briefChk.hasWordNs && !briefChk.hasMovesExt && briefChk.hasTeamHead && briefChk.hasEmptyDay && briefChk.hasIron && briefChk.hasVac && briefChk.teamsN > 0 && briefChk.waLen > 200;
   ok(passBrief,
-    `Team-manager brief passes Outlook/Word/WhatsApp audit (${briefChk.teamsN} managers, ${briefChk.totEmpty} per-day empty cells, 0 isolates, 0 emojis, 0 unsafe CSS)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
+    `Executive brief passes Outlook/Word/WhatsApp + brevity audit (${briefChk.teamsN} managers, ${briefChk.trCount} rows, ${Math.round(briefChk.len/1024)}KB, ${briefChk.waLines} WA lines, 0 extensions/moves, 0 isolates/emojis)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
 
   // Open interactive Team-Manager modal & verify screenshot-ready cards + per-manager WhatsApp buttons
   await p.click('#wfRepMenu [data-wrep="view"]');

@@ -6425,14 +6425,13 @@ function renderWfIntervals(){
       +`<span class="wfIvBad">−${w.peak}</span><span class="mini">(${hU(w.repHrsDef)})</span>`
       +`<span class="mini" style="margin-inline-start:auto">${esc(t("wfIvSurp"))}</span> ${surpTxt}</summary>`
       +`<div class="wfIvDet">`
-      +`<div class="wfIvCol"><h4>${esc(t("wfIvColMove"))}</h4>${li(w.moves,m=>`<li><b>${esc(m.name)}</b> <small>(${esc(m.team)})</small> <span dir="ltr">${m.from} → ${m.to}</span></li>`)}</div>`
       +`<div class="wfIvCol"><h4>${esc(t("wfIvColRec"))}</h4>${li(w.recs,r=>`<li><b>${esc(r.name)}</b> <small>(${esc(r.team)})</small> · ${hU(r.hrs,true)}</li>`)}</div>`
       +`<div class="wfIvCol"><h4>${esc(t("wfIvColVac"))}</h4>${li(w.vacs,v=>`<li><b>${esc(v.name)}</b> <small>(${esc(v.team)})</small> · ${hU(v.hrs)} <span dir="ltr">(${v.sh})</span></li>`)}</div>`
       +`</div></details>`;
   }).join("");
 }
 /* ============ WEEKLY SCHEDULE OPTIMIZATION BRIEF — TEAM-MANAGER CENTRIC & OUTLOOK/WORD-SAFE ============ */
-const WF_REP_SECS=[["ironChg","wfSecIron"],["rec","wfSecEmpty"],["opt","wfSecOpt"],["vac","wfSecVac"],["fri","wfSecFri"]];
+const WF_REP_SECS=[["ironChg","wfSecIron"],["rec","wfSecEmpty"],["vac","wfSecVac"],["fri","wfSecFri"]];
 function wfRepSecs(){ const s=state.settings.wfRepSec||{}; return WF_REP_SECS.map(x=>x[0]).filter(k=>k in s?s[k]!==false:true); }
 function renderWfRepMenu(){
   const m=document.getElementById("wfRepMenu"); if(!m) return;
@@ -6464,7 +6463,7 @@ function wfTeamBriefData(){
   const pass=n=>wfPass(metaOf(n));
   const active=n=>(state.rosterMeta.has(n)||(state.iron&&state.iron.emps.has(n)))&&!repLeft(n,wk);
   const byTeam=new Map();
-  const getT=nm=>{ const k=(nm||"").trim()||noTeam; if(!byTeam.has(k)) byTeam.set(k,{team:k,ironChg:[],empty:[],short:[],opt:[],vac:[],friDue:[],friBoth:[],friExtra:[]}); return byTeam.get(k); };
+  const getT=nm=>{ const k=(nm||"").trim()||noTeam; if(!byTeam.has(k)) byTeam.set(k,{team:k,ironChg:[],empty:[],short:[],vac:[],friDue:[],friBoth:[],friExtra:[]}); return byTeam.get(k); };
   // Build per-(rep, day) maps so empty cells, short shifts, over-iron on surplus days & shift extensions are NEVER masked by weekly sums
   const schMap=new Map(), vacMap=new Map(), stMap=new Map();
   for(const r of state.schedRows){
@@ -6474,10 +6473,7 @@ function wfTeamBriefData(){
   for(const v of state.vacations||[]){ if(!wkSet.has(v.ds)||!pass(v.name)) continue; vacMap.set(v.name+"|"+v.di,v); }
   for(const u of state.unallocRows||[]){ if(!wkSet.has(u.ds)||!u.status||!pass(u.name)) continue; stMap.set(u.name+"|"+u.di,u); }
   const redSlots=A?A.redSlots:new Map(), dayHr=A?A.dayHr:new Map();
-  const hasAnyRed=A&&A.windows.length>0;
-  const mins=x=>{ const[a,b]=String(x).split(":").map(Number); return a*60+b; }, toTm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
   const dayEmptyCnt=Array(6).fill(0), dayEmptyHrs=Array(6).fill(0);
-  const seenOpt=new Set();
   if(state.iron&&wk){
     for(const [n,e] of state.iron.emps){
       if(!pass(n)||!active(n)) continue;
@@ -6504,76 +6500,36 @@ function wfTeamBriefData(){
           const redHrs=r1(Math.min(ironH-schH,hits.length*0.5)), redWin=hits.length?hits[0]+"-"+addHalf(hits[hits.length-1]):"";
           T.short.push({name:n,di,day:dS[di],schSh,ironSh,diffH:r1(ironH-schH),redHrs,redWin});
         }
-        // 3) OVER-IRON ON A GREEN/BALANCED DAY -> suggest moving extra hours to a deficit day
-        const hr=dayHr.get(di);
-        if(hasAnyRed&&schH>ironH+0.5&&(!hr||hr.peakDef<2)){
-          const k="ov|"+n+"|"+di; if(!seenOpt.has(k)){ seenOpt.add(k);
-            T.opt.push({kind:"over",name:n,di,day:dS[di],schSh,ironSh:ironSh||"—",extraH:r1(schH-ironH),redHrs:r1(schH-ironH)}); }
-        }
-        // 4) EXTEND SHIFT (+1-2h directly into an adjacent red deficit window)
-        if(sc&&sc.rows.length===1&&schH>0&&schH<=8.5&&hr&&hr.peakDef>=1){
-          const r0=sc.rows[0]; if(r0.s&&r0.e){
-            const sM=mins(r0.s), eM=mins(r0.e), dStart=state.settings.dayStart*60, dEnd=(di===5?state.settings.friEnd:state.settings.dayEnd)*60;
-            let best=null;
-            for(const addM of [60,120]){
-              if(eM+addM<=dEnd&&schH+addM/60<=10){
-                const ex=halfHoursBetween(r0.e,toTm(eM+addM)).filter(x=>redSlots.has(di+"|"+x));
-                if(ex.length>=2&&(!best||ex.length>best.hits)) best={from:r0.s+"-"+r0.e,to:r0.s+"-"+toTm(eM+addM),addH:addM/60,hits:ex.length};
-              }
-              if(sM-addM>=dStart&&schH+addM/60<=10){
-                const ex=halfHoursBetween(toTm(sM-addM),r0.s).filter(x=>redSlots.has(di+"|"+x));
-                if(ex.length>=2&&(!best||ex.length>best.hits)) best={from:r0.s+"-"+r0.e,to:toTm(sM-addM)+"-"+r0.e,addH:addM/60,hits:ex.length};
-              }
-            }
-            if(best){
-              const k="ex|"+n+"|"+di; if(!seenOpt.has(k)){ seenOpt.add(k);
-                T.opt.push({kind:"ext",name:n,di,day:dS[di],from:best.from,to:best.to,addH:best.addH,redHrs:r1(best.hits*0.5)}); }
-            }
-          }
-        }
       }
     }
   }
-  // 5) Slide ±2h moves from surplus -> deficit windows (grouped by manager)
+  // 3) Vacations hitting red deficit windows (+ Friday-swap hint) & Friday rotation
   if(A){
-    for(const w of A.windows){
-      for(const mv of (w.moves||[]).slice(0,3)){
-        const T=getT(mv.team), k="mv|"+mv.name+"|"+w.di;
-        if(!seenOpt.has(k)){ seenOpt.add(k);
-          T.opt.push({kind:"move",name:mv.name,di:w.di,day:dS[w.di],from:wfPlain(mv.from),to:wfPlain(mv.to),redHrs:r1(mv.gain*0.5)}); }
-      }
-    }
-    // 6) Vacations hitting red deficit windows (+ Friday-swap hint)
     const friExtraSet=new Set((A.fri.extra||[]).map(x=>x.name));
     for(const c of A.vac.cancelCands||[]){
       const T=getT(c.team);
       T.vac.push({name:c.name,di:c.di,day:c.day,redHrs:c.redHrs,win:wfPlain(c.win),sh:wfPlain(c.sh),friSwap:friExtraSet.has(c.name)});
     }
-    // 7) Friday rotation & extra candidates (grouped by manager)
     for(const n of A.fri.due||[]){ const T=getT(A.fri.metaOf(n).team); T.friDue.push({name:n,st:A.fri.stFri.get(n)||""}); }
     for(const n of A.fri.both||[]){ const T=getT(A.fri.metaOf(n).team); T.friBoth.push({name:n}); }
     for(const x of A.fri.extra||[]){ const T=getT(x.team); T.friExtra.push(x); }
   }
-  // 8) Iron changes vs prior week (grouped by manager)
+  // 4) Iron changes vs prior week (grouped by manager)
   if(C&&C.list){
     for(const x of C.list){
       const tm=(state.rosterMeta.get(x.n)||{}).team||x.t||noTeam, T=getT(tm);
       T.ironChg.push(x);
     }
   }
-  // Sort inside each team by day (Sun->Fri) & keep extensions concise (top 4 per team)
+  // Sort inside each team by day (Sun->Fri)
   const teams=[];
   for(const T of byTeam.values()){
     T.ironChg.sort((a,b)=>a.dh-b.dh);
     T.empty.sort((a,b)=>a.di-b.di||b.redHrs-a.redHrs);
     T.short.sort((a,b)=>a.di-b.di||b.redHrs-a.redHrs||b.diffH-a.diffH);
     T.vac.sort((a,b)=>a.di-b.di||b.redHrs-a.redHrs);
-    // Keep moves & over-iron first, cap pure extensions to top 4 highest-impact per team so list stays razor-sharp
-    const mvs=T.opt.filter(x=>x.kind!=="ext").sort((a,b)=>a.di-b.di||b.redHrs-a.redHrs);
-    const exts=T.opt.filter(x=>x.kind==="ext").sort((a,b)=>b.redHrs-a.redHrs||a.di-b.di).slice(0,4).sort((a,b)=>a.di-b.di);
-    T.opt=[...mvs,...exts].sort((a,b)=>a.di-b.di);
-    T.cnt=T.ironChg.length+T.empty.length+T.short.length+T.vac.length+T.opt.length+T.friDue.length+T.friBoth.length+T.friExtra.length;
-    T.score=T.empty.length*5+T.ironChg.filter(x=>x.dh<-0.1).length*4+T.vac.length*4+T.short.length*3+T.friDue.length*3+T.opt.length*2+T.friExtra.length;
+    T.cnt=T.ironChg.length+T.empty.length+T.short.length+T.vac.length+T.friDue.length+T.friBoth.length+T.friExtra.length;
+    T.score=T.empty.length*5+T.ironChg.filter(x=>x.dh<-0.1).length*4+T.vac.length*4+T.short.length*3+T.friDue.length*3+T.friExtra.length;
     if(T.cnt>0) teams.push(T);
   }
   teams.sort((a,b)=>b.score-a.score||a.team.localeCompare(b.team,"he"));
@@ -6590,82 +6546,79 @@ function wfTeamBriefData(){
   const chgDrops=C?C.list.filter(x=>x.dh<-0.1||x.kinds.includes("del")||x.kinds.includes("move")).length:0;
   return {wk,dates,A,W,C,teams,days,totEmpty,totEmptyH,chgDrops};
 }
-/* Compact per-rep rollup preserving EVERY day (cuts 5 repetitive rows for 1 rep into 1 sharp scannable line) */
+/* Compact per-rep rollups preserving EVERY day (cuts verbose multi-day walls into crisp 1-line executive recs) */
+function wfDaySpan(dis){
+  const dS=t("daysShort"), u=[...new Set(dis)].sort((a,b)=>a-b), out=[];
+  for(let i=0;i<u.length;){
+    let j=i; while(j+1<u.length&&u[j+1]===u[j]+1) j++;
+    out.push(j-i>=2?`${dS[u[i]]}-${dS[u[j]]}`:j>i?`${dS[u[i]]}, ${dS[u[j]]}`:dS[u[i]]);
+    i=j+1;
+  }
+  return out.join(", ");
+}
+function wfPackEmpty(list){
+  const m=new Map(), r1=v=>Math.round(v*10)/10;
+  for(const e of list){ const o=m.get(e.name)||{name:e.name,dis:[],totH:0,redH:0};
+    o.dis.push(e.di); o.totH=r1(o.totH+e.ironH); o.redH=r1(o.redH+e.redHrs); m.set(e.name,o); }
+  return [...m.values()].sort((a,b)=>b.redH-a.redH||b.totH-a.totH);
+}
 function wfPackShort(list){
   const m=new Map(), r1=v=>Math.round(v*10)/10;
-  for(const s of list){ const o=m.get(s.name)||{name:s.name,days:[],totH:0,redH:0};
-    o.days.push(s); o.totH=r1(o.totH+s.diffH); o.redH=r1(o.redH+s.redHrs); m.set(s.name,o); }
+  for(const s of list){ const o=m.get(s.name)||{name:s.name,dis:[],days:[],totH:0,redH:0};
+    o.dis.push(s.di); o.days.push(s); o.totH=r1(o.totH+s.diffH); o.redH=r1(o.redH+s.redHrs); m.set(s.name,o); }
   return [...m.values()].sort((a,b)=>b.redH-a.redH||b.totH-a.totH);
 }
 function wfPackVac(list){
   const m=new Map(), r1=v=>Math.round(v*10)/10;
-  for(const v of list){ const o=m.get(v.name)||{name:v.name,days:[],redH:0,friSwap:false};
-    o.days.push(v); o.redH=r1(o.redH+v.redHrs); if(v.friSwap) o.friSwap=true; m.set(v.name,o); }
+  for(const v of list){ const o=m.get(v.name)||{name:v.name,dis:[],days:[],redH:0,friSwap:false};
+    o.dis.push(v.di); o.days.push(v); o.redH=r1(o.redH+v.redHrs); if(v.friSwap) o.friSwap=true; m.set(v.name,o); }
   return [...m.values()].sort((a,b)=>b.redH-a.redH);
 }
-/* Clean plain-text WhatsApp message for ONE team manager (or all managers) — zero broken Unicode, ready to paste */
+/* Clean plain-text WhatsApp message for ONE team manager — ultra-short, actionable recommendations only */
 function wfTeamWhatsApp(T,wkLbl,onSet){
   const rtl=lang==="he", dS=t("daysShort"), lines=[];
-  const clean=s=>wfPlain(s);
-  const hTxt=v=>clean(hU(v));
-  lines.push(rtl?`היי ${T.team},`:`Hi ${T.team},`);
-  lines.push(rtl?`ריכוז נקודות לסידור ${clean(wkLbl)}:` : `Roster action items for ${clean(wkLbl)}:`);
-  const arr=" -> ";
+  const clean=s=>wfPlain(s), hTxt=v=>clean(hU(v)), arr=" -> ";
+  const vacFriNames=new Set(onSet.has("vac")?T.vac.filter(v=>v.friSwap).map(v=>v.name):[]);
+  const extraOnly=T.friExtra.filter(x=>!vacFriNames.has(x.name));
+  lines.push(rtl?`היי ${T.team}, נקודות לסידור ${clean(wkLbl)}:` : `Hi ${T.team}, roster notes for ${clean(wkLbl)}:`);
   if(onSet.has("ironChg")&&T.ironChg.length){
-    lines.push("",rtl?"*שינויי ברזל מול שבוע קודם:*":"*Iron changes vs prior week:*");
+    lines.push("",rtl?"*שינוי ברזל:*":"*Iron changes:*");
     T.ironChg.forEach(x=>{
-      const det=x.days.length?x.days.map(d=>`${dS[d.di]}: ${clean(d.from||"-")}${arr}${clean(d.to||"-")}`).join(" | "):clean(t("ic_"+x.kinds[0]));
-      const dh=(x.dh>0?"+":"")+hTxt(x.dh);
-      lines.push(`• ${x.n} - ${det} (${dh})`);
+      const det=x.days.length?x.days.map(d=>`${dS[d.di]} ${clean(d.from||"-")}${arr}${clean(d.to||"-")}`).join(" | "):clean(t("ic_"+x.kinds[0]));
+      lines.push(`• ${x.n} (${(x.dh>0?"+":"")+hTxt(x.dh)}) - ${det}`);
     });
   }
-  if(onSet.has("rec")&&(T.empty.length||T.short.length)){
-    if(T.empty.length){
-      lines.push("",rtl?"*משבצות ריקות לתיקוף ברזל (פר יום):*":"*Empty cells to verify vs iron (per day):*");
-      T.empty.forEach(e=>lines.push(`• ${e.day}: ${e.name} (${rtl?"ברזל":"iron"} ${e.ironSh}${e.redHrs>0?(rtl?`, מכסה ${hTxt(e.redHrs)} בחוסר`:`, covers ${hTxt(e.redHrs)} short`):""})`));
-    }
-    if(T.short.length){
-      lines.push("",rtl?"*משמרות קצרות מברזל (גירוד שעות):*":"*Shifts shorter than iron (recoverable hours):*");
-      wfPackShort(T.short).forEach(p=>{
-        const ds=p.days.map(s=>`${s.day} (${s.schSh} ${rtl?"מול":"vs"} ${s.ironSh})`).join(", ");
-        lines.push(`• ${p.name} - ${rtl?"חסר":"short"} ${hTxt(p.totH)}: ${ds}${p.redH>0?(rtl?` [${hTxt(p.redH)} בחוסר]`:` [${hTxt(p.redH)} red]`):""}`);
-      });
-    }
+  if(onSet.has("rec")&&T.empty.length){
+    lines.push("",rtl?"*משבצות ריקות (לתיקוף):*":"*Empty cells (verify):*");
+    wfPackEmpty(T.empty).forEach(p=>lines.push(`• ${p.name} (${wfDaySpan(p.dis)} · ${hTxt(p.totH)})`));
   }
-  if(onSet.has("opt")&&T.opt.length){
-    lines.push("",rtl?"*הזזות, הארכות ומעל ברזל:*":"*Moves, shift extensions & over-iron:*");
-    T.opt.forEach(o=>{
-      if(o.kind==="move") lines.push(`• ${o.day}: ${o.name} - ${rtl?"הזזה מעודף לחוסר":"slide"} ${o.from} -> ${o.to}`);
-      else if(o.kind==="ext") lines.push(`• ${o.day}: ${o.name} - ${rtl?"הצעת הארכה":"extend"} +${hTxt(o.addH)} (${o.from} -> ${o.to})`);
-      else lines.push(`• ${o.day}: ${o.name} - ${rtl?`+${hTxt(o.extraH)} מעל ברזל ביום ללא חוסר (${o.schSh}) - לבחון העברה ליום חוסר`:`+${hTxt(o.extraH)} over iron on green day (${o.schSh}) - move to deficit day`}`);
-    });
+  if(onSet.has("rec")&&T.short.length){
+    lines.push("",rtl?"*גירוד שעות (מתחת לברזל):*":"*Hour recovery (below iron):*");
+    wfPackShort(T.short).forEach(p=>lines.push(`• ${p.name} (-${hTxt(p.totH)} · ${wfDaySpan(p.dis)})`));
   }
   if(onSet.has("vac")&&T.vac.length){
-    lines.push("",rtl?"*חופשות בימים אדומים:*":"*Vacations hitting red deficit days:*");
-    wfPackVac(T.vac).forEach(p=>{
-      const ds=p.days.map(v=>v.day).join(", ");
-      lines.push(`• ${p.name} (${ds}) - ${hTxt(p.redH)} ${rtl?"בחלון חוסר":"in deficit"}${p.friSwap?(rtl?" · לשאול על שישי אקסטרה":" · ask for Friday extra"):""}`);
-    });
+    lines.push("",rtl?"*חופשות בימים אדומים:*":"*Vacations on deficit days:*");
+    wfPackVac(T.vac).forEach(p=>lines.push(`• ${p.name} (${wfDaySpan(p.dis)})${p.friSwap?(rtl?" - לבדוק שישי אקסטרה":" - ask for Friday extra"):""}`));
   }
-  if(onSet.has("fri")&&(T.friDue.length||T.friBoth.length||T.friExtra.length)){
+  if(onSet.has("fri")&&(T.friDue.length||T.friBoth.length||extraOnly.length)){
     lines.push("",rtl?"*שישי:*":"*Friday:*");
     if(T.friDue.length) lines.push(`• ${rtl?"בתורם ולא שובצו":"Due & unscheduled"}: `+T.friDue.map(x=>x.name+(x.st?` (${x.st})`:"")).join(", "));
-    if(T.friBoth.length) lines.push(`• ${rtl?"פעמיים ברצף":"Two Fridays in a row"}: `+T.friBoth.map(x=>x.name).join(", "));
-    if(T.friExtra.length) lines.push(`• ${rtl?"מועמדים לאקסטרה (חופש אמצע שבוע)":"Extra candidates (mid-week vacation)"}: `+T.friExtra.map(x=>`${x.name} (${rtl?"חופש":"vac"} ${x.days})`).join(", "));
+    if(T.friBoth.length) lines.push(`• ${rtl?"פעמיים ברצף":"Two in a row"}: `+T.friBoth.map(x=>x.name).join(", "));
+    if(extraOnly.length) lines.push(`• ${rtl?"מועמדים לאקסטרה":"Extra candidates"}: `+extraOnly.map(x=>`${x.name} (${x.days})`).join(", "));
   }
-  lines.push("",rtl?"תודה רבה!":"Thanks!");
+  lines.push("",rtl?"תודה!":"Thanks!");
   return lines.join("\n");
 }
 function wfAllWhatsApp(){
-  const D=wfTeamBriefData(), on=new Set(wfRepSecs()), rtl=lang==="he";
+  const D=wfTeamBriefData(), on=new Set(wfRepSecs());
   const wkLbl=D.wk?wfPlain(t("weekOpt",{w:isoWeek(D.wk),a:fmtDx(D.wk).slice(0,5),b:fmtDx(addDays(D.wk,5)).slice(0,5)})):"";
   const blocks=D.teams.filter(T=>wfTeamHasOn(T,on)).map(T=>wfTeamWhatsApp(T,wkLbl,on));
   return blocks.length?blocks.join("\n\n--------------------\n\n"):t("wfBrEmptyOk");
 }
 function wfTeamHasOn(T,on){
-  return (on.has("ironChg")&&T.ironChg.length)||(on.has("rec")&&(T.empty.length||T.short.length))||(on.has("opt")&&T.opt.length)||(on.has("vac")&&T.vac.length)||(on.has("fri")&&(T.friDue.length||T.friBoth.length||T.friExtra.length));
+  return (on.has("ironChg")&&T.ironChg.length)||(on.has("rec")&&(T.empty.length||T.short.length))||(on.has("vac")&&T.vac.length)||(on.has("fri")&&(T.friDue.length||T.friBoth.length||T.friExtra.length));
 }
-/* 100% Outlook / Gmail / Word / PDF compatible HTML: ZERO emojis, ZERO Unicode isolates (no square boxes!), explicit physical dir/align on every cell */
+/* 100% Outlook / Gmail / Word / PDF compatible Executive Brief: ultra-short, 1 compact row per topic per manager, ZERO emojis/isolates */
 function wfReportHtml(forEmail){
   const rtl=lang==="he", dir=rtl?"rtl":"ltr", align=rtl?"right":"left";
   const RLM=rtl?"\u200F":"";
@@ -6678,77 +6631,80 @@ function wfReportHtml(forEmail){
   const utilP=W.ironTotal>0&&W.sched>0?Math.round(Math.min(1.5,W.sched/W.ironTotal)*100)+"%":"-";
   const recH=A?A.G.rec:0, badDays=A?A.vac.byDay.filter(d=>d.below&&d.n>0).length:0;
   const tdAttr=`dir="${dir}" align="${align}"`;
-  const thS=`padding:6px 8px;border:1px solid #cbd5e1;border-bottom:2px solid #0d2a4d;background-color:#eef3f9;color:#0d2a4d;font-weight:700;font-size:12px;text-align:${align};direction:${dir};font-family:Arial,sans-serif`;
-  const tdS=`padding:5px 8px;border:1px solid #dde5ef;font-size:12px;color:#15263a;text-align:${align};direction:${dir};vertical-align:top;font-family:Arial,sans-serif`;
-  const tbl=(head,rows)=>`<table dir="${dir}" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:4px 0 12px;direction:${dir};font-family:Arial,sans-serif"><thead><tr>${head.map(h=>`<th ${tdAttr} style="${thS}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr style="background-color:${i%2?"#f8fafc":"#ffffff"}">${r.map(c=>`<td ${tdAttr} style="${tdS}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const thS=`padding:5px 7px;border:1px solid #cbd5e1;border-bottom:2px solid #0d2a4d;background-color:#eef3f9;color:#0d2a4d;font-weight:700;font-size:11.5px;text-align:${align};direction:${dir};font-family:Arial,sans-serif`;
+  const tdS=`padding:4px 7px;border:1px solid #dde5ef;font-size:11.5px;color:#15263a;text-align:${align};direction:${dir};vertical-align:top;font-family:Arial,sans-serif`;
   const tag=(txt,bg,fg)=>`<span style="background-color:${bg};color:${fg};font-weight:700;font-size:11px;padding:1px 6px">${esc(txt)}</span>`;
   let body="";
-  // 1) Compact 4-KPI strip (physical Outlook table — zero inline-end / flex)
+  // 1) Compact 4-KPI strip (physical Outlook table)
   const kpis=[
-    [rtl?"ניצול ברזל":"Iron utilization",utilP,recH>0.4?(rtl?`+${hTxt(recH)} להחזרה`:`+${hTxt(recH)} recoverable`):"-",W.ironTotal&&W.sched/W.ironTotal<0.85?"#b91c1c":"#0d2a4d"],
-    [rtl?"משבצות ריקות (פר יום)":"Empty cells (per day)",String(totEmpty),totEmpty?`${hTxt(totEmptyH)} ${rtl?"לתיקוף":"to verify"}`:(rtl?"אין ריקות":"None"),totEmpty?"#b91c1c":"#15803d"],
+    [rtl?"ניצול ברזל":"Iron utilization",utilP,recH>0.4?(rtl?`+${hTxt(recH)} לגירוד`:`+${hTxt(recH)} recoverable`):"-",W.ironTotal&&W.sched/W.ironTotal<0.85?"#b91c1c":"#0d2a4d"],
+    [rtl?"משבצות ריקות":"Empty cells",String(totEmpty),totEmpty?`${hTxt(totEmptyH)} ${rtl?"לתיקוף":"to verify"}`:(rtl?"תקין":"OK"),totEmpty?"#b91c1c":"#15803d"],
     [rtl?"חלונות חוסר":"Short windows",A?String(A.windows.length):"-",A&&A.windows[0]?`${dS[A.windows[0].di]} ${ltr(wfPlain(A.windows[0].from+"-"+A.windows[0].to))} (${ltr("-"+A.windows[0].peak)})`:(rtl?"מכוסה":"Covered"),A&&A.windows.length?"#b91c1c":"#15803d"],
-    [rtl?"חופשות / שינויי ברזל":"Vacations / Iron",A?`${A.vac.totN} ${rtl?"בחופש":"vac"}`:"-",`${chgDrops} ${rtl?"שינויי ברזל":"iron drops"}`+(badDays?` | ${badDays} ${rtl?"ימים אדומים":"red days"}`:""),chgDrops||badDays?"#b91c1c":"#0d2a4d"]
+    [rtl?"חופשות / ברזל":"Vac / Iron",A?`${A.vac.totN} ${rtl?"בחופש":"vac"}`:"-",`${chgDrops} ${rtl?"שינויי ברזל":"iron chg"}`+(badDays?` | ${badDays} ${rtl?"אדומים":"red"}`:""),chgDrops||badDays?"#b91c1c":"#0d2a4d"]
   ];
-  body+=`<table dir="${dir}" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:8px 0 12px;border:1px solid #cbd5e1;direction:${dir}"><tr>`
-    +kpis.map(([l,v,s,c])=>`<td ${tdAttr} width="25%" style="width:25%;padding:8px 10px;border:1px solid #dbe4ee;background-color:#f8fafc;vertical-align:top;text-align:${align};direction:${dir};font-family:Arial,sans-serif"><div style="font-size:11px;color:#5a6b80">${esc(l)}</div><div style="font-size:16px;font-weight:700;color:${c};margin:2px 0">${ltr(v)}</div><div style="font-size:11px;color:#475569">${s}</div></td>`).join("")
+  body+=`<table dir="${dir}" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:6px 0 10px;border:1px solid #cbd5e1;direction:${dir}"><tr>`
+    +kpis.map(([l,v,s,c])=>`<td ${tdAttr} width="25%" style="width:25%;padding:6px 8px;border:1px solid #dbe4ee;background-color:#f8fafc;vertical-align:top;text-align:${align};direction:${dir};font-family:Arial,sans-serif"><div style="font-size:10.5px;color:#5a6b80">${esc(l)}</div><div style="font-size:15px;font-weight:700;color:${c};margin:1px 0">${ltr(v)}</div><div style="font-size:10.5px;color:#475569">${s}</div></td>`).join("")
     +`</tr></table>`;
-  // 2) Ultra-compact 6-day overview table
+  // 2) Ultra-compact 6-day pulse table (4 cols)
   if(days.length){
-    body+=`<p dir="${dir}" align="${align}" style="margin:10px 0 4px;font-size:13px;font-weight:700;color:#0d2a4d;direction:${dir};text-align:${align}">${esc(rtl?"תמונת שבוע פר יום (חוסר, עודף, משבצות ריקות וחופשות)":"Week at a glance (per day)")}</p>`;
-    body+=tbl(
-      [rtl?"יום":"Day",rtl?"שיא חוסר (חלון)":"Peak gap (window)",rtl?"עודף באותו יום":"Same-day surplus",rtl?"משבצות ריקות":"Empty cells",rtl?"חופשות":"Vacations"],
-      days.map(d=>[
-        `<b>${esc(d.day)}</b> ${ltr(d.ddmm)}`,
-        d.peakDef>0?`<b style="color:#b91c1c">${ltr("-"+d.peakDef)}</b> (${ltr(d.peakWin)})`:`<span style="color:#15803d">${esc(rtl?"תקין":"OK")}</span>`,
-        d.surpWin?`<span style="color:#15803d">${ltr(d.surpWin)}</span>`:"-",
-        d.emptyN?`<b style="color:#b91c1c">${d.emptyN}</b> (${esc(hTxt(d.emptyH))})`:"0",
-        d.vacN?`${d.vacN} (${esc(hTxt(d.vacH))})`+(d.below?` <b style="color:#b91c1c">(${esc(rtl?"יום שלילי":"short day")})</b>`:""):"0"
-      ])
-    );
+    const dRows=days.map((d,i)=>`<tr style="background-color:${i%2?"#f8fafc":"#ffffff"}">`
+      +`<td ${tdAttr} style="${tdS}"><b>${esc(d.day)}</b> ${ltr(d.ddmm)}</td>`
+      +`<td ${tdAttr} style="${tdS}">${d.peakDef>0?`<b style="color:#b91c1c">${ltr("-"+d.peakDef)}</b> (${ltr(d.peakWin)})`:`<span style="color:#15803d">${esc(rtl?"תקין":"OK")}</span>`}</td>`
+      +`<td ${tdAttr} style="${tdS}">${d.emptyN?`<b style="color:#b91c1c">${d.emptyN}</b> (${esc(hTxt(d.emptyH))})`:"0"}</td>`
+      +`<td ${tdAttr} style="${tdS}">${d.vacN?`${d.vacN} (${esc(hTxt(d.vacH))})`+(d.below?` <b style="color:#b91c1c">(${esc(rtl?"אדום":"red")})</b>`:""):"0"}</td></tr>`).join("");
+    body+=`<table dir="${dir}" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:4px 0 10px;direction:${dir};font-family:Arial,sans-serif"><thead><tr>`
+      +[rtl?"יום":"Day",rtl?"שיא חוסר (חלון)":"Peak gap",rtl?"ריקות":"Empty",rtl?"חופשות":"Vacations"].map(h=>`<th ${tdAttr} style="${thS}">${esc(h)}</th>`).join("")
+      +`</tr></thead><tbody>${dRows}</tbody></table>`;
   }
-  // 3) Consolidated Action Tables — ONE block per Team Manager
+  // 3) Executive Team-Manager Digest — 1 compact 2-col table per manager (1 row per topic, recommendations only)
   const activeTeams=teams.filter(T=>wfTeamHasOn(T,on));
   if(!activeTeams.length){
-    body+=`<p dir="${dir}" align="${align}" style="margin:10px 0;font-size:13px;color:#15803d;font-weight:700">${esc(t("wfBrEmptyOk"))}</p>`;
+    body+=`<p dir="${dir}" align="${align}" style="margin:8px 0;font-size:12.5px;color:#15803d;font-weight:700">${esc(t("wfBrEmptyOk"))}</p>`;
   }else{
+    const sep=` &nbsp;|&nbsp; `;
+    const borderSide=rtl?"border-right:4px solid #0d2a4d;padding-right:7px":"border-left:4px solid #0d2a4d;padding-left:7px";
     for(const T of activeTeams){
       const rows=[];
-      if(on.has("ironChg")) for(const x of T.ironChg){
-        const det=x.days.length?x.days.map(d=>`${esc(dS[d.di])}: ${ltr(wfPlain((d.from||"-")+" -> "+(d.to||"-")))}`).join("<br>"):esc(t("ic_"+x.kinds[0]));
-        const col=x.dh<-0.1?"#b91c1c":x.dh>0.1?"#15803d":"#6b46c1";
-        rows.push([tag(rtl?"שינוי ברזל":"Iron chg","#f3e8ff","#5b21b6"),"-",`<b>${esc(x.n)}</b>`,`${det} (<b style="color:${col}">${ltr((x.dh>0?"+":"")+hTxt(x.dh))}</b>)`]);
+      const vacFriNames=new Set(on.has("vac")?T.vac.filter(v=>v.friSwap).map(v=>v.name):[]);
+      const extraOnly=T.friExtra.filter(x=>!vacFriNames.has(x.name));
+      if(on.has("ironChg")&&T.ironChg.length){
+        const items=T.ironChg.map(x=>{
+          const det=x.days.length?x.days.map(d=>`${esc(dS[d.di])} ${ltr(wfPlain((d.from||"-")+"->"+(d.to||"-")))}`).join(", "):esc(t("ic_"+x.kinds[0]));
+          const col=x.dh<-0.1?"#b91c1c":x.dh>0.1?"#15803d":"#6b46c1";
+          return `<b>${esc(x.n)}</b> (<b style="color:${col}">${ltr((x.dh>0?"+":"")+hTxt(x.dh))}</b>: ${det})`;
+        }).join("<br>");
+        rows.push([tag(rtl?"שינוי ברזל":"Iron chg","#f3e8ff","#5b21b6"),items]);
       }
-      if(on.has("rec")){
-        for(const e of T.empty) rows.push([tag(rtl?"משבצת ריקה":"Empty cell","#fdecec","#a51c1c"),`<b>${esc(e.day)}</b>`,`<b>${esc(e.name)}</b>`,
-          `${esc(rtl?"ברזל":"Iron")} ${ltr(e.ironSh)} (${esc(hTxt(e.ironH))})`+(e.redHrs>0?` - <b style="color:#b91c1c">${esc(rtl?"מכסה":"covers")} ${esc(hTxt(e.redHrs))} ${esc(rtl?"בחוסר":"short")}</b>`:"")]);
-        for(const p of wfPackShort(T.short)) rows.push([tag(rtl?"גירוד שעות":"Short shifts","#fff6e0","#7a4f00"),`<b>${esc(p.days.map(s=>s.day).join(", "))}</b>`,`<b>${esc(p.name)}</b>`,
-          `${esc(rtl?"חסר":"Short")} <b style="color:#b91c1c">${esc(hTxt(p.totH))}</b>: ${p.days.map(s=>`${esc(s.day)} ${ltr(s.schSh)}/${ltr(s.ironSh)}`).join(" | ")}`+(p.redH>0?` - <b>${esc(hTxt(p.redH))} ${esc(rtl?"בחוסר":"red")}</b>`:"")]);
+      if(on.has("rec")&&T.empty.length){
+        const items=wfPackEmpty(T.empty).map(p=>`<b>${esc(p.name)}</b> (${esc(wfDaySpan(p.dis))} · ${esc(hTxt(p.totH))})`).join(sep);
+        rows.push([tag(rtl?"משבצות ריקות":"Empty cells","#fdecec","#a51c1c"),items]);
       }
-      if(on.has("opt")) for(const o of T.opt){
-        if(o.kind==="move") rows.push([tag(rtl?"הזזה":"Slide","#eaf4fd","#0d4f8b"),`<b>${esc(o.day)}</b>`,`<b>${esc(o.name)}</b>`,`${esc(rtl?"הזזה מעודף לחוסר:":"Slide:")} ${ltr(o.from+" -> "+o.to)}`]);
-        else if(o.kind==="ext") rows.push([tag(rtl?"הארכה":"Extend","#eaf4fd","#0d4f8b"),`<b>${esc(o.day)}</b>`,`<b>${esc(o.name)}</b>`,`${esc(rtl?"הצעת הארכה":"Extend")} ${ltr("+"+hTxt(o.addH))}: ${ltr(o.from+" -> "+o.to)} (${esc(rtl?"חלון אדום":"red window")})`]);
-        else rows.push([tag(rtl?"מעל ברזל":"Over iron","#eaf7f0","#0f6b43"),`<b>${esc(o.day)}</b>`,`<b>${esc(o.name)}</b>`,`${ltr("+"+hTxt(o.extraH))} ${esc(rtl?"מעל ברזל ביום ללא חוסר":"over iron on green day")} (${ltr(o.schSh)}) - ${esc(rtl?"לבחון העברה ליום חוסר":"shift to deficit day")}`]);
+      if(on.has("rec")&&T.short.length){
+        const items=wfPackShort(T.short).map(p=>`<b>${esc(p.name)}</b> (<b style="color:#b91c1c">-${esc(hTxt(p.totH))}</b> · ${esc(wfDaySpan(p.dis))})`).join(sep);
+        rows.push([tag(rtl?"גירוד שעות":"Recover hrs","#fff6e0","#7a4f00"),items]);
       }
-      if(on.has("vac")) for(const p of wfPackVac(T.vac)){
-        rows.push([tag(rtl?"חופשה":"Vacation","#fdecec","#a51c1c"),`<b>${esc(p.days.map(v=>v.day).join(", "))}</b>`,`<b>${esc(p.name)}</b>`,
-          `<b style="color:#b91c1c">${esc(hTxt(p.redH))}</b> ${esc(rtl?"בחלון חוסר":"in deficit")}`+(p.friSwap?` | <b>${esc(rtl?"לבדוק שישי אקסטרה":"Ask for Friday extra")}</b>`:"")]);
+      if(on.has("vac")&&T.vac.length){
+        const items=wfPackVac(T.vac).map(p=>`<b>${esc(p.name)}</b> (${esc(wfDaySpan(p.dis))}${p.friSwap?` · <b>${esc(rtl?"שישי אקסטרה":"Fri extra")}</b>`:""})`).join(sep);
+        rows.push([tag(rtl?"חופשות אדומות":"Red vacs","#fdecec","#a51c1c"),items]);
       }
-      if(on.has("fri")){
-        if(T.friDue.length) rows.push([tag(rtl?"שישי":"Friday","#fdecec","#a51c1c"),`<b>${esc(dS[5])}</b>`,esc(T.friDue.map(x=>x.name).join(", ")),esc(rtl?"בתורם לשישי ולא שובצו":"Due by Friday rotation, unscheduled")]);
-        if(T.friBoth.length) rows.push([tag(rtl?"שישי":"Friday","#fff6e0","#7a4f00"),`<b>${esc(dS[5])}</b>`,esc(T.friBoth.map(x=>x.name).join(", ")),esc(rtl?"שובצו שני ימי שישי ברצף":"Scheduled two Fridays in a row")]);
-        if(T.friExtra.length) rows.push([tag(rtl?"שישי אקסטרה":"Fri extra","#eaf4fd","#0d4f8b"),`<b>${esc(dS[5])}</b>`,esc(T.friExtra.map(x=>`${x.name} (${x.days})`).join(", ")),esc(rtl?"בחופש אמצע שבוע - מועמדים לאקסטרה בשישי":"Mid-week vacation - extra Friday candidates")]);
+      if(on.has("fri")&&(T.friDue.length||T.friBoth.length||extraOnly.length)){
+        const fp=[];
+        if(T.friDue.length) fp.push(`<b style="color:#b91c1c">${esc(rtl?"בתורם ולא שובצו":"Due")}:</b> ${esc(T.friDue.map(x=>x.name).join(", "))}`);
+        if(T.friBoth.length) fp.push(`<b>${esc(rtl?"פעמיים ברצף":"2x")}:</b> ${esc(T.friBoth.map(x=>x.name).join(", "))}`);
+        if(extraOnly.length) fp.push(`<b>${esc(rtl?"אקסטרה":"Extra")}:</b> ${esc(extraOnly.map(x=>`${x.name} (${x.days})`).join(", "))}`);
+        rows.push([tag(rtl?"שישי":"Friday","#eaf4fd","#0d4f8b"),fp.join("<br>")]);
       }
       if(!rows.length) continue;
-      const borderSide=rtl?"border-right:4px solid #0d2a4d;padding-right:8px":"border-left:4px solid #0d2a4d;padding-left:8px";
-      body+=`<div dir="${dir}" align="${align}" style="margin:14px 0 4px;${borderSide};font-size:14px;font-weight:700;color:#0d2a4d;direction:${dir};text-align:${align};font-family:Arial,sans-serif">${esc(rtl?"מנהלת צוות:":"Team Manager:")} ${esc(T.team)} <span style="font-size:11px;font-weight:400;color:#5a6b80">(${rows.length} ${esc(rtl?"נקודות":"items")})</span></div>`
-        +tbl([rtl?"נושא":"Topic",rtl?"יום":"Day",rtl?"נציג/ה":"Rep",rtl?"פירוט והמלצה":"Action / Detail"],rows);
+      body+=`<div dir="${dir}" align="${align}" style="margin:10px 0 3px;${borderSide};font-size:13px;font-weight:700;color:#0d2a4d;direction:${dir};text-align:${align};font-family:Arial,sans-serif">${esc(rtl?"מנהלת צוות:":"Team Manager:")} ${esc(T.team)}</div>`
+        +`<table dir="${dir}" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:0 0 8px;direction:${dir};font-family:Arial,sans-serif"><tbody>`
+        +rows.map((r,i)=>`<tr style="background-color:${i%2?"#f8fafc":"#ffffff"}"><td ${tdAttr} width="115" style="${tdS};width:115px;white-space:nowrap">${r[0]}</td><td ${tdAttr} style="${tdS}">${r[1]}</td></tr>`).join("")
+        +`</tbody></table>`;
     }
   }
   const title=wfPlain(t("wfRepTitle")), sub=wkLbl+" | "+wfPlain(t("repSub",{d:fmtDx(iso(new Date()))}));
-  const inner=`<div dir="${dir}" align="${align}" style="font-family:Arial,Helvetica,sans-serif;color:#15263a;max-width:780px;line-height:1.45;text-align:${align};direction:${dir}"><h2 dir="${dir}" align="${align}" style="margin:0 0 2px;font-size:17px;color:#0d2a4d;direction:${dir};text-align:${align}">${esc(title)}</h2><p dir="${dir}" align="${align}" style="margin:0 0 10px;font-size:12px;color:#5a6b80;direction:${dir};text-align:${align}">${esc(sub)}</p>${body}</div>`;
+  const inner=`<div dir="${dir}" align="${align}" style="font-family:Arial,Helvetica,sans-serif;color:#15263a;max-width:760px;line-height:1.4;text-align:${align};direction:${dir}"><h2 dir="${dir}" align="${align}" style="margin:0 0 2px;font-size:16px;color:#0d2a4d;direction:${dir};text-align:${align}">${esc(title)}</h2><p dir="${dir}" align="${align}" style="margin:0 0 8px;font-size:11.5px;color:#5a6b80;direction:${dir};text-align:${align}">${esc(sub)}</p>${body}</div>`;
   if(forEmail) return inner;
-  return `<!doctype html><html lang="${lang}" dir="${dir}" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:595.3pt 841.9pt;margin:32pt} @page WordSection1{size:595.3pt 841.9pt;margin:32pt;mso-page-orientation:portrait} div.WordSection1{page:WordSection1} body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:8px;color:#15263a;direction:${dir}} table{page-break-inside:auto;border-collapse:collapse} tr{page-break-inside:avoid}</style></head><body dir="${dir}"><div class="WordSection1">${inner}</div></body></html>`;
+  return `<!doctype html><html lang="${lang}" dir="${dir}" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:595.3pt 841.9pt;margin:28pt} @page WordSection1{size:595.3pt 841.9pt;margin:28pt;mso-page-orientation:portrait} div.WordSection1{page:WordSection1} body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:6px;color:#15263a;direction:${dir}} table{page-break-inside:auto;border-collapse:collapse} tr{page-break-inside:avoid}</style></head><body dir="${dir}"><div class="WordSection1">${inner}</div></body></html>`;
 }
 /* Interactive Manager-Grouped Preview Modal (screenshot-ready cards + 1-click WhatsApp per manager + Outlook Email / Word / PDF) */
 function openWfBrief(){
@@ -6775,37 +6731,34 @@ function openWfBrief(){
     +`<span class="mini" style="margin-inline-start:auto">${esc(t("wfBrTeamsN",{n:activeTeams.length}))}</span></div>`;
   const kpiHtml=`<div class="whoStatBar">`
     +`<span><small>${esc(rtl?"ניצול ברזל":"Iron util")}</small><b class="${D.W.ironTotal&&D.W.sched/D.W.ironTotal<0.85?"bad":""}">${esc(utilP)}</b></span>`
-    +`<span><small>${esc(rtl?"משבצות ריקות (פר יום)":"Empty cells (day)")}</small><b class="${D.totEmpty?"bad":"ok"}">${D.totEmpty} (${esc(hTxt(D.totEmptyH))})</b></span>`
+    +`<span><small>${esc(rtl?"משבצות ריקות":"Empty cells")}</small><b class="${D.totEmpty?"bad":"ok"}">${D.totEmpty} (${esc(hTxt(D.totEmptyH))})</b></span>`
     +`<span><small>${esc(rtl?"שעות לגירוד":"Recoverable")}</small><b>${recH>0.4?"+"+esc(hTxt(recH)):"0"}</b></span>`
     +`<span><small>${esc(rtl?"שינויי ברזל / חופשות":"Iron chg / Vac")}</small><b class="${D.chgDrops?"bad":""}">${D.chgDrops} · ${D.A?D.A.vac.totN:0}</b></span></div>`;
-  const dayTbl=!D.days.length?"":`<table class="wfBrDays"><thead><tr><th>${esc(rtl?"יום":"Day")}</th><th>${esc(rtl?"שיא חוסר":"Peak gap")}</th><th>${esc(rtl?"עודף":"Surplus")}</th><th>${esc(rtl?"ריקות":"Empty")}</th><th>${esc(rtl?"חופשות":"Vacations")}</th></tr></thead><tbody>`
-    +D.days.map(d=>`<tr><td><b>${esc(d.day)}</b> <span dir="ltr">${esc(d.ddmm)}</span></td><td>${d.peakDef>0?`<b style="color:var(--crimson)" dir="ltr">-${d.peakDef}</b> <small dir="ltr">(${esc(d.peakWin)})</small>`:`<span style="color:var(--emerald)">✓</span>`}</td><td>${d.surpWin?`<span style="color:var(--emerald)" dir="ltr">${esc(d.surpWin)}</span>`:"—"}</td><td>${d.emptyN?`<b style="color:var(--crimson)">${d.emptyN}</b> <small>(${esc(hTxt(d.emptyH))})</small>`:"0"}</td><td>${d.vacN?`${d.vacN} <small>(${esc(hTxt(d.vacH))})</small>${d.below?` <b style="color:var(--crimson)">●</b>`:""}`:"0"}</td></tr>`).join("")+`</tbody></table>`;
+  const dayTbl=!D.days.length?"":`<table class="wfBrDays"><thead><tr><th>${esc(rtl?"יום":"Day")}</th><th>${esc(rtl?"שיא חוסר":"Peak gap")}</th><th>${esc(rtl?"ריקות":"Empty")}</th><th>${esc(rtl?"חופשות":"Vacations")}</th></tr></thead><tbody>`
+    +D.days.map(d=>`<tr><td><b>${esc(d.day)}</b> <span dir="ltr">${esc(d.ddmm)}</span></td><td>${d.peakDef>0?`<b style="color:var(--crimson)" dir="ltr">-${d.peakDef}</b> <small dir="ltr">(${esc(d.peakWin)})</small>`:`<span style="color:var(--emerald)">✓</span>`}</td><td>${d.emptyN?`<b style="color:var(--crimson)">${d.emptyN}</b> <small>(${esc(hTxt(d.emptyH))})</small>`:"0"}</td><td>${d.vacN?`${d.vacN} <small>(${esc(hTxt(d.vacH))})</small>${d.below?` <b style="color:var(--crimson)">●</b>`:""}`:"0"}</td></tr>`).join("")+`</tbody></table>`;
   const teamCards=!activeTeams.length?`<p class="mini" style="color:var(--emerald);font-weight:700">✓ ${esc(t("wfBrEmptyOk"))}</p>`:activeTeams.map((T,idx)=>{
+    const vacFriNames=new Set(on.has("vac")?T.vac.filter(v=>v.friSwap).map(v=>v.name):[]);
+    const extraOnly=T.friExtra.filter(x=>!vacFriNames.has(x.name));
     const sumP=[];
     if(on.has("ironChg")&&T.ironChg.length) sumP.push(`${T.ironChg.length} ${rtl?"ברזל":"iron"}`);
     if(on.has("rec")&&T.empty.length) sumP.push(`${T.empty.length} ${rtl?"ריקות":"empty"}`);
-    if(on.has("rec")&&T.short.length) sumP.push(`${T.short.length} ${rtl?"קצרות":"short"}`);
-    if(on.has("opt")&&T.opt.length) sumP.push(`${T.opt.length} ${rtl?"הזזה/הארכה":"opt"}`);
-    if(on.has("vac")&&T.vac.length) sumP.push(`${T.vac.length} ${rtl?"חופשות":"vac"}`);
-    if(on.has("fri")&&(T.friDue.length+T.friBoth.length+T.friExtra.length)) sumP.push(`${rtl?"שישי":"Fri"}`);
+    if(on.has("rec")&&T.short.length) sumP.push(`${wfPackShort(T.short).length} ${rtl?"גירוד":"short"}`);
+    if(on.has("vac")&&T.vac.length) sumP.push(`${wfPackVac(T.vac).length} ${rtl?"חופשות":"vac"}`);
+    if(on.has("fri")&&(T.friDue.length+T.friBoth.length+extraOnly.length)) sumP.push(`${rtl?"שישי":"Fri"}`);
     const secs=[];
     if(on.has("ironChg")&&T.ironChg.length) secs.push(`<div class="wfTmSec"><span class="wfTmTag info">${esc(t("wfSecIron"))}</span><ul>`
-      +T.ironChg.map(x=>`<li><b>${esc(x.n)}</b> — ${x.days.length?x.days.map(d=>`${esc(dS[d.di])}: <span dir="ltr">${esc(d.from||"-")} → ${esc(d.to||"-")}</span>`).join(" · "):esc(t("ic_"+x.kinds[0]))} (<b dir="ltr" style="color:${x.dh<-0.1?"var(--crimson)":"var(--emerald)"}">${(x.dh>0?"+":"")+esc(hTxt(x.dh))}</b>)</li>`).join("")+`</ul></div>`);
-    if(on.has("rec")&&T.empty.length) secs.push(`<div class="wfTmSec"><span class="wfTmTag bad">${esc(rtl?"משבצות ריקות לתיקוף (פר יום)":"Empty cells (per day)")}</span><ul>`
-      +T.empty.map(e=>`<li><b>${esc(e.day)}: ${esc(e.name)}</b> — ${esc(rtl?"ברזל":"iron")} <span dir="ltr">${esc(e.ironSh)}</span> (${esc(hTxt(e.ironH))})${e.redHrs>0?` · <b style="color:var(--crimson)">${esc(rtl?"מכסה":"covers")} ${esc(hTxt(e.redHrs))} ${esc(rtl?"בחוסר":"short")}</b>`:""}</li>`).join("")+`</ul></div>`);
-    if(on.has("rec")&&T.short.length) secs.push(`<div class="wfTmSec"><span class="wfTmTag warn">${esc(rtl?"משמרות קצרות מברזל (גירוד)":"Short shifts vs iron")}</span><ul>`
-      +wfPackShort(T.short).map(p=>`<li><b>${esc(p.name)}</b> (<b style="color:var(--crimson)">-${esc(hTxt(p.totH))}</b>) — ${p.days.map(s=>`${esc(s.day)} <span dir="ltr">${esc(s.schSh)}/${esc(s.ironSh)}</span>`).join(" · ")}${p.redH>0?` · <b>${esc(hTxt(p.redH))} ${esc(rtl?"בחוסר":"red")}</b>`:""}</li>`).join("")+`</ul></div>`);
-    if(on.has("opt")&&T.opt.length) secs.push(`<div class="wfTmSec"><span class="wfTmTag info">${esc(t("wfSecOpt"))}</span><ul>`
-      +T.opt.map(o=>o.kind==="move"?`<li><b>${esc(o.day)}: ${esc(o.name)}</b> — ${esc(rtl?"הזזה מעודף לחוסר":"slide")} <span dir="ltr">${esc(o.from)} → ${esc(o.to)}</span></li>`
-        :o.kind==="ext"?`<li><b>${esc(o.day)}: ${esc(o.name)}</b> — ${esc(rtl?"הצעת הארכה":"extend")} <b dir="ltr">+${esc(hTxt(o.addH))}</b> (<span dir="ltr">${esc(o.from)} → ${esc(o.to)}</span>)</li>`
-        :`<li><b>${esc(o.day)}: ${esc(o.name)}</b> — <b style="color:var(--emerald)" dir="ltr">+${esc(hTxt(o.extraH))}</b> ${esc(rtl?"מעל ברזל ביום ללא חוסר":"over iron on green day")} (<span dir="ltr">${esc(o.schSh)}</span>) — ${esc(rtl?"לבחון העברה ליום חוסר":"move to deficit day")}</li>`).join("")+`</ul></div>`);
+      +T.ironChg.map(x=>`<li><b>${esc(x.n)}</b> (<b dir="ltr" style="color:${x.dh<-0.1?"var(--crimson)":"var(--emerald)"}">${(x.dh>0?"+":"")+esc(hTxt(x.dh))}</b>) — ${x.days.length?x.days.map(d=>`${esc(dS[d.di])} <span dir="ltr">${esc(d.from||"-")}→${esc(d.to||"-")}</span>`).join(", "):esc(t("ic_"+x.kinds[0]))}</li>`).join("")+`</ul></div>`);
+    if(on.has("rec")&&T.empty.length) secs.push(`<div class="wfTmSec"><span class="wfTmTag bad">${esc(rtl?"משבצות ריקות":"Empty cells")}</span><ul>`
+      +wfPackEmpty(T.empty).map(p=>`<li><b>${esc(p.name)}</b> — ${esc(wfDaySpan(p.dis))} (${esc(hTxt(p.totH))})</li>`).join("")+`</ul></div>`);
+    if(on.has("rec")&&T.short.length) secs.push(`<div class="wfTmSec"><span class="wfTmTag warn">${esc(rtl?"גירוד שעות":"Recover hours")}</span><ul>`
+      +wfPackShort(T.short).map(p=>`<li><b>${esc(p.name)}</b> (<b style="color:var(--crimson)">-${esc(hTxt(p.totH))}</b> · ${esc(wfDaySpan(p.dis))})</li>`).join("")+`</ul></div>`);
     if(on.has("vac")&&T.vac.length) secs.push(`<div class="wfTmSec"><span class="wfTmTag bad">${esc(t("wfSecVac"))}</span><ul>`
-      +wfPackVac(T.vac).map(p=>`<li><b>${esc(p.name)}</b> (${esc(p.days.map(v=>v.day).join(", "))}) — <b style="color:var(--crimson)">${esc(hTxt(p.redH))}</b> ${esc(rtl?"בחלון חוסר":"in deficit")}${p.friSwap?` · <b>${esc(rtl?"לשאול על שישי אקסטרה":"ask for Friday extra")}</b>`:""}</li>`).join("")+`</ul></div>`);
-    if(on.has("fri")&&(T.friDue.length||T.friBoth.length||T.friExtra.length)){
+      +wfPackVac(T.vac).map(p=>`<li><b>${esc(p.name)}</b> (${esc(wfDaySpan(p.dis))})${p.friSwap?` · <b>${esc(rtl?"לשאול על שישי אקסטרה":"ask for Friday extra")}</b>`:""}</li>`).join("")+`</ul></div>`);
+    if(on.has("fri")&&(T.friDue.length||T.friBoth.length||extraOnly.length)){
       const fl=[];
       if(T.friDue.length) fl.push(`<li><b>${esc(rtl?"בתורם ולא שובצו":"Due & unscheduled")}:</b> ${esc(T.friDue.map(x=>x.name+(x.st?` (${x.st})`:"")).join(", "))}</li>`);
       if(T.friBoth.length) fl.push(`<li><b>${esc(rtl?"פעמיים ברצף":"Two in a row")}:</b> ${esc(T.friBoth.map(x=>x.name).join(", "))}</li>`);
-      if(T.friExtra.length) fl.push(`<li><b>${esc(rtl?"מועמדים לאקסטרה (חופש אמצע שבוע)":"Extra candidates")}:</b> ${esc(T.friExtra.map(x=>`${x.name} (${x.days})`).join(", "))}</li>`);
+      if(extraOnly.length) fl.push(`<li><b>${esc(rtl?"מועמדים לאקסטרה":"Extra candidates")}:</b> ${esc(extraOnly.map(x=>`${x.name} (${x.days})`).join(", "))}</li>`);
       secs.push(`<div class="wfTmSec"><span class="wfTmTag ok">${esc(t("wfSecFri"))}</span><ul>${fl.join("")}</ul></div>`);
     }
     return `<div class="wfTmCard"><div class="wfTmHead"><b>${esc(T.team)}</b><span class="wfTmStat">${esc(sumP.join(" · "))}</span><button type="button" class="btn ghost" data-brwa="${idx}">${esc(t("wfRepWaTeam"))}</button></div>${secs.join("")}</div>`;
