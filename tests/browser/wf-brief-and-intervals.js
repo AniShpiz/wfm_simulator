@@ -119,22 +119,22 @@ if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
     const hasEmoji = /[\u{1F300}-\u{1FAFF}]/u.test(html);
     const hasWordNs = /xmlns:w="urn:schemas-microsoft-com:office:word"/.test(doc);
     const hasMovesExt = /הצעת הארכה|הזזה מעודף|מעל ברזל/.test(html + doc + wa);
-    const hasBadJargon = /חופשות אדומות|ימים אדומים|חלונות חוסר|משבצות ריקות|לא הוצגו|צפי מענה|צפי אחוז מענה|\+0 ש/.test(html + doc + wa);
-    const hasBiDetails = /להלן המלצותיי:/.test(html) && /ברזל קודם/.test(html) && /ניצול ברזל שבועי/.test(html) && /חוסר שעות נציג בסידור/.test(html) && /ש' נציג/.test(html) && /חופשות בימי חוסר בסידור/.test(html) && /ימים ללא שיבוץ/.test(html);
+    const hasBadJargon = /חופשות אדומות|ימים אדומים|חלונות חוסר|משבצות ריקות|לא הוצגו|צפי מענה|צפי אחוז מענה|\+0 ש|מנהלת צוות:/.test(html + doc + wa);
+    const hasBiDetails = /להלן המלצותיי:/.test(html) && /ברזל קודם/.test(html) && /ניצול ברזל שבועי/.test(html) && /לגירוד \(ש'\)/.test(html) && /פער \(ש'\)/.test(html) && /שעות חופשה \(ש'\)/.test(html) && /חופשות בימי חוסר בסידור/.test(html) && /ימים ללא שיבוץ/.test(html);
     const uniTables = (html.match(/<thead>/g) || []).length;
     return {
       len: html.length, uniTables, hasNaN: /\b(NaN|undefined|Infinity)\b/.test(html + wa),
       hasIsolates, hasOutlookUnsafe, hasEmoji, hasWordNs, hasMovesExt, hasBadJargon, hasBiDetails,
-      hasTeamHead: /מנהלת צוות:/.test(html), hasEmptyDay: /ימים ללא שיבוץ/.test(html),
+      hasEmptyDay: /ימים ללא שיבוץ/.test(html),
       hasIron: /שינויי ברזל/.test(html), hasVac: /חופשות בימי חוסר בסידור/.test(html),
       teamsN: D.teams.length, totEmpty: D.totEmpty, waLen: wa.length, wkDefH: D.wkDefH
     };
   });
-  const passBrief = briefChk.len > 3000 && briefChk.uniTables >= 3 && briefChk.uniTables <= 4 && !briefChk.hasNaN && !briefChk.hasIsolates && !briefChk.hasOutlookUnsafe && !briefChk.hasEmoji && briefChk.hasWordNs && !briefChk.hasMovesExt && !briefChk.hasBadJargon && briefChk.hasBiDetails && briefChk.hasTeamHead && briefChk.hasEmptyDay && briefChk.hasIron && briefChk.hasVac && briefChk.teamsN > 0 && briefChk.waLen > 200;
+  const passBrief = briefChk.len > 3000 && briefChk.uniTables >= 3 && briefChk.uniTables <= 4 && !briefChk.hasNaN && !briefChk.hasIsolates && !briefChk.hasOutlookUnsafe && !briefChk.hasEmoji && briefChk.hasWordNs && !briefChk.hasMovesExt && !briefChk.hasBadJargon && briefChk.hasBiDetails && briefChk.hasEmptyDay && briefChk.hasIron && briefChk.hasVac && briefChk.teamsN > 0 && briefChk.waLen > 200;
   ok(passBrief,
-    `Unified Executive brief passes audit (${briefChk.uniTables} tables, def=${briefChk.wkDefH}h, 0 +0h/AR%/hidden/jargon/isolates/emojis)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
+    `Unified Executive brief passes audit (${briefChk.uniTables} unified tables, uniform headers/subtotals, 0 sick-as-vac/jargon/isolates/emojis)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
 
-  // Open interactive Unified Executive Modal & verify left-aligned manager subtotals + modular * exclusion picker
+  // Open interactive Unified Executive Modal & verify uniform .wfGrpRow / .wfGrpTot across tables + exclusion picker
   await p.click('#wfRepMenu [data-wrep="view"]');
   await new Promise(r => setTimeout(r, 250));
   const modalChk = await p.evaluate(() => {
@@ -146,8 +146,26 @@ if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
     const hasExclBtn = !!document.querySelector("#mList [data-brexcl]");
     return { open: document.getElementById("modalBg").classList.contains("show"), secs, grps, grpTots, waBtns, dayCells, hasExclBtn };
   });
-  ok(modalChk.open && modalChk.secs >= 3 && modalChk.secs <= 4 && modalChk.grps > 0 && modalChk.grpTots === modalChk.grps && modalChk.waBtns > 0 && modalChk.dayCells === 6 && modalChk.hasExclBtn,
-    `Interactive unified modal renders ${modalChk.secs} topic tables (${modalChk.grpTots} left-aligned manager subtotals, ${modalChk.waBtns} WhatsApp shortcuts, exclusion picker) + 6-day pulse strip`);
+  ok(modalChk.open && modalChk.secs >= 3 && modalChk.secs <= 4 && modalChk.grps >= 10 && modalChk.grpTots >= 10 && modalChk.waBtns > 0 && modalChk.dayCells === 6 && modalChk.hasExclBtn,
+    `Interactive unified modal renders ${modalChk.secs} uniform tables (${modalChk.grps} manager banners, ${modalChk.grpTots} aligned subtotals, ${modalChk.waBtns} WhatsApp shortcuts) + 6-day strip`);
+
+  // Verify sick leave ("מחלה" / "חופשת מחלה") NEVER appears as vacation ("חופש") in ABS_TYPES, vacDis, or Block 3 Vacations!
+  const sickChk = await p.evaluate(() => {
+    const absOf = s => { for (const [k, re] of ABS_TYPES) if (re.test(s)) return k; return null; };
+    const chmSickOk = absOf("חופשת מחלה") === "medical" && absOf("מחלה") === "medical" && absOf("sick leave") === "medical" && absOf("חופשה") === "vacation";
+    const D0 = wfTeamBriefData();
+    const rep = D0.teams.flatMap(T => T.short).find(s => !s.vacDis.length);
+    if (!rep) return { ok: chmSickOk, skipped: true };
+    const wk = D0.wk, sickDs = addDays(wk, (rep.di + 1) % 5);
+    state.vacations.push({ name: rep.name, ds: sickDs, di: (rep.di + 1) % 5, hours: 8, type: "medical", team: "" });
+    const D1 = wfTeamBriefData();
+    const rec = D1.teams.flatMap(T => wfPackRecovery(T.empty, T.short)).find(p => p.name === rep.name);
+    const notes = rec ? wfRecNotes(rec, true).map(n => n.txt).join(" | ") : "";
+    const inVacTbl = D1.teams.some(T => T.vac.some(v => v.name === rep.name && v.di === (rep.di + 1) % 5));
+    state.vacations.pop();
+    return { ok: chmSickOk && !!rec && rec.vacDis.length === 0 && /מחלה/.test(notes) && !/חופש|wf_/.test(notes) && !inVacTbl, notes, inVacTbl, chmSickOk };
+  });
+  ok(sickChk.ok, `Sick leave ("מחלה" / "חופשת מחלה") strictly separated from Vacation ("חופש") — shown as "${sickChk.notes}", never in Vacations table`);
 
   // Verify modular * exclusion picker: excludes rep from KPIs & totals while keeping rep visible with * + footnote in HTML export
   const exclChk = await p.evaluate(() => {

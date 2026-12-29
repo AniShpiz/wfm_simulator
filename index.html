@@ -757,6 +757,8 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .wfGrpWa{margin-inline-start:auto;background:none;border:1px solid #d5e0ec;border-radius:6px;padding:2px 8px;font-size:.72rem;color:var(--navy);cursor:pointer;font-weight:600}
 .wfGrpWa:hover{background:#fff;border-color:var(--navy)}
 .wfExTag{display:inline-block;background:#fef2f2;color:#b91c1c;font-weight:700;font-size:.72rem;padding:1px 6px;border-radius:4px}
+.wfFriTag{display:inline-block;font-weight:700;font-size:.73rem;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.wfFriTag.bad{background:#fef2f2;color:#b91c1c} .wfFriTag.warn{background:#fffbeb;color:#92400e} .wfFriTag.info{background:#f0f9ff;color:#0369a1}
 .wfCtxNote{font-size:.73rem;color:#92400e;margin-top:2px;line-height:1.4}
 .wfCtxNote.muted{color:#5a6b80}
 .wfExclRow td{opacity:.68}
@@ -5440,9 +5442,9 @@ const toMinW=t=>{ const[a,b]=String(t).split(":").map(Number); return a*60+b; };
 function defaultDayHours(di){ const S=state.settings;
   return di===5?Math.max(0,S.friEnd-S.dayStart):Math.max(0,S.dayEnd-S.dayStart); }
 const ABS_TYPES=[
-  ["vacation",/חופש|vacation|leave/i],["miluim",/מילואים|miluim|reserve/i],
-  ["medical",/מחלה|רפואי|medical|sick/i],["training",/הדרכה|חפיפה|קורס|training/i],
-  ["exam",/מבחן|בחינה|exam/i]];
+  ["medical",/מחלה|רפואי|medical|sick/i],["miluim",/מילואים|miluim|reserve/i],
+  ["training",/הדרכה|חפיפה|קורס|training/i],["exam",/מבחן|בחינה|exam/i],
+  ["vacation",/חופש|vacation|leave/i]];
 function parseIronGrid(grid){
   const hd=findHeader(grid);
   if(!hd||hd.map.name==null||(hd.map.day==null&&hd.map.date==null)) return false;
@@ -6510,13 +6512,13 @@ function wfTeamBriefData(){
   const active=n=>(state.rosterMeta.has(n)||(state.iron&&state.iron.emps.has(n)))&&!repLeft(n,wk);
   const byTeam=new Map();
   const getT=nm=>{ const k=(nm||"").trim()||noTeam; if(!byTeam.has(k)) byTeam.set(k,{team:k,ironChg:[],empty:[],short:[],vac:[],friDue:[],friBoth:[],friExtra:[]}); return byTeam.get(k); };
-  // Build per-(rep, day) maps so empty cells, short shifts, extra Fridays, vacations & statuses are exact per day
-  const schMap=new Map(), vacMap=new Map(), stMap=new Map();
+  // Build per-(rep, day) maps — strictly separate real vacation (type==="vacation") from sick/justified leave!
+  const schMap=new Map(), absMap=new Map(), stMap=new Map();
   for(const r of state.schedRows){
     if(!wkSet.has(r.ds)||!(r.h>0)||!pass(r.name)) continue;
     const k=r.name+"|"+r.di, o=schMap.get(k)||{h:0,rows:[]}; o.h+=r.h; o.rows.push(r); schMap.set(k,o);
   }
-  for(const v of state.vacations||[]){ if(!wkSet.has(v.ds)||!pass(v.name)) continue; vacMap.set(v.name+"|"+v.di,v); }
+  for(const v of state.vacations||[]){ if(!wkSet.has(v.ds)||!pass(v.name)) continue; absMap.set(v.name+"|"+v.di,v); }
   for(const u of state.unallocRows||[]){ if(!wkSet.has(u.ds)||!u.status||!pass(u.name)) continue; stMap.set(u.name+"|"+u.di,u); }
   const friDueSet=new Set((A&&A.fri&&A.fri.due)||[]);
   const redSlots=A?A.redSlots:new Map(), dayHr=A?A.dayHr:new Map();
@@ -6535,8 +6537,13 @@ function wfTeamBriefData(){
         const sc0=schMap.get(n+"|"+di), h0=sc0?sc0.h:0;
         repSchH+=h0;
         if(!isEx){ dayIronHrs[di]+=ironDayH(n,e,di,wk); daySchHrs[di]+=h0; }
-        const v0=vacMap.get(n+"|"+di), u0=stMap.get(n+"|"+di);
-        if(v0) vacDis.push(di);
+        const v0=absMap.get(n+"|"+di), u0=stMap.get(n+"|"+di);
+        if(v0&&v0.type==="vacation") vacDis.push(di);
+        else if(v0){
+          const k="wf_"+v0.type, rawL=I18N[lang]&&I18N[lang][k]?I18N[lang][k]:"";
+          const stL=v0.type==="medical"||v0.type==="sick"?(lang==="he"?"מחלה / רפואי":"Sick / medical"):(rawL?wfPlain(rawL):(lang==="he"?"היעדרות מוצדקת":"Justified leave"));
+          otherSt.push({di,st:stL});
+        }
         else if(u0&&u0.status&&!/חופש|vac/i.test(u0.status)) otherSt.push({di,st:wfPlain(u0.status).trim()});
       }
       repSchH=r1(repSchH);
@@ -6552,9 +6559,9 @@ function wfTeamBriefData(){
         const sc=schMap.get(n+"|"+di), schH=sc?r1(sc.h):0;
         const schSh=sc?sc.rows.map(r=>r.s+"-"+r.e).join("+"):"";
         const ironSh=iw?ironParts(iw).map(([a,b])=>a+"-"+b).join("+"):"";
-        const vac=vacMap.get(n+"|"+di), st=stMap.get(n+"|"+di);
+        const abs=absMap.get(n+"|"+di), st=stMap.get(n+"|"+di);
         // 1) UNSCHEDULED IRON DAY (even if rep worked over-iron on another day!)
-        if(ironH>0&&(di<5||friDue>=1)&&schH<0.1&&!vac&&!st){
+        if(ironH>0&&(di<5||friDue>=1)&&schH<0.1&&!abs&&!st){
           const sl=ironParts(iw).flatMap(([a,b])=>halfHoursBetween(a,b));
           const hits=sl.filter(x=>redSlots.has(di+"|"+x)).sort();
           const redHrs=r1(hits.length*0.5), redWin=hits.length?hits[0]+"-"+addHalf(hits[hits.length-1]):"";
@@ -6562,7 +6569,7 @@ function wfTeamBriefData(){
           if(!isEx){ dayEmptyCnt[di]++; dayEmptyHrs[di]+=ironH; }
         }
         // 2) SHORT SHIFT VS IRON PER DAY (recoverable hours)
-        else if(ironH>0&&(di<5||friDue>=1)&&schH>=0.1&&ironH-schH>=0.5&&!vac){
+        else if(ironH>0&&(di<5||friDue>=1)&&schH>=0.1&&ironH-schH>=0.5&&!abs){
           const schSet=new Set(sc.rows.flatMap(r=>r.s&&r.e?halfHoursBetween(r.s,r.e):[]));
           const miss=ironParts(iw).flatMap(([a,b])=>halfHoursBetween(a,b)).filter(x=>!schSet.has(x));
           const hits=miss.filter(x=>redSlots.has(di+"|"+x)).sort();
@@ -6581,12 +6588,14 @@ function wfTeamBriefData(){
   // Sort exclusion picker: (1) no team + 0 scheduled hours FIRST, (2) no team OR 0 hours, (3) alphabetical
   const rankRep=r=>(!r.hasTeam&&r.schH<0.1)?0:(!r.hasTeam||r.schH<0.1)?1:2;
   const allReps=[...allRepMap.values()].sort((a,b)=>rankRep(a)-rankRep(b)||a.name.localeCompare(b.name,"he"));
-  // 3) Vacations on deficit days (+ Friday-swap hint) & Friday rotation
+  // 3) Real Vacations ONLY on deficit days (+ exact lost vacation hours) & Friday rotation
   if(A){
     const friExtraSet=new Set((A.fri.extra||[]).map(x=>x.name));
     for(const c of A.vac.cancelCands||[]){
-      const T=getT(c.team);
-      T.vac.push({name:c.name,di:c.di,day:c.day,redHrs:c.redHrs,win:wfPlain(c.win),sh:wfPlain(c.sh),friSwap:friExtraSet.has(c.name),excl:excl.has(c.name)});
+      const v0=absMap.get(c.name+"|"+c.di);
+      if(v0&&v0.type!=="vacation") continue; // double-guard: strictly vacation, never sick leave!
+      const T=getT(c.team), vacH=r1(v0&&v0.hours>0?v0.hours:c.redHrs);
+      T.vac.push({name:c.name,di:c.di,day:c.day,vacH,redHrs:c.redHrs,win:wfPlain(c.win),sh:wfPlain(c.sh),friSwap:friExtraSet.has(c.name),excl:excl.has(c.name)});
     }
     for(const n of A.fri.due||[]){ const T=getT(A.fri.metaOf(n).team); T.friDue.push({name:n,st:A.fri.stFri.get(n)||"",excl:excl.has(n)}); }
     for(const n of A.fri.both||[]){ const T=getT(A.fri.metaOf(n).team); T.friBoth.push({name:n,excl:excl.has(n)}); }
@@ -6705,9 +6714,9 @@ function wfRecNotes(p,rtl){
 }
 function wfPackVac(list){
   const m=new Map(), r1=v=>Math.round(v*10)/10;
-  for(const v of list){ const o=m.get(v.name)||{name:v.name,dis:[],days:[],redH:0,friSwap:false,excl:!!v.excl};
-    o.dis.push(v.di); o.days.push(v); o.redH=r1(o.redH+v.redHrs); if(v.friSwap) o.friSwap=true; m.set(v.name,o); }
-  return [...m.values()].sort((a,b)=>(a.excl?1:0)-(b.excl?1:0)||b.redH-a.redH);
+  for(const v of list){ const o=m.get(v.name)||{name:v.name,dis:[],days:[],vacH:0,redH:0,friSwap:false,excl:!!v.excl};
+    o.dis.push(v.di); o.days.push(v); o.vacH=r1(o.vacH+(v.vacH||v.redHrs||0)); o.redH=r1(o.redH+v.redHrs); if(v.friSwap) o.friSwap=true; m.set(v.name,o); }
+  return [...m.values()].sort((a,b)=>(a.excl?1:0)-(b.excl?1:0)||b.vacH-a.vacH);
 }
 function wfUtilCol(p){ return p>=92?"#15803d":p>=80?"#0d2a4d":p>=65?"#b45309":"#b91c1c"; }
 /* Clean plain-text WhatsApp message for ONE team manager — crystal clear, actionable, zero jargon */
@@ -6811,36 +6820,33 @@ function wfReportHtml(forEmail){
       }).join("")+`</tr></table>`;
   }
   let anyBlock=false;
-  // BLOCK 1: Iron Changes vs Prior Week (with per-manager net hour sum under manager name on row 1)
+  // BLOCK 1: Iron Changes vs Prior Week — UNIFIED manager banner row + net delta in col 5
   if(on.has("ironChg")){
-    const iRows=[];
+    let iRows="", totDh=0, totIC=0;
     for(const T of teams){
       if(!T.ironChg.length) continue;
-      const teamDh=r1(T.ironChg.filter(x=>!x.excl).reduce((s,x)=>s+x.dh,0));
-      const allEx=T.ironChg.every(x=>x.excl);
+      const inc=T.ironChg.filter(x=>!x.excl), teamDh=r1(inc.reduce((s,x)=>s+x.dh,0));
+      totDh=r1(totDh+teamDh); totIC+=inc.length;
       const tCol=teamDh<-0.1?"#b91c1c":teamDh>0.1?"#15803d":"#6d28d9";
-      const tmCell=`<b style="color:#0d2a4d">${esc(T.team)}</b>`+(allEx?"":`<div style="font-size:10px;font-weight:700;color:${tCol}">${esc(rtl?"סה\"כ":"Net")} ${ltr((teamDh>0?"+":"")+teamDh)} ${esc(rtl?"ש'":"h")}</div>`);
-      let firstTm=true;
+      const totLbl=inc.length?`${esc(rtl?"סה\"כ":"Net")} ${ltr((teamDh>0?"+":"")+teamDh)} ${esc(rtl?"ש'":"h")}`:esc(rtl?"מחוץ לחישוב":"Excluded");
+      iRows+=`<tr><td ${tdAttr} colspan="4" style="${grpS}">${esc(T.team)} <span style="font-weight:400;color:#5a6b80">&nbsp;(${inc.length} ${esc(rtl?"נציגים":"reps")})</span></td><td ${tdAttr} style="${grpS};white-space:nowrap;color:${inc.length?tCol:"#64748b"}">${totLbl}</td></tr>`;
       for(const x of T.ironChg){
         const col=x.excl?"#64748b":x.dh<-0.1?"#b91c1c":x.dh>0.1?"#15803d":"#6d28d9";
-        const nm=esc(x.n)+(x.excl?" *":"");
+        const nm=esc(x.n)+(x.excl?" *":""), rowBg=x.excl?"background-color:#fafbfc;color:#64748b;":"";
         if(x.days.length) x.days.forEach((d,i)=>{
-          iRows.push(`<tr><td ${tdAttr} style="${tdS}">${firstTm?tmCell:""}</td><td ${tdAttr} style="${tdS}"><b>${i===0?nm:""}</b></td><td ${tdAttr} style="${tdS}"><b>${esc(dS[d.di])}</b></td><td ${tdAttr} style="${tdS};color:#64748b;text-decoration:line-through">${ltr(wfPlain(d.from||"-"))}</td><td ${tdAttr} style="${tdS};font-weight:700;color:${d.to?"#0d2a4d":"#b91c1c"}">${d.to?ltr(wfPlain(d.to)):esc(rtl?"הוסר":"Removed")}</td><td ${tdAttr} style="${tdS};font-weight:700;color:${col}">${i===0?`${ltr((x.dh>0?"+":"")+r1(x.dh))} ${esc(rtl?"ש'":"h")}`:""}</td></tr>`);
-          firstTm=false;
+          iRows+=`<tr style="${rowBg}"><td ${tdAttr} style="${tdS}"><b>${i===0?nm:""}</b></td><td ${tdAttr} style="${tdS}"><b>${esc(dS[d.di])}</b></td><td ${tdAttr} style="${tdS};color:#64748b;text-decoration:line-through">${ltr(wfPlain(d.from||"-"))}</td><td ${tdAttr} style="${tdS};font-weight:700;color:${d.to?"#0d2a4d":"#b91c1c"}">${d.to?ltr(wfPlain(d.to)):esc(rtl?"הוסר":"Removed")}</td><td ${tdAttr} style="${tdS};font-weight:700;color:${col};white-space:nowrap">${i===0?`${ltr((x.dh>0?"+":"")+r1(x.dh))} ${esc(rtl?"ש'":"h")}`:""}</td></tr>`;
         });
-        else{
-          iRows.push(`<tr><td ${tdAttr} style="${tdS}">${firstTm?tmCell:""}</td><td ${tdAttr} style="${tdS}"><b>${nm}</b></td><td ${tdAttr} style="${tdS}">-</td><td ${tdAttr} style="${tdS}">${esc(t("ic_"+x.kinds[0]))}</td><td ${tdAttr} style="${tdS}">-</td><td ${tdAttr} style="${tdS};font-weight:700;color:${col}">${ltr((x.dh>0?"+":"")+r1(x.dh))} ${esc(rtl?"ש'":"h")}</td></tr>`);
-          firstTm=false;
-        }
+        else iRows+=`<tr style="${rowBg}"><td ${tdAttr} style="${tdS}"><b>${nm}</b></td><td ${tdAttr} style="${tdS}">-</td><td ${tdAttr} style="${tdS}">${esc(t("ic_"+x.kinds[0]))}</td><td ${tdAttr} style="${tdS}">-</td><td ${tdAttr} style="${tdS};font-weight:700;color:${col};white-space:nowrap">${ltr((x.dh>0?"+":"")+r1(x.dh))} ${esc(rtl?"ש'":"h")}</td></tr>`;
       }
     }
-    if(iRows.length){
+    if(iRows){
       anyBlock=true;
-      body+=secH(rtl?"שינויי ברזל מול שבוע קודם":"Iron changes vs prior week")
-        +tbl([rtl?"מנהלת צוות":"Manager",rtl?"נציג/ה":"Rep",rtl?"יום":"Day",rtl?"ברזל קודם":"Prior iron",rtl?"ברזל השבוע":"Current iron",rtl?"פער":"Delta"],iRows.join(""));
+      const subI=`${totIC} ${esc(rtl?"נציגים":"reps")} · ${esc(rtl?"סה\"כ":"net")} ${ltr((totDh>0?"+":"")+totDh)} ${esc(rtl?"ש'":"h")}`;
+      body+=secH(rtl?"שינויי ברזל מול שבוע קודם":"Iron changes vs prior week",subI)
+        +tbl([rtl?"נציג/ה":"Rep",rtl?"יום":"Day",rtl?"ברזל קודם":"Prior iron",rtl?"ברזל השבוע":"Current iron",rtl?"פער (ש')":"Delta (h)"],iRows);
     }
   }
-  // BLOCK 2 (HERO): ONE Unified Hour Recovery & Unscheduled Days Table — manager subtotal aligned in col 4 on the left!
+  // BLOCK 2 (HERO): ONE Unified Hour Recovery & Unscheduled Days Table — manager banner row (name only) + subtotal in col 4!
   if(on.has("rec")){
     let recRows="", totR=0, totH=0;
     for(const T of teams){
@@ -6849,7 +6855,7 @@ function wfReportHtml(forEmail){
       const inc=list.filter(p=>!p.excl), tH=r1(inc.reduce((s,p)=>s+p.recH,0)), tE=inc.reduce((s,p)=>s+p.emptyCnt,0);
       totR+=inc.length; totH=r1(totH+tH);
       const totLbl=inc.length?(tH>0?`${esc(rtl?"סה\"כ":"Total")} ${ltr("+"+tH)} ${esc(rtl?"ש'":"h")}`:esc(rtl?"מלא שבועי":"Full week")):esc(rtl?"מחוץ לחישוב":"Excluded");
-      recRows+=`<tr><td ${tdAttr} colspan="3" style="${grpS}">${esc(rtl?"מנהלת צוות:":"Manager:")} ${esc(T.team)} <span style="font-weight:400;color:#5a6b80">&nbsp;(${inc.length} ${esc(rtl?"נציגים":"reps")}${tE?` · ${tE} ${esc(rtl?"ימים ללא שיבוץ":"unsched days")}`:""})</span></td><td ${tdAttr} style="${grpS};white-space:nowrap">${totLbl}</td></tr>`;
+      recRows+=`<tr><td ${tdAttr} colspan="3" style="${grpS}">${esc(T.team)} <span style="font-weight:400;color:#5a6b80">&nbsp;(${inc.length} ${esc(rtl?"נציגים":"reps")}${tE?` · ${tE} ${esc(rtl?"ימים ללא שיבוץ":"unsched days")}`:""})</span></td><td ${tdAttr} style="${grpS};white-space:nowrap">${totLbl}</td></tr>`;
       for(const p of list){
         const lines=[];
         p.emptyGroups.forEach(g=>lines.push(`<b>${esc(g.span)}:</b> <span style="background-color:#fef2f2;color:#b91c1c;font-weight:700;padding:0 5px">${esc(rtl?"יום ללא שיבוץ":"Unscheduled")}</span> <span style="color:#475569">${esc(rtl?"ברזל":"iron")} ${ltr(g.ironSh)}</span>`+(g.isFriDue?` <span style="color:#64748b">(${esc(rtl?"שישי בתורו שלא שובץ - מופיע גם מטה":"due Friday - also below")})</span>`:"")));
@@ -6869,49 +6875,55 @@ function wfReportHtml(forEmail){
     }
     if(recRows){
       anyBlock=true;
-      const subR=`${totR} ${esc(rtl?"נציגים":"reps")} · ${ltr("+"+totH)} ${esc(rtl?"ש'":"h")}`;
+      const subR=`${totR} ${esc(rtl?"נציגים":"reps")} · ${esc(rtl?"סה\"כ":"total")} ${ltr("+"+totH)} ${esc(rtl?"ש'":"h")}`;
       body+=secH(rtl?"גירוד שעות וימים ללא שיבוץ (מתחת לברזל)":"Hour recovery & unscheduled days (below iron)",subR)
-        +tbl([rtl?"נציג/ה":"Rep",rtl?"ניצול ברזל שבועי":"Weekly iron util",rtl?"איפה חסר (סידור מול ברזל)":"Where missing (sidur vs iron)",rtl?"לגירוד":"Recover"],recRows);
+        +tbl([rtl?"נציג/ה":"Rep",rtl?"ניצול ברזל שבועי":"Weekly iron util",rtl?"איפה חסר (סידור מול ברזל)":"Where missing (sidur vs iron)",rtl?"לגירוד (ש')":"Recover (h)"],recRows);
     }
   }
-  // BLOCK 3: Vacations on Deficit Days
+  // BLOCK 3: Vacations ONLY on Deficit Days — UNIFIED manager banner row + vacation hours subtotal in col 4!
   if(on.has("vac")){
-    let vRows="", vCnt=0;
+    let vRows="", vCnt=0, vTotH=0;
     for(const T of teams){
       const vp=wfPackVac(T.vac); if(!vp.length) continue;
-      vCnt+=vp.filter(p=>!p.excl).length;
-      vp.forEach((p,i)=>{
-        vRows+=`<tr><td ${tdAttr} style="${tdS};color:#475569;font-weight:${i?400:700}">${i===0?esc(T.team):""}</td>`
-          +`<td ${tdAttr} style="${tdS}"><b>${esc(p.name)}${p.excl?" *":""}</b></td>`
+      const inc=vp.filter(p=>!p.excl), tVH=r1(inc.reduce((s,p)=>s+p.vacH,0));
+      vCnt+=inc.length; vTotH=r1(vTotH+tVH);
+      const totLbl=inc.length?`${esc(rtl?"סה\"כ":"Total")} ${ltr(tVH)} ${esc(rtl?"ש'":"h")}`:esc(rtl?"מחוץ לחישוב":"Excluded");
+      vRows+=`<tr><td ${tdAttr} colspan="3" style="${grpS}">${esc(T.team)} <span style="font-weight:400;color:#5a6b80">&nbsp;(${inc.length} ${esc(rtl?"נציגים":"reps")})</span></td><td ${tdAttr} style="${grpS};white-space:nowrap;color:#b91c1c">${totLbl}</td></tr>`;
+      vp.forEach(p=>{
+        const rowBg=p.excl?"background-color:#fafbfc;color:#64748b;":"";
+        vRows+=`<tr style="${rowBg}"><td ${tdAttr} style="${tdS};white-space:nowrap"><b>${esc(p.name)}${p.excl?" *":""}</b></td>`
           +`<td ${tdAttr} style="${tdS}"><b>${esc(wfDaySpan(p.dis))}</b></td>`
-          +`<td ${tdAttr} style="${tdS};color:${p.excl?"#64748b":"#b91c1c"};font-weight:700">${ltr(p.redH)} ${esc(rtl?"ש'":"h")}</td>`
-          +`<td ${tdAttr} style="${tdS};color:${p.excl?"#64748b":p.friSwap?"#0369a1":"#b91c1c"};font-weight:700">${esc(p.friSwap?(rtl?"להציע שישי אקסטרה / לבדוק הזזה":"Offer Friday extra / move"):(rtl?"לבדוק ביטול / הזזת חופשה":"Review cancel / move"))}</td></tr>`;
+          +`<td ${tdAttr} style="${tdS};color:${p.excl?"#64748b":p.friSwap?"#0369a1":"#b91c1c"};font-weight:700">${esc(p.friSwap?(rtl?"להציע שישי אקסטרה / לבדוק הזזה":"Offer Friday extra / move"):(rtl?"לבדוק ביטול / הזזת חופשה":"Review cancel / move"))}</td>`
+          +`<td ${tdAttr} style="${tdS};color:${p.excl?"#64748b":"#b91c1c"};font-weight:700;white-space:nowrap">${p.excl?esc(rtl?"מחוץ לחישוב *":"Excluded *"):`${ltr(p.vacH)} ${esc(rtl?"ש'":"h")}`}</td></tr>`;
       });
     }
     if(vRows){
       anyBlock=true;
-      body+=secH(rtl?"חופשות בימי חוסר בסידור":"Vacations on deficit days",`${vCnt} ${esc(rtl?"נציגים":"reps")}`)
-        +tbl([rtl?"מנהלת צוות":"Manager",rtl?"נציג/ה":"Rep",rtl?"ימי חופשה":"Days",rtl?"שעות בחוסר":"Deficit hrs",rtl?"המלצה":"Recommendation"],vRows);
+      const subV=`${vCnt} ${esc(rtl?"נציגים":"reps")} · ${esc(rtl?"סה\"כ":"total")} ${ltr(vTotH)} ${esc(rtl?"ש' חופשה":"vac h")}`;
+      body+=secH(rtl?"חופשות בימי חוסר בסידור":"Vacations on deficit days",subV)
+        +tbl([rtl?"נציג/ה":"Rep",rtl?"ימי חופשה":"Days",rtl?"המלצה":"Recommendation",rtl?"שעות חופשה (ש')":"Vacation (h)"],vRows);
     }
   }
-  // BLOCK 4: Friday Rotation & Extra
+  // BLOCK 4: Friday Rotation & Extra — UNIFIED manager banner rows + clean visual separation per status!
   if(on.has("fri")){
     let fRows="";
     for(const T of teams){
       const vacFriNames=new Set(on.has("vac")?T.vac.filter(v=>v.friSwap).map(v=>v.name):[]);
       const extraOnly=T.friExtra.filter(x=>!vacFriNames.has(x.name));
       const fl=[];
-      if(T.friDue.length) fl.push([rtl?"בתורם ולא שובצו":"Due & unscheduled","#b91c1c",T.friDue.map(x=>x.name+(x.excl?" *":"")+(x.st?` (${x.st})`:"")).join(", ")]);
-      if(T.friBoth.length) fl.push([rtl?"פעמיים ברצף":"Two in a row","#92400e",T.friBoth.map(x=>x.name+(x.excl?" *":"")).join(", ")]);
-      if(extraOnly.length) fl.push([rtl?"אקסטרה (חופש אמצע שבוע)":"Extra (mid-week vac)","#0369a1",extraOnly.map(x=>`${x.name}${x.excl?" *":""} (${x.days})`).join(", ")]);
-      fl.forEach(([st,col,nms],i)=>{
-        fRows+=`<tr><td ${tdAttr} style="${tdS};color:#475569;font-weight:${i?400:700}">${i===0?esc(T.team):""}</td><td ${tdAttr} style="${tdS};font-weight:700;color:${col}">${esc(st)}</td><td ${tdAttr} style="${tdS}">${esc(nms)}</td></tr>`;
+      if(T.friDue.length) fl.push([rtl?"בתורם ולא שובצו":"Due & unscheduled","#fef2f2","#b91c1c",T.friDue.map(x=>x.name+(x.excl?" *":"")+(x.st?` (${x.st})`:"")).join(", ")]);
+      if(T.friBoth.length) fl.push([rtl?"פעמיים ברצף":"Two in a row","#fffbeb","#92400e",T.friBoth.map(x=>x.name+(x.excl?" *":"")).join(", ")]);
+      if(extraOnly.length) fl.push([rtl?"אקסטרה (חופש אמצע שבוע)":"Extra (mid-week vac)","#f0f9ff","#0369a1",extraOnly.map(x=>`${x.name}${x.excl?" *":""} (${x.days})`).join(", ")]);
+      if(!fl.length) continue;
+      fRows+=`<tr><td ${tdAttr} colspan="2" style="${grpS}">${esc(T.team)}</td></tr>`;
+      fl.forEach(([st,bg,col,nms])=>{
+        fRows+=`<tr><td ${tdAttr} width="190" style="${tdS};width:190px;white-space:nowrap"><span style="background-color:${bg};color:${col};font-weight:700;font-size:11px;padding:2px 7px">${esc(st)}</span></td><td ${tdAttr} style="${tdS}">${esc(nms)}</td></tr>`;
       });
     }
     if(fRows){
       anyBlock=true;
       body+=secH(rtl?"שישי וסבב אקסטרה":"Friday rotation & extra")
-        +tbl([rtl?"מנהלת צוות":"Manager",rtl?"סטטוס":"Status",rtl?"נציגים":"Reps"],fRows);
+        +tbl([rtl?"סטטוס":"Status",rtl?"נציגים":"Reps"],fRows);
     }
   }
   if(!anyBlock) body+=`<p dir="${dir}" align="${align}" style="margin:12px 0;font-size:12.5px;color:#15803d;font-weight:700">${esc(t("wfBrEmptyOk"))}</p>`;
@@ -6982,32 +6994,26 @@ function openWfBrief(opts){
       +`<div class="wfDayMeta" style="margin-top:5px">${m.length?esc(m.join(" · ")):"&nbsp;"}</div></div>`;
   }).join("")+`</div>`;
   const blocks=[];
-  // BLOCK 1: Iron Changes + per-manager net hour summary right under manager name (0 extra rows!)
+  // BLOCK 1: Iron Changes — UNIFIED manager banner row + net delta in col 5
   if(on.has("ironChg")){
-    const iRows=[];
+    let iRows="", totDh=0, totIC=0;
     for(const T of D.teams){
       if(!T.ironChg.length) continue;
-      const teamDh=r1(T.ironChg.filter(x=>!x.excl).reduce((s,x)=>s+x.dh,0));
-      const allEx=T.ironChg.every(x=>x.excl);
-      const tCls=teamDh<-0.1?"bad":teamDh>0.1?"ok":"";
-      const tmCell=`<b style="color:var(--navy)">${esc(T.team)}</b>`+(allEx?"":`<span class="wfAmtSub" style="color:${tCls==="bad"?"var(--crimson)":tCls==="ok"?"var(--emerald)":"#6d28d9"}">${esc(rtl?"סה״כ":"Net")} <span dir="ltr">${teamDh>0?"+":""}${teamDh}</span> ${esc(rtl?"ש׳":"h")}</span>`);
-      let firstTm=true;
+      const inc=T.ironChg.filter(x=>!x.excl), teamDh=r1(inc.reduce((s,x)=>s+x.dh,0));
+      totDh=r1(totDh+teamDh); totIC+=inc.length;
+      const tCol=teamDh<-0.1?"var(--crimson)":teamDh>0.1?"var(--emerald)":"#6d28d9";
+      const totCell=inc.length?`${esc(rtl?"סה״כ":"Net")} <span dir="ltr">${teamDh>0?"+":""}${teamDh}</span> ${esc(rtl?"ש׳":"h")}`:esc(rtl?"מחוץ לחישוב":"Excluded");
+      iRows+=`<tr class="wfGrpRow"><td colspan="4"><div class="wfGrpFlex"><span>${esc(T.team)}</span><span class="wfGrpMeta">${inc.length} ${esc(rtl?"נציגים":"reps")}</span></div></td><td class="wfGrpTot" style="color:${inc.length?tCol:"var(--muted)"}">${totCell}</td></tr>`;
       for(const x of T.ironChg){
         const cls=x.excl?"":x.dh<-0.1?"bad":x.dh>0.1?"ok":"";
         const nm=esc(x.n)+(x.excl?" *":"");
-        if(x.days.length) x.days.forEach((d,i)=>{
-          iRows.push(`<tr${x.excl?' class="wfExclRow"':""}><td>${firstTm?tmCell:""}</td><td><b>${i===0?nm:""}</b></td><td><b>${esc(dS[d.di])}</b></td><td><span class="wfShOld" dir="ltr">${esc(wfPlain(d.from||"—"))}</span></td><td>${d.to?`<span class="wfShNew" dir="ltr">${esc(wfPlain(d.to))}</span>`:`<span class="wfExTag">${esc(rtl?"הוסר":"Removed")}</span>`}</td><td>${i===0?`<span class="wfAmt ${cls}"><span dir="ltr">${x.dh>0?"+":""}${r1(x.dh)}</span> ${esc(rtl?"ש׳":"h")}</span>`:""}</td></tr>`);
-          firstTm=false;
-        });
-        else{
-          iRows.push(`<tr${x.excl?' class="wfExclRow"':""}><td>${firstTm?tmCell:""}</td><td><b>${nm}</b></td><td>—</td><td>${esc(t("ic_"+x.kinds[0]))}</td><td>—</td><td><span class="wfAmt ${cls}"><span dir="ltr">${x.dh>0?"+":""}${r1(x.dh)}</span> ${esc(rtl?"ש׳":"h")}</span></td></tr>`);
-          firstTm=false;
-        }
+        if(x.days.length) x.days.forEach((d,i)=>iRows+=`<tr${x.excl?' class="wfExclRow"':""}><td><b>${i===0?nm:""}</b></td><td><b>${esc(dS[d.di])}</b></td><td><span class="wfShOld" dir="ltr">${esc(wfPlain(d.from||"—"))}</span></td><td>${d.to?`<span class="wfShNew" dir="ltr">${esc(wfPlain(d.to))}</span>`:`<span class="wfExTag">${esc(rtl?"הוסר":"Removed")}</span>`}</td><td>${i===0?`<span class="wfAmt ${cls}"><span dir="ltr">${x.dh>0?"+":""}${r1(x.dh)}</span> ${esc(rtl?"ש׳":"h")}</span>`:""}</td></tr>`);
+        else iRows+=`<tr${x.excl?' class="wfExclRow"':""}><td><b>${nm}</b></td><td>—</td><td>${esc(t("ic_"+x.kinds[0]))}</td><td>—</td><td><span class="wfAmt ${cls}"><span dir="ltr">${x.dh>0?"+":""}${r1(x.dh)}</span> ${esc(rtl?"ש׳":"h")}</span></td></tr>`;
       }
     }
-    if(iRows.length) blocks.push(`<div class="wfBrSec"><div class="wfBrSecTop"><h3>${esc(t("wfSecIron"))}</h3></div><table class="wfUniTbl"><thead><tr><th>${esc(rtl?"מנהלת צוות":"Manager")}</th><th>${esc(rtl?"נציג/ה":"Rep")}</th><th>${esc(rtl?"יום":"Day")}</th><th>${esc(rtl?"ברזל קודם":"Prior iron")}</th><th>${esc(rtl?"ברזל השבוע":"Current iron")}</th><th>${esc(rtl?"פער":"Delta")}</th></tr></thead><tbody>${iRows.join("")}</tbody></table></div>`);
+    if(iRows) blocks.push(`<div class="wfBrSec"><div class="wfBrSecTop"><h3>${esc(t("wfSecIron"))}</h3><span>${totIC} ${esc(rtl?"נציגים":"reps")} · ${esc(rtl?"סה״כ":"net")} <b dir="ltr">${totDh>0?"+":""}${totDh}</b> ${esc(rtl?"ש׳":"h")}</span></div><table class="wfUniTbl"><thead><tr><th>${esc(rtl?"נציג/ה":"Rep")}</th><th>${esc(rtl?"יום":"Day")}</th><th>${esc(rtl?"ברזל קודם":"Prior iron")}</th><th>${esc(rtl?"ברזל השבוע":"Current iron")}</th><th>${esc(rtl?"פער (ש׳)":"Delta (h)")}</th></tr></thead><tbody>${iRows}</tbody></table></div>`);
   }
-  // BLOCK 2 (HERO): ONE Unified Recovery & Unscheduled Days table — manager subtotal aligned in col 4 on the LEFT!
+  // BLOCK 2 (HERO): ONE Unified Recovery & Unscheduled Days table — manager banner row + subtotal in col 4
   if(on.has("rec")){
     let recRows="", totR=0, totH=0;
     for(const T of D.teams){
@@ -7030,31 +7036,36 @@ function openWfBrief(opts){
         recRows+=`<tr${p.excl?' class="wfExclRow"':""}><td style="white-space:nowrap"><b>${esc(p.name)}${p.excl?" *":""}</b></td><td>${mBar(p.repSchH,p.repIronH,p.repUtilP,p.excl)}</td><td>${lines.join("")}</td><td style="white-space:nowrap">${amtHtml}</td></tr>`;
       }
     }
-    if(recRows) blocks.push(`<div class="wfBrSec"><div class="wfBrSecTop"><h3>${esc(rtl?"גירוד שעות וימים ללא שיבוץ (מתחת לברזל)":"Hour recovery & unscheduled days (below iron)")}</h3><span>${totR} ${esc(rtl?"נציגים":"reps")} · <b dir="ltr">+${totH}</b> ${esc(rtl?"ש׳":"h")}</span></div><table class="wfUniTbl"><thead><tr><th>${esc(rtl?"נציג/ה":"Rep")}</th><th>${esc(rtl?"ניצול ברזל שבועי":"Weekly iron util")}</th><th>${esc(rtl?"איפה חסר (סידור מול ברזל)":"Where missing (sidur vs iron)")}</th><th>${esc(rtl?"לגירוד":"Recover")}</th></tr></thead><tbody>${recRows}</tbody></table></div>`);
+    if(recRows) blocks.push(`<div class="wfBrSec"><div class="wfBrSecTop"><h3>${esc(rtl?"גירוד שעות וימים ללא שיבוץ (מתחת לברזל)":"Hour recovery & unscheduled days (below iron)")}</h3><span>${totR} ${esc(rtl?"נציגים":"reps")} · ${esc(rtl?"סה״כ":"total")} <b dir="ltr">+${totH}</b> ${esc(rtl?"ש׳":"h")}</span></div><table class="wfUniTbl"><thead><tr><th>${esc(rtl?"נציג/ה":"Rep")}</th><th>${esc(rtl?"ניצול ברזל שבועי":"Weekly iron util")}</th><th>${esc(rtl?"איפה חסר (סידור מול ברזל)":"Where missing (sidur vs iron)")}</th><th>${esc(rtl?"לגירוד (ש׳)":"Recover (h)")}</th></tr></thead><tbody>${recRows}</tbody></table></div>`);
   }
-  // BLOCK 3: Vacations on Deficit Days
+  // BLOCK 3: Vacations ONLY on Deficit Days — UNIFIED manager banner row + vacation hours subtotal in col 4!
   if(on.has("vac")){
-    let vRows="", vCnt=0;
+    let vRows="", vCnt=0, vTotH=0;
     for(const T of D.teams){
       const vp=wfPackVac(T.vac); if(!vp.length) continue;
-      vCnt+=vp.filter(p=>!p.excl).length;
-      vp.forEach((p,i)=>vRows+=`<tr${p.excl?' class="wfExclRow"':""}><td style="color:var(--muted);font-weight:${i?400:700}">${i===0?esc(T.team):""}</td><td><b>${esc(p.name)}${p.excl?" *":""}</b></td><td><b>${esc(wfDaySpan(p.dis))}</b></td><td><span class="wfAmt ${p.excl?"":"bad"}"><span dir="ltr">${p.redH}</span> ${esc(rtl?"ש׳":"h")}</span></td><td style="font-weight:700;color:${p.excl?"var(--muted)":p.friSwap?"#0369a1":"var(--crimson)"}">${esc(p.friSwap?(rtl?"להציע שישי אקסטרה / לבדוק הזזה":"Offer Friday extra / move"):(rtl?"לבדוק ביטול / הזזת חופשה":"Review cancel / move"))}</td></tr>`);
+      const inc=vp.filter(p=>!p.excl), tVH=r1(inc.reduce((s,p)=>s+p.vacH,0));
+      vCnt+=inc.length; vTotH=r1(vTotH+tVH);
+      const totCell=inc.length?`${esc(rtl?"סה״כ":"Total")} <span dir="ltr">${tVH}</span> ${esc(rtl?"ש׳":"h")}`:esc(rtl?"מחוץ לחישוב":"Excluded");
+      vRows+=`<tr class="wfGrpRow"><td colspan="3"><div class="wfGrpFlex"><span>${esc(T.team)}</span><span class="wfGrpMeta">${inc.length} ${esc(rtl?"נציגים":"reps")}</span></div></td><td class="wfGrpTot" style="color:${inc.length?"var(--crimson)":"var(--muted)"}">${totCell}</td></tr>`;
+      vp.forEach(p=>vRows+=`<tr${p.excl?' class="wfExclRow"':""}><td style="white-space:nowrap"><b>${esc(p.name)}${p.excl?" *":""}</b></td><td><b>${esc(wfDaySpan(p.dis))}</b></td><td style="font-weight:700;color:${p.excl?"var(--muted)":p.friSwap?"#0369a1":"var(--crimson)"}">${esc(p.friSwap?(rtl?"להציע שישי אקסטרה / לבדוק הזזה":"Offer Friday extra / move"):(rtl?"לבדוק ביטול / הזזת חופשה":"Review cancel / move"))}</td><td style="white-space:nowrap">${p.excl?`<span class="wfAmt" style="color:var(--muted);font-style:italic">${esc(rtl?"מחוץ לחישוב *":"Excluded *")}</span>`:`<span class="wfAmt bad"><span dir="ltr">${p.vacH}</span> ${esc(rtl?"ש׳":"h")}</span>`}</td></tr>`);
     }
-    if(vRows) blocks.push(`<div class="wfBrSec"><div class="wfBrSecTop"><h3>${esc(rtl?"חופשות בימי חוסר בסידור":"Vacations on deficit days")}</h3><span>${vCnt} ${esc(rtl?"נציגים":"reps")}</span></div><table class="wfUniTbl"><thead><tr><th>${esc(rtl?"מנהלת צוות":"Manager")}</th><th>${esc(rtl?"נציג/ה":"Rep")}</th><th>${esc(rtl?"ימי חופשה":"Days")}</th><th>${esc(rtl?"שעות בחוסר":"Deficit hrs")}</th><th>${esc(rtl?"המלצה":"Recommendation")}</th></tr></thead><tbody>${vRows}</tbody></table></div>`);
+    if(vRows) blocks.push(`<div class="wfBrSec"><div class="wfBrSecTop"><h3>${esc(rtl?"חופשות בימי חוסר בסידור":"Vacations on deficit days")}</h3><span>${vCnt} ${esc(rtl?"נציגים":"reps")} · ${esc(rtl?"סה״כ":"total")} <b dir="ltr">${vTotH}</b> ${esc(rtl?"ש׳ חופשה":"vac h")}</span></div><table class="wfUniTbl"><thead><tr><th>${esc(rtl?"נציג/ה":"Rep")}</th><th>${esc(rtl?"ימי חופשה":"Days")}</th><th>${esc(rtl?"המלצה":"Recommendation")}</th><th>${esc(rtl?"שעות חופשה (ש׳)":"Vacation (h)")}</th></tr></thead><tbody>${vRows}</tbody></table></div>`);
   }
-  // BLOCK 4: Friday Rotation
+  // BLOCK 4: Friday Rotation & Extra — UNIFIED manager banner rows + clean visual separation per status!
   if(on.has("fri")){
     let fRows="";
     for(const T of D.teams){
       const vacFriNames=new Set(on.has("vac")?T.vac.filter(v=>v.friSwap).map(v=>v.name):[]);
       const extraOnly=T.friExtra.filter(x=>!vacFriNames.has(x.name));
       const fl=[];
-      if(T.friDue.length) fl.push([rtl?"בתורם ולא שובצו":"Due & unscheduled","var(--crimson)",T.friDue.map(x=>x.name+(x.excl?" *":"")+(x.st?` (${x.st})`:"")).join(", ")]);
-      if(T.friBoth.length) fl.push([rtl?"פעמיים ברצף":"Two in a row","#92400e",T.friBoth.map(x=>x.name+(x.excl?" *":"")).join(", ")]);
-      if(extraOnly.length) fl.push([rtl?"אקסטרה (חופש אמצע שבוע)":"Extra (mid-week vac)","#0369a1",extraOnly.map(x=>`${x.name}${x.excl?" *":""} (${x.days})`).join(", ")]);
-      fl.forEach(([st,col,nms],i)=>fRows+=`<tr><td style="color:var(--muted);font-weight:${i?400:700}">${i===0?esc(T.team):""}</td><td style="font-weight:700;color:${col}">${esc(st)}</td><td>${esc(nms)}</td></tr>`);
+      if(T.friDue.length) fl.push([rtl?"בתורם ולא שובצו":"Due & unscheduled","bad",T.friDue.map(x=>x.name+(x.excl?" *":"")+(x.st?` (${x.st})`:"")).join(", ")]);
+      if(T.friBoth.length) fl.push([rtl?"פעמיים ברצף":"Two in a row","warn",T.friBoth.map(x=>x.name+(x.excl?" *":"")).join(", ")]);
+      if(extraOnly.length) fl.push([rtl?"אקסטרה (חופש אמצע שבוע)":"Extra (mid-week vac)","info",extraOnly.map(x=>`${x.name}${x.excl?" *":""} (${x.days})`).join(", ")]);
+      if(!fl.length) continue;
+      fRows+=`<tr class="wfGrpRow"><td colspan="2"><span>${esc(T.team)}</span></td></tr>`;
+      fl.forEach(([st,cls,nms])=>fRows+=`<tr><td style="width:195px;white-space:nowrap"><span class="wfFriTag ${cls}">${esc(st)}</span></td><td>${esc(nms)}</td></tr>`);
     }
-    if(fRows) blocks.push(`<div class="wfBrSec"><div class="wfBrSecTop"><h3>${esc(t("wfSecFri"))}</h3></div><table class="wfUniTbl"><thead><tr><th>${esc(rtl?"מנהלת צוות":"Manager")}</th><th>${esc(rtl?"סטטוס":"Status")}</th><th>${esc(rtl?"נציגים":"Reps")}</th></tr></thead><tbody>${fRows}</tbody></table></div>`);
+    if(fRows) blocks.push(`<div class="wfBrSec"><div class="wfBrSecTop"><h3>${esc(t("wfSecFri"))}</h3></div><table class="wfUniTbl"><thead><tr><th>${esc(rtl?"סטטוס":"Status")}</th><th>${esc(rtl?"נציגים":"Reps")}</th></tr></thead><tbody>${fRows}</tbody></table></div>`);
   }
   const footHtml=D.exclShown.length?`<div class="wfExclFoot">* ${esc(rtl?`נציגים המסומנים בכוכבית (${D.exclShown.length}) מוחרגים מסכימת השעות וממדדי הסיכום.`:`Reps marked with * (${D.exclShown.length}) are excluded from hour totals and KPIs.`)}</div>`:"";
   const waBar=activeTeams.length?`<div class="wfWaBar"><span>${esc(rtl?"העתקת וואטסאפ אישי למנהלת:":"Copy WhatsApp per manager:")}</span>`+activeTeams.map((T,i)=>`<button type="button" data-brwa="${i}">📱 ${esc(T.team)}</button>`).join("")+`</div>`:"";
