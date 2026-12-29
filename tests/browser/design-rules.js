@@ -122,7 +122,7 @@ function audit() {
     const bad = await p.evaluate((pageName) => {
       const issues = [];
       const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-      document.querySelectorAll("svg, .ouWrap:not(.ouWeek), .ouWrap:not(.ouWeek) .ouCols, .goalBar .gbT, .kpibar, .brkBar, .brkCov, .brkScale, .whoBar, .alTr, .tbB, .lgErrT, .evFx").forEach(el => {
+      document.querySelectorAll("svg, .ouWrap:not(.ouWeek), .ouWrap:not(.ouWeek) .ouCols, .goalBar .gbT, .kpibar, .brkBar, .brkCov, .brkScale, .brkSig, .whoBar, .alTr, .tbB, .lgErrT, .evFx").forEach(el => {
         if (!vis(el)) return;
         const d = getComputedStyle(el).direction;
         if (d !== "ltr") issues.push(`${pageName}:${el.tagName.toLowerCase()}.${el.className || el.id} dir=${d}`);
