@@ -121,7 +121,7 @@ input.sw:disabled{opacity:.45;cursor:default}
 [dir=rtl] .btn.sw::after{background:radial-gradient(circle at calc(100% - 9px) 50%,#a9b6c6 5.5px,transparent 6px),#e7edf4}
 .btn.sw.on::after{background:radial-gradient(circle at calc(100% - 9px) 50%,var(--navy) 6px,transparent 6.5px),var(--sw-on);box-shadow:inset 0 0 0 1px var(--sw-onB)}
 [dir=rtl] .btn.sw.on::after{background:radial-gradient(circle at 9px 50%,var(--navy) 6px,transparent 6.5px),var(--sw-on);box-shadow:inset 0 0 0 1px var(--sw-onB)}
-.btn.ghost.sw.on{border-color:var(--navy);color:var(--navy)}
+/* active .btn.ghost.sw.on + hover physics live right under .btn.ghost (Rule 43 — one additive grammar) */
 /* THE PAGE TOOLBAR (matrix · Date Trends): ONE row, three zones — ① when · ② how the numbers read · ③ the forecast's
    assumptions + tools, at the far end, in the same order on both pages. A zone never breaks inside; on a narrow row ③'s
    switches keep their place and icon, and their name moves into the hover (it starts with it). Rare tools sit in ⋯. */
@@ -140,12 +140,17 @@ input.sw:disabled{opacity:.45;cursor:default}
 @container (max-width:1240px){ .tbEnd .btn.sw .swL{display:none} .tbEnd .btn.sw{gap:6px;padding-inline:9px} }
 @container (max-width:1060px){ .tbBar .wkctx .jmpL,.tbBar #matrixViewSeg .swL{display:none} .tbBar #skillScopeBtn{padding-inline:9px} .tbBar #skillScopeBtn .scL{display:none} .tbBar #skillScopeBtn .scN{display:inline} .tbBar .seg button{padding:5px 9px} .tbZone{gap:4px} .tbBar{column-gap:10px} }
 .btn{background:var(--sky);color:#06233f;border:none;padding:8px 15px;border-radius:var(--r-sm);font-weight:700;font-size:.875rem;cursor:pointer;transition:background .15s var(--ease),border-color .15s var(--ease),transform .12s var(--ease),box-shadow .15s var(--ease)}
-.btn:hover{filter:brightness(1.05)}
+.btn:not(.ghost):hover:not(:disabled){filter:brightness(1.06);box-shadow:0 2px 7px rgba(13,42,77,.18)}
 .btn:active:not(:disabled){transform:translateY(.5px)}
 .btn.navy{background:var(--navy);color:#fff;box-shadow:0 1px 3px rgba(13,42,77,.2)}
+.btn.navy:hover:not(:disabled){background:#153a66;filter:none;box-shadow:0 3px 9px rgba(13,42,77,.26)}
 .btn:disabled{background:#d5dde7!important;color:#7b8aa0!important;cursor:not-allowed;box-shadow:none!important}
+/* Rule 43 — Additive hover: hover NEVER erases an active border/identity; one tactile grammar across every toolbar button & toggle */
 .btn.ghost{background:#fff;border:1px solid var(--border);color:var(--navy)}
-.btn.ghost:hover:not(:disabled){background:#f7fafe;border-color:#b8c8db}
+.btn.ghost:hover:not(:disabled){background:#f4f9fe;border-color:#8fb7df;box-shadow:0 2px 6px rgba(13,42,77,.10)}
+.btn.ghost.sw.on,#trnBtn.on{background:var(--sky-soft);border-color:var(--navy);color:var(--navy);font-weight:700}
+.btn.ghost.sw.on:hover:not(:disabled),#trnBtn.on:hover:not(:disabled){background:#e2f0fc;border-color:var(--navy);box-shadow:0 2px 7px rgba(13,42,77,.15)}
+.edChip > button:hover:not(:disabled){background:#dcecfb;border-color:var(--navy);box-shadow:0 2px 6px rgba(13,42,77,.12)}
 .chk{display:inline-flex;align-items:center;gap:7px;font-size:.875rem;cursor:pointer}
 .banner{border-radius:8px;padding:8px 12px;font-size:.8rem;margin-bottom:10px;display:none}
 .banner.show{display:block}
@@ -839,8 +844,10 @@ label.hpRow{grid-template-columns:auto minmax(110px,1.2fr) 1.5fr auto;cursor:poi
 .hpLimRow{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .hpRules{border-collapse:collapse;margin:6px 0 4px;font-size:.8rem} .hpRules th,.hpRules td{padding:2px 8px;text-align:center} .hpRules tbody th{text-align:start;font-weight:700}
 .hpRuleBox{margin:8px 0 2px} .hpRule{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
-.hpChip{border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:999px;padding:3px 11px;font:inherit;font-size:.8rem;cursor:pointer}
-.hpChip.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700} .hpRuleAdd{font-size:.8rem} .hpRuleBox .hpLink{margin:2px 0 0}
+.hpChip{border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:999px;padding:3px 11px;font:inherit;font-size:.8rem;cursor:pointer;transition:background .15s var(--ease),border-color .15s var(--ease),box-shadow .15s var(--ease),color .15s var(--ease)}
+.hpChip:hover:not(:disabled){background:#f4f9fe;border-color:#8fb7df;color:var(--navy);box-shadow:0 1px 4px rgba(13,42,77,.09)}
+.hpChip.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.hpChip.on:hover:not(:disabled){background:#153a66;border-color:#153a66;color:#fff;box-shadow:0 2px 6px rgba(13,42,77,.18)} .hpRuleAdd{font-size:.8rem} .hpRuleBox .hpLink{margin:2px 0 0}
 .hpRules thead th{color:var(--muted);font-weight:700;background:none;border:none} .hpRules td,.hpRules tbody th{border:none;background:none} .hpLink{display:flex;align-items:center;gap:6px;margin:4px 0 0}
 .cohT select.cohSite{border:1px solid transparent;background:transparent;font:inherit;font-size:.8rem;padding:2px}
 .cohT select.cohSite:hover{border-color:var(--border)}
@@ -851,7 +858,7 @@ label.hpRow{grid-template-columns:auto minmax(110px,1.2fr) 1.5fr auto;cursor:poi
 .trnMenu .trnActs{display:flex;align-items:center;gap:12px;margin-top:6px}
 .splitbtn .menu .trnActs .btn.navy{display:inline-block;width:auto;background:var(--navy);color:#fff;padding:6px 14px;border-radius:8px;font-weight:700}
 .splitbtn .menu .trnActs .linklike{display:inline;width:auto;padding:0;background:none;color:var(--link);text-decoration:underline}
-#trnWrap > button::after{content:none} #trnBtn.on{border-color:var(--navy);color:var(--navy);font-weight:700}
+#trnWrap > button::after{content:none}
 .crsBar .crsHint{color:var(--muted)}
 .crsSample{margin:6px auto 4px;font-size:.72rem;border-collapse:collapse;background:#fff;direction:inherit}
 .crsSample th{background:var(--navy);color:#fff;padding:3px 8px;font-weight:700;white-space:nowrap}
@@ -886,8 +893,10 @@ details.foldCard:not([open])>summary h3::before{transform:rotate(-90deg)} [dir=r
 /* 📊 Date Trends dashboard */
 .trDash{position:relative;margin:4px 0 10px}
 .trPick{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 8px}
-.trChip{border:1px solid var(--border);background:#fff;border-radius:14px;padding:2px 10px;font:inherit;font-size:.72rem;cursor:pointer;color:var(--muted)}
+.trChip{border:1px solid var(--border);background:#fff;border-radius:14px;padding:2px 10px;font:inherit;font-size:.72rem;cursor:pointer;color:var(--muted);transition:background .15s var(--ease),border-color .15s var(--ease),box-shadow .15s var(--ease),color .15s var(--ease)}
+.trChip:hover{background:#f4f9fe;border-color:#8fb7df;color:var(--navy);box-shadow:0 1px 4px rgba(13,42,77,.09)}
 .trChip.on{border-color:var(--navy);color:var(--navy);font-weight:700;background:var(--sky-soft)}
+.trChip.on:hover{background:#e2f0fc;border-color:var(--navy);box-shadow:0 2px 6px rgba(13,42,77,.14)}
 .trDashHint{margin-inline-start:auto}
 .trTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
 .trTile{border:1px solid var(--border);border-radius:9px;padding:6px 8px 2px;background:#fff;direction:ltr}
@@ -1007,8 +1016,9 @@ details.foldCard:not([open])>summary h3::before{transform:rotate(-90deg)} [dir=r
 #matrixViewSeg button.pending{color:#6b46c1}
 .mxFlag.opt{background:#8a5fd022;color:#8a5fd0;border-color:#8a5fd055;cursor:default}
 .skChips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
-.skChip{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;border:1px solid var(--border);border-radius:999px;padding:3px 10px;cursor:pointer;background:#fff}
-.skChip.off{opacity:.55;border-style:dashed}
+.skChip{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;border:1px solid var(--border);border-radius:999px;padding:3px 10px;cursor:pointer;background:#fff;transition:background .15s var(--ease),border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.skChip:hover{background:#f4f9fe;border-color:#8fb7df;box-shadow:0 1px 4px rgba(13,42,77,.09)}
+.skChip.off{opacity:.55;border-style:dashed} .skChip.off:hover{opacity:.85}
 .rrDays{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:4px 0 0;padding-inline-start:16px}
 .rrd{border-radius:6px;padding:3px 2px;text-align:center;font-size:.72rem;background:#f2f5f9;color:var(--muted)}
 .rrd b{display:block;font-size:.8rem;direction:ltr}
@@ -1018,9 +1028,11 @@ details.foldCard:not([open])>summary h3::before{transform:rotate(-90deg)} [dir=r
 .rrd.tier-good{background:var(--emerald-bg);color:var(--emerald);box-shadow:inset 0 0 0 1px #9fd3b4} .rrd.tier-warn{background:var(--amber-bg);color:var(--amber);box-shadow:inset 0 0 0 1px #e8c77a} .rrd.tier-bad{background:var(--crimson-bg);color:var(--crimson);box-shadow:inset 0 0 0 1px #e3a0a0}
 /* below-iron list: why each rep is short — reason chips (filter) + per-row tags */
 .rrWhyBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
-.rrWhy{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:#fff;border-radius:14px;padding:3px 10px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--ink)}
+.rrWhy{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:#fff;border-radius:14px;padding:3px 10px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--ink);transition:background .15s var(--ease),border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.rrWhy:hover{background:#f4f9fe;border-color:#8fb7df;box-shadow:0 1px 4px rgba(13,42,77,.09)}
 .rrWhy i,.rrTag i{width:9px;height:9px;border-radius:50%;flex:none}
-.rrWhy.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);font-weight:700}
+.rrWhy.on{background:var(--sky-soft);border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);font-weight:700}
+.rrWhy.on:hover{background:#e2f0fc;border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy),0 2px 6px rgba(13,42,77,.14)}
 .rrTags{display:inline-flex;flex-wrap:wrap;gap:4px;min-width:120px}
 .rrTag{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;background:#f2f5f9;border-radius:9px;padding:1px 7px;color:var(--ink);white-space:nowrap}
 .hrChips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
@@ -1043,7 +1055,8 @@ details.drl>summary:hover{background:var(--sky-soft)}
 .dropzone .status .iss{display:block;margin-top:3px;color:var(--amber);font-weight:700;font-size:.8rem} /* first-use help steps aside once the portal holds data */
 @media (min-width:1180px){ #page-matrix .tbBar,#page-workforce .tbBar,#page-scheduler .tbBar,#page-scheduler .toolbar{flex-wrap:nowrap;gap:6px} #page-matrix .tbBar .btn,#page-matrix .tbBar .seg button,#page-workforce .tbBar .btn,#page-workforce .tbBar .seg button,#page-scheduler .tbBar .btn,#page-scheduler .tbBar .seg button{padding:5px 8px;font-size:.82rem;white-space:nowrap} }
 .absCtx{font-size:.78rem;color:var(--muted);background:#f4f7fb;border:1px solid var(--border);border-radius:7px;padding:5px 10px;margin:8px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.connPill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:.73rem;font-weight:700;background:#e6f6ef;color:#0a5c3c;border:1px solid #9fd9bf;cursor:pointer;line-height:1.35;white-space:nowrap}
+.connPill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:.73rem;font-weight:700;background:#e6f6ef;color:#0a5c3c;border:1px solid #9fd9bf;cursor:pointer;line-height:1.35;white-space:nowrap;transition:box-shadow .15s var(--ease),border-color .15s var(--ease)}
+.connPill:hover{box-shadow:0 1px 5px rgba(13,42,77,.14)}
 .connPill::before{content:"";width:7px;height:7px;border-radius:50%;background:#12805c;flex:0 0 auto}
 .connPill.warn{background:#fff4e0;color:#7a4b00;border-color:#e5c37a} .connPill.warn::before{background:#c97a00}
 .connPill.bad{background:#fdecea;color:#a61b1b;border-color:#ebb4ae} .connPill.bad::before{background:#c62828}
@@ -1090,7 +1103,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
 .tbGap{font-size:.8rem;color:var(--muted);padding:1px 8px 1px 18px} .tbOn{margin:12px 0 4px;font-size:.875rem;color:var(--navy)}
 .sidurChip.fdChip.warn{border-color:#e0b64a;background:#fff6dc;color:#5e4100} .sidurChip.fdChip.bad{border-color:#e3a0a0;background:#fdecec;color:var(--crimson)} .sidurChip.fdChip[hidden]{display:none}
 .fdSt.ok{color:var(--muted)} .fdSt.perm,.fdSt.none{color:#5e4100} .fdSt.err{color:var(--crimson);font-weight:700} .fdFoot{display:flex;gap:10px;align-items:center;margin-top:10px}
-.sidurChip.now b,.sidurChip b.scKeep{color:#0f6b43} .sidurChip.next b{color:#1d5f99} .sidurChip.past b{color:#a15c00} .sidurChip:hover{background:#fff}
+.sidurChip.now b,.sidurChip b.scKeep{color:#0f6b43} .sidurChip.next b{color:#1d5f99} .sidurChip.past b{color:#a15c00} .sidurChip:hover{background:#fff;border-color:#8fb7df;box-shadow:0 2px 6px rgba(13,42,77,.12)}
 #langBox{margin-inline-start:auto;display:flex;align-items:center;gap:7px}
 #langBox select{padding:3px 7px;font-size:.8rem}
 #stripe{position:static;flex:none;height:5px;background:var(--stripe)}
@@ -2266,6 +2279,24 @@ en:{
   fcWhyBrief1:"Forecast for {day} {d}: {n} calls ({p} vs typical {day} ~{u}).",
   fcWhyBrief2:"Drivers: {parts}.",
   fcWhyBrief3:"Comparable dates in file ({lab}): {ex}.",
+  fcHistSub:"🔬 Analyst retrospective — causal 1-week-ahead prediction from prior weeks only vs actual calls",
+  fcHistT:"🔬 {day} {d}: Actual {a} vs Predicted {f} ({e})",
+  fcHistAct:"Actual", fcHistPred:"Model predicted", fcHistGap:"Difference", fcHistFile:"File forecast",
+  fcHistHitFx:"Model nailed it ({e}) — factors worked: {why}",
+  fcHistHit:"Model nailed it ({e}) — normal day within model accuracy (WAPE {w})",
+  fcHistBand:"Within normal model error band ({e} vs WAPE {w})",
+  fcHistBandFx:"Within normal model error band ({e} vs WAPE {w}) · active factors: {why}",
+  fcHistMiss:"Deviation beyond typical error ({e} vs WAPE {w}): {why}",
+  fcHistOutage:"Known operational outage day (excluded from learning)",
+  fcHistAnom:"Auto-detected anomaly day (sharp deviation — excluded from baseline learning)",
+  fcHistExc:"Manually marked as exception day",
+  fcHistSurge:"Unexplained demand surge — possible unlogged campaign/mailing (can tag in 📣 Planned events)",
+  fcHistFxStrong:"Actual effect of {why} was stronger than historical average",
+  fcHistFxWeak:"Actual effect of {why} was milder than historical average",
+  fcHistShiftUp:"Sudden demand jump beyond typical noise (unlogged event or upward shift)",
+  fcHistShiftDn:"Sudden demand drop beyond typical noise (shortfall, outage, or downward shift)",
+  fcHistBrief:"🔬 {day} {d} — Actual {a} vs Predicted {f} ({e}). {v}",
+  fcHistTip:"🔬 Click to compare actual vs what the model predicted (Analyst mode)",
   fmProfSmart:"The whole file, recent weighs more", profSmartTip:"Learns from the whole file: recent weeks weigh more, and a weekday with little data leans on the other weekdays.",
   lgTuA:"React to the last week", lgTuT:"Continue the trend", lgTuFit:"🎯 Fit to my history", lgTuSeen:"measured only on weeks the model had not seen",
   lgOf100:"Out of 100 callers", lgDNow:"Answered at once", lgDWait:"Waited and answered", lgRaceQ:"How long are callers willing to wait?", lgSlW:"Waiting time",
@@ -2983,6 +3014,24 @@ he:{
   fcWhyBrief1:"תחזית ל{day} {d}: {n} שיחות ({p} מול {day} רגיל ~{u}).",
   fcWhyBrief2:"הרכב: {parts}.",
   fcWhyBrief3:"תקדימים בקובץ ({lab}): {ex}.",
+  fcHistSub:"🔬 תחקור אנליסט לעבר — מה המודל היה חוזה שבוע מראש רק מהשבועות שלפניו, מול מה שהגיע בפועל",
+  fcHistT:"🔬 {day} {d}: בפועל {a} מול תחזית {f} ({e})",
+  fcHistAct:"בפועל", fcHistPred:"המודל חזה", fcHistGap:"הפרש", fcHistFile:"תחזית הקובץ",
+  fcHistHitFx:"המודל דייק ({e}) — הודות לתיקונים: {why}",
+  fcHistHit:"המודל דייק ({e}) — יום רגיל בטווח הדיוק הצפוי (WAPE {w})",
+  fcHistBand:"בטווח הטעות הרגיל של המודל ({e} מול WAPE {w})",
+  fcHistBandFx:"בטווח הטעות הרגיל של המודל ({e} מול WAPE {w}) · פקטורים פעילים: {why}",
+  fcHistMiss:"חריגה מעבר לטווח הטעות הרגיל ({e} מול WAPE {w}): {why}",
+  fcHistOutage:"יום תקלת תשתית/נתב מוכרת (מוחרג מלמידה)",
+  fcHistAnom:"זוהה אוטומטית כיום חריג (סטייה חדה — מוחרג מלמידת הבסיס)",
+  fcHistExc:"מסומן ידנית כיום חריג",
+  fcHistSurge:"זינוק ביקוש לא מוסבר — ייתכן קמפיין/דיוור/אירוע נקודתי שלא הוזן (ניתן לסמן ב־📣 אירועי ביקוש)",
+  fcHistFxStrong:"ההשפעה בפועל של {why} הייתה חזקה מהממוצע ההיסטורי",
+  fcHistFxWeak:"ההשפעה בפועל של {why} הייתה מתונה מהממוצע ההיסטורי",
+  fcHistShiftUp:"קפיצת ביקוש מעבר לרעש הרגיל (אירוע שלא הוזן או מגמת גידול)",
+  fcHistShiftDn:"ירידת ביקוש מעבר לרעש הרגיל (אירוע נקודתי, קיטון או שיבוש)",
+  fcHistBrief:"🔬 {day} {d} — בפועל {a} מול תחזית {f} ({e}). {v}",
+  fcHistTip:"🔬 לחצו לתחקור מול תחזית המודל (מצב אנליסט)",
   fmProfSmart:"כל הקובץ, החדש שוקל יותר", profSmartTip:"לומד מכל הקובץ: שבועות אחרונים שוקלים יותר, ויום בשבוע עם מעט נתונים נעזר בשאר הימים.",
   lgTuA:"תגובה לשבוע האחרון", lgTuT:"המשך המגמה", lgTuFit:"🎯 התאמה להיסטוריה שלי", lgTuSeen:"נמדד רק על שבועות שהמודל לא ראה",
   lgOf100:"מתוך 100 מתקשרים", lgDNow:"נענו מיד", lgDWait:"המתינו ונענו", lgRaceQ:"כמה זמן לקוחות מוכנים לחכות?", lgSlW:"זמן המתנה",
@@ -11193,10 +11242,10 @@ function renderMatrixBody(){
         const offGrid=Math.round(full-vol);
         const tc=tierMx(m,B); // same scale as the cells (was a fixed 90/80 rule)
         const ret=retShown(ds,full), cz=retCause(ds);
-        const isFc=!!(sdd&&sdd.forecast);
-        td.innerHTML=`<span class="v" style="color:${tc==="tier-exc"||tc==="tier-good"?"var(--emerald)":tc==="tier-near"||tc==="tier-warn"?"var(--amber)":"var(--crimson)"}">${pct(m)}</span> <span class="sub${isFc?" fcWhyLink":""}">${Math.round(full).toLocaleString()}</span>`
+        const isFc=!!(sdd&&sdd.forecast), canWhy=isFc||anOn();
+        td.innerHTML=`<span class="v" style="color:${tc==="tier-exc"||tc==="tier-good"?"var(--emerald)":tc==="tier-near"||tc==="tier-warn"?"var(--amber)":"var(--crimson)"}">${pct(m)}</span> <span class="sub${canWhy?" fcWhyLink":""}">${Math.round(full).toLocaleString()}</span>`
           +(cz>=1?`<span class="retCauseTag"></span>`:"");
-        if(isFc){ const subEl=td.querySelector(".sub"); if(subEl){ subEl.title=t("fcWhyTip"); subEl.tabIndex=0; subEl.setAttribute("role","button"); subEl.addEventListener("click",e=>{ e.stopPropagation(); openFcExplain(ds); }); subEl.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); e.stopPropagation(); openFcExplain(ds); } }); } }
+        if(canWhy){ const subEl=td.querySelector(".sub"); if(subEl){ subEl.title=t(isFc?"fcWhyTip":"fcHistTip"); subEl.tabIndex=0; subEl.setAttribute("role","button"); subEl.addEventListener("click",e=>{ e.stopPropagation(); openFcExplain(ds); }); subEl.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); e.stopPropagation(); openFcExplain(ds); } }); } }
         if(ret) td.appendChild(retPill(ds,ret)); // ↩ the same tag as Date Trends
         { const an=anTag(ds); if(an){ an.classList.add("anBlk"); td.appendChild(an); } } // 🔬 analyst mode only — its own line under the day
         td.title=[offGrid>0?t("mxOffGrid",{n:offGrid}):"", // the day's calls and % are on screen — only what isn't
@@ -11648,12 +11697,121 @@ function anDay(ds){ if(!anOn()||!state.maxDate) return null;
   const x=anFileDay(ds); if(!x) return null;
   return {txt:t("anFile")+" "+anS((x.f/x.a-1)*100),tip:t("anFileTip",{f:Math.round(x.f).toLocaleString(),a:Math.round(x.a).toLocaleString()})}; }
 function anTag(ds){ const x=anDay(ds); if(!x) return null; const s=document.createElement("span"); s.className="anTag"; s.textContent=x.txt; s.title=x.tip;
-  if(state.maxDate&&ds>state.maxDate){ s.style.cursor="pointer"; s.addEventListener("click",e=>{ e.stopPropagation(); openFcExplain(ds); }); }
+  if(state.maxDate&&(ds>state.maxDate||anOn())){ s.style.cursor="pointer"; s.addEventListener("click",e=>{ e.stopPropagation(); openFcExplain(ds); }); }
   return s; }
+/* 🔬 HISTORICAL RETROSPECTIVE EXPLAINABILITY (Analyst Mode ONLY — strictly causal: predicts ds from weeks strictly < ds!) */
+function fcExplainHistData(ds){
+  if(!anOn()||!state.series||!state.maxDate||ds>state.maxDate) return null;
+  const dm=state.days.get(ds); if(!dm) return null;
+  let actual=0; for(const r of dm.values()) actual+=r.volume||0;
+  if(!(actual>0)) return null;
+  const di=fromISO(ds).getDay(), dayNm=(t("days")||[])[di]||"";
+  if(di>5||!state.series[di]) return null;
+  const slots=Object.keys(state.series[di]);
+  const ld=(state.learnDates&&state.learnDates[di])||[];
+  const nWeeks=Math.max(0,...slots.map(tm=>state.series[di][tm].vols.length));
+  const priorTotals=[];
+  for(let w=0;w<nWeeks;w++){
+    if(w<ld.length&&ld[w]>=ds) break; // strictly causal: ONLY weeks before ds!
+    let tot=0, seen=false;
+    for(const tm of slots){ const v=state.series[di][tm].vols[w]; if(v!=null){ tot+=v; seen=true; } }
+    if(seen) priorTotals.push(tot);
+  }
+  const v=anMdl("volume",1), N=x=>Math.round(x).toLocaleString(), P=r=>((r>=1?"+":"")+Math.round((r-1)*100)+"%");
+  const baseN=priorTotals.length>=3?ForecastEngines.volume(priorTotals,1,{weekday:di,interval:"day",allSeries:state.series,ds}):((state._wkBase&&state._wkBase[di])||actual);
+  const cf=domFactorAt(ds,false), tgtLvl=state.holidayDates.get(ds)||null, hf=calExtFactor(ds);
+  const domDay=+ds.slice(8,10), domFri=di===5&&state.domFactorFri&&state.domFactor&&Math.abs(state.domFactorFri[domDay]-state.domFactor[domDay])>0.005;
+  const domN=domFri?(state.domFactorFriN&&state.domFactorFriN[domDay])||0:(state.domFactorN&&state.domFactorN[domDay])||0;
+  const holK=tgtLvl?holKeys(ds,tgtLvl).find(k=>state.holidayFactor&&state.holidayFactor[k]!=null):null;
+  const holN=holK&&state.holidayFactorN?state.holidayFactorN[holK]||0:0;
+  const preKind=!tgtLvl&&state.preDates?state.preDates.get(ds)||null:null;
+  const extTag=extAt(ds)!==1?extCalTag(ds):null, extN=extTag&&state.extFactorN?state.extFactorN[extTag]||0:0;
+  const evo=hf>0?(evMap().get(ds)||{}):{};
+  const baseDay=Math.max(0,baseN*cf*hf);
+  const evX=(evo.extra||0)+(evo.pct||0)*baseDay;
+  const cuX=hf>0?catchUpAt(ds)+retryAt(ds):0;
+  const pred=baseDay+evX+cuX;
+  const steps=[], drivers=[];
+  let cur=baseN;
+  steps.push({k:"base",lab:t("fcWhyBase",{day:dayNm,m:v.name,w:1}),eff:"—",res:cur});
+  if(Math.abs(cf-1)>=0.01){
+    cur*=cf;
+    const lab=domFri?t("fcWhyBillFri",{d:domDay,n:domN}):t("fcWhyBill",{d:domDay,n:domN});
+    steps.push({k:"bill",lab,eff:`×${cf.toFixed(2)} (${P(cf)})`,res:cur});
+    drivers.push(lab);
+  }
+  if(hf!==1){
+    cur*=hf;
+    let lab="";
+    if(tgtLvl){ lab=holK&&holK.endsWith("|F")?t("fcWhyHolFri",{name:holidayName(ds)||tgtLvl,n:holN}):t("fcWhyHol",{name:holidayName(ds)||tgtLvl,n:holN}); }
+    else if(preKind){ lab=t("fcWhyPre",{k:t(preKind==="pes"?"fcWhyPrePes":"fcWhyPreTis"),n:(state.preInfo&&state.preInfo[preKind]&&state.preInfo[preKind].n)||0}); }
+    else if(extTag){ lab=t("fcWhyExt",{name:t("fcWhyExt_"+extTag)||extTag,n:extN}); }
+    else lab="🕎";
+    steps.push({k:"hol",lab,eff:`×${hf.toFixed(2)} (${P(hf)})`,res:cur});
+    drivers.push(lab);
+  }
+  if(Math.abs(evX)>=1){
+    cur+=evX;
+    const lab=t("fcWhyEv",{name:(evo.names||[]).join(", ")||"—"});
+    steps.push({k:"ev",lab,eff:(evX>0?"+":"")+N(evX),res:cur});
+    drivers.push(lab);
+  }
+  if(Math.abs(cuX)>=1){
+    cur+=cuX;
+    const lab=t("fcWhyCu");
+    steps.push({k:"cu",lab,eff:"+"+N(cuX),res:cur});
+    drivers.push(lab);
+  }
+  const gap=actual-pred, errPct=pred>0?(gap/pred)*100:0, absErr=actual>0?Math.abs(pred-actual)/actual*100:0;
+  const errTxt=(errPct>=0?"+":"")+errPct.toFixed(1)+"%", wape=v.r&&v.r.mape!=null?v.r.mape:6, wapeTxt=anP(wape);
+  const fileObj=anFileDay(ds);
+  // Diagnose why actual matched or deviated from the model
+  const causes=[];
+  if(isKnownOutage(ds)) causes.push(t("fcHistOutage"));
+  if(state.anomalyDates&&state.anomalyDates.has(ds)) causes.push(t("fcHistAnom"));
+  if(state.exceptions&&state.exceptions.has(ds)) causes.push(t("fcHistExc"));
+  if(evAskOf(ds)) causes.push(t("fcHistSurge"));
+  let verdictKind="norm", verdict="";
+  if(absErr<=Math.max(5,0.85*wape)){
+    verdictKind="norm";
+    verdict=drivers.length?t("fcHistHitFx",{e:errTxt,why:drivers.join(" · ")}):t("fcHistHit",{e:errTxt,w:wapeTxt});
+  }else if(absErr<=Math.max(10,1.5*wape)&&!causes.length){
+    verdictKind="exp";
+    verdict=drivers.length?t("fcHistBandFx",{e:errTxt,w:wapeTxt,why:drivers.join(" · ")}):t("fcHistBand",{e:errTxt,w:wapeTxt});
+  }else{
+    verdictKind="shift";
+    if(!causes.length){
+      if(drivers.length){
+        const sameDir=(gap>0&&(pred>baseN))||(gap<0&&(pred<baseN));
+        causes.push(t(sameDir?"fcHistFxStrong":"fcHistFxWeak",{why:drivers.join(" · ")}));
+      }else causes.push(t(gap>=0?"fcHistShiftUp":"fcHistShiftDn"));
+    }
+    verdict=t("fcHistMiss",{e:errTxt,w:wapeTxt,why:causes.join(" · ")});
+  }
+  // Comparable prior dates (< ds) for immediate context
+  const dayVol=d=>{ const m=state.days.get(d); if(!m) return 0; let s=0; for(const r of m.values()) s+=r.volume||0; return Math.round(s); };
+  const priorDs=[...state.days.keys()].filter(d=>d<ds).sort().reverse(), prevs=[];
+  if(Math.abs(cf-1)>=0.10){
+    const list=[];
+    for(const d of priorDs){ if(fromISO(d).getDay()!==di||+d.slice(8,10)!==domDay) continue;
+      const hl=state.holidayDates&&state.holidayDates.get(d); if(hl&&hl!=="vac") continue;
+      const tot=dayVol(d); if(tot>0) list.push({d,tot}); if(list.length>=4) break; }
+    if(list.length) prevs.push({lab:t("fcWhyPrevBill",{day:dayNm,d:domDay}),list});
+  }
+  if(!prevs.length){
+    const list=[];
+    for(const d of priorDs){ if(fromISO(d).getDay()!==di) continue;
+      if((state.holidayDates&&state.holidayDates.get(d))||(state.anomalyDates&&state.anomalyDates.has(d))) continue;
+      const tot=dayVol(d); if(tot>0) list.push({d,tot}); if(list.length>=4) break; }
+    if(list.length) prevs.push({lab:t("fcWhyPrevRec",{day:dayNm}),list});
+  }
+  return {hist:true,ds,dayNm,actual,pred,gap,errTxt,fileFc:fileObj?fileObj.f:null,w:{tot:pred,wk:1},v,usual:baseN,diffP:errTxt,verdictKind,verdict,steps,drivers,causes,prevs};
+}
 /* 🔍 FORECAST EXPLAINABILITY — answers "Why 1,194 calls on Friday? Is it valid or a bug? How do I explain it to the manager?"
    One click deep from Matrix daily forecast totals, Date Trends hover button / editor, and Analyst Mode tags. */
 function fcExplainData(ds){
-  if(!state.series||!state.maxDate||ds<=state.maxDate) return null;
+  if(!state.series||!state.maxDate) return null;
+  if(ds<=state.maxDate) return anOn()?fcExplainHistData(ds):null;
   if(!state._why||!state._why.has(ds)) forecastDay(ds);
   const w=state._why&&state._why.get(ds); if(!w) return null;
   const di=w.di!=null?w.di:fromISO(ds).getDay(), dayNm=(t("days")||[])[di]||"";
@@ -11731,7 +11889,9 @@ function fcExplainData(ds){
 function fcExplainText(ds){
   const D=fcExplainData(ds); if(!D) return "";
   const N=x=>Math.round(x).toLocaleString();
-  const lines=[t("fcWhyBrief1",{day:D.dayNm,d:fmtD(ds),n:N(D.w.tot),p:D.diffP,u:N(D.usual)})];
+  const lines=D.hist
+    ?[t("fcHistBrief",{day:D.dayNm,d:fmtD(ds),a:N(D.actual),f:N(D.pred),e:D.errTxt,v:D.verdict})]
+    :[t("fcWhyBrief1",{day:D.dayNm,d:fmtD(ds),n:N(D.w.tot),p:D.diffP,u:N(D.usual)})];
   const parts=D.steps.map(s=>s.eff==="—"?`${s.lab}: ${N(s.res)}`:`${s.lab} ${s.eff}`);
   lines.push(t("fcWhyBrief2",{parts:parts.join(" · ")}));
   if(D.prevs.length){ const pr=D.prevs[0]; lines.push(t("fcWhyBrief3",{lab:pr.lab,ex:pr.list.map(x=>`${fmtD(x.d)} (${N(x.tot)})`).join(", ")})); }
@@ -11742,16 +11902,26 @@ function openFcExplain(ds){
   const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const N=x=>Math.round(x).toLocaleString();
   document.querySelectorAll(".mpanel").forEach(p=>p.hidden=true);
-  document.getElementById("mTitle").textContent=t("fcWhyT",{n:N(D.w.tot),day:D.dayNm,d:fmtD(ds)});
-  document.getElementById("mCore").textContent=t("fcWhySub");
+  document.getElementById("mTitle").textContent=D.hist?t("fcHistT",{day:D.dayNm,d:fmtD(ds),a:N(D.actual),f:N(D.pred),e:D.errTxt}):t("fcWhyT",{n:N(D.w.tot),day:D.dayNm,d:fmtD(ds)});
+  document.getElementById("mCore").textContent=t(D.hist?"fcHistSub":"fcWhySub");
   document.getElementById("mMsg").textContent="";
   document.getElementById("mExport").style.display="none";
   const mL=document.getElementById("mList"); mL.innerHTML="";
   const li=document.createElement("li"); li.className="anWrap";
+  const histBar=!D.hist?"":`<div class="whoStatBar">`
+    +`<span><small>${esc(t("fcHistAct"))}</small><b>${esc(N(D.actual))}</b></span>`
+    +`<span><small>${esc(t("fcHistPred"))}</small><b>${esc(N(D.pred))}</b></span>`
+    +`<span><small>${esc(t("fcHistGap"))}</small><b dir="ltr" class="${D.verdictKind==="shift"?"bad":"ok"}">${D.gap>=0?"+":"−"}${esc(N(Math.abs(D.gap)))} (${esc(D.errTxt)})</b></span>`
+    +(D.fileFc!=null?`<span><small>${esc(t("fcHistFile"))}</small><b>${esc(N(D.fileFc))}</b></span>`:"")
+    +`</div>`;
   const rows=D.steps.map(s=>`<tr><td>${esc(s.lab)}</td><td class="n" dir="ltr">${esc(s.eff)}</td><td class="n" dir="ltr"><b>${esc(N(s.res))}</b></td></tr>`).join("")
-    +`<tr><td><b>${esc(t("fcWhyTot"))}</b></td><td class="n" dir="ltr"><b>${esc(D.diffP)}</b></td><td class="n" dir="ltr"><b>${esc(N(D.w.tot))}</b></td></tr>`;
+    +(D.hist
+      ?`<tr><td><b>${esc(t("fcHistPred"))}</b></td><td class="n" dir="ltr">—</td><td class="n" dir="ltr"><b>${esc(N(D.pred))}</b></td></tr>`
+        +`<tr><td><b>${esc(t("fcHistAct"))}</b></td><td class="n" dir="ltr"><b>${esc(D.errTxt)}</b></td><td class="n" dir="ltr"><b>${esc(N(D.actual))}</b></td></tr>`
+      :`<tr><td><b>${esc(t("fcWhyTot"))}</b></td><td class="n" dir="ltr"><b>${esc(D.diffP)}</b></td><td class="n" dir="ltr"><b>${esc(N(D.w.tot))}</b></td></tr>`);
   const prevHtml=D.prevs.map(pr=>`<div class="anH">${esc(pr.lab)}</div><div class="fcWhyPrev">${pr.list.map(x=>`<span class="fcWhyChip">${esc(fmtD(x.d))} <b>${esc(N(x.tot))}</b></span>`).join("")}</div>`).join("");
-  li.innerHTML=`<div class="fcWhyV${D.verdictKind==="shift"?" shift":""}">${D.verdictKind==="shift"?"📈":"✅"} ${esc(D.verdict)}</div>`
+  const icon=D.hist?(D.verdictKind==="norm"?"🎯":D.verdictKind==="exp"?"✅":"⚠"):(D.verdictKind==="shift"?"📈":"✅");
+  li.innerHTML=histBar+`<div class="fcWhyV${D.verdictKind==="shift"?" shift":""}">${icon} ${esc(D.verdict)}</div>`
     +`<table class="anT"><tr><th>${esc(t("fcWhyColStep"))}</th><th style="text-align:end">${esc(t("fcWhyColEff"))}</th><th style="text-align:end">${esc(t("fcWhyColRes"))}</th></tr>${rows}</table>`
     +(prevHtml?`<div class="anH">${esc(t("fcWhyPrevH"))}</div>${prevHtml}`:"")
     +`<p class="fcWhyFoot">${esc(t("fcWhyMdl",{m:D.v.name,w:D.w.wk,n:D.v.r?D.v.r.n:0,e:anP(D.v.r&&D.v.r.mape),b:"\u2066"+anS(D.v.bias)+"\u2069"}))}</p>`
@@ -12031,9 +12201,9 @@ function renderTrends(){
       ib.addEventListener("click",e=>{ e.stopPropagation(); openIntraday(ds); });
       dth.appendChild(document.createTextNode(" ")); dth.appendChild(ib);
     }
-    if(d.forecast){
+    if(d.forecast||anOn()){
       const wb=document.createElement("button"); wb.className="linklike trOvBtn"; wb.textContent="🔍";
-      wb.title=t("fcWhyTip"); wb.setAttribute("aria-label",t("fcWhyBtn"));
+      wb.title=t(d.forecast?"fcWhyTip":"fcHistTip"); wb.setAttribute("aria-label",t("fcWhyBtn"));
       wb.addEventListener("click",e=>{ e.stopPropagation(); openFcExplain(ds); });
       dth.appendChild(document.createTextNode(" ")); dth.appendChild(wb);
     }
@@ -13940,7 +14110,7 @@ function openEditor(e,ds,tm,dayIdx){
   document.getElementById("ceAg").style.display="";
   const ro=document.getElementById("ceAgRO"); ro.style.display="none";
   document.getElementById("ceVolH").textContent=t(sd.forecast?"ceHintVolFc":"ceHintVolAct");
-  const wb=document.getElementById("ceWhyBtn"); if(wb){ wb.hidden=!sd.forecast; wb.onclick=()=>{ closeEditor(); openFcExplain(ds); }; }
+  const wb=document.getElementById("ceWhyBtn"); if(wb){ wb.hidden=!(sd.forecast||anOn()); wb.onclick=()=>{ closeEditor(); openFcExplain(ds); }; }
   document.getElementById("ceAgH").textContent=roster?t("ceHintAgWhatIf",{n:sidurN}):t("ceHintAgFile");
   ["ceLive","ceAgH"].forEach(id=>document.getElementById(id).style.display="");
   document.getElementById("ceFutRow").style.display="";

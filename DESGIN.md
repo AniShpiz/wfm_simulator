@@ -263,6 +263,15 @@ owner's insistence list), adapted for a zero-dependency desktop WFM simulator:
     - **Centralized Settings hub (`#setConnCard` / "🔗 Active connections"):** Every active connection MUST appear in
       Settings under one unified card showing its channel, source folder/API, latest file read, live status (`Active` /
       `Permission needed` / `Error`), and 1-click manage. When no connection is active, the card stays quiet (1 line).
+43. **Additive hover — hover NEVER erases an active state (one tactile grammar app-wide).** Every interactive button,
+    toggle switch, filter chip, and header pill MUST obey the same tactile hover physics across every page:
+    - **Inactive control (`rest → hover`):** pale border (`var(--border)`) strengthens to crisp accent border (`#8fb7df`),
+      soft tint (`#f4f9fe`), and subtle elevation shadow (`0 2px 6px rgba(13,42,77,.10)`).
+    - **Active / ON control (`.btn.ghost.sw.on`, `#trnBtn.on`, `.edChip > button`, `.trChip.on`, `.rrWhy.on`, `.hpChip.on`):**
+      hover MUST **preserve** the active border/identity (`border-color: var(--navy)`, never downgrading to gray!) and
+      layer additive feedback on top (slightly richer tint + subtle elevation shadow `0 2px 7px rgba(13,42,77,.15)`).
+    - **No `filter: brightness()` wash-out on white ghost controls** and no mismatched hover rules between sibling
+      controls on the same toolbar (e.g. `🎧`, `🎓`, `↩`, `🔭`). Enforced automatically by `tests/browser/design-rules.js`.
 
 ## Who uses it: personas and their week
 

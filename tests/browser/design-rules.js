@@ -105,6 +105,14 @@ function audit() {
   await ing(null, fcCSV, "forecast");
   if (XLS) await ing(fs.readFileSync(path.join(ROOT, XLS)).toString("base64"), null, "roster");
   await pass("data", ["he", "en"]);
+  // Rule 43 — Additive hover: hovering an active toggle (.btn.ghost.sw.on) MUST preserve its navy border and add shadow (never downgrade to gray!)
+  await p.click("#tab-matrix"); await new Promise(r => setTimeout(r, 250));
+  const lensSel = "#page-matrix .lensBtn";
+  await p.click(lensSel); await new Promise(r => setTimeout(r, 150));
+  const restSt = await p.evaluate(s => { const el = document.querySelector(s), cs = el && getComputedStyle(el); return cs ? { on: el.classList.contains("on"), b: cs.borderTopColor } : null; }, lensSel);
+  await p.hover(lensSel); await new Promise(r => setTimeout(r, 80));
+  const hovSt = await p.evaluate(s => { const el = document.querySelector(s), cs = el && getComputedStyle(el); return cs ? { b: cs.borderTopColor, sh: cs.boxShadow } : null; }, lensSel);
+  const hok = !!(restSt && restSt.on && hovSt && hovSt.b === restSt.b && hovSt.sh && hovSt.sh !== "none");
   // motion: with reduced motion on, no running animation / transition lasts over 0.1s
   await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
   await p.click("#tab-home"); await new Promise(r => setTimeout(r, 200));
@@ -129,6 +137,8 @@ function audit() {
   show("primary", "one filled (primary) button per card");
   const mok = motion <= .1; if (!mok) fail++;
   console.log(`${mok ? "ok" : "not ok"} - motion: reduced motion stills pulses and transitions (${motion}s)`);
+  if (!hok) fail++;
+  console.log(`${hok ? "ok" : "not ok"} - hover (Rule 43): active toggle keeps navy border + additive shadow on hover (${restSt && restSt.b} -> ${hovSt && hovSt.b})`);
   const eok = !errs.length; if (!eok) fail++;
   console.log(`${eok ? "ok" : "not ok"} - no page errors ${errs.slice(0, 3).join(" | ")}`);
   await b.close(); process.exit(fail ? 1 : 0);

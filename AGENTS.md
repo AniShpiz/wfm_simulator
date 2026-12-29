@@ -43,7 +43,7 @@ Companion docs (read the one matching your task before editing):
 
 ## Non-negotiable rules
 
-- Meet the owner's bar in `DESGIN.md` → "The bar every change must clear" (rules 1–42): low cognitive load,
+- Meet the owner's bar in `DESGIN.md` → "The bar every change must clear" (rules 1–43): low cognitive load,
   power features one click deep, follow the user's journey, one applicative design, fewest clicks,
   value with minimum friction, **silence when all is well** (no notice that makes a healthy state
   feel broken; a notice only when the user can act, knows how, one click away), root cause over warnings,
@@ -65,7 +65,9 @@ Companion docs (read the one matching your task before editing):
   (rule 40), **browser storage budget (~5.2M `localStorage` ceiling — compact `daysPack` v2, zero persisted caches,
   layered keys so a big history file NEVER wipes sidur/iron/settings)** (rule 41), and **active connection visibility
   (every live folder/API connection shows a calm `.connPill` indicator in-place and is centralized in Settings
-  `#setConnCard`, never running invisibly in the background)** (rule 42).
+  `#setConnCard`, never running invisibly in the background)** (rule 42), and **additive hover (hovering an interactive
+  button, toggle or chip NEVER erases/fades its active navy border — one unified border+tint+shadow hover grammar
+  app-wide, enforced by `tests/browser/design-rules.js`)** (rule 43).
 - Keep the project single-file and offline-capable. Do not add dependencies.
 - Never send user data to external services. Parsing and analytics remain in-browser.
 - Maintain bilingual behavior. Any new user-facing string must be added to both EN and HE in `I18N` and wired via `data-i18n`/`t()`.
