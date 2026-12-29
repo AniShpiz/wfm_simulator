@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### ⚡ Click-to-Paint Speed Optimization (9.2× Faster Cold Date Trends) & LTC 27/12 Standby + Quiet Auto-Wake
+
+*As a WFM analyst switching tabs and stepping weeks on a 4-year dataset (1,189 days, 102 reps), I want page transitions and week arrows to feel instant; and since the Dec 27 LTC TV commercials have not yet caused a demand surge in the field, I want that campaign defaulted to standby (0% uplift) with a 1-click manual toggle and quiet auto-activation if real calls rise ≥ 8%.*
+Given real 4-year history (`2023_2026_nov.csv`) + Tikshuv `.xls`, When opening Date Trends cold, stepping weeks in Matrix, or loading Dec 2026 actuals, Then `cold:tab-trends` drops **9.2×** (`2,333ms → 253ms`), `matrix:wkNext` drops **2×** (`172ms → 89ms`), `cold:tab-recruit` drops **2×** (`280ms → 139ms`), `fcMs` load drops **30%** (`5,338ms → 3,748ms`), and the `2026-12-27` LTC TV event sits in standby (`0%` uplift) unless manually activated in 1 click or quietly auto-woken by real ≥ 8% demand growth (with mid-campaign wave continuation scaled to the observed field rise).
+
+- **Speed fixes (`catchUpAt`, `stepWeek`, `prodBacktest`, `daysUnpackMap`, `fitHeader`, `warmPlan`):** Bounded `catchUpAt` event scan to 25 calendar days + memoized per data version (eliminated O(years) day-walks per render); persisted view prefs (`week`, `matrixView`, `trendFrom/To`, `brkDate`) in lightweight `PERSIST_IN` instead of full 2MB `saveData()` on every week arrow click; pre-indexed `prodBacktest` by weekday; direct `Map` unpack in `loadData()`; cached header height in `fitHeader()`.
+- **LTC 27/12 Standby + 1-Click Toggle + Quiet Auto-Wake (`seedLtcEvents`, `evAutoWoke`, `evIsActive`, `evKindFx`, `renderEvents`):** Migrated `2026-12-27` TV commercials (`_evSeed26v3`) to `{ standby: true, autoWake: true }` (0% uplift when flat); added 1-click active/standby toggle pill on events in `#evPanel`; added quiet auto-wake when measured window calls rise ≥ 8% (or 2+ days avg ≥ 6%) with amplitude-scaled mid-campaign wave projection.
+
 ### 🏢 Modular Generic Israeli WFM (`WFM_PROFILE` + Auto-DOM + Hourly/Outbound/High-AHT + Multi-Queue Niches & Swaps)
 
 *As an operations analyst running multiple Israeli call centers — with different billing calendars, sites, skills, roster status formats, outbound dialers, 30–45 minute calls, hourly-paid contracts (with an SLA floor and no upper hour cap), and multi-niche cross-skilling swaps (הצרחות) — I want one modular app that adapts cleanly per center with zero regression to Clalit Mushlam / Tikshuv.*

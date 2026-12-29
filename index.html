@@ -507,7 +507,8 @@ tr.sumrow td,tr.sumrow th{font-weight:700;background:var(--sky-soft);border-bott
 .evAskH{font-weight:700;color:var(--navy);font-size:.8rem;margin:2px 0 4px} .evAskR{background:#fff8e6;border-color:#f0d58a} .evAskR.hl{box-shadow:0 0 0 2px var(--sky)}
 .evUp{font-weight:700;color:#6b46c1;display:inline-block} .evUp,.evD small{unicode-bidi:isolate;direction:ltr} /* "+32%" reads the same in Hebrew */ .evFx{display:inline-flex;align-items:flex-end;gap:2px;height:18px} .evFx i{width:7px;height:var(--h);background:#8b6fd6;border-radius:2px 2px 0 0}
 .evDs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px;align-items:center} .evPick{display:flex;flex-wrap:wrap;gap:5px;align-items:center} #evChips{display:contents}
-.evD{display:inline-flex;align-items:center;gap:3px;padding:1px 3px 1px 8px;border:1px solid #d9ccf5;border-radius:999px;background:#fff;font-size:.72rem} .evD.past{background:#f1f1f4;color:#555} .evD small{color:#6b46c1;font-weight:700} .evD .xbtn{font-size:.8rem;padding:0;min-width:22px;min-height:22px;display:inline-flex;align-items:center;justify-content:center;color:#9aa5b1} .evD .xbtn:hover{color:var(--crimson)}
+.evD{display:inline-flex;align-items:center;gap:3px;padding:1px 3px 1px 8px;border:1px solid #d9ccf5;border-radius:999px;background:#fff;font-size:.72rem} .evD.past{background:#f1f1f4;color:#555} .evD.off{background:#f7f8fa;border-style:dashed;border-color:#b8c4d0;color:var(--muted)} .evD small{color:#6b46c1;font-weight:700} .evD .xbtn{font-size:.8rem;padding:0;min-width:22px;min-height:22px;display:inline-flex;align-items:center;justify-content:center;color:#9aa5b1} .evD .xbtn:hover{color:var(--crimson)}
+.evTog{border:none;background:transparent;padding:0 4px;font-size:.73rem;font-weight:700;cursor:pointer;color:#0a5c3c;border-radius:4px} .evTog.off{color:var(--link)} .evTog.auto{color:#7a4b00} .evTog:hover{text-decoration:underline}
 .evForm{border-top:1px solid var(--border);margin-top:8px;padding-top:4px} #evExact summary{cursor:pointer;margin:4px 0}
 .evAsk{display:inline-block;margin-inline-start:4px;padding:0 5px;border-radius:999px;background:#fff1c7;border:1px solid #f0c24a;font-size:.72rem;font-weight:700;cursor:pointer;color:#7a5a00;white-space:nowrap}
 .evPill{background:#6b46c118;color:#6b46c1;border:1px solid #6b46c155;border-radius:9px;padding:0 7px;font-size:.72rem;font-weight:700;white-space:nowrap;margin-inline-start:6px;vertical-align:1px;unicode-bidi:isolate}
@@ -2675,6 +2676,10 @@ en:{
   evTitle:"📣 Planned demand events", evIntro:"A mailing, a campaign, a price update — give it a name and its dates. From the dates that already passed the app learns how many calls it brings, and adds them to the dates ahead.",
   evName:"Event", evNamePh:"e.g. Email mailing", evDates:"Dates", evPaste:"…or paste a list", evSize:"How big?", evSzS:"Small +10%", evSzM:"Medium +25%", evSzL:"Large +50%", evLen:"How long?", evL1:"1 day", evL3:"3 days", evL5:"5 days", evL6:"Week (6d)", evStyle:"Wave type", evSpike:"Single spike", evRolling:"Rolling campaign", evExactS:"⚙ I know the number of calls", evNeedD:"Pick at least one date — or paste a list.", evPrevK:"{p} calls on the day · lasts {d} days", evPrevK1:"{p} calls, on the day only", evLearned:"learned from {n} times before", evGuessL:"an estimate — not in your file yet", evNoFx:"brought no extra calls the times before", evDayN:"day {i}: +{p}%", evDelKind:"Remove this event and its dates", evDelDate:"Remove this date", evMeas:"that day: {p} vs a usual day", evFut:"ahead — in the forecast", evMore:"+ dates", evAskH:"Unusual days in your file — what were they?", evAskRow:"{n} calls more than a usual {d}", evAskNew:"+ New event", evAskNo:"✕ Nothing special", evAskNoTip:"Don't ask about this day again", evAskTip:"{p} calls over a usual day — what was it? Click to say", evAskDone:"Marked as {n} — the forecast learns from it", evPillTipP:"about +{n} calls this day", evDefName:"Planned event", evStart:"First day", evDays:"Working days",
   evTotal:"Extra calls (total)",
+  evStandby:"⏸ Standby · Activate", evStandbyTip:"Off by default (0% forecast uplift). Activates quietly if actual calls rise ≥8% in this window, or click to turn ON manually now.",
+  evAutoOn:"⚡ Auto-active", evAutoTip:"Quietly activated because actual demand rose ≥8% in this window. Click to turn off.",
+  evActiveOn:"● Active", evPauseTip:"Active in forecast — click to pause to standby (0% uplift)",
+  evTurnedOn:"Event activated in forecast", evTurnedOff:"Event paused (0% forecast uplift)",
   evShape:"Spread", evFront:"Front-loaded", evEven:"Even", evAdd:"+ Add event",
   evPrev:"{d}: +{n}", evNeed:"Set a first day and the extra calls to see the daily spread.",
   evRowCalls:"+{n} calls · {d} working days", evPeak:"first day +{p}% vs normal", evPast:"happened — kept out of learning",
@@ -3388,6 +3393,10 @@ he:{
   evTitle:"📣 אירועי ביקוש מתוכננים", evIntro:"דיוור, קמפיין, עדכון מחיר — נותנים שם ותאריכים. מהתאריכים שכבר עברו האפליקציה לומדת כמה שיחות זה מביא, ומוסיפה אותן לתאריכים הבאים.",
   evName:"אירוע", evNamePh:"לדוגמה: דיוור במייל", evDates:"תאריכים", evPaste:"…או הדבקת רשימה", evSize:"כמה גדול?", evSzS:"קטן ⁦+10%⁩", evSzM:"בינוני ⁦+25%⁩", evSzL:"גדול ⁦+50%⁩", evLen:"כמה זמן?", evL1:"יום", evL3:"3 ימים", evL5:"5 ימים", evL6:"שבוע (6 י׳)", evStyle:"אופי הגל", evSpike:"פיק חד-פעמי", evRolling:"קמפיין מתגלגל", evExactS:"⚙ אני יודע כמה שיחות", evNeedD:"בחרו לפחות תאריך אחד — או הדביקו רשימה.", evPrevK:"{p} שיחות ביום עצמו · נמשך {d} ימים", evPrevK1:"{p} שיחות, רק ביום עצמו", evLearned:"נלמד מ־{n} פעמים קודמות", evGuessL:"הערכה — עוד לא קרה בקובץ", evNoFx:"לא הביא שיחות נוספות בפעמים הקודמות", evDayN:"יום {i}: +{p}%", evDelKind:"הסרת האירוע והתאריכים שלו", evDelDate:"הסרת התאריך", evMeas:"באותו יום: {p} מול יום רגיל", evFut:"קדימה — בתחזית", evMore:"+ תאריכים", evAskH:"ימים חריגים בקובץ — מה היה שם?", evAskRow:"{n} שיחות יותר מיום {d} רגיל", evAskNew:"+ אירוע חדש", evAskNo:"✕ סתם יום", evAskNoTip:"לא לשאול שוב על היום הזה", evAskTip:"{p} שיחות מעל יום רגיל — מה היה? לחיצה כדי לסמן", evAskDone:"סומן כ{n} — התחזית לומדת ממנו", evPillTipP:"בערך +{n} שיחות ביום הזה", evDefName:"אירוע מתוכנן", evStart:"יום ראשון לאירוע", evDays:"ימי עבודה",
   evTotal:"שיחות נוספות (סה״כ)",
+  evStandby:"⏸ בהמתנה לגידול · הפעלה", evStandbyTip:"כבוי כרגע (0% השפעה על התחזית). יופעל אוטומטית בשקט אם יזוהה גידול אמיתי בביקוש (≥8%), או לחצו להפעלה ידנית מיידית אם רואים גידול בשטח.",
+  evAutoOn:"⚡ הופעל אוטומטית", evAutoTip:"הופעל בשקט אוטומטית כי זוהה גידול אמיתי בביקוש (≥8%) בחלון התאריכים. לחצו לכיבוי.",
+  evActiveOn:"● פעיל", evPauseTip:"פעיל בתחזית — לחצו להעברה להמתנה (0% השפעה)",
+  evTurnedOn:"האירוע הופעל בתחזית", evTurnedOff:"האירוע הועבר להמתנה (0% השפעה על התחזית)",
   evShape:"פיזור", evFront:"מרוכז בהתחלה", evEven:"אחיד", evAdd:"+ הוספת אירוע",
   evPrev:"{d}: +{n}", evNeed:"הזינו יום ראשון ומספר שיחות נוספות כדי לראות את הפיזור היומי.",
   evRowCalls:"+{n} שיחות · {d} ימי עבודה", evPeak:"יום ראשון ⁦+{p}%⁩ מהרגיל", evPast:"התרחש — מוחרג מהלמידה",
@@ -9812,10 +9821,35 @@ function evWorkDays(start,n){ const out=[]; let d=start,g=0; // working days fro
   while(out.length<n&&g++<120){ if(fromISO(d).getDay()!==6&&!(state.holidayDates&&state.holidayDates.get(d)==="closed")) out.push(d); d=addDays(d,1); } return out; }
 function evDayTot(){ const k=state._serVer+"|"+state.days.size+"|"+state.maxDate; if(state._edt&&state._edt.k===k) return state._edt.m;
   const m=new Map(); for(const [ds,d] of state.days){ let v=0; for(const r of d.values()) v+=r.volume||0; if(v>0) m.set(ds,v); } state._edt={k,m}; return m; }
-function evSkip(){ const s=new Set(), K=new Map((state.settings.evKinds||[]).map(k=>[k.id,k]));
-  for(const ev of state.settings.demandEvents||[]){ if(!ev.start) continue; // every planned day — never "usual"
+function evSkip(ignoreEv){ const s=new Set(), K=new Map((state.settings.evKinds||[]).map(k=>[k.id,k]));
+  for(const ev of state.settings.demandEvents||[]){ if(!ev.start||ev===ignoreEv) continue; // every active planned day — never "usual"
+    if(ev.standby&&!ev.autoWake) continue;
+    if(ev.standby&&ev.autoWake&&!ignoreEv){ if(!evAutoWoke(ev,ev.kind!=null?K.get(ev.kind):null)) continue; }
     if(ev.kind!=null){ const k=K.get(ev.kind); const span=Math.max(5,(k&&+k.len||3)+(k&&k.rolling?2:0)); evWorkDays(ev.start,span).forEach(d=>s.add(d)); }
     else eventDays(ev).forEach(x=>s.add(x.ds)); } return s; }
+/* Quiet auto-activation for standby events: returns true ONLY when actual measured calls inside the event's working-day
+   window show a real rise over normal weekday+DOM baseline (any day ≥ +8%, or ≥ 2 days averaging ≥ +6%). Silent when flat. */
+function evAutoWoke(ev,k){
+  if(!ev||!ev.start||!ev.standby||!ev.autoWake||!state.maxDate||ev.start>state.maxDate) return false;
+  const T=evDayTot(), skip=evSkip(ev);
+  const span=k?Math.max(5,(+k.len||3)+(k.rolling?2:0)):Math.max(1,+ev.days||1);
+  const wds=evWorkDays(ev.start,span).filter(d=>d<=state.maxDate&&!holOdd(d)&&!state.exceptions.has(d)&&!isKnownOutage(d));
+  if(!wds.length) return false;
+  let sumR=0, cnt=0;
+  for(const d of wds){
+    const x=T.get(d), u=x?evUsual(d,skip):null;
+    if(!(u>0)) continue;
+    const r=x/u-1;
+    if(r>=0.08) return true;
+    sumR+=r; cnt++;
+  }
+  return cnt>=2&&(sumR/cnt)>=0.06;
+}
+function evIsActive(ev,k){
+  if(!ev||!ev.start) return false;
+  if(!ev.standby) return true;
+  return !!ev.autoWake&&evAutoWoke(ev,k);
+}
 /* a usual day for ds: the median of the same weekday ±5 weeks (no holiday, no event, not painted out), on ds's billing day */
 function evUsual(ds,skip){ const T=evDayTot(), dom=d=>domFactorAt(d,false), v=[];
   for(let w=-5;w<=5;w++){ if(!w) continue; const d=addDays(ds,7*w), x=T.get(d); if(!x||holOdd(d)||state.exceptions.has(d)||skip.has(d)) continue; v.push(x/dom(d)); }
@@ -9830,8 +9864,21 @@ function evKindFx(k,otherPct){
       const pB=otherPct?(otherPct.get(d)||0):0; // residual attribution: strip overlapping event lift so concurrent waves don't inflate each other
       return pB>0.6?null:Math.max(0,(x/u)/(1+pB)-1); });
     if(r[0]!=null){ R.push(r); meas[e.start]=r[0]; } }
-  if(R.length){ const fx=[]; for(let i=0;i<maxD;i++){ const v=R.map(r=>r[i]).filter(x=>x!=null).sort((a,b)=>a-b); if(!v.length) break; const m=v[v.length>>1]; if(m<0.03) break; fx.push(m); }
-    const f=fx.length?fx.map(x=>Math.round(x*1000)/1000):[0]; k.learned={fx:f,n:R.length}; return {fx:f,n:R.length,src:"learn",meas}; }
+  if(R.length){ const fx=[]; const guess=evGuess(k.size,k.len,k.rolling);
+    const inProg=(state.settings.demandEvents||[]).some(e=>e.kind===k.id&&e.start<=state.maxDate&&evWorkDays(e.start,guess.length).some(d=>d>state.maxDate));
+    for(let i=0;i<maxD;i++){ const v=R.map(r=>r[i]).filter(x=>x!=null).sort((a,b)=>a-b);
+      if(!v.length){
+        // Mid-campaign continuation: when an active wave has measured days 0..i-1 and day i is still in the future,
+        // project the remaining wave days scaled by the observed amplitude vs the prior guess!
+        if(inProg&&i<guess.length&&fx.length&&fx[0]>=0.03){
+          const obsM=fx.reduce((a,b)=>a+b,0)/fx.length, gM=guess.slice(0,fx.length).reduce((a,b)=>a+b,0)/fx.length;
+          const sc=gM>0?Math.min(2.5,Math.max(0.3,obsM/gM)):1;
+          for(let j=i;j<guess.length;j++) fx.push(guess[j]*sc);
+        }
+        break;
+      }
+      const m=v[v.length>>1]; if(m<0.03) break; fx.push(m); }
+    const f=fx.length?fx.map(x=>Math.round(x*1000)/1000):[0]; if(!inProg) k.learned={fx:f,n:R.length}; return {fx:f,n:R.length,src:"learn",meas}; }
   if(k.learned&&k.learned.n) return {fx:k.learned.fx,n:k.learned.n,src:"saved",meas}; // the file no longer holds those dates: what they taught
   return {fx:evGuess(k.size,k.len,k.rolling),n:0,src:"guess",meas}; }
 function evGuess(size,len,rolling){ const p=EV_SIZE[size]||EV_SIZE.m, L=+len||3;
@@ -9841,22 +9888,25 @@ function evGuess(size,len,rolling){ const p=EV_SIZE[size]||EV_SIZE.m, L=+len||3;
   }
   return Array.from({length:L},(_,i)=>Math.round(p*Math.pow(0.6,i)*1000)/1000); } // fading 60% a day
 /* Pre-seed LTC provider-change waves when loaded history spans late 2026 / Jan 2027:
-   - TV commercials starting 2026-12-27: rolling full-week campaign (6 workdays + 2-day tail)
-   - January policy letters (exact date TBD): pre-registered rolling event kind ready for 1-click dating once known (no guessed date) */
+   - TV commercials starting 2026-12-27: pre-registered in STANDBY (0% default uplift until field growth appears —
+     1-click manual activation in Events panel, OR quiet auto-activation when actuals rise ≥ +8% in window).
+   - January policy letters (exact date TBD): pre-registered rolling event kind ready for 1-click dating once known. */
 function seedLtcEvents(){
   if(typeof activeProfile==="function"&&!activeProfile().seedLtcEvents) return;
-  const S=state.settings; if(!state.maxDate||S._evSeed26v2) return;
+  const S=state.settings; if(!state.maxDate||S._evSeed26v3) return;
   if(state.maxDate<"2026-11-01"||state.maxDate>"2027-01-31") return;
-  const hadV1=!!S._evSeed26;
-  S._evSeed26=1; S._evSeed26v2=1; if(!Array.isArray(S.evKinds)) S.evKinds=[]; if(!Array.isArray(S.demandEvents)) S.demandEvents=[];
+  const hadV1=!!S._evSeed26, hadV2=!!S._evSeed26v2;
+  S._evSeed26=1; S._evSeed26v2=1; S._evSeed26v3=1; if(!Array.isArray(S.evKinds)) S.evKinds=[]; if(!Array.isArray(S.demandEvents)) S.demandEvents=[];
   const ensureKind=(name,size,len,rolling)=>{
     let k=S.evKinds.find(x=>x.name===name);
     if(!k){ k={id:evNewId(),name,size,len,rolling:!!rolling}; S.evKinds.push(k); }
-    else if(hadV1&&!(k.learned&&k.learned.n)){ k.len=len; k.rolling=!!rolling; }
+    else if((hadV1||hadV2)&&!(k.learned&&k.learned.n)){ k.len=len; k.rolling=!!rolling; }
     return k;
   };
   const kTv=ensureKind("פרסומות טלוויזיה — ביטוח סיעודי","m",6,true);
-  if(!S.demandEvents.some(e=>e.start==="2026-12-27")) S.demandEvents.push({id:evNewId(),kind:kTv.id,start:"2026-12-27"});
+  const existingTv=S.demandEvents.find(e=>e.kind===kTv.id&&e.start==="2026-12-27");
+  if(!existingTv) S.demandEvents.push({id:evNewId(),kind:kTv.id,start:"2026-12-27",standby:true,autoWake:true});
+  else if(!existingTv.userSet){ existingTv.standby=true; existingTv.autoWake=true; } // migrate prior auto-active seed to standby (0% uplift until seen)
   const kMail=ensureKind("מכתבי פוליסות חדשות — ביטוח סיעודי","m",6,true);
   if(hadV1) S.demandEvents=S.demandEvents.filter(e=>!(e.kind===kMail.id&&e.start==="2027-01-01")); // remove earlier guessed Jan 1 date (date TBD)
 }
@@ -9874,13 +9924,15 @@ function evMap(){ const S=state.settings, evs=S.demandEvents||[];
   for(const k of K.values()) rawFx.set(k.id,evKindFx(k));
   for(const k of K.values()){
     const other=new Map();
-    for(const ev of evs){ if(!ev.start||ev.kind==null||ev.kind===k.id) continue; const f=rawFx.get(ev.kind); if(!f) continue;
+    for(const ev of evs){ if(!ev.start||ev.kind==null||ev.kind===k.id||!evIsActive(ev,K.get(ev.kind))) continue; const f=rawFx.get(ev.kind); if(!f) continue;
       evWorkDays(ev.start,Math.max(1,f.fx.length)).forEach((d,i)=>{ const p=f.fx[i]||0; if(p>0){ const cur=other.get(d)||0; other.set(d,1-(1-Math.min(0.95,cur))*(1-Math.min(0.95,p))); } }); }
     fx.set(k.id,other.size?evKindFx(k,other):rawFx.get(k.id));
   }
   for(const ev of evs){ if(!ev.start) continue;
-    if(ev.kind!=null){ const k=K.get(ev.kind); if(!k) continue; const f=fx.get(k.id)||evKindFx(k);
-      evWorkDays(ev.start,Math.max(1,f.fx.length)).forEach((d,i)=>add(d,{pct:f.fx[i]||0},k.name)); }
+    const kObj=ev.kind!=null?K.get(ev.kind):null;
+    if(!evIsActive(ev,kObj)) continue; // standby events stay at 0% uplift until manually enabled or quietly auto-woken by actual surge
+    if(ev.kind!=null){ if(!kObj) continue; const f=fx.get(kObj.id)||evKindFx(kObj);
+      evWorkDays(ev.start,Math.max(1,f.fx.length)).forEach((d,i)=>add(d,{pct:f.fx[i]||0},kObj.name)); }
     else for(const x of eventDays(ev)) add(x.ds,{extra:x.extra},ev.name||"📣"); }
   state._evKey=key; state._evMap=m; state._evFx=fx; return m; }
 function evFxOf(k){ evMap(); return (state._evFx&&state._evFx.get(k.id))||evKindFx(k); }
@@ -10184,14 +10236,23 @@ function retryAt(ds,force){ const P=state.rtParam; if(!(force||state.settings.cu
 function catchUpAt(ds,force){ // force: what it WOULD add (the chip offers it back when it is off)
   const P=state.cuParam; if(!(force||state.settings.cuOn!==false)||!P||!(P.c>0)) return 0;
   if(state.maxDate&&ds<=state.maxDate&&state.cuAmt) return state.cuAmt.get(ds)||0; // a past day: what the learning took out (never more than it rose) — one number with its tag
-  const ev=(state.cuEvents||[]).filter(e=>e.ds<ds);
+  const ck=state._serVer+"|"+(state.settings.cuOn!==false?1:0)+"|"+(state.holidayDates?state.holidayDates.size:0);
+  if(!state._cuAtC||state._cuAtC.k!==ck) state._cuAtC={k:ck,m:new Map()};
+  const mk=ds+(force?"|1":"|0");
+  if(state._cuAtC.m.has(mk)) return state._cuAtC.m.get(mk);
+  // 8 working days can NEVER span more than 25 calendar days — avoids O(years) day-by-day walks per render!
+  const minDs=addDays(ds,-25);
+  const ev=(state.cuEvents||[]).filter(e=>e.ds>=minDs&&e.ds<ds);
   for(let d=addDays(ds,-12);d<ds;d=addDays(d,1)){ const di=fromISO(d).getDay();
     if(state.maxDate&&d>state.maxDate&&di<=5&&state.holidayDates.get(d)==="closed"){ const b=(state._wkBase||{})[di];
       if(b) ev.push({ds:d,lost:b*domFactorAt(d,false)}); } }
+  if(!ev.length){ state._cuAtC.m.set(mk,0); return 0; }
   const B=state._wkBase||{}, full=[0,1,2,3,4].map(d=>B[d]).filter(x=>x>0).sort((a,b)=>a-b), ref=full.length?full[full.length>>1]:0;
   const size=ref>0&&B[fromISO(ds).getDay()]>0?Math.min(1,B[fromISO(ds).getDay()]/ref):1; // a short day (Friday) takes back in its own size
   let s=0; for(const e of ev){ const k=workDaysAfter(e.ds,ds); if(k>=1&&k<=8) s+=e.lost*P.c*(1-P.q)*Math.pow(P.q,k-1); }
-  return s*size;
+  const res=s*size;
+  if(state._cuAtC.m.size<4000) state._cuAtC.m.set(mk,res);
+  return res;
 }
 // working days after the last actual day (closed holidays don't count)
 function workDaysAfter(a,b){ let k=0,d=a,g=0; while(d<b&&g++<500){ d=addDays(d,1); if(fromISO(d).getDay()<=5&&state.holidayDates.get(d)!=="closed") k++; } return k; }
@@ -13548,7 +13609,7 @@ function renderAll(){
    slow PC). Computed once while the browser is idle after a change; the click then reads the cached plan. */
 let _warmId=null;
 function warmPlan(){ if(typeof requestIdleCallback!=="function") return; if(_warmId) cancelIdleCallback(_warmId);
-  _warmId=requestIdleCallback(()=>{ _warmId=null; if(state.days.size&&state.maxDate) try{ hirePlan(); }catch(e){} }); }
+  _warmId=requestIdleCallback(()=>{ _warmId=null; if(state.days.size&&state.maxDate) try{ prodBacktest(); occMaxHist(); hirePlan(); }catch(e){} }); }
 
 /* ---------------- Workspace persistence (settings only — data files stay transient) ---------------- */
 const PERSIST=typeof wfmKey==="function"?wfmKey("Workspace"):"wfmSimWorkspace";
@@ -13559,10 +13620,12 @@ const PERSIST=typeof wfmKey==="function"?wfmKey("Workspace"):"wfmSimWorkspace";
    days it doesn't hold come back (its own days are the file's). */
 const PERSIST_IN=typeof wfmKey==="function"?wfmKey("Inputs"):"wfmSimInputs";
 function inputsSave(){ try{ localStorage.setItem(PERSIST_IN,JSON.stringify({exceptions:[...state.exceptions],volAdj:state.volAdj||[],trainees:state.trainees||{},brkAdj:state.brkAdj||{},
-  edits:[...state.edits],cellOrig:[...state.cellOrig],simDays:Object.fromEntries([...state.simDays].map(([d,m])=>[d,Object.fromEntries(m)]))})); }catch(e){} }
+  edits:[...state.edits],cellOrig:[...state.cellOrig],simDays:Object.fromEntries([...state.simDays].map(([d,m])=>[d,Object.fromEntries(m)])),
+  view:{week:state.week||null,matrixView:state.matrixView||"original",trendFrom:state.trendFrom||null,trendTo:state.trendTo||null,brkDate:state.brkDate||null}})); }catch(e){} }
 function inputsLoad(onlyAhead){ let o=null; try{ o=JSON.parse(localStorage.getItem(PERSIST_IN)||"null"); }catch(e){} if(!o||(onlyAhead&&!state.days.size)) return;
   const ok=d=>!onlyAhead||!state.maxDate||d>state.maxDate; let n=0;
-  if(!onlyAhead){ state.exceptions=new Set(o.exceptions||[]); if(Array.isArray(o.volAdj)) state.volAdj=o.volAdj; state.trainees=o.trainees||{}; state.brkAdj=o.brkAdj||{}; }
+  if(!onlyAhead){ state.exceptions=new Set(o.exceptions||[]); if(Array.isArray(o.volAdj)) state.volAdj=o.volAdj; state.trainees=o.trainees||{}; state.brkAdj=o.brkAdj||{};
+    if(o.view){ if(o.view.week) state._restoredWeek=o.view.week; if(o.view.matrixView) state.matrixView=o.view.matrixView; if(o.view.trendFrom) state.trendFrom=o.view.trendFrom; if(o.view.trendTo) state.trendTo=o.view.trendTo; if(o.view.brkDate) state.brkDate=o.view.brkDate; } }
   for(const [d,m] of Object.entries(o.simDays||{})) if(ok(d)&&!state.simDays.has(d)){ state.simDays.set(d,new Map(Object.entries(m).map(([tm,r])=>[tm,{...r}]))); n++; }
   for(const k of o.edits||[]) if(ok(k.slice(0,10))) state.edits.add(k);
   for(const [k,r] of o.cellOrig||[]) if(ok(k.slice(0,10))&&!state.cellOrig.has(k)) state.cellOrig.set(k,{...r});
@@ -14000,14 +14063,16 @@ function fitMatrix(){
   if(over()) tbl.classList.add("dense");
   if(over()) tbl.classList.add("denser"); // still too tall → internal scroll is the last resort
 }
-function fitHeader(){ const h=document.querySelector("header"); if(h) document.documentElement.style.setProperty("--hdrH",h.offsetHeight+"px"); }
-window.addEventListener("resize",()=>{ fitHeader(); fitMatrix(); });
+let _lastHdrH=0;
+function fitHeader(force){ const h=document.querySelector("header"); if(!h) return; const hh=h.offsetHeight; if(force||hh!==_lastHdrH){ _lastHdrH=hh; document.documentElement.style.setProperty("--hdrH",hh+"px"); } }
+window.addEventListener("resize",()=>{ fitHeader(true); fitMatrix(); });
 function showPage(p){
   closeEditor(); // bug fix: an open cell popover must not survive page switches
   document.querySelectorAll(".splitbtn.open").forEach(w=>w.classList.remove("open")); // no menu survives a page switch
   pages.forEach(q=>{ document.getElementById("tab-"+q).classList.toggle("active",q===p);
     document.getElementById("page-"+q).classList.toggle("active",q===p); });
-  document.body.classList.toggle("mxFit",p==="matrix"&&state.days.size>0); fitHeader();
+  document.body.classList.toggle("mxFit",p==="matrix"&&state.days.size>0);
+  if(!_lastHdrH) fitHeader(true);
   renderDirty(); // deferred: a page renders only when it becomes visible
   if(p==="matrix") fitMatrix();
 }
@@ -14035,7 +14100,7 @@ document.getElementById("matrixViewSeg").addEventListener("click",async e=>{
   state.matrixView=b.dataset.view;
   renderMatrix();
 });
-document.getElementById("weekSelect").addEventListener("change",e=>{ closeEditor(); state.week=e.target.value; renderMatrix(); dirtyPages.add("recruit"); renderDirty(); saveData(); });
+document.getElementById("weekSelect").addEventListener("change",e=>{ closeEditor(); state.week=e.target.value; renderMatrix(); dirtyPages.add("recruit"); inputsSave(); });
 function setExcMode(on){ state.excMode=!!on; const b=document.getElementById("excModeBtn"); b.hidden=!state.excMode; // its state, one click out
   closeEditor(); renderMatrix(); }
 document.getElementById("excModeBtn").addEventListener("click",()=>setExcMode(false));
@@ -14048,7 +14113,7 @@ function stepWeek(dir){
   const i=sel.selectedIndex+dir;
   if(i<0||i>=sel.options.length) return;
   closeEditor();
-  sel.selectedIndex=i; state.week=sel.value; renderMatrix(); dirtyPages.add("recruit"); renderDirty(); saveData();
+  sel.selectedIndex=i; state.week=sel.value; renderMatrix(); dirtyPages.add("recruit"); inputsSave();
 }
 document.getElementById("wkPrev").addEventListener("click",()=>stepWeek(-1));
 document.getElementById("wkNext").addEventListener("click",()=>stepWeek(1));
@@ -14535,12 +14600,16 @@ function renderEvents(){
     +`<span class="mini">${evEsc(t("evAskRow",{n:Math.round(x.x-x.u).toLocaleString(),d:dn[fromISO(x.ds).getDay()]}))}</span><span class="grow"></span>`
     +evKinds().map(k=>`<button type="button" class="hpChip" data-k="${k.id}">📣 ${evEsc(k.name)}</button>`).join("")
     +`<button type="button" class="hpChip" data-new="1">${evEsc(t("evAskNew"))}</button><button type="button" class="hpChip" data-no="1" title="${evEsc(t("evAskNoTip"))}">${evEsc(t("evAskNo"))}</button></div>`).join("");
-  // ② each event: its wave (bars + the first day), where the wave comes from, its dates (a past date = its own rise)
-  list.innerHTML=evKinds().map(k=>{ const f=evFxOf(k), ds=evs.filter(e=>e.kind===k.id).map(e=>e.start).sort(), none=f.src!=="guess"&&!f.fx[0];
+  // ② each event: its wave (bars + the first day), where the wave comes from, its dates (a past date = its own rise; standby/active 1-click toggle)
+  list.innerHTML=evKinds().map(k=>{ const f=evFxOf(k), evList=evs.filter(e=>e.kind===k.id).sort((a,b)=>a.start<b.start?-1:1), none=f.src!=="guess"&&!f.fx[0];
     const src=f.src==="guess"?t("evGuessL"):none?t("evNoFx",{n:f.n}):t("evLearned",{n:f.n});
+    const recentCut=state.maxDate?addDays(state.maxDate,-7):"";
     return `<div class="evrow evK"><div class="evHead"><b>📣 ${evEsc(k.name)}</b>${none?"":evBars(f.fx)+`<span class="evUp">${evPct(f.fx[0])}</span>`}<span class="mini">${evEsc(src)}</span><span class="grow"></span>`
       +`<button type="button" class="xbtn" data-delk="${k.id}" title="${evEsc(t("evDelKind"))}">✕</button></div><div class="evDs">`
-      +ds.map(d=>{ const m=f.meas[d]; return `<span class="evD${d<=state.maxDate?" past":""}" title="${evEsc(m!=null?t("evMeas",{p:evPct(m)}):d>state.maxDate?t("evFut"):"")}">${fmtDs(d)}${m!=null?` <small>${evPct(m)}</small>`:""}<button type="button" class="xbtn" data-deld="${k.id}|${d}" title="${evEsc(t("evDelDate"))}">✕</button></span>`; }).join("")
+      +evList.map(ev=>{ const d=ev.start, m=f.meas[d], woke=ev.standby&&ev.autoWake&&evAutoWoke(ev,k), isOff=ev.standby&&!woke;
+        const canTog=ev.standby||!recentCut||d>=recentCut;
+        const togBtn=canTog?`<button type="button" class="evTog${isOff?" off":woke?" auto":""}" data-togev="${ev.id}" title="${evEsc(t(isOff?"evStandbyTip":woke?"evAutoTip":"evPauseTip"))}">${evEsc(t(isOff?"evStandby":woke?"evAutoOn":"evActiveOn"))}</button>`:"";
+        return `<span class="evD${isOff?" off":d<=state.maxDate?" past":""}" title="${evEsc(isOff?t("evStandbyTip"):m!=null?t("evMeas",{p:evPct(m)}):d>state.maxDate?t("evFut"):"")}">${fmtDs(d)}${m!=null?` <small>${evPct(m)}</small>`:""}${togBtn}<button type="button" class="xbtn" data-deld="${k.id}|${d}" title="${evEsc(t("evDelDate"))}">✕</button></span>`; }).join("")
       +`<button type="button" class="hpChip" data-more="${evEsc(k.name)}">${evEsc(t("evMore"))}</button></div></div>`; }).join("")
     +evs.filter(e=>e.kind==null).map(ev=>{ const ed=eventDays(ev), last=ed.length?ed[ed.length-1].ds:ev.start, pk=evPeakPct(ev); // the exact form (calls)
       return `<div class="evrow"><b>📣 ${evEsc(ev.name)}</b><span>${fmtDs(ev.start)}–${fmtDs(last)}</span><span>${t("evRowCalls",{n:(+ev.total).toLocaleString(),d:ed.length})}</span>`
@@ -14560,6 +14629,11 @@ evPanel.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b)
     if(b.dataset.new){ EV.dates.clear(); EV.dates.add(ds); $ev("evName").value=""; evFormUpd(); $ev("evName").focus(); return; }
     if(b.dataset.k){ const k=evKinds().find(x=>String(x.id)===b.dataset.k); if(!k) return; S.demandEvents.push({id:evNewId(),kind:k.id,start:ds});
       showToast("📣 "+t("evAskDone",{n:k.name}),true); evChanged(); return; } }
+  if(b.dataset.togev){ const ev=S.demandEvents.find(x=>String(x.id)===b.dataset.togev); if(!ev) return;
+    const kObj=ev.kind!=null?evKinds().find(k=>k.id===ev.kind):null, curOn=evIsActive(ev,kObj);
+    if(curOn){ ev.standby=true; ev.autoWake=false; ev.userSet=true; showToast("⏸ "+t("evTurnedOff"),true); }
+    else{ ev.standby=false; ev.userSet=true; showToast("📣 "+t("evTurnedOn"),true); }
+    evChanged(); return; }
   if(b.dataset.delk){ const id=+b.dataset.delk; S.evKinds=evKinds().filter(k=>k.id!==id); S.demandEvents=S.demandEvents.filter(x=>x.kind!==id); evChanged(); return; }
   if(b.dataset.deld){ const [id,d]=b.dataset.deld.split("|"); S.demandEvents=S.demandEvents.filter(x=>!(x.kind===+id&&x.start===d)); evChanged(); return; }
   if(b.dataset.delev){ S.demandEvents=S.demandEvents.filter(x=>x.id!==+b.dataset.delev); evChanged(); return; }
@@ -16359,16 +16433,30 @@ function prodBacktest(){ const key=state._serVer+"|"+state.maxDate; if(state._pr
   for(const [ds,dm] of state.days){ if(!state.maxDate||ds>state.maxDate||state.exceptions?.has(ds)) continue; let L=0,A=0; const byTm={};
     for(const [tm,r] of dm){ if(r.login>0){ L+=r.login; byTm[tm]=r.login; A+=(r.agents||0)*0.5; } }
     if(L>0) per.set(ds,{L,A,byTm,di:fromISO(ds).getDay()}); }
-  const list=[...per.keys()].sort(); let eC=0,eR=0,n=0;
-  for(const ds of list.slice(-48)){ const d=per.get(ds), prior=list.filter(x=>x<ds);
-    const same=prior.filter(x=>per.get(x).di===d.di); if(same.length<2||!(d.A>0)) continue;
-    const tms=new Set(); same.forEach(x=>Object.keys(per.get(x).byTm).forEach(tm=>tms.add(tm)));
-    let pc=0; tms.forEach(tm=>{ pc+=movAvg4(same.map(x=>per.get(x).byTm[tm]||0).filter(v=>v>0)); });
-    const win=prior.filter(x=>x>=addDays(ds,-56)&&per.get(x).A>0); if(win.length<5) continue;
-    const rho=win.reduce((s,x)=>s+per.get(x).L,0)/win.reduce((s,x)=>s+per.get(x).A,0);
-    eC+=Math.abs(pc-d.L)/d.L; eR+=Math.abs(d.A*rho-d.L)/d.L; n++; }
-  const last=list.filter(x=>x>=addDays(state.maxDate,-56)&&per.get(x).A>0), sa=last.reduce((s,x)=>s+per.get(x).A,0);
-  const rho=sa>0?last.reduce((s,x)=>s+per.get(x).L,0)/sa:null;
+  const list=[...per.keys()].sort(), nL=list.length;
+  // Pre-index per weekday & running slot values (exact same math as O(N^2) filter, ~10x faster)
+  const byDi=[[],[],[],[],[],[],[]];
+  for(let i=0;i<nL;i++) byDi[per.get(list[i]).di].push(i);
+  let eC=0,eR=0,n=0;
+  const startIdx=Math.max(0,nL-48);
+  for(let idx=startIdx;idx<nL;idx++){
+    const ds=list[idx], d=per.get(ds); if(!(d.A>0)) continue;
+    const sameIdx=byDi[d.di].filter(i=>i<idx); if(sameIdx.length<2) continue;
+    const tms=new Set(); for(const si of sameIdx) for(const tm in per.get(list[si]).byTm) tms.add(tm);
+    let pc=0;
+    for(const tm of tms){
+      const vals=[]; for(let j=sameIdx.length-1;j>=0&&vals.length<4;j--){ const v=per.get(list[sameIdx[j]]).byTm[tm]; if(v>0) vals.push(v); }
+      if(vals.length){ let s=0; for(let j=0;j<vals.length;j++) s+=vals[j]; pc+=s/vals.length; }
+    }
+    const cut56=addDays(ds,-56); let wL=0,wA=0,wN=0;
+    for(let j=idx-1;j>=0&&list[j]>=cut56;j--){ const pj=per.get(list[j]); if(pj.A>0){ wL+=pj.L; wA+=pj.A; wN++; } }
+    if(wN<5) continue;
+    const rho=wL/wA;
+    eC+=Math.abs(pc-d.L)/d.L; eR+=Math.abs(d.A*rho-d.L)/d.L; n++;
+  }
+  const cutEnd=addDays(state.maxDate,-56); let sL=0,sA=0;
+  for(let j=nL-1;j>=0&&list[j]>=cutEnd;j--){ const pj=per.get(list[j]); if(pj.A>0){ sL+=pj.L; sA+=pj.A; } }
+  const rho=sA>0?sL/sA:null;
   const v=n>=10&&rho?{n,eCarry:eC/n,eRatio:eR/n,pick:eR<eC?"ratio":"carry",rho}:null;
   state._prodBt={k:key,v}; return v; }
 function histProductivity(){ const key=state._serVer+"|"+state.maxDate; if(state._prodC&&state._prodC.k===key) return state._prodC.v;
@@ -17222,17 +17310,26 @@ function saveData(){
     srcSaved(["fc"],false); srcSaved(["sidur","cons"],rest); }
   inputsSave(); // ✎ what the user typed is saved apart — it survives even when the data above doesn't fit
 }
+function daysUnpackMap(p){ const out=new Map(), H=new Set(p.H||[]), F=p.F||[], X=p.X||[];
+  for(const ds in p.d){ const m=new Map(), isH=H.has(ds);
+    for(const row of p.d[ds]){ const r={}; let n=row.length; const last=row[n-1];
+      if(Array.isArray(last)){ n--; const ex={}; for(let j=0;j<last.length;j++) if(last[j]!==null) ex[X[j]]=last[j]; r.extras=ex; }
+      for(let j=1;j<n;j++) if(row[j]!==null) r[F[j-1]]=row[j];
+      m.set(row[0],r);
+      if(isH){ const c={...r}; if(r.extras) c.extras={...r.extras}; m.set(addHalf(row[0]),c); }
+    }
+    out.set(ds,m); }
+  return out; }
 function loadData(){
   try{
     const s=JSON.parse(localStorage.getItem(PERSIST_DATA)||"null");
     if(!s){ inputsLoad(false); return false; }
-    const D=s.days&&s.days.v===2?daysUnpack(s.days):(s.days||{}); // 💾 compact (v2) or a save from before (an object per half hour)
+    const stDays=s.days&&s.days.v===2?daysUnpackMap(s.days):new Map(Object.entries(s.days||{}).map(([ds,o])=>[ds,new Map(Object.entries(o))])); // direct Map unpack avoids 32k temp objects on reload
     const hasQueues=!!(s.queues&&typeof s.queues==="object"&&Object.keys(s.queues).length>=2);
-    const hasDays=Object.keys(D).length||hasQueues;
+    const hasDays=stDays.size||hasQueues;
     const hasRoster=(s.schedRows&&s.schedRows.length)||s.iron||(s.cap&&Object.keys(s.cap).length)||(s.meta&&Object.keys(s.meta).length);
     if(!hasDays&&!hasRoster){ inputsLoad(false); return false; } // a sidur-only workspace is still a workspace
     // stage unpacked structures locally before committing to state (atomic on parse/unpack error)
-    const stDays=new Map(Object.entries(D).map(([ds,o])=>[ds,new Map(Object.entries(o))]));
     const stCap=new Map(Object.entries(s.cap||{}));
     const stCapW=new Map(Object.entries(s.capW||{}));
     const stIron=s.iron?{total:s.iron.total,wk:s.iron.wk||null,
@@ -17242,8 +17339,8 @@ function loadData(){
     state.queues=new Map();
     if(hasQueues){
       for(const [qk,qv] of Object.entries(s.queues)){
-        const qD=qv&&qv.days&&qv.days.v===2?daysUnpack(qv.days):(qv&&qv.days||{});
-        state.queues.set(qk,{id:qv.id||qk,name:qv.name||qk,days:new Map(Object.entries(qD).map(([ds,o])=>[ds,new Map(Object.entries(o))]))});
+        const qM=qv&&qv.days&&qv.days.v===2?daysUnpackMap(qv.days):new Map(Object.entries((qv&&qv.days)||{}).map(([ds,o])=>[ds,new Map(Object.entries(o))]));
+        state.queues.set(qk,{id:qv.id||qk,name:qv.name||qk,days:qM});
       }
       state.activeQueue=(s.activeQueue&&state.queues.has(s.activeQueue))?s.activeQueue:null;
       state.days=state.activeQueue?state.queues.get(state.activeQueue).days:combineQueuesDays(state.queues);
