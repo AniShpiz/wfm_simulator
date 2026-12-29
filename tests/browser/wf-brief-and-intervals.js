@@ -119,8 +119,8 @@ if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
     const hasEmoji = /[\u{1F300}-\u{1FAFF}]/u.test(html);
     const hasWordNs = /xmlns:w="urn:schemas-microsoft-com:office:word"/.test(doc);
     const hasMovesExt = /הצעת הארכה|הזזה מעודף|מעל ברזל/.test(html + doc + wa);
-    const hasBadJargon = /חופשות אדומות|ימים אדומים|חלונות חוסר|משבצות ריקות|לא הוצגו|צפי מענה|צפי אחוז מענה/.test(html + doc + wa);
-    const hasBiDetails = /ברזל קודם/.test(html) && /ניצול ברזל שבועי/.test(html) && /חוסר שעות נציג בסידור/.test(html) && /ש' נציג/.test(html) && /חופשות בימי חוסר בסידור/.test(html) && /ימים ללא שיבוץ/.test(html);
+    const hasBadJargon = /חופשות אדומות|ימים אדומים|חלונות חוסר|משבצות ריקות|לא הוצגו|צפי מענה|צפי אחוז מענה|\+0 ש/.test(html + doc + wa);
+    const hasBiDetails = /להלן המלצותיי:/.test(html) && /ברזל קודם/.test(html) && /ניצול ברזל שבועי/.test(html) && /חוסר שעות נציג בסידור/.test(html) && /ש' נציג/.test(html) && /חופשות בימי חוסר בסידור/.test(html) && /ימים ללא שיבוץ/.test(html);
     const uniTables = (html.match(/<thead>/g) || []).length;
     return {
       len: html.length, uniTables, hasNaN: /\b(NaN|undefined|Infinity)\b/.test(html + wa),
@@ -132,20 +132,37 @@ if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
   });
   const passBrief = briefChk.len > 3000 && briefChk.uniTables >= 3 && briefChk.uniTables <= 4 && !briefChk.hasNaN && !briefChk.hasIsolates && !briefChk.hasOutlookUnsafe && !briefChk.hasEmoji && briefChk.hasWordNs && !briefChk.hasMovesExt && !briefChk.hasBadJargon && briefChk.hasBiDetails && briefChk.hasTeamHead && briefChk.hasEmptyDay && briefChk.hasIron && briefChk.hasVac && briefChk.teamsN > 0 && briefChk.waLen > 200;
   ok(passBrief,
-    `Unified Executive brief passes audit (${briefChk.uniTables} tables, def=${briefChk.wkDefH}h, 0 AR%/hidden/jargon/moves/isolates/emojis)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
+    `Unified Executive brief passes audit (${briefChk.uniTables} tables, def=${briefChk.wkDefH}h, 0 +0h/AR%/hidden/jargon/isolates/emojis)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
 
-  // Open interactive Unified Executive Modal & verify 4 topic tables + 6-day AR pulse strip + per-manager WhatsApp buttons
+  // Open interactive Unified Executive Modal & verify left-aligned manager subtotals + modular * exclusion picker
   await p.click('#wfRepMenu [data-wrep="view"]');
   await new Promise(r => setTimeout(r, 250));
   const modalChk = await p.evaluate(() => {
     const secs = document.querySelectorAll("#mList .wfBrSec").length;
     const grps = document.querySelectorAll("#mList .wfGrpRow").length;
+    const grpTots = document.querySelectorAll("#mList .wfGrpTot").length;
     const waBtns = document.querySelectorAll("#mList .wfWaBar [data-brwa]").length;
     const dayCells = document.querySelectorAll("#mList .wfDayCell").length;
-    return { open: document.getElementById("modalBg").classList.contains("show"), secs, grps, waBtns, dayCells };
+    const hasExclBtn = !!document.querySelector("#mList [data-brexcl]");
+    return { open: document.getElementById("modalBg").classList.contains("show"), secs, grps, grpTots, waBtns, dayCells, hasExclBtn };
   });
-  ok(modalChk.open && modalChk.secs >= 3 && modalChk.secs <= 4 && modalChk.grps > 0 && modalChk.waBtns > 0 && modalChk.dayCells === 6,
-    `Interactive unified modal renders ${modalChk.secs} topic tables (${modalChk.grps} manager groups, ${modalChk.waBtns} WhatsApp shortcuts) + 6-day AR pulse strip`);
+  ok(modalChk.open && modalChk.secs >= 3 && modalChk.secs <= 4 && modalChk.grps > 0 && modalChk.grpTots === modalChk.grps && modalChk.waBtns > 0 && modalChk.dayCells === 6 && modalChk.hasExclBtn,
+    `Interactive unified modal renders ${modalChk.secs} topic tables (${modalChk.grpTots} left-aligned manager subtotals, ${modalChk.waBtns} WhatsApp shortcuts, exclusion picker) + 6-day pulse strip`);
+
+  // Verify modular * exclusion picker: excludes rep from KPIs & totals while keeping rep visible with * + footnote in HTML export
+  const exclChk = await p.evaluate(() => {
+    const D0 = wfTeamBriefData();
+    const pick = D0.allReps.find(r => r.ironH > 0 && D0.teams.some(T => T.empty.some(e => e.name === r.name) || T.short.some(s => s.name === r.name)));
+    if (!pick) return { ok: false };
+    state.settings.wfBrExcl = [pick.name];
+    const D1 = wfTeamBriefData(), html1 = wfReportHtml(true);
+    const ironDropped = D1.adjIron < D0.adjIron - 0.1;
+    const recDropped = D1.totRecH <= D0.totRecH;
+    const hasStar = html1.includes(pick.name + " *") && /נציגים המסומנים בכוכבית/.test(html1);
+    state.settings.wfBrExcl = [];
+    return { ok: ironDropped && recDropped && hasStar, ironBefore: D0.adjIron, ironAfter: D1.adjIron, hasStar };
+  });
+  ok(exclChk.ok, `Modular * exclusion picker removes rep from KPIs (${exclChk.ironBefore}h → ${exclChk.ironAfter}h) while preserving * row + footnote in export`);
   if (SHOT_DIR) await p.screenshot({ path: path.join(SHOT_DIR, "wf_brief_modal.png") });
   await p.click("#mClose");
   await new Promise(r => setTimeout(r, 150));
