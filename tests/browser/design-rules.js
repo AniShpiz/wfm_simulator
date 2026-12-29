@@ -113,6 +113,33 @@ function audit() {
   await p.hover(lensSel); await new Promise(r => setTimeout(r, 80));
   const hovSt = await p.evaluate(s => { const el = document.querySelector(s), cs = el && getComputedStyle(el); return cs ? { b: cs.borderTopColor, sh: cs.boxShadow } : null; }, lensSel);
   const hok = !!(restSt && restSt.on && hovSt && hovSt.b === restSt.b && hovSt.sh && hovSt.sh !== "none");
+  // Rule 44 — All charts, graphs, bars & timelines MUST flow strictly Left-to-Right (LTR) even in Hebrew RTL
+  await p.evaluate(() => setLang("he"));
+  const ltrViol = [];
+  for (const pg of ["trends", "workforce", "recruit", "breaks"]) {
+    await p.click("#tab-" + pg); await new Promise(r => setTimeout(r, 250));
+    if (pg === "workforce") await p.evaluate(() => { document.querySelectorAll("#page-workforce details").forEach(d => d.open = true); renderWorkforce(); });
+    const bad = await p.evaluate((pageName) => {
+      const issues = [];
+      const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+      document.querySelectorAll("svg, .ouWrap, .ouCols, .goalBar .gbT, .kpibar, .brkBar, .brkCov, .whoBar, .alTr, .tbB, .lgErrT, .evFx").forEach(el => {
+        if (!vis(el)) return;
+        const d = getComputedStyle(el).direction;
+        if (d !== "ltr") issues.push(`${pageName}:${el.tagName.toLowerCase()}.${el.className || el.id} dir=${d}`);
+      });
+      document.querySelectorAll(".ouCols").forEach(el => {
+        if (!vis(el)) return;
+        const cols = [...el.querySelectorAll(":scope > .rdyCol")];
+        if (cols.length >= 2) {
+          const x0 = cols[0].getBoundingClientRect().left, x1 = cols[cols.length - 1].getBoundingClientRect().left;
+          if (!(x0 < x1)) issues.push(`${pageName}:.ouCols reversed (${Math.round(x0)} >= ${Math.round(x1)})`);
+        }
+      });
+      return issues;
+    }, pg);
+    ltrViol.push(...bad);
+  }
+  const ltrok = ltrViol.length === 0;
   // motion: with reduced motion on, no running animation / transition lasts over 0.1s
   await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
   await p.click("#tab-home"); await new Promise(r => setTimeout(r, 200));
@@ -139,6 +166,8 @@ function audit() {
   console.log(`${mok ? "ok" : "not ok"} - motion: reduced motion stills pulses and transitions (${motion}s)`);
   if (!hok) fail++;
   console.log(`${hok ? "ok" : "not ok"} - hover (Rule 43): active toggle keeps navy border + additive shadow on hover (${restSt && restSt.b} -> ${hovSt && hovSt.b})`);
+  if (!ltrok) fail++;
+  console.log(`${ltrok ? "ok" : "not ok"} - charts LTR (Rule 44): all charts, bars & time axes flow strictly left-to-right in HE RTL (${ltrViol.length} violations${ltrViol.length ? ": " + ltrViol.slice(0, 4).join(", ") : ""})`);
   const eok = !errs.length; if (!eok) fail++;
   console.log(`${eok ? "ok" : "not ok"} - no page errors ${errs.slice(0, 3).join(" | ")}`);
   await b.close(); process.exit(fail ? 1 : 0);

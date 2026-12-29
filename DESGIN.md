@@ -272,6 +272,15 @@ owner's insistence list), adapted for a zero-dependency desktop WFM simulator:
       layer additive feedback on top (slightly richer tint + subtle elevation shadow `0 2px 7px rgba(13,42,77,.15)`).
     - **No `filter: brightness()` wash-out on white ghost controls** and no mismatched hover rules between sibling
       controls on the same toolbar (e.g. `🎧`, `🎓`, `↩`, `🔭`). Enforced automatically by `tests/browser/design-rules.js`.
+44. **All charts, graphs, bars, gauges & timelines are strictly Left-to-Right (LTR).** Even when the UI is in Hebrew
+    (`dir="rtl"`), data visualizations NEVER mirror horizontally:
+    - **Time & quantitative axes** always progress left → right (past → future, `08:00 → 20:00`, Sun → Fri, Dec → Jun,
+      low → high, `0% → 100%`).
+    - **Global enforcement:** `svg { direction: ltr }` locks every SVG plot/sparkline/treemap/scatter, and every HTML/canvas/export
+      chart or bar track (`.trTile`, `.goalBar .gbT`, `shareCanvas`, `.ouWrap`/`.ouCols` for Workforce Iron/Over-Under &
+      Recruitment monthly bars, `.kpibar`, `.brkBar`, `.brkCov`, `.brkLd`, `.whoBar`, `.alTr`, `.tbB`, `.lgBar`, `.lgErrT`,
+      `.evFx`, `wfReportHtml` micro-bars, and `rcReportHtml` `.gantt`) explicitly runs `direction: ltr` while preserving
+      natural RTL alignment for surrounding Hebrew prose/captions. Enforced automatically by `tests/browser/design-rules.js`.
 
 ## Who uses it: personas and their week
 

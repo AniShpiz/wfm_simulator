@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 📊 Rule 44 — Strictly Left-to-Right (LTR) Charts, Bars, Gauges & Timelines App-Wide
+
+*As a WFM analyst working in Hebrew RTL, I want every chart, bar graph, progress gauge, shift timeline, and Gantt across the entire app (starting with Date Trends and extending to Workforce, Recruitment, Breaks, Modals, and Exports) to flow strictly Left-to-Right (past → future, 0% → 100%) without mirroring.*
+Given Hebrew (`dir="rtl"`), When viewing Date Trends (`.trTile`, `.goalBar`, `shareCanvas`), Workforce (`.ouWrap`/`.ouCols` Iron & Over/Under, `wfReportHtml`), Recruitment (`#hpChart`, `rcReportHtml` `.gantt`), Breaks (`.brkBar`, `.brkCov`, `.brkLd`), or modals (`.whoBar`, `.alTr`, `.tbB`, `.lgBar`, `.lgErrT`, `.evFx`), Then every SVG and chart/bar track renders strictly `direction: ltr` with time & quantitative axes running left → right, while surrounding Hebrew captions stay RTL — enforced automatically by `tests/browser/design-rules.js`.
+
+- **Global & component LTR enforcement (`index.html`):** Added global `svg { direction: ltr }`, fixed `.goalBar .gbT` & `shareCanvas` target bars on Date Trends, fixed `.ouWrap`/`.ouCols` (Workforce Iron/Over-Under days & hours + Recruitment monthly bars), `.brkBar`/`.brkCov`/`.brkLd`, `.whoBar`, `.alTr`, `.tbB`, `.lgBar`, `.lgErrT`, `.evFx`, `.hpBar`, `wfReportHtml` micro-bars, and `rcReportHtml` `.gantt` (`dir="ltr"`, `to right`); restored clean RTL text alignment for Hebrew captions inside `.trTile`.
+- **Governance & automated test (`DESGIN.md`, `AGENTS.md`, `tests/browser/design-rules.js`):** Codified as **Rule 44** and added a Puppeteer HE-RTL check verifying `direction === "ltr"` on all visible charts/bars and physical `x0 < xLast` ordering on `.ouCols`.
+
 ### 🔬 Analyst Mode Historical Retrospective Explainability & Rule 43 Additive Hover
 
 *As a WFM analyst inspecting past days in Analyst Mode, I want to click any historical day and see what the model would have predicted strictly causally (using only earlier weeks), the step-by-step factor waterfall (base → billing → holiday/ext → events → catch-up), whether actual fell inside the model's normal error band or deviated due to an outage/anomaly/factor shift, and comparable earlier dates — while keeping normal users' UI 100% clean; and across the entire app, hovering an active toggle or chip must NEVER erase its active navy border.*
