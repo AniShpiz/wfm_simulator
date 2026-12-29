@@ -49,16 +49,16 @@ if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
       const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
       await ingestFile(new File([bin], xlsName));
     }
-    // Seed a prior iron snapshot with 1 synthetic drop so Iron Changes audit is also exercised
-    if (state.iron && state.settings.ironHist && state.settings.ironHist.length === 1) {
-      const cur = state.settings.ironHist[0];
-      const prevReps = JSON.parse(JSON.stringify(cur.reps));
-      const firstRep = Object.keys(prevReps)[0];
-      if (firstRep) prevReps[firstRep].d[0] = "08:00-17:00";
-      state.settings.ironHist.unshift({ wk: addDays(cur.wk, -7), at: addDays(cur.wk, -7), reps: prevReps });
-    }
   }, fcCsv, xlsB64, XLS);
-  await new Promise(r => setTimeout(r, 400));
+  await p.waitForFunction(() => !!(state.iron && state.days && state.days.size > 0 && state.settings.ironHist && state.settings.ironHist.length >= 1), { timeout: 25000 });
+  // Seed a prior iron snapshot with 1 synthetic drop so Iron Changes audit is also exercised
+  await p.evaluate(() => {
+    const cur = state.settings.ironHist[state.settings.ironHist.length - 1];
+    const prevReps = JSON.parse(JSON.stringify(cur.reps));
+    const firstRep = Object.keys(prevReps).find(n => prevReps[n].d && prevReps[n].d[0]);
+    if (firstRep) prevReps[firstRep].d[0] = "07:00-19:00";
+    state.settings.ironHist.unshift({ wk: addDays(cur.wk || sidurWeek(), -7), at: addDays(cur.wk || sidurWeek(), -7), reps: prevReps });
+  });
 
   // 1) Scheduler rounding & wording check
   const schRes = await p.evaluate(() => {
@@ -108,15 +108,60 @@ if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
     await p.screenshot({ path: path.join(SHOT_DIR, "wf_intervals_and_sort.png") });
   }
 
-  // 3) Weekly Manager Brief: menu + Email HTML + Word download + PDF print
+  // 3) Weekly Manager Brief: Team-Manager-Centric Modal + Outlook/Word-Safe HTML (zero isolates/emojis/logical-props) + WhatsApp + Word + PDF
   await p.click("#wfRepWrap > button");
   await new Promise(r => setTimeout(r, 200));
   if (SHOT_DIR) await p.screenshot({ path: path.join(SHOT_DIR, "wf_rep_menu.png") });
-  const mailHtml = await p.evaluate(() => wfReportHtml(true));
-  ok(mailHtml.length > 1500 && !/\b(NaN|undefined|Infinity)\b/.test(mailHtml) && /מעקב שינויי ברזל/.test(mailHtml) && /חופשות/.test(mailHtml) && /שישי/.test(mailHtml),
-    `wfReportHtml(true) produces clean unslopped RTL email brief (${mailHtml.length} chars, 0 NaN/undefined)`);
+  const briefChk = await p.evaluate(() => {
+    const html = wfReportHtml(true), doc = wfReportHtml(false), wa = wfAllWhatsApp(), D = wfTeamBriefData();
+    const hasIsolates = /[\u2066-\u2069]/.test(html) || /[\u2066-\u2069]/.test(doc) || /[\u2066-\u2069]/.test(wa);
+    const hasOutlookUnsafe = /border-inline|padding-inline|unicode-bidi:\s*isolate|display:\s*inline-table/.test(html);
+    const hasEmoji = /[\u{1F300}-\u{1FAFF}]/u.test(html);
+    const hasWordNs = /xmlns:w="urn:schemas-microsoft-com:office:word"/.test(doc);
+    return {
+      len: html.length, hasNaN: /\b(NaN|undefined|Infinity)\b/.test(html + wa),
+      hasIsolates, hasOutlookUnsafe, hasEmoji, hasWordNs,
+      hasTeamHead: /מנהלת צוות:/.test(html), hasEmptyDay: /משבצת ריקה|משבצות ריקות/.test(html),
+      hasIron: /שינוי ברזל/.test(html), hasVac: /חופש/.test(html),
+      teamsN: D.teams.length, totEmpty: D.totEmpty, waLen: wa.length
+    };
+  });
+  const passBrief = briefChk.len > 1500 && !briefChk.hasNaN && !briefChk.hasIsolates && !briefChk.hasOutlookUnsafe && !briefChk.hasEmoji && briefChk.hasWordNs && briefChk.hasTeamHead && briefChk.hasEmptyDay && briefChk.hasIron && briefChk.hasVac && briefChk.teamsN > 0 && briefChk.waLen > 200;
+  ok(passBrief,
+    `Team-manager brief passes Outlook/Word/WhatsApp audit (${briefChk.teamsN} managers, ${briefChk.totEmpty} per-day empty cells, 0 isolates, 0 emojis, 0 unsafe CSS)` + (passBrief ? "" : " :: " + JSON.stringify(briefChk)));
+
+  // Open interactive Team-Manager modal & verify screenshot-ready cards + per-manager WhatsApp buttons
+  await p.click('#wfRepMenu [data-wrep="view"]');
+  await new Promise(r => setTimeout(r, 250));
+  const modalChk = await p.evaluate(() => {
+    const cards = document.querySelectorAll("#mList .wfTmCard").length;
+    const waBtns = document.querySelectorAll("#mList [data-brwa]").length;
+    const dayRows = document.querySelectorAll("#mList .wfBrDays tbody tr").length;
+    return { open: document.getElementById("modalBg").classList.contains("show"), cards, waBtns, dayRows };
+  });
+  ok(modalChk.open && modalChk.cards > 0 && modalChk.waBtns === modalChk.cards && modalChk.dayRows === 6,
+    `Interactive brief modal renders ${modalChk.cards} manager cards (${modalChk.waBtns} WhatsApp buttons) + 6-day overview`);
+  if (SHOT_DIR) await p.screenshot({ path: path.join(SHOT_DIR, "wf_brief_modal.png") });
+  await p.click("#mClose");
+  await new Promise(r => setTimeout(r, 150));
+
+  // Verify terminated / left reps ("סיום העסקה", "פיטורים", "התפטר") are excluded from under-iron (ironGap & brief)
+  const leftChk = await p.evaluate(() => {
+    const G0 = ironGap(), victim = G0.list[0] && G0.list[0].name;
+    if (!victim) return { ok: false };
+    const wk = wfWeek();
+    state.unallocRows.push({ name: victim, ds: wk, di: 0, status: "סיום העסקה", hours: 8 });
+    const inGapAfter = ironGap().list.some(e => e.name === victim);
+    const inBriefAfter = wfTeamBriefData().teams.some(T => T.empty.some(e => e.name === victim) || T.short.some(s => s.name === victim));
+    const reTests = ["סיום העסקה", "פיטורין", "פיטורים", "פוטר", "התפטר", "עזב", "עזיבה"].every(s => LEFT_RE.test(s));
+    state.unallocRows.pop();
+    return { ok: !inGapAfter && !inBriefAfter && reTests, victim, inGapAfter, inBriefAfter, reTests };
+  });
+  ok(leftChk.ok, `Terminated/left reps ("סיום העסקה", "פיטורים", "התפטר", "עזב") excluded from under-iron & brief`);
 
   // Click Word export in menu
+  await p.click("#wfRepWrap > button");
+  await new Promise(r => setTimeout(r, 150));
   await p.click('#wfRepMenu [data-wrep="word"]');
   await new Promise(r => setTimeout(r, 900));
   const dlFiles = fs.readdirSync(dlDir);

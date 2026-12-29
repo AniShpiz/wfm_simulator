@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### 📋 Team-Manager-Centric Weekly Optimization Brief (Outlook/Word-Safe RTL + Per-Day Audit + 1-Click WhatsApp)
+
+*As a WFM analyst sending weekly schedule optimization actions to the call-center manager and team managers, I want every issue (iron changes, per-day empty cells, short shifts, over-iron on green days, shift extensions/slides, red-day vacations, and Friday rotation) consolidated per Team Manager with zero Outlook/Word RTL corruption or square-box glyphs, plus an interactive modal with 1-click WhatsApp copy per manager, and terminated/resigned reps (`סיום העסקה`, `פיטורין`, `פיטורים`, `התפטר`, `עזב`) excluded from under-iron lists.*
+Given a loaded forecast + Tikshuv roster/iron workbook, When opening `📧 Manager brief` → `👁 Open brief by Team Manager` or copying/exporting Email / WhatsApp / Word / PDF, Then `LEFT_RE` + `repLeft()` exclude separated reps from `ironGap()` (`#wfKpiRec`, `#rosterWrap`) and the brief, `wfTeamBriefData()` audits every active rep × every day `0..5` (catching empty cells even when weekly total ≥ iron, flagging over-iron hours on green days, and proposing +1–2h shift extensions into adjacent red windows), groups all findings concisely per Team Manager with 1-click WhatsApp copy per manager (`wfTeamWhatsApp`), and `wfReportHtml()` emits 100% Outlook/Word-safe physical HTML (`dir="rtl"`, `align="right"`, `xmlns:w`, zero Unicode isolates `U+2066–U+2069`, zero emojis, zero logical CSS properties) verified end-to-end by `tests/browser/wf-brief-and-intervals.js`.
+
 ### ☕ Live Passed / Active Break-Slot Highlighting (`brkTimeMarks`), Directional Chart X-Axis Arrows (`svgXAxis`), Breaks Scale Anchors, 5-Bar Signal Load Meter & Workforce Weekday Alignment
 
 - **Breaks legend declutter & 5-bar signal load meter (`.brkSig`, `.brkLeg`):** Replaced the ambiguous horizontal per-slot call-load bar (`.brkLd`) with a delicate 5-bar ascending signal staircase (`.brkSig`, `▁▂▄▆█`, sky → navy, inherently self-evident left→right in both RTL & LTR); trimmed `.brkLeg` from 7 items down to only non-obvious markers (catch-up, under-need when present, call load, and the auto-cap pill — dropping self-explanatory regular mug, blocked, now, and passed items).
