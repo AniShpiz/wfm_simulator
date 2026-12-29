@@ -122,18 +122,22 @@ function audit() {
     const bad = await p.evaluate((pageName) => {
       const issues = [];
       const vis = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-      document.querySelectorAll("svg, .ouWrap, .ouCols, .goalBar .gbT, .kpibar, .brkBar, .brkCov, .whoBar, .alTr, .tbB, .lgErrT, .evFx").forEach(el => {
+      document.querySelectorAll("svg, .ouWrap:not(.ouWeek), .ouWrap:not(.ouWeek) .ouCols, .goalBar .gbT, .kpibar, .brkBar, .brkCov, .brkScale, .whoBar, .alTr, .tbB, .lgErrT, .evFx").forEach(el => {
         if (!vis(el)) return;
         const d = getComputedStyle(el).direction;
         if (d !== "ltr") issues.push(`${pageName}:${el.tagName.toLowerCase()}.${el.className || el.id} dir=${d}`);
       });
-      document.querySelectorAll(".ouCols").forEach(el => {
+      document.querySelectorAll(".ouWrap:not(.ouWeek) .ouCols").forEach(el => {
         if (!vis(el)) return;
         const cols = [...el.querySelectorAll(":scope > .rdyCol")];
         if (cols.length >= 2) {
           const x0 = cols[0].getBoundingClientRect().left, x1 = cols[cols.length - 1].getBoundingClientRect().left;
           if (!(x0 < x1)) issues.push(`${pageName}:.ouCols reversed (${Math.round(x0)} >= ${Math.round(x1)})`);
         }
+      });
+      document.querySelectorAll(".trTile svg, #wiChart svg, #coChart svg").forEach(svg => {
+        if (!vis(svg)) return;
+        if (!svg.querySelector(".xAxisArw")) issues.push(`${pageName}:missing xAxisArw on ${svg.parentElement.id || svg.parentElement.className}`);
       });
       return issues;
     }, pg);

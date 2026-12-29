@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### ☕ Live Passed / Active Break-Slot Highlighting (`brkTimeMarks`), Directional Chart X-Axis Arrows (`svgXAxis`), Breaks Scale Anchors & Workforce Weekday Alignment
+
+*As a shift manager (אחמ״ש) cross-checking our Breaks board live against the phone system's "On Break" status, and as an analyst reading cross-year charts and stacked Workforce weekday cards in Hebrew RTL, I want passed break slots today to fade to calm gray, the active slot to stand out immediately, every time/numeric chart X-axis to carry a crisp directional arrow (`→`) + explicit scale anchors on capsules (`.brkBar` `50% → 100%`), and Workforce weekday cards (`ברזל מול סידור לפי יום` + `מטריצת השפעת חופשות`) to align vertically in the same weekday order.*
+Given the Breaks page on today's date (`bp.ds === today`), Date Trends across Dec→Jan/Feb year boundaries, and Workforce stacked weekday cards, Then passed break slots render in calm gray (`.brkPast`, ≥ 4.5:1 contrast), the active slot highlights with sky ring + live LTR progress strip + `● עכשיו` (`.brkNow`, updating every 60s), `.brkBar` displays explicit `50% · → יעד X% · 100%` scale anchors (and `brkLegLd` shows `שקט → עמוס`), every SVG chart draws a directional X-axis arrow (`svgXAxis`) and cross-year day charts mark `'26`/`'27`, Workforce weekday strips (`.ouWeek`) align 1-to-1 with `#wfImpact` & the Weekly Matrix while intraday hours (`08 → 19`) and Recruitment monthly bars stay strictly LTR with `.ouDir` arrows — all enforced by Rule 44 in `tests/browser/design-rules.js`.
+
 ### 📊 Rule 44 — Strictly Left-to-Right (LTR) Charts, Bars, Gauges & Timelines App-Wide
 
 *As a WFM analyst working in Hebrew RTL, I want every chart, bar graph, progress gauge, shift timeline, and Gantt across the entire app (starting with Date Trends and extending to Workforce, Recruitment, Breaks, Modals, and Exports) to flow strictly Left-to-Right (past → future, 0% → 100%) without mirroring.*
