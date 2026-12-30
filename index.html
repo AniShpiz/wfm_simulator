@@ -5498,11 +5498,14 @@ function walkRosterExtras(grid,hd){
     else if(m.day!=null) di=dayIdxOf(row[m.day]);
     if(di===null||di>5) continue;
     const ironE=state.iron?state.iron.emps.get(name):null;
+    const statusCol=m.status!=null?String(row[m.status]??"").trim():"";
     const meta={
       team:(m.team!=null?String(row[m.team]??"").trim():"")||(ironE?ironE.team:""),
       skill:(m.skill!=null?String(row[m.skill]??"").trim():"")||(ironE?ironE.skill:""),
-      site:(m.site!=null?String(row[m.site]??"").trim():"")||(ironE?ironE.site:"")};
+      site:(m.site!=null?String(row[m.site]??"").trim():"")||(ironE?ironE.site:""),
+      status:statusCol};
     if(!state.rosterMeta.has(name)) state.rosterMeta.set(name,meta);
+    else if(statusCol){ const cur=state.rosterMeta.get(name); if(!cur.status||LEFT_RE.test(statusCol)||COURSE_RE.test(statusCol)) cur.status=statusCol; }
     const s=m.start!=null?normTimeAny(row[m.start]):null;
     const en=m.end!=null?normTimeAny(row[m.end]):null;
     const schedH=(s&&en&&en>s)?(toMinW(en)-toMinW(s))/60:0;
@@ -5510,7 +5513,6 @@ function walkRosterExtras(grid,hd){
     // in real Tikshuv sidurim team leaders type the absence INTO the entry-hour
     // cell (חופש/מחלה/לימודים…) while the status column just says פעיל — so a
     // non-time entry cell is the authoritative status for unscheduled rows
-    const statusCol=m.status!=null?String(row[m.status]??"").trim():"";
     const startRaw=m.start!=null?String(row[m.start]??"").trim():"";
     // no valid start time: a text entry-cell IS the status (Tikshuv style); if entry-cell is blank,
     // honor a non-"active" status column (generic centers that place "חופשה"/"מחלה" in the status column)
@@ -5539,9 +5541,9 @@ function walkRosterExtras(grid,hd){
   recordFriHist(); // this sidur's Friday joins the rotation memory (next week compares against it)
 }
 function wholeWorkforceHc(){
-  const names=new Set();
-  for(const n of state.rosterMeta.keys()) names.add(n);
-  if(state.iron) for(const n of state.iron.emps.keys()) names.add(n);
+  const names=new Set(), skip=n=>(typeof repLeft==="function"&&repLeft(n))||(typeof repInCourse==="function"&&repInCourse(n));
+  for(const n of state.rosterMeta.keys()) if(!skip(n)) names.add(n);
+  if(state.iron) for(const n of state.iron.emps.keys()) if(!skip(n)) names.add(n);
   return names.size||(state.iron&&state.iron.emps.size)||state.roster.length||0;
 }
 function crossValidateIron(){
@@ -5639,10 +5641,20 @@ function ironDayH(name,e,di,wk){ const h=(e&&e.days&&e.days[di]&&e.days[di].h)||
 function ironWeekH(name,e,wk){ let s=0; for(let di=0;di<6;di++) s+=ironDayH(name,e,di,wk); return s; }
 /* a rep who is no longer active: the sidur says so this week (resigned / left / not active) */
 const LEFT_RE=/סיום\s*העסקה|סיום\s*עבודה|הפסקת\s*(?:עבודה|העסקה)|פיטור|פוטר|מפוטר|התפטר|עזב|עזיבה|סיים|סיימה|מסיים|מסיימת|לא\s*פעיל|resign|left|inactive|terminat|fired|dismiss|quit/i;
+/* a trainee currently in a training course (not yet answering phones on the floor — enters via state.cohorts on graduation) */
+const COURSE_RE=/קורס|הכשרה|חניכה|חפיפה|\b(?:course|trainee|onboarding)\b/i;
 function repLeft(name,wk){ const set=new Set(wk?weekDates(wk):[]);
   const m=state.rosterMeta&&state.rosterMeta.get(name);
   if(m&&LEFT_RE.test(m.status||"")) return true;
   return (state.unallocRows||[]).concat(state.vacations||[]).some(x=>x.name===name&&(!set.size||set.has(x.ds))&&LEFT_RE.test(x.status||x.type||"")); }
+function repInCourse(name,wk){
+  const m=state.rosterMeta&&state.rosterMeta.get(name);
+  if(m&&COURSE_RE.test(m.status||"")) return true;
+  const set=new Set(wk?weekDates(wk):[]);
+  if((state.schedRows||[]).some(r=>r.name===name&&r.h>0&&(!set.size||set.has(r.ds)))) return false;
+  return (state.vacations||[]).some(v=>v.name===name&&v.type==="training"&&(!set.size||set.has(v.ds)))
+    ||(state.unallocRows||[]).some(u=>u.name===name&&(!set.size||set.has(u.ds))&&COURSE_RE.test(u.status||""));
+}
 function recordFriHist(rows){
   const by={};
   for(const r of rows||state.schedRows||[]) if(r.di===5&&r.ds&&r.h>0) (by[r.ds]=by[r.ds]||new Set()).add(r.name);
@@ -11222,12 +11234,15 @@ function ironCapAt(ds,dayIdx,tm){
   // one cache per week, checked by reference (a text key per half hour — with last Friday's names in it — was most of the
   // Recruitment page's first-open time); a new iron / Friday list / skill choice rebuilds that week
   const scK=sc&&sc.length?sc.join("\u0001"):"", fri=(S.friHist||{})[addDays(wk,-2)]||null, W=state._ironCapW=state._ironCapW||new Map();
+  const rSig=(state.schedRows?state.schedRows.length:0)+"|"+(state.vacations?state.vacations.length:0)+"|"+(state.unallocRows?state.unallocRows.length:0);
   let c=W.get(wk);
-  if(!c||c.E!==E||c.I!==I||c.sc!==scK||c.fe!==S.friEvery||c.fri!==fri||c.n!==I.emps.size||c.t!==I.total||c.meta!==state.rosterMeta){
-    if(W.size>80) W.clear(); c={E,I,sc:scK,fe:S.friEvery,fri,n:I.emps.size,t:I.total,meta:state.rosterMeta,by:{}}; W.set(wk,c); }
+  if(!c||c.E!==E||c.I!==I||c.sc!==scK||c.fe!==S.friEvery||c.fri!==fri||c.n!==I.emps.size||c.t!==I.total||c.meta!==state.rosterMeta||c.rSig!==rSig){
+    if(W.size>80) W.clear(); c={E,I,sc:scK,fe:S.friEvery,fri,n:I.emps.size,t:I.total,meta:state.rosterMeta,rSig,by:{}}; W.set(wk,c); }
   let day=c.by[dayIdx];
   if(!day){ day=c.by[dayIdx]={};
-    for(const [n,e] of E){ const w=e.days&&e.days[dayIdx]; if(!w||!w.s||!w.e) continue;
+    const skip=n=>(typeof repLeft==="function"&&repLeft(n))||(typeof repInCourse==="function"&&repInCourse(n));
+    for(const [n,e] of E){ if(skip(n)) continue;
+      const w=e.days&&e.days[dayIdx]; if(!w||!w.s||!w.e) continue;
       const m=state.rosterMeta.get(n)||{}, sk=String(m.skill||e.skill||"").trim();
       if(sc&&sc.length&&sk&&!sc.includes(sk)) continue;
       const k=dayIdx===5?friW(n,wk):1; if(!k) continue;
@@ -13519,21 +13534,23 @@ function recruitPlan(){
   // ANY combination of skills: array in settings, Set at runtime (empty/full = all)
   const sel=(state.capSkills||[]).filter(Boolean); // the ONE 🎧 list (never a second skill filter)
   const skillF=sel.length?new Set(sel):null;
-  const names=new Set([...state.rosterMeta.keys()]);
-  if(state.iron) for(const n of state.iron.emps.keys()) names.add(n);
+  const names=new Set(), allNames=new Set(), isL=n=>typeof repLeft==="function"&&repLeft(n), isC=n=>typeof repInCourse==="function"&&repInCourse(n);
+  for(const n of state.rosterMeta.keys()){ allNames.add(n); if(!isL(n)&&!isC(n)) names.add(n); }
+  if(state.iron) for(const n of state.iron.emps.keys()){ allNames.add(n); if(!isL(n)&&!isC(n)) names.add(n); }
   const skillOf=n=>{ const m=state.rosterMeta.get(n)||(state.iron&&state.iron.emps.get(n))||{};
     return (m.skill||"").trim(); };
   const match=n=>{ const sk=skillOf(n);
     return !skillF||skillF.has(sk)||(!sk&&[...skillF].some(s=>/קו\s*1|kav\s*1/i.test(s))); };
+  const inCourse=[...allNames].filter(n=>!isL(n)&&isC(n)&&match(n)).length;
   const basis=S.recruitBasis||"all";
   let pool, fullN=0;
-  if(basis==="sched"&&state.roster.length){ fullN=state.roster.length; pool=state.roster.map(r=>r.name).filter(match); }
+  if(basis==="sched"&&state.roster.length){ const actR=state.roster.filter(r=>!isL(r.name)&&!isC(r.name)); fullN=actR.length; pool=actR.map(r=>r.name).filter(match); }
   else if(names.size){ fullN=names.size; pool=[...names].filter(match); }
   else pool=null; // no roster data at all → fall back to the manual setting
   const fileHc=pool?pool.length:null;
   const overridden=!!(S.hcOverride&&+S.headcount>0);
   const hc=overridden?((pool&&fullN>0&&skillF)?Math.max(1,Math.round(+S.headcount*pool.length/fullN)):Math.round(+S.headcount)):(pool?pool.length:(+S.headcount||0));
-  return {skillF,sel,basis,hc,fileHc,fullN,overridden,fromData:!!pool||overridden};
+  return {skillF,sel,basis,hc,fileHc,fullN,inCourse,overridden,fromData:!!pool||overridden};
 }
 function openHcInlineEdit(){
   const host=document.getElementById("kpiHc"), btn=document.getElementById("kpiHcEdit"), ov=document.getElementById("kpiHcOvr");
@@ -17291,7 +17308,7 @@ function hirePlanRaw(sc,kb){
       const d0=new Date(fromISO(today)); d0.setDate(1); d0.setMonth(d0.getMonth()+k);
       const m=iso(d0).slice(0,7), from=k?m+"-01":today, last=iso(new Date(d0.getFullYear(),d0.getMonth()+1,0));
       if(from>state.horizonISO||from>until) break;
-      let need=0,cap=0,needP=0,wRatio=0,wVol=0; const ivs=[];
+      let need=0,cap=0,needP=0,wRatio=0,wVol=0,dayCnt=0; const ivs=[];
       for(let ds=from;ds<=last&&ds<=state.horizonISO;ds=addDays(ds,1)){
         const di=fromISO(ds).getDay(); if(di>5||ds<=state.maxDate) continue;
         const rows=dayRows(ds,di); if(!rows) continue;
@@ -17306,8 +17323,11 @@ function hirePlanRaw(sc,kb){
           need+=rn; cap+=base;
           if(P){ const arP=useAr?tgt:evalInterval(r.rec.volume,a,Math.max(1,Math.round(rn*e)),S0,r.rec.mpt).ar; needP+=r.rec.volume*arP*a/(P*1800); }
         }
-        if(dCap>0&&dVol>0){ wRatio+=dVol*(dNeed/dCap); wVol+=dVol; }
+        if(dCap>0&&dVol>0){ dayCnt++; wRatio+=dVol*(dNeed/dCap); wVol+=dVol; }
       }
+      // Skip a <5-working-day end-of-month stub (e.g. Dec 30–31 = 2 quiet days) when the next full month is inside the plan horizon
+      const nextFrom=iso(new Date(d0.getFullYear(),d0.getMonth()+1,1));
+      if(k===0&&dayCnt<5&&nextFrom<=state.horizonISO&&nextFrom<=until) continue;
       const pts=[]; for(let d=from;d<=last;d=addDays(d,7)) pts.push(d); if(pts[pts.length-1]!==last) pts.push(last);
       // call-weighted daily staffing ratio: identical to Σneed/Σcap on regular months, and on holiday-mix months (e.g. Pesach)
       // weights busy regular days by their calls instead of letting quiet Chol HaMoed days hide a real monthly AR shortfall (100% idempotent)
@@ -17762,15 +17782,12 @@ function rcReportHtml(){
       return (ss.length?ss.join(" · ")+" · ":"")+(lang==="he"?"אפור = היסטורי · כתום = פעיל · אחרון = תחילת משמרות":"Gray = historical · Orange = active · Last column = on shifts"); })())
       +(hiddenHist>0?" · "+t("repHistTrim",{n:hiddenHist}):"");
     b+=sec(t("repGantt")+" "+t("repGanttAlso"),`<table class="gantt" dir="ltr" style="direction:ltr"><thead>${head}</thead><tbody>${rows}</tbody></table><p class="sub">${esc(gKey)}</p>`+list,"","page-break-before:always"); }
-  // what every number stands on, said once at the top: the courses as entered now — the plan's additions only once applied
-  const basis=(()=>{ const sk=scopeHc().skillF, n=state.cohorts.filter(c=>c.start&&cohortFloorDate(c)>today&&cohortMatchesSkill(c,sk)).reduce((a,c)=>a+crsReps(c),0);
-    return t("repBasis",{n:Math.round(n)})+(p&&p.total>0?t("repBasisNoAdds",{n:String.fromCharCode(0x200E)+"+"+p.total}):""); })();
   const scenLine=showBoth?`<br>🔧 ${wordMarks(esc(t("repScenBoth")))}: ${wordMarks(levHtml(sc))}`:(!showBase&&showImp?`<br>🔧 ${wordMarks(esc(t("repListYes")))}: ${wordMarks(levHtml(sc))}`:"");
   const title=t("repTitle"), when=fmtDx(today); b=wordMarks(b); // dd/mm/yyyy on paper: no hidden marks for Word to draw
   // Word reads every table cell as a left-to-right paragraph unless the cell says otherwise (the page's dir doesn't reach it):
   // mixed Hebrew + numbers then lose their order, spaces and parentheses. Each cell carries the page's direction.
   if(rtl) b=b.replace(/<(td|th)(?=[\s>])/g,'<$1 dir="rtl"');
-  const tb=typeof timeBase==="function"?timeBase():null, tbLine=tb?" · ⏱ "+wordMarks(esc(t("repTimeBase",{b:t(tb==="gross"?"tbGross":"tbNet")}))):"";
+  const scopeSkills=state.capSkills&&state.capSkills.length?state.capSkills.join(", "):t("repAll");
   return `<!doctype html><html dir="${rtl?"rtl":"ltr"}" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)} — ${when}</title><style>
     @page{size:595.3pt 841.9pt;margin:36pt} @page WordSection1{size:595.3pt 841.9pt;margin:36pt;mso-page-orientation:portrait} div.WordSection1{page:WordSection1} body{font-family:Arial,sans-serif;color:#15263a;margin:0;font-size:12px} h2{font-size:19px;margin:0 0 2px;color:#0d2a4d}
     h3{page-break-after:avoid;font-size:14px;margin:16px 0 6px;color:#0d2a4d;border-bottom:2px solid #b4c6e7;padding-bottom:3px} .lead{font-size:13px;font-weight:700;margin:4px 0 6px} .sub{font-size:11px;color:#5a6b80}
@@ -17785,7 +17802,7 @@ function rcReportHtml(){
     .sth{margin:0;text-align:center;font-family:Arial,sans-serif;font-size:7pt;font-weight:700;color:#8a8a8a} .stn{margin:0;text-align:center;font-family:Arial,sans-serif;font-size:7pt;font-weight:700;color:#d9822b}
     table.gantt td.g{height:18px} ul{margin:4px 0;padding-inline-start:18px} .endP{margin:0;font-size:1pt;line-height:1pt;mso-line-height-rule:exactly}
     </style></head><body><div class="WordSection1"><h2>${esc(title)}</h2><p class="sub">${esc(t("repSub",{d:when}))}</p>
-    <p class="scope">📅 ${wordMarks(esc(t("repUntil",{d:fmtDx(pt)})))} · ${wordMarks(esc(t("repScope",{s:(state.capSkills&&state.capSkills.length?state.capSkills.join(", "):t("repAll"))})))}${tbLine}<br>📚 ${wordMarks(esc(basis))}${scenLine}</p>${b||`<p>${esc(t("repEmpty"))}</p>`}<p class="endP">&nbsp;</p></div></body></html>`; // a 1pt last paragraph: no empty page after a closing table
+    <p class="scope">🎧 ${wordMarks(esc(t("repScope",{s:scopeSkills})))} · 📅 ${wordMarks(esc(t("repUntil",{d:fmtDx(pt)})))}${scenLine}</p>${b||`<p>${esc(t("repEmpty"))}</p>`}<p class="endP">&nbsp;</p></div></body></html>`; // a 1pt last paragraph: no empty page after a closing table
 }
 function rcReport(fmt){
   // the report always counts attrition and courses (the "realistic" lens), whatever the on-screen switch shows —

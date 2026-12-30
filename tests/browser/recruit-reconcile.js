@@ -214,6 +214,33 @@ const fcCSV = (() => {
     state.settings.headcount = hc0;
     state.fcCache.clear(); memo.clear();
 
+    // 4) Clean report header (skills + plan date, zero clutter), repInCourse exclusion (both HC & ironCapAt), and <5-day end-of-month stub skip
+    const scopeLine = (brief.match(/<p class="scope">[\s\S]*?<\/p>/) || [""])[0];
+    const cleanScopeHdr = scopeLine.includes("מיומנויות:") && !scopeLine.includes("בסיס שעות") && !scopeLine.includes("המספרים לפי הקורסים");
+
+    // Add 10 synthetic reps with status="קורס" to BOTH rosterMeta and iron.emps:
+    // they must NOT inflate recruitPlan().hc OR ironCapAt() OR distort needed N!
+    const hcBeforeCrs = recruitPlan().hc, needBeforeCrs = hirePlan(null).months[0].N, capBeforeCrs = ironCapAt("2027-01-11", 1, "10:00");
+    for (let k = 0; k < 10; k++) {
+      const nm = "__trainee_" + k;
+      state.rosterMeta.set(nm, { team: "T", skill: "", site: "", status: "קורס" });
+      state.iron.emps.set(nm, { days: { 0: { s: "08:00", e: "16:00", h: 8 }, 1: { s: "08:00", e: "16:00", h: 8 }, 2: { s: "08:00", e: "16:00", h: 8 }, 3: { s: "08:00", e: "16:00", h: 8 }, 4: { s: "08:00", e: "16:00", h: 8 } }, team: "T", skill: "", site: "" });
+    }
+    state._ironCapW = null; state._hpCs = null; state._hpDays = null;
+    const hcWithCrs = recruitPlan().hc, capWithCrs = ironCapAt("2027-01-11", 1, "10:00"), needWithCrs = hirePlan(null).months[0].N;
+    const courseStatusExcluded = hcWithCrs === hcBeforeCrs && capWithCrs === capBeforeCrs && needWithCrs === needBeforeCrs && recruitPlan().inCourse >= 10;
+    for (let k = 0; k < 10; k++) { state.rosterMeta.delete("__trainee_" + k); state.iron.emps.delete("__trainee_" + k); }
+    state._ironCapW = null; state._hpCs = null; state._hpDays = null;
+
+    // Simulate Dec 30 (only 2 working days left in Dec): hirePlan().months[0] must skip the 2-day Dec stub and start at 2027-01!
+    const OrigDate = window.Date;
+    const FIX30 = new OrigDate(2026, 11, 30, 11, 0).getTime();
+    window.Date = class extends OrigDate { constructor(...a) { super(...(a.length ? a : [FIX30])); } static now() { return FIX30; } };
+    state._hpCs = null; state._hpDays = null;
+    const dec30FirstMo = (hirePlan(null)?.months?.[0]?.m) || "";
+    window.Date = OrigDate;
+    state._hpCs = null; state._hpDays = null;
+
     return {
       shHc: sh.hc,
       lensFromVal: lensFrom(),
@@ -238,7 +265,8 @@ const fcCSV = (() => {
       baseOnlyClean: !/עם שיפור המדדים/.test(rBaseOnly) && !/class="scenBox"/.test(rBaseOnly),
       impOnlyClean: /עם שיפור המדדים/.test(rImpOnly) && !/בלי שיפור במוקד/.test(rImpOnly) && !/class="scenBox"/.test(rImpOnly) && rImpOnly.includes(String(pImp.months[0].N)),
       bothHasBoth: /בלי שיפור במוקד/.test(rBoth) && /עם שיפור המדדים/.test(rBoth) && /class="scenBox"/.test(rBoth) && rBoth.includes(String(pBase.months[0].N)) && rBoth.includes(String(pImp.months[0].N)),
-      ovrHc: moOvr.H0, ovrNeed: moOvr.N, baseNeed0, baseGap0, gapOvr, ovrPulled
+      ovrHc: moOvr.H0, ovrNeed: moOvr.N, baseNeed0, baseGap0, gapOvr, ovrPulled,
+      cleanScopeHdr, courseStatusExcluded, dec30FirstMo
     };
   });
 
@@ -261,6 +289,9 @@ const fcCSV = (() => {
   ok(r.futEditable && r.pulledFut7 && r.pulledZero, "Upcoming course actual reps (incl. 0 on started course) are editable on Recruitment and pull into Executive Report");
   ok(r.baseOnlyClean && r.impOnlyClean && r.bothHasBoth, "Executive Report scenario checkboxes honor baseline-only, improved-only, and both across all sections");
   ok(r.ovrPulled && Math.abs(r.ovrNeed - r.baseNeed0) <= 1 && (r.gapOvr - r.baseGap0) >= 4 && (r.gapOvr - r.baseGap0) <= 6, `Manual actual headcount (${r.ovrHc}) keeps needed invariant (${r.baseNeed0} → ${r.ovrNeed}), widens gap (${r.baseGap0} → ${r.gapOvr}) and pulls into report`);
+  ok(r.cleanScopeHdr, "Report header bar is clean (shows included skills + plan date, no clutter)");
+  ok(r.courseStatusExcluded, "Reps with status='קורס' are excluded from active HC, ironCapAt & needed-N calculation");
+  ok(r.dec30FirstMo === "2027-01", "End-of-month <5-day stub (Dec 30) is skipped so planning & KPI start at full next month (" + r.dec30FirstMo + ")");
   ok(r.briefMs < 600, `Executive Brief generates fast (${r.briefMs} ms < 600 ms)`);
 
   console.log(out.join("\n"));
