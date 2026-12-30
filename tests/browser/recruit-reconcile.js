@@ -100,10 +100,32 @@ const fcCSV = (() => {
     const full = rcReportHtml();
     state.settings.repPreset = "brief";
 
-    // Check mon table ends at planTo's month (2027-03), NOT beyond it!
+    // Check mon table ends at planTo's month (2027-03), NOT beyond it, includes Answered calls matching AR%, and wi explains point-in-time snapshot vs monthly aggregate
     const monSec = brief.slice(brief.indexOf(">חודש אחרי חודש"), brief.indexOf("<h3", brief.indexOf(">חודש אחרי חודש") + 10));
     const hasAprInMon = /אפריל 2027/.test(monSec);
     const hasMarInMon = /מרץ 2027/.test(monSec);
+    const monHasAnsCol = />שיחות נענות</.test(monSec) && /סיכום חודשי מלא/.test(monSec);
+    // Verify arithmetic proof in mon table: every row's Answered ÷ Inbound equals displayed AR% (within 0.15%)
+    const monRows = [...monSec.matchAll(/<tr><td[^>]*>[\s\S]*?<\/td><td[^>]*>([\d,]+)<\/td><td[^>]*>([\d,]+)<\/td><td[^>]*>([\d.]+)%/g)];
+    const monArExact = monRows.length >= 2 && monRows.every(([, v, a, p]) => {
+      const vn = +v.replace(/,/g, ""), an = +a.replace(/,/g, ""), pn = +p;
+      return vn > 0 && Math.abs((an / vn) * 100 - pn) <= 0.15;
+    });
+    const wiIdx = full.indexOf(">הגעה ליעד");
+    const wiSec = wiIdx >= 0 ? full.slice(wiIdx, full.indexOf("<h3", wiIdx + 10)) : "";
+    const wiHasSnapNote = /תמונת מצב שבועית לנקודת הזמן/.test(wiSec);
+
+    // Check course site limits never leak raw Tikshuv roster operational site names ("מושלם באר שבע" etc.) with default class size 20
+    state.rosterMeta.set("__probe1", { site: "מושלם באר שבע", team: "", skill: "" });
+    state.rosterMeta.set("__probe2", { site: "מושלם רחובות", team: "", skill: "" });
+    state.rosterMeta.set("__probe3", { site: "תקשוב מהבית כללית מושלם", team: "", skill: "" });
+    const sitesAfterRawRoster = allKnownSites();
+    const fullAfterRaw = rcReportHtml();
+    const rulesIdx = fullAfterRaw.indexOf(">מגבלות קורסים");
+    const rulesSec = rulesIdx >= 0 ? fullAfterRaw.slice(rulesIdx, fullAfterRaw.indexOf("<h3", rulesIdx + 10)) : "";
+    const rulesClean = sitesAfterRawRoster.join(",") === "ב\"ש,רחובות,בית"
+      && !/מושלם באר שבע|מושלם רחובות|תקשוב מהבית כללית מושלם/.test(rulesSec);
+    state.rosterMeta.delete("__probe1"); state.rosterMeta.delete("__probe2"); state.rosterMeta.delete("__probe3");
 
     // Check KPI reconciliation: shows today hc, month 1 need, and exact diff
     const kpiSec = brief.slice(brief.indexOf(">המספרים"), brief.indexOf("<h3", brief.indexOf(">המספרים") + 10));
@@ -192,7 +214,7 @@ const fcCSV = (() => {
       briefHasExpAr: /צפוי/.test(brief.slice(brief.indexOf(">הקורסים מספיקים?"))),
       fullHasHow: /class="how"/.test(full),
       fullHasOut: /כמה נציגים יהיו לנו\?/.test(full),
-      hasMarInMon, hasAprInMon,
+      hasMarInMon, hasAprInMon, monHasAnsCol, monArExact, wiHasSnapNote, rulesClean, sitesAfterRawRoster,
       kpiHasBoth: kpiSec.includes(String(sh.hc)) && kpiSec.includes(String(mo0.N)) && (gap0 <= 0 ? kpiSec.includes("✓") : kpiSec.includes("−" + gap0)),
       cleanValidN, ovlValidN, briefMs,
       futEditable, noActChip, hasQMark, hasUnkNote, pulledFut7, pulledZero,
@@ -210,6 +232,9 @@ const fcCSV = (() => {
   ok(!r.briefHasHow && !r.briefHasShadow && !r.briefHasOut && !r.briefHasRules, "Executive Brief strips internal formulas, shadow price, redundant outlook & rules");
   ok(r.fullHasHow && r.fullHasOut, "Full Analysis mode keeps all technical sections & notes");
   ok(r.hasMarInMon && !r.hasAprInMon, "Month-by-month table stops cleanly at planTo's month (Mar 2027, no Apr 2027)");
+  ok(r.monHasAnsCol && r.monArExact, "Month-by-month table includes Answered calls column and Answered ÷ Inbound matches AR% on every row");
+  ok(r.wiHasSnapNote, "Reaching-the-target section explains point-in-time single-week snapshot vs full-month aggregate");
+  ok(r.rulesClean, "Course site limits stay clean on clalit_mushlam (no raw roster operational sites leaking with default 20: " + r.sitesAfterRawRoster.join(", ") + ")");
   ok(r.kpiHasBoth, "Report KPI section reconciles today's team, Month 1 needed, and exact gap");
   ok(r.briefHasExpAr, "Report 'Are your courses enough?' table includes Expected AR column matching Month-by-month");
   ok(r.cleanValidN === 0 && r.ovlValidN >= 1, `Validation strip is silent when healthy (${r.cleanValidN}) and flags real overlaps (${r.ovlValidN})`);
