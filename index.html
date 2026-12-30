@@ -356,7 +356,7 @@ input[type=date].dpOn{display:none!important}
 .dpBtn::after{content:"▾";font-size:.72rem;color:var(--muted)} .dpBtn:hover{border-color:var(--sky)} .dpBtn.open{border-color:var(--navy);box-shadow:0 0 0 2px rgba(13,42,77,.12)}
 .dpBtn.empty{color:var(--muted)} .dpBtn:disabled{opacity:.5;cursor:default}
 .cohT .dpBtn{border-color:transparent;background:transparent;padding:2px 6px;font-size:.8rem} .cohT .dpBtn:hover{border-color:var(--border)}
-#dpPop{position:fixed;z-index:120;display:none;width:268px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(13,42,77,.18);padding:10px 10px 8px}
+#dpPop{position:fixed;z-index:260;display:none;width:268px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(13,42,77,.18);padding:10px 10px 8px}
 #dpPop.show{display:block}
 #dpPop .dpH{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 #dpPop .dpH b{font-size:.95rem;color:var(--navy)}
@@ -885,18 +885,21 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .certBtn.real small{color:#17694b}
 .cohRepsReal{display:inline-block;padding:2px 8px;border-radius:999px;background:#e8f7f1;color:#0e6245;font-weight:700;font-size:.82rem}
 .cohRepsEst{color:var(--navy);font-weight:600;font-size:.82rem}
-.certPopBack{position:fixed;inset:0;background:rgba(13,42,77,.28);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}
-.certPop{background:#fff;border:1px solid #cfdbe9;border-radius:14px;box-shadow:0 16px 40px rgba(13,42,77,.22);width:min(380px,94vw);padding:16px 18px;color:var(--ink)}
-.certPopH{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.certPopBack{position:fixed;inset:0;background:rgba(13,42,77,.32);backdrop-filter:blur(2px);z-index:150;display:flex;align-items:center;justify-content:center;padding:16px}
+.certPop{background:#fff;border:1px solid #cfdbe9;border-radius:14px;box-shadow:0 16px 40px rgba(13,42,77,.22);width:min(390px,94vw);padding:16px 18px;color:var(--ink)}
+.certPopH{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .certPopH h3{margin:0;font-size:.98rem;color:var(--navy)}
-.certPopSub{font-size:.78rem;color:var(--muted);margin:-4px 0 12px}
-.certPopGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.certPopFld{display:flex;flex-direction:column;gap:4px}
+.certPopSub{font-size:.78rem;color:#4f6175;margin:-2px 0 12px}
+.certPopGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin-bottom:10px}
+.certPopFld{display:flex;flex-direction:column;gap:5px;min-width:0}
 .certPopFld.full{grid-column:1/-1}
-.certPopFld label{font-size:.76rem;font-weight:700;color:var(--navy)}
-.certPopFld input{border:1px solid #c6d4e5;border-radius:8px;padding:6px 8px;font:inherit;font-size:.86rem;font-variant-numeric:tabular-nums}
-.certPopFld input:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 2px rgba(13,42,77,.1)}
-.certPopSum{background:#eef5fc;border:1px solid #c8dcf2;border-radius:9px;padding:8px 10px;font-size:.84rem;font-weight:700;color:var(--navy);text-align:center;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.certPopFld label{font-size:.76rem;font-weight:700;color:var(--navy);white-space:nowrap}
+.certPopFld input[type=number]{box-sizing:border-box;width:100%;height:36px;border:1px solid #c6d4e5;border-radius:8px;padding:6px 10px;font:inherit;font-size:.9rem;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;background:#fff;color:var(--ink)}
+.certPopFld input[type=number]:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 2px rgba(13,42,77,.12)}
+.certPopDateRow{display:flex;gap:8px;align-items:center}
+.certPopDateRow .dpBtn{flex:1;height:36px;border:1px solid #c6d4e5;border-radius:8px;padding:6px 10px;background:#fff;color:var(--ink);font-size:.86rem;font-weight:600;justify-content:space-between}
+.certPopDateRow .dpBtn:hover{border-color:var(--navy);background:#f5f9fe}
+.certPopSum{background:#eef5fc;border:1px solid #c8dcf2;border-radius:9px;padding:8px 10px;font-size:.84rem;font-weight:700;color:var(--navy);text-align:center;margin:8px 0 12px;font-variant-numeric:tabular-nums}
 .certPopAct{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .kpiYldRow{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap}
 .kpiYldDelta{font-size:.74rem;font-weight:700;padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums;direction:ltr}
@@ -17250,24 +17253,26 @@ function openCertPopover(idx){
     <p class="certPopSub">${esc(t("certSub",{n:started}))}</p>
     <div class="certPopGrid">
       <div class="certPopFld"><label for="cpC1">${esc(t("certR1"))}</label><input type="number" id="cpC1" min="0" max="500" value="${c.cert1!=null?c.cert1:""}" placeholder="0"></div>
-      <div class="certPopFld"><label for="cpC2">${esc(t("certR2"))}</label><input type="number" id="cpC2" min="0" max="500" value="${c.cert2!=null?c.cert2:""}" placeholder="0"><span class="cohSub">${esc(t("certR2Hint"))}</span></div>
+      <div class="certPopFld"><label for="cpC2">${esc(t("certR2"))}</label><input type="number" id="cpC2" min="0" max="500" value="${c.cert2!=null?c.cert2:""}" placeholder="0"></div>
+      <div class="certPopFld full"><span class="cohSub" style="white-space:normal">${esc(t("certR2Hint"))}</span></div>
       <div class="certPopFld full"><label for="cpFl">${esc(t("certFlAct"))}</label>
-        <div style="display:flex;gap:6px;align-items:center"><input type="date" id="cpFl" value="${c.floorActual||""}" style="flex:1"><button type="button" class="linklike" id="cpFlRst" title="${esc(t("certFlCalc",{d:fmtDs(calcFl)}))}">↺</button></div>
+        <div class="certPopDateRow"><input type="date" id="cpFl" value="${c.floorActual||""}" data-reco="${esc(calcFl)}" data-reco-l="${esc(t("certFlCalc",{d:fmtDs(calcFl)}))}"><button type="button" class="linklike" id="cpFlRst" title="${esc(t("certFlCalc",{d:fmtDs(calcFl)}))}">↺</button></div>
         <span class="cohSub">${esc(t("certFlCalc",{d:fmtDs(calcFl)}))}</span></div>
     </div>
     <div class="certPopSum" id="cpSum"></div>
     <div class="certPopAct">${ac.has||c.floorActual?`<button type="button" class="btn ghost applymini" id="cpReset">${esc(t("certReset"))}</button>`:"<span></span>"}<button type="button" class="btn navy" id="cpSave">${esc(t("certSave"))}</button></div>
   </div>`;
   document.body.appendChild(back);
+  if(typeof dpUpgrade==="function") dpUpgrade(back);
   const c1El=back.querySelector("#cpC1"), c2El=back.querySelector("#cpC2"), flEl=back.querySelector("#cpFl"), sumEl=back.querySelector("#cpSum");
   const upd=()=>{ const v1=Math.max(0,Math.round(+c1El.value||0)), v2=Math.max(0,Math.round(+c2El.value||0)), tot=v1+v2;
     const pct=started>0?Math.min(100,Math.round(tot/started*100)):0;
     sumEl.textContent=t("certTotal",{p:tot,n:started,y:pct}); };
   upd(); c1El.addEventListener("input",upd); c2El.addEventListener("input",upd);
-  const close=()=>{ back.remove(); document.removeEventListener("keydown",onKey); };
-  const onKey=e=>{ if(e.key==="Escape") close(); };
+  const close=()=>{ if(typeof dpClose==="function") dpClose(); back.remove(); document.removeEventListener("keydown",onKey); };
+  const onKey=e=>{ if(e.key==="Escape"){ const dp=document.getElementById("dpPop"); if(dp&&dp.classList.contains("show")) dpClose(); else close(); } };
   document.addEventListener("keydown",onKey);
-  back.addEventListener("click",e=>{ if(e.target===back) close(); });
+  back.addEventListener("click",e=>{ if(e.target===back){ const dp=document.getElementById("dpPop"); if(dp&&dp.classList.contains("show")) dpClose(); else close(); } });
   back.querySelector("#cpClose").addEventListener("click",close);
   back.querySelector("#cpFlRst").addEventListener("click",()=>{ flEl.value=""; });
   const rst=back.querySelector("#cpReset");

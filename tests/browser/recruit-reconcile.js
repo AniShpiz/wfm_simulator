@@ -257,6 +257,29 @@ const fcCSV = (() => {
     const learnBtn = document.getElementById("crsLearnBtn");
     const hasLearnBtn = !!learnBtn;
     const floorOverrideOk = cohortFloorDate(state.cohorts[state.cohorts.length - 2]) === "2026-09-25";
+    // Real DOM hit-test on Certification modal: #cpC1 & #cpC2 identical geometry AND #dpPop opens ON TOP of .certPopBack and is clickable!
+    const certBtn = document.querySelector(`.cohT tr[data-i="${state.cohorts.length - 2}"] .certBtn`);
+    let certPopEqual = false, certDpOnTop = false, certDpPickWorks = false;
+    if (certBtn) {
+      certBtn.click();
+      const b1 = document.getElementById("cpC1").getBoundingClientRect();
+      const b2 = document.getElementById("cpC2").getBoundingClientRect();
+      certPopEqual = b1.width > 60 && Math.abs(b1.width - b2.width) <= 1 && Math.abs(b1.height - b2.height) <= 1 && Math.abs(b1.top - b2.top) <= 1;
+      const dpBtn = document.querySelector("#certPopBack .dpBtn");
+      if (dpBtn) {
+        dpBtn.click();
+        const dpPop = document.getElementById("dpPop");
+        const dayBtn = dpPop && dpPop.querySelector(".dpD:not(:disabled)");
+        if (dayBtn) {
+          const dr = dayBtn.getBoundingClientRect();
+          const hit = document.elementFromPoint(dr.left + dr.width / 2, dr.top + dr.height / 2);
+          certDpOnTop = !!(hit && dpPop.contains(hit)) && (+getComputedStyle(dpPop).zIndex > +getComputedStyle(document.getElementById("certPopBack")).zIndex);
+          dayBtn.click();
+          certDpPickWorks = /^\d{4}-\d{2}-\d{2}$/.test(document.getElementById("cpFl").value);
+        }
+      }
+      const clBtn = document.getElementById("cpClose"); if (clBtn) clBtn.click();
+    }
     // Click 1-click "apply past yield to upcoming" → upcoming ב"ש course (index 2) gets learned 80% (16/20)
     if (learnBtn) learnBtn.click();
     const futYieldLearned = state.cohorts[2].yield;
@@ -291,7 +314,7 @@ const fcCSV = (() => {
       ovrHc: moOvr.H0, ovrNeed: moOvr.N, baseNeed0, baseGap0, gapOvr, ovrPulled,
       cleanScopeHdr, courseStatusExcluded, dec30FirstMo,
       histOvlCount, ysOverallPct: ys.overall ? ys.overall.pct : null, yKpiVal, yKpiDelta, yKpiCap,
-      hasTodayDiv, hasPastRow, hasLearnBtn, floorOverrideOk, futYieldLearned
+      hasTodayDiv, hasPastRow, hasLearnBtn, floorOverrideOk, futYieldLearned, certPopEqual, certDpOnTop, certDpPickWorks
     };
   });
 
@@ -320,6 +343,7 @@ const fcCSV = (() => {
   ok(r.histOvlCount === 0, "Finished historical courses NEVER trigger false overlap warnings (" + r.histOvlCount + ")");
   ok(r.ysOverallPct === 80 && r.yKpiVal === "80%" && /\+20/.test(r.yKpiDelta) && /70%/.test(r.yKpiCap) && /90%/.test(r.yKpiCap), `Actual certification KPI card shows weighted sum-over-sum (${r.yKpiVal}), start→end delta (${r.yKpiDelta}) and dated start/end captions (${r.yKpiCap})`);
   ok(r.hasTodayDiv && r.hasPastRow && r.floorOverrideOk, "Chronological cohort table renders Today divider, clear Past status badges & actual floor-date override");
+  ok(r.certPopEqual && r.certDpOnTop && r.certDpPickWorks, "Certification modal has pixel-identical R1/R2 fields & date picker opens ON TOP (hit-tested) and sets date cleanly");
   ok(r.hasLearnBtn && r.futYieldLearned === 80, `1-click learned past yield applies per-site actual rate (${r.futYieldLearned}%) to upcoming courses`);
   ok(r.briefMs < 600, `Executive Brief generates fast (${r.briefMs} ms < 600 ms)`);
 
