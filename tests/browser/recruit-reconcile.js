@@ -100,20 +100,20 @@ const fcCSV = (() => {
     const full = rcReportHtml();
     state.settings.repPreset = "brief";
 
-    // Check mon table ends at planTo's month (2027-03), NOT beyond it, includes Answered calls matching AR%, and wi explains point-in-time snapshot vs monthly aggregate
+    // Check mon table ends at planTo's month (2027-03), NOT beyond it, includes Answered calls + Total summary row matching AR%, and wi uses concise snapshot header (no verbose prose!)
     const monSec = brief.slice(brief.indexOf(">חודש אחרי חודש"), brief.indexOf("<h3", brief.indexOf(">חודש אחרי חודש") + 10));
     const hasAprInMon = /אפריל 2027/.test(monSec);
     const hasMarInMon = /מרץ 2027/.test(monSec);
-    const monHasAnsCol = />שיחות נענות</.test(monSec) && /סיכום חודשי מלא/.test(monSec);
-    // Verify arithmetic proof in mon table: every row's Answered ÷ Inbound equals displayed AR% (within 0.15%)
-    const monRows = [...monSec.matchAll(/<tr><td[^>]*>[\s\S]*?<\/td><td[^>]*>([\d,]+)<\/td><td[^>]*>([\d,]+)<\/td><td[^>]*>([\d.]+)%/g)];
-    const monArExact = monRows.length >= 2 && monRows.every(([, v, a, p]) => {
+    const monHasAnsCol = />שיחות נענות</.test(monSec) && /<b>סה״כ<\/b>/.test(monSec);
+    // Verify arithmetic proof in mon table: every row (including Total summary row!) satisfies Answered ÷ Inbound === AR% (within 0.15%)
+    const monRows = [...monSec.matchAll(/<tr><td[^>]*>[\s\S]*?<\/td><td[^>]*>(?:<b>)?([\d,]+)(?:<\/b>)?<\/td><td[^>]*>(?:<b>)?([\d,]+)(?:<\/b>)?<\/td><td[^>]*>(?:<b>)?([\d.]+)%/g)];
+    const monArExact = monRows.length >= 3 && monRows.every(([, v, a, p]) => {
       const vn = +v.replace(/,/g, ""), an = +a.replace(/,/g, ""), pn = +p;
       return vn > 0 && Math.abs((an / vn) * 100 - pn) <= 0.15;
     });
     const wiIdx = full.indexOf(">הגעה ליעד");
     const wiSec = wiIdx >= 0 ? full.slice(wiIdx, full.indexOf("<h3", wiIdx + 10)) : "";
-    const wiHasSnapNote = /תמונת מצב שבועית לנקודת הזמן/.test(wiSec);
+    const wiHasSnapNote = />שבוע \(נקודת זמן\)</.test(wiSec);
 
     // Check course site limits never leak raw Tikshuv roster operational site names ("מושלם באר שבע" etc.) with default class size 20
     state.rosterMeta.set("__probe1", { site: "מושלם באר שבע", team: "", skill: "" });
@@ -142,15 +142,22 @@ const fcCSV = (() => {
     cohortsChanged();
 
     // 1) Zero "?" marks in exported Executive Report even when a started course has no actual count typed;
-    //    AND entering actual reps on an upcoming course (incl. explicit 0) is enabled & pulls into report + exact totals arithmetic.
-    state.cohorts.push({ name: "קורס עבר ללא בפועל", site: "ב\"ש", req: 12, start: "2026-11-01", duration: 12, yield: 85, skill: "", wd: true });
+    //    AND entering actual reps on an upcoming course (incl. explicit 0) is enabled & pulls into report + exact totals arithmetic;
+    //    AND older historical courses (beyond latest 1 per site) are trimmed from BOTH Gantt & bottom course list.
+    state.cohorts.push({ name: "קורס עבר ללא בפועל", site: "רחובות", req: 12, start: "2026-11-01", duration: 12, yield: 85, skill: "", wd: true });
+    state.cohorts.push({ name: "קורס ישן מאוד ב\"ש", site: "ב\"ש", count: 10, start: "2026-08-02", duration: 12, yield: 85, skill: "", wd: true }); // older than 2026-11-16 at same site → must be hidden from Gantt & clist!
     state.cohorts[2].count = 7; // upcoming course (start 2027-01-11, req 12) with 7 already recruited!
     cohortsChanged();
     const futInp = document.querySelector('.cohT tr[data-i="2"] input[data-k="count"]');
     const futEditable = !!(futInp && !futInp.disabled && futInp.value === "7");
     const noActChip = [...document.querySelectorAll("#rcValid .rcVChip")].some(b => /לא הוזנו נציגים בפועל/.test(b.textContent));
     const repWithUnk = rcReportHtml();
+    const ganttWithOld = repWithUnk.slice(repWithUnk.indexOf('<table class="gantt"'), repWithUnk.indexOf("</table>", repWithUnk.indexOf('<table class="gantt"')) + 8);
     const clistUnk = repWithUnk.slice(repWithUnk.indexOf('<table class="clist"'), repWithUnk.indexOf("</table>", repWithUnk.indexOf('<table class="clist"')) + 8);
+    const oldHistTrimmed = !ganttWithOld.includes("קורס ישן מאוד") && !clistUnk.includes("קורס ישן מאוד")
+      && ganttWithOld.includes("קורס שהסתיים") && clistUnk.includes("קורס שהסתיים")
+      && ganttWithOld.includes("קורס עבר ללא בפועל") && clistUnk.includes("קורס עבר ללא בפועל")
+      && /היסטורי אחרון למיקום/.test(repWithUnk);
     const hasQMark = />[ \t]*\?[ \t]*</.test(clistUnk);
     const hasUnkNote = /לא הוזן מספר נציגים בפועל/.test(repWithUnk);
     // Fill actual = 0 on that started course → chip disappears, 0 pulls into report, Totals row satisfies q + add - a === g!
@@ -160,6 +167,16 @@ const fcCSV = (() => {
     const clistKnown = repAllKnown.slice(repAllKnown.indexOf('<table class="clist"'), repAllKnown.indexOf("</table>", repAllKnown.indexOf('<table class="clist"')) + 8);
     const pulledFut7 = /קורס עתידי<\/td>(?:<td[^>]*>[^<]*<\/td>){2,3}<td[^>]*>7<\/td>/.test(clistKnown) || />קורס עתידי<[\s\S]*?<td[^>]*>7<\/td>/.test(clistKnown);
     const pulledZero = />קורס עבר ללא בפועל<[\s\S]*?<td[^>]*>0<\/td>/.test(clistKnown);
+    // Verify Excel-native numeric cells in bottom course table: zero empty cells, zero dashes (—), zero Unicode minus (\u2212), zero RLM (\u200f), ASCII negative "-N" for over-recruited courses
+    state.cohorts.push({ name: "קורס עודף גיוס", site: "בית", req: 8, count: 10, start: "2027-02-01", duration: 12, yield: 85, skill: "", wd: true }); // gap = 8 - 10 = -2
+    cohortsChanged();
+    const repExcel = rcReportHtml();
+    const clistExcel = repExcel.slice(repExcel.indexOf('<table class="clist"'), repExcel.indexOf("</table>", repExcel.indexOf('<table class="clist"')) + 8);
+    const excelCellsClean = !/<td[^>]*>[ \t]*(?:—|\?|\u2014)?[ \t]*<\/td>/.test(clistExcel)
+      && !/[\u2212\u200f]/.test(clistExcel)
+      && /<span dir="ltr">-2<\/span>/.test(clistExcel);
+    state.cohorts.pop();
+    state.cohorts.pop();
     state.cohorts.pop();
     delete state.cohorts[2].count;
     cohortsChanged();
@@ -217,7 +234,7 @@ const fcCSV = (() => {
       hasMarInMon, hasAprInMon, monHasAnsCol, monArExact, wiHasSnapNote, rulesClean, sitesAfterRawRoster,
       kpiHasBoth: kpiSec.includes(String(sh.hc)) && kpiSec.includes(String(mo0.N)) && (gap0 <= 0 ? kpiSec.includes("✓") : kpiSec.includes("−" + gap0)),
       cleanValidN, ovlValidN, briefMs,
-      futEditable, noActChip, hasQMark, hasUnkNote, pulledFut7, pulledZero,
+      futEditable, noActChip, hasQMark, hasUnkNote, pulledFut7, pulledZero, oldHistTrimmed, excelCellsClean,
       baseOnlyClean: !/עם שיפור המדדים/.test(rBaseOnly) && !/class="scenBox"/.test(rBaseOnly),
       impOnlyClean: /עם שיפור המדדים/.test(rImpOnly) && !/בלי שיפור במוקד/.test(rImpOnly) && !/class="scenBox"/.test(rImpOnly) && rImpOnly.includes(String(pImp.months[0].N)),
       bothHasBoth: /בלי שיפור במוקד/.test(rBoth) && /עם שיפור המדדים/.test(rBoth) && /class="scenBox"/.test(rBoth) && rBoth.includes(String(pBase.months[0].N)) && rBoth.includes(String(pImp.months[0].N)),
@@ -232,13 +249,15 @@ const fcCSV = (() => {
   ok(!r.briefHasHow && !r.briefHasShadow && !r.briefHasOut && !r.briefHasRules, "Executive Brief strips internal formulas, shadow price, redundant outlook & rules");
   ok(r.fullHasHow && r.fullHasOut, "Full Analysis mode keeps all technical sections & notes");
   ok(r.hasMarInMon && !r.hasAprInMon, "Month-by-month table stops cleanly at planTo's month (Mar 2027, no Apr 2027)");
-  ok(r.monHasAnsCol && r.monArExact, "Month-by-month table includes Answered calls column and Answered ÷ Inbound matches AR% on every row");
-  ok(r.wiHasSnapNote, "Reaching-the-target section explains point-in-time single-week snapshot vs full-month aggregate");
+  ok(r.monHasAnsCol && r.monArExact, "Month-by-month table includes Answered calls + Total summary row where Answered ÷ Inbound matches AR% on every row");
+  ok(r.wiHasSnapNote, "Reaching-the-target table uses concise 'Week (snapshot)' column header (zero verbose prose)");
   ok(r.rulesClean, "Course site limits stay clean on clalit_mushlam (no raw roster operational sites leaking with default 20: " + r.sitesAfterRawRoster.join(", ") + ")");
   ok(r.kpiHasBoth, "Report KPI section reconciles today's team, Month 1 needed, and exact gap");
   ok(r.briefHasExpAr, "Report 'Are your courses enough?' table includes Expected AR column matching Month-by-month");
   ok(r.cleanValidN === 0 && r.ovlValidN >= 1, `Validation strip is silent when healthy (${r.cleanValidN}) and flags real overlaps (${r.ovlValidN})`);
-  ok(!r.hasQMark && r.hasUnkNote && r.noActChip, "Zero '?' in exported report table (shows '—' + footnote + validation chip for started course missing actuals)");
+  ok(!r.hasQMark && r.hasUnkNote && r.noActChip, "Zero '?' in exported report table (shows 0 + footnote + validation chip for started course missing actuals)");
+  ok(r.oldHistTrimmed, "Colored Gantt & bottom course table show ONLY the latest historical course per site (older historical hidden + note)");
+  ok(r.excelCellsClean, "Bottom course table cells are 100% Excel-summable (0 instead of blank/dash, ASCII -N for negatives, zero Unicode minus or RLM)");
   ok(r.futEditable && r.pulledFut7 && r.pulledZero, "Upcoming course actual reps (incl. 0 on started course) are editable on Recruitment and pull into Executive Report");
   ok(r.baseOnlyClean && r.impOnlyClean && r.bothHasBoth, "Executive Report scenario checkboxes honor baseline-only, improved-only, and both across all sections");
   ok(r.ovrPulled && Math.abs(r.ovrNeed - r.baseNeed0) <= 1 && (r.gapOvr - r.baseGap0) >= 4 && (r.gapOvr - r.baseGap0) <= 6, `Manual actual headcount (${r.ovrHc}) keeps needed invariant (${r.baseNeed0} → ${r.ovrNeed}), widens gap (${r.baseGap0} → ${r.gapOvr}) and pulls into report`);
