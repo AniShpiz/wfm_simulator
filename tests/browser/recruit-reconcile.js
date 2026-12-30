@@ -241,6 +241,29 @@ const fcCSV = (() => {
     window.Date = OrigDate;
     state._hpCs = null; state._hpDays = null;
 
+    // 5) Actual certification (cert1 + cert2 + floorActual), Apple-grade Yield KPI card, chronological table + Today divider,
+    //    1-click learned-yield apply to upcoming courses, AND historical overlap silence!
+    // Add two overlapping HISTORICAL courses at the same site → courseOverlaps() must stay EMPTY (never nag on past history!)
+    state.cohorts.push({ name: "קורס עבר א", site: "ב\"ש", count: 10, start: "2026-09-06", duration: 12, yield: 85, cert1: 6, cert2: 1, floorActual: "2026-09-25", skill: "", wd: true }); // 7/10 = 70%
+    state.cohorts.push({ name: "קורס עבר ב", site: "ב\"ש", count: 10, start: "2026-09-07", duration: 12, yield: 85, cert1: 8, cert2: 1, skill: "", wd: true }); // 9/10 = 90%, overlaps עבר א in the PAST!
+    cohortsChanged();
+    const histOvlCount = Object.keys(courseOverlaps()).length;
+    const ys = learnedYieldStats();
+    const yKpiVal = document.getElementById("spark2v").textContent;
+    const yKpiDelta = document.getElementById("spark2d").textContent;
+    const yKpiCap = document.getElementById("spark2c").textContent;
+    const hasTodayDiv = !!document.querySelector(".cohT .cohTodayDiv");
+    const hasPastRow = !!document.querySelector(".cohT tr.cohPast .cohSt.past");
+    const learnBtn = document.getElementById("crsLearnBtn");
+    const hasLearnBtn = !!learnBtn;
+    const floorOverrideOk = cohortFloorDate(state.cohorts[state.cohorts.length - 2]) === "2026-09-25";
+    // Click 1-click "apply past yield to upcoming" → upcoming ב"ש course (index 2) gets learned 80% (16/20)
+    if (learnBtn) learnBtn.click();
+    const futYieldLearned = state.cohorts[2].yield;
+    // Cleanup
+    state.cohorts.pop(); state.cohorts.pop(); state.cohorts[2].yield = 85;
+    cohortsChanged();
+
     return {
       shHc: sh.hc,
       lensFromVal: lensFrom(),
@@ -266,7 +289,9 @@ const fcCSV = (() => {
       impOnlyClean: /עם שיפור המדדים/.test(rImpOnly) && !/בלי שיפור במוקד/.test(rImpOnly) && !/class="scenBox"/.test(rImpOnly) && rImpOnly.includes(String(pImp.months[0].N)),
       bothHasBoth: /בלי שיפור במוקד/.test(rBoth) && /עם שיפור המדדים/.test(rBoth) && /class="scenBox"/.test(rBoth) && rBoth.includes(String(pBase.months[0].N)) && rBoth.includes(String(pImp.months[0].N)),
       ovrHc: moOvr.H0, ovrNeed: moOvr.N, baseNeed0, baseGap0, gapOvr, ovrPulled,
-      cleanScopeHdr, courseStatusExcluded, dec30FirstMo
+      cleanScopeHdr, courseStatusExcluded, dec30FirstMo,
+      histOvlCount, ysOverallPct: ys.overall ? ys.overall.pct : null, yKpiVal, yKpiDelta, yKpiCap,
+      hasTodayDiv, hasPastRow, hasLearnBtn, floorOverrideOk, futYieldLearned
     };
   });
 
@@ -292,6 +317,10 @@ const fcCSV = (() => {
   ok(r.cleanScopeHdr, "Report header bar is clean (shows included skills + plan date, no clutter)");
   ok(r.courseStatusExcluded, "Reps with status='קורס' are excluded from active HC, ironCapAt & needed-N calculation");
   ok(r.dec30FirstMo === "2027-01", "End-of-month <5-day stub (Dec 30) is skipped so planning & KPI start at full next month (" + r.dec30FirstMo + ")");
+  ok(r.histOvlCount === 0, "Finished historical courses NEVER trigger false overlap warnings (" + r.histOvlCount + ")");
+  ok(r.ysOverallPct === 80 && r.yKpiVal === "80%" && /\+20/.test(r.yKpiDelta) && /70%/.test(r.yKpiCap) && /90%/.test(r.yKpiCap), `Actual certification KPI card shows weighted sum-over-sum (${r.yKpiVal}), start→end delta (${r.yKpiDelta}) and dated start/end captions (${r.yKpiCap})`);
+  ok(r.hasTodayDiv && r.hasPastRow && r.floorOverrideOk, "Chronological cohort table renders Today divider, clear Past status badges & actual floor-date override");
+  ok(r.hasLearnBtn && r.futYieldLearned === 80, `1-click learned past yield applies per-site actual rate (${r.futYieldLearned}%) to upcoming courses`);
   ok(r.briefMs < 600, `Executive Brief generates fast (${r.briefMs} ms < 600 ms)`);
 
   console.log(out.join("\n"));

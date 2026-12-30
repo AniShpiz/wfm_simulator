@@ -846,11 +846,66 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .friG summary b{margin-inline-start:auto;font-variant-numeric:tabular-nums}
 .friG .drlWho span small{opacity:.7;margin-inline-start:3px}
 .friDz{margin-top:10px;padding:10px}
-/* courses: edited in place */
-.cohT input.cohIn{border:1px solid transparent;background:transparent;border-radius:5px;padding:2px 4px;font:inherit;font-size:.8rem;width:100%;min-width:0;color:var(--ink)}
-.cohT input.cohIn:hover{border-color:var(--border)} .cohT input.cohIn:focus{border-color:var(--sky);background:#fff}
-.cohT input.cohIn.n{width:58px;text-align:center} .cohT input[type=date].cohIn{width:128px}
-.cohT td{padding:2px 4px} .cohT .cohFl{font-size:.8rem;color:var(--muted);white-space:nowrap;direction:ltr}
+/* courses: Apple-grade chronological pipeline table + certification popover */
+.cohT{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+.cohT thead th{position:sticky;top:0;z-index:2;background:#eef3f9;color:var(--navy);font-size:.72rem;font-weight:700;padding:8px 6px;border-bottom:1.5px solid #cfdbe9;white-space:nowrap;text-align:center}
+.cohT tbody td{padding:7px 6px;border-bottom:1px solid #e9eef5;vertical-align:middle;text-align:center;transition:background .12s}
+.cohT tbody tr:nth-child(even) td{background:#f7f9fc}
+.cohT tbody tr:nth-child(odd) td{background:#ffffff}
+.cohT tbody tr:hover td{background:#edf4fc}
+.cohT tbody tr.cohPast td{background:#f3f5f8}
+.cohT tbody tr.cohPast:nth-child(even) td{background:#eceff4}
+.cohT tbody tr.cohPast:hover td{background:#e5ecf5}
+.cohT tbody tr.cohNow td:first-child{box-shadow:inset 3px 0 0 #18b39a} [dir=rtl] .cohT tbody tr.cohNow td:first-child{box-shadow:inset -3px 0 0 #18b39a}
+.cohT tbody tr.cohPast td:first-child{box-shadow:inset 3px 0 0 #8a9bb0} [dir=rtl] .cohT tbody tr.cohPast td:first-child{box-shadow:inset -3px 0 0 #8a9bb0}
+.cohT tbody tr.cohTodayDiv td{background:transparent!important;padding:4px 0;border-bottom:none}
+.cohTodayBar{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:700;color:var(--navy);letter-spacing:.02em}
+.cohTodayBar::before,.cohTodayBar::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#9bb4d0,transparent)}
+.cohSt{display:inline-flex;align-items:center;gap:4px;font-size:.66rem;font-weight:700;padding:1px 7px;border-radius:999px;line-height:1.4;margin-top:2px;white-space:nowrap}
+.cohSt.past{background:#e2e8f0;color:#3d4f63}
+.cohSt.now{background:#d7f3ea;color:#0e6245}
+.cohSt.fut{background:#e3eefc;color:#17457a}
+.cohNameCell{text-align:start!important;min-width:142px}
+.cohSiteRow{display:inline-flex;align-items:center;gap:4px;margin-top:2px}
+.cohDot{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block}
+.cohSub{display:block;font-size:.68rem;color:#4f6175;line-height:1.2;margin-top:1px;white-space:nowrap}
+.cohT input.cohIn{border:1px solid transparent;background:transparent;border-radius:6px;padding:3px 5px;font:inherit;font-size:.8rem;width:100%;min-width:0;color:var(--ink)}
+.cohT input.cohIn:hover{border-color:#c6d4e5;background:rgba(255,255,255,.8)} .cohT input.cohIn:focus{border-color:var(--navy);background:#fff;outline:none}
+.cohT input.cohIn.n{width:54px;text-align:center;font-weight:600} .cohT input[type=date].cohIn{width:118px;font-size:.76rem;padding:2px 4px}
+.cohT .cohFl{font-size:.8rem;color:var(--navy);white-space:nowrap;direction:ltr;font-weight:600}
+.cohFlBtn{background:none;border:1px solid transparent;border-radius:6px;padding:2px 5px;font:inherit;font-size:.8rem;color:var(--navy);font-weight:600;cursor:pointer;white-space:nowrap;direction:ltr}
+.cohFlBtn:hover{border-color:#c6d4e5;background:#fff}
+.cohFlAct{color:#0e6245}
+.certBtn{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:3px 9px;border-radius:8px;border:1px solid #c9d6e5;background:#fff;color:var(--navy);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;min-width:62px;line-height:1.2;transition:background .12s,border-color .12s,box-shadow .12s}
+.certBtn:hover{border-color:var(--navy);background:#eef5fc;box-shadow:0 2px 6px rgba(13,42,77,.12)}
+.certBtn.real{background:#e8f7f1;border-color:#7ec9ab;color:#0e6245}
+.certBtn.real:hover{background:#d7f1e6;border-color:#0e6245}
+.certBtn.plan{background:#f8fafc;border-style:dashed;color:#47596e}
+.certBtn small{font-size:.66rem;font-weight:500;color:var(--muted)}
+.certBtn.real small{color:#17694b}
+.cohRepsReal{display:inline-block;padding:2px 8px;border-radius:999px;background:#e8f7f1;color:#0e6245;font-weight:700;font-size:.82rem}
+.cohRepsEst{color:var(--navy);font-weight:600;font-size:.82rem}
+.certPopBack{position:fixed;inset:0;background:rgba(13,42,77,.28);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}
+.certPop{background:#fff;border:1px solid #cfdbe9;border-radius:14px;box-shadow:0 16px 40px rgba(13,42,77,.22);width:min(380px,94vw);padding:16px 18px;color:var(--ink)}
+.certPopH{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.certPopH h3{margin:0;font-size:.98rem;color:var(--navy)}
+.certPopSub{font-size:.78rem;color:var(--muted);margin:-4px 0 12px}
+.certPopGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.certPopFld{display:flex;flex-direction:column;gap:4px}
+.certPopFld.full{grid-column:1/-1}
+.certPopFld label{font-size:.76rem;font-weight:700;color:var(--navy)}
+.certPopFld input{border:1px solid #c6d4e5;border-radius:8px;padding:6px 8px;font:inherit;font-size:.86rem;font-variant-numeric:tabular-nums}
+.certPopFld input:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 2px rgba(13,42,77,.1)}
+.certPopSum{background:#eef5fc;border:1px solid #c8dcf2;border-radius:9px;padding:8px 10px;font-size:.84rem;font-weight:700;color:var(--navy);text-align:center;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.certPopAct{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpiYldRow{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap}
+.kpiYldDelta{font-size:.74rem;font-weight:700;padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums;direction:ltr}
+.kpiYldDelta.up{background:#e4f7ee;color:#0e6245}
+.kpiYldDelta.dn{background:#fdecea;color:#a61d14}
+.kpiYldDelta.fl{background:#edf1f6;color:#4a5c72}
+.kpiYldSub{font-size:.73rem;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.crsLearnPill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid #9cc7b4;background:#edf9f3;color:#0e6245;font-size:.76rem;font-weight:600;cursor:pointer;transition:background .12s,border-color .12s,box-shadow .12s}
+.crsLearnPill:hover{background:#dcf3e8;border-color:#0e6245;box-shadow:0 2px 6px rgba(14,98,69,.14)}
 /* 🎯 how many to recruit */
 .hirePlan{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#fbfdff}
 .hirePlan:empty{display:none}
@@ -860,7 +915,7 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .cohBulk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.8rem;background:#f2f6fa;border:1px solid var(--border);border-radius:8px;padding:5px 10px;margin:0 0 6px}
 .crsGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start} .crsGrid .hirePlan{margin-top:0}
 @media (max-width:1100px){ .crsGrid{grid-template-columns:minmax(0,1fr)} }
-.cohT input.cohIn[data-k=name]{min-width:120px}
+.cohT input.cohIn[data-k=name]{min-width:118px;font-weight:600;padding:2px 4px}
 .crsUndo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--emerald);background:#eef8f1;border-radius:8px;padding:5px 10px;margin:0 0 8px}
 .hpScen{display:inline-block;font-size:.8rem;font-weight:700;color:#7a4b00;background:#fff3cd;border:1px solid #f0d9a6;border-radius:999px;padding:2px 10px;margin:4px 0 0}
 .hpWas{font-size:.8rem;font-weight:400;color:var(--muted)} .hpProd{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
@@ -1468,8 +1523,10 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
         <!-- skill split: the total stays the hero, the queues read at a glance -->
         <div id="kpiHcSkills" style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px"></div></div>
       <div class="kpi"><div class="n" id="kpiMaxDef">—</div><div class="l"><span data-i18n="kpiMaxDef">Reps short today</span> <span class="info" data-tipkey="tipMaxDef" tabindex="0">i</span></div><div class="kSub" id="kpiGapSub"></div></div>
-      <div class="kpi"><div class="l"><span data-i18n="spark2">Cohort Yield Rate Trend</span> <span class="info" data-tipkey="tipSpark2" tabindex="0">i</span></div>
-        <div class="n" id="spark2v">—</div><div class="spark" id="spark2"></div><div class="cap" id="spark2c"></div></div>
+      <div class="kpi"><div class="l"><span id="spark2l" data-i18n="spark2">Cohort Yield Rate Trend</span> <span class="info" data-tipkey="tipSpark2" tabindex="0">i</span></div>
+        <div class="kpiYldRow"><div class="n" id="spark2v">—</div><span class="kpiYldDelta" id="spark2d" hidden></span></div>
+        <div class="kpiYldSub" id="spark2s"></div>
+        <div class="spark" id="spark2" dir="ltr" style="direction:ltr"></div><div class="cap" id="spark2c" dir="ltr" style="direction:ltr"></div></div>
     </div>
     <!-- trajectory: above the simulators, folds (remembered) -->
     <details class="card" id="trajCard" open>
@@ -2765,6 +2822,7 @@ en:{
   hpByDate:"to be on target in {m}", hpOkDate:"On target in {m}", hpWay:"On the way, below the target:", hpModeNote:"Checked for the plan date's month; months on the way may fall below the target.",
   arNoteL:"Actual answer %", arNoteTip:"Type this day's real answer rate (the file doesn't hold it yet). The calls that will come back enter the forecast of the next two working days.", arNoteRes:"↩ about {n} calls will come back: {a} on the next working day, {b} on the one after", profPtRet:"The day after heavy abandonment",
   repMonNo:"As the center runs today", repMonYes:"With the measures improved — the forecast months", repMonWhy:"The same months twice: as the center runs today, and with the measures improved — what happens to the answer rate and how many hours there are to schedule. Under each number that changed: by how much.", repMonSave:"In the forecast months: {h} fewer hours to schedule", repAns:"Answered", repAnsSla:"Within SLA", repWiWk:"Week (snapshot)", repHistTrim:"latest historical per site ({n} older hidden)",
+  certTitle:"Actual certification results", close:"Close", certSub:"Started course: {n} reps · enter actual pass counts (updates KPI & history)", certR1:"Passed Round 1 (מועד א׳)", certR2:"Passed Round 2 (מועד ב׳)", certR2Hint:"Round 2 date varies — counted into total certified", certFlAct:"Actual floor entry date (Round 1)", certFlCalc:"Calculated: {d}", certReset:"↺ Reset to planned", certSave:"Save", certTotal:"Total certified: {p} / {n} ({y}%)", certEnter:"Enter actual", certR1S:"R1", certR2S:"R2", certActTag:"actual", cohStPast:"Ended", cohStNow:"Active", cohStFut:"Upcoming", cohToday:"Today", cohNameSite:"Course & location", cohToFloor:"On floor", yldRealTitle:"Actual certification rate", yldPlanTitle:"Planned certification rate", yldRealSub:"{p} / {n} certified · {k} courses", yldPlanSub:"Planned · click a past course to enter actuals", crsLearnBtn:"📊 Apply past yield to upcoming ({s})", crsLearnDone:"Updated {n} upcoming courses from past certification actuals.", rcValOvlSite:"⚠ {n} parallel courses in {s} (limit {k} — adjust in ⚙ Course rules)",
   brkSpareTip:"Extra places on the board for a break that was pushed (a long call). A share of the day's breaks, placed where they cost the fewest answered calls.",
   brkCapNow:"up to {c} on a break at once", brkCapWhy:"Chosen automatically: the fewest at once that keeps the day's answer rate.", brkCapLess:"With {c}: −{p}% in the day's answer rate.", brkCapLessFit:"With {c} there is no place for everyone.", brkCapMore:"With {c}: only +{p}%.",
   brkAltAuto:"Automatic limit", brkLegLd:"call load",
@@ -3501,6 +3559,7 @@ he:{
   hpByDate:"כדי לעמוד ביעד ב{m}", hpOkDate:"ביעד ב{m}", hpWay:"בדרך, מתחת ליעד:", hpModeNote:"נבדק לחודש של תאריך התכנון; בדרך ייתכנו חודשים מתחת ליעד.",
   arNoteL:"מענה בפועל %", arNoteTip:"הקלידו את אחוז המענה האמיתי של היום הזה (הקובץ עוד לא מכיל אותו). השיחות שיחזרו ייכנסו לתחזית של שני ימי העבודה הבאים.", arNoteRes:"↩ כ־{n} שיחות יחזרו: {a} ביום העבודה הבא, {b} ביום שאחריו", profPtRet:"יום אחרי נטישה גבוהה",
   repMonNo:"כמו שהמוקד עובד היום", repMonYes:"עם שיפור המדדים — חודשי התחזית", repMonWhy:"אותם חודשים פעמיים: כמו שהמוקד עובד היום, ועם שיפור המדדים — מה קורה למענה וכמה שעות יש לשבץ. מתחת לכל מספר שהשתנה: בכמה.", repMonSave:"בחודשי התחזית: {h} שעות פחות לשיבוץ", repAns:"שיחות נענות", repAnsSla:"נענות ביעד", repWiWk:"שבוע (נקודת זמן)", repHistTrim:"היסטורי אחרון למיקום ({n} קודמים הוסתרו)",
+  certTitle:"תוצאות הסמכה בפועל", close:"סגירה", certSub:"התחילו בקורס: {n} נציגים · הזנת נתוני אמת (מעדכנת את כרטיס ה־KPI ולמידת העבר)", certR1:"עברו מועד א׳", certR2:"עברו מועד ב׳", certR2Hint:"תאריך מועד ב׳ לא קבוע — נספר בסה״כ המוסמכים", certFlAct:"תאריך כניסה בפועל למשמרות (מועד א׳)", certFlCalc:"מחושב לפי ימי קורס: {d}", certReset:"↺ איפוס למתוכנן", certSave:"שמירה", certTotal:"סה״כ הוסמכו: {p} מתוך {n} ({y}%)", certEnter:"✎ הזן אמת", certR1S:"א׳", certR2S:"ב׳", certActTag:"בפועל", cohStPast:"הסתיים", cohStNow:"פעיל", cohStFut:"עתידי", cohToday:"היום", cohNameSite:"קורס ומיקום", cohToFloor:"למשמרות", yldRealTitle:"אחוז הסמכה בפועל", yldPlanTitle:"אחוז הסמכה (מתוכנן)", yldRealSub:"{p} / {n} הוסמכו · {k} קורסים", yldPlanSub:"מתוכנן · לחצו על עמודת הסמכה בקורס עבר להזנת אמת", crsLearnBtn:"📊 החל אחוזי עבר על עתידיים ({s})", crsLearnDone:"עודכנו {n} קורסים עתידיים לפי נתוני ההסמכה בפועל מהעבר.", rcValOvlSite:"⚠ {n} קורסים מקבילים ב{s} (מגבלה: {k} — ניתן לשנות ב־⚙ כללי קורסים)",
   brkSpareTip:"מקומות נוספים על הלוח למי שההפסקה שלו נדחתה (שיחה ארוכה). אחוז מההפסקות של היום, במקומות שעולים הכי פחות שיחות.",
   brkCapNow:"עד {c} בהפסקה בו־זמנית", brkCapWhy:"נבחר אוטומטית: המספר הקטן ביותר ששומר על אחוז המענה של היום.", brkCapLess:"עם {c}: ‎−{p}%‎ במענה היומי.", brkCapLessFit:"עם {c} אין מקום לכולם.", brkCapMore:"עם {c}: רק ‎+{p}%‎.",
   brkAltAuto:"מקסימום אוטומטי", brkLegLd:"עומס שיחות",
@@ -13056,7 +13115,8 @@ function applyTrendEdit(ds,newVol,newAht){
 function courseDayOK(ds){ const di=fromISO(ds).getDay(); if(di>4) return false;
   const own=customHolOn(ds); if(own) return own.lvl!=="closed"; return holidayLevel(fromISO(ds))!=="closed"; }
 const _floorCache=new Map();
-function cohortFloorDate(c){
+function cohortFloorDate(c,calcOnly){
+  if(!calcOnly&&c&&/^\d{4}-\d{2}-\d{2}$/.test(String(c.floorActual||""))) return c.floorActual;
   const k=c.start+"|"+c.duration+"|"+(state._holVer||0);
   let f=_floorCache.get(k); if(f) return f;
   // a course runs on WORKING days (Sun–Thu); closed holidays — the Hebrew calendar and your own dates — don't
@@ -13068,6 +13128,33 @@ function cohortFloorDate(c){
   if(_floorCache.size>3000) _floorCache.clear();
   _floorCache.set(k,d); return d;
 }
+function cohortCalcFloor(c){ return cohortFloorDate(c,true); }
+/* actual certification results entered for a course (Round 1 + optional Round 2, where Round 2 date varies) */
+function courseActualCert(c){
+  if(!c) return {has:false};
+  const h1=c.cert1!=null&&c.cert1!==""&&isFinite(+c.cert1)&&+c.cert1>=0;
+  const h2=c.cert2!=null&&c.cert2!==""&&isFinite(+c.cert2)&&+c.cert2>=0;
+  if(!h1&&!h2) return {has:false};
+  const c1=h1?Math.round(+c.cert1):0, c2=h2?Math.round(+c.cert2):0, passed=c1+c2, started=crsReps(c);
+  const pct=started>0?Math.min(100,Math.round(passed/started*100)):0;
+  return {has:true,c1,c2,passed,started,pct};
+}
+/* aggregate real past certification results chronologically (sums over sums — DESGIN rule 23) + per-site breakdown */
+function learnedYieldStats(){
+  const list=[], bySite=new Map(); let totP=0, totS=0;
+  const sorted=(state.cohorts||[]).slice().sort((a,b)=>cohortFloorDate(a)<cohortFloorDate(b)?-1:1);
+  for(const c of sorted){
+    const ac=courseActualCert(c); if(!ac.has||!(ac.started>0)) continue;
+    const site=courseSite(c), fl=cohortFloorDate(c);
+    list.push({name:c.name,site,start:c.start,floor:fl,started:ac.started,c1:ac.c1,c2:ac.c2,passed:ac.passed,pct:ac.pct});
+    totP+=ac.passed; totS+=ac.started;
+    if(site){ const o=bySite.get(site)||{p:0,s:0,n:0}; o.p+=ac.passed; o.s+=ac.started; o.n++; bySite.set(site,o); }
+  }
+  const sitePct=new Map();
+  for(const [s,o] of bySite) if(o.s>0) sitePct.set(s,{pct:Math.min(100,Math.round(o.p/o.s*100)),p:o.p,s:o.s,n:o.n});
+  const overall=totS>0?{pct:Math.min(100,Math.round(totP/totS*100)),p:totP,s:totS,n:list.length}:null;
+  return {list,overall,bySite:sitePct};
+}
 /* the reps a course brings, for every count in the app: a course that started = its reps (what recruiting brought);
    one ahead = its recruiting target (it isn't recruited yet — the plan holds recruiting to it), or its reps when more;
    neither typed = the location's class size */
@@ -13077,6 +13164,7 @@ function crsReps(c){
   if(c.start&&c.start<=iso(new Date())) return hasN?n:(q||siteMax(courseSite(c)));
   return Math.max(n,q)||siteMax(courseSite(c)); }
 function cohortEffective(c){
+  const ac=courseActualCert(c); if(ac.has) return ac.passed;
   const attr=+state.settings.attrition||0, y=(+c.yield||state.settings.defYield||85)/100, n=crsReps(c);
   return n*y*(1-Math.min(0.9,attr*1.5/100));
 }
@@ -13111,10 +13199,11 @@ function projHcAt(atDate,base,skillF,from,attrPct,extra,withSims){
     const fl=cohortFloorDate(c);
     if(fl<=d0||fl>atDate) continue;
     if(!cohortMatchesSkill(c,skillF)) continue;
+    const ac=courseActualCert(c);
     const y=(+c.yield||S.defYield||85)/100;
     const postD=Math.max(0,Math.round((fromISO(atDate)-fromISO(fl))/86400000));
     const postSurv=Math.pow(1-Math.min(99,Math.max(0,attr))/100,postD/30);
-    grads+=crsReps(c)*y*early*cohortRamp(fl,atDate)*postSurv;
+    grads+=(ac.has?ac.passed:crsReps(c)*y*early)*cohortRamp(fl,atDate)*postSurv;
   }
   const baseSurv=Math.pow(1-Math.min(99,Math.max(0,attr))/100,d/30);
   return Math.max(0,hc*baseSurv+grads+(withSims?simulationFTE():0));
@@ -13738,14 +13827,64 @@ function renderRecruit(){
     det.appendChild(dd); ul.appendChild(det);
   }
 
-  // pipeline health: the cohort-yield trend (the one trend KPI worth keeping —
-  // the staffing-curve and hiring-gap sparks were redundant with the What-If chart)
-  const yields=state.cohorts.slice().sort((a,b)=>cohortFloorDate(a)<cohortFloorDate(b)?-1:1).map(c=>+c.yield).filter(v=>isFinite(v)&&v>0);
-  const yv=document.getElementById("spark2v");
-  if(yields.length){ yv.textContent=Math.round(yields.reduce((a,b)=>a+b,0)/yields.length)+"%";
-    sparkline(document.getElementById("spark2"),document.getElementById("spark2c"),
-      yields.length>1?yields:[yields[0],yields[0]],"#18b39a",t("capCourse1"),t("capCourseN"));
-  }else{ yv.textContent="—"; document.getElementById("spark2").innerHTML=""; document.getElementById("spark2c").textContent=t("noCoursesYet"); }
+  // pipeline health: Apple-grade actual certification KPI (real past cert1+cert2 when entered, else planned)
+  // shows weighted overall %, start→end delta badge, exact start/end dates & values on a strictly LTR sparkline
+  {
+    const ys=learnedYieldStats(), yv=document.getElementById("spark2v"), yl=document.getElementById("spark2l"),
+      yd=document.getElementById("spark2d"), ysub=document.getElementById("spark2s"),
+      spEl=document.getElementById("spark2"), capEl=document.getElementById("spark2c");
+    const mmyy=ds=>ds?ds.slice(5,7)+"/"+ds.slice(2,4):"";
+    if(ys.list.length){
+      if(yl){ yl.dataset.i18n="yldRealTitle"; yl.textContent=t("yldRealTitle"); }
+      yv.textContent=ys.overall.pct+"%";
+      if(yd){
+        if(ys.list.length>=2){
+          const d=ys.list[ys.list.length-1].pct-ys.list[0].pct;
+          yd.hidden=false; yd.className="kpiYldDelta "+(d>0?"up":d<0?"dn":"fl");
+          yd.textContent=(d>0?"+":"")+(d<0?"-"+(-d):d)+" "+t("shPt");
+        }else yd.hidden=true;
+      }
+      if(ysub){
+        const siteBits=[...ys.bySite].map(([s,o])=>`${s}: ${o.pct}%`).join(" · ");
+        ysub.textContent=t("yldRealSub",{p:ys.overall.p,n:ys.overall.s,k:ys.overall.n});
+        ysub.title=siteBits||"";
+      }
+      const vals=ys.list.map(x=>x.pct), a0=ys.list[0], aZ=ys.list[ys.list.length-1];
+      sparkline(spEl,capEl,vals.length>1?vals:[vals[0],vals[0]],"#18b39a",
+        `${mmyy(a0.floor)} · ${a0.pct}%`, ys.list.length>1?`${mmyy(aZ.floor)} · ${aZ.pct}%`:"");
+      // interactive per-course SVG titles on hover
+      if(spEl&&ys.list.length){
+        const svg=spEl.querySelector("svg");
+        if(svg){
+          const w=160,h=34,p=4,min=Math.min(...vals),max=Math.max(...vals),span=(max-min)||1;
+          ys.list.forEach((x,i)=>{
+            const cx=vals.length>1?(p+i*(w-2*p)/(vals.length-1)):(w/2), cy=h-p-(x.pct-min)/span*(h-2*p);
+            const g=document.createElementNS("http://www.w3.org/2000/svg","circle");
+            g.setAttribute("cx",cx.toFixed(1)); g.setAttribute("cy",cy.toFixed(1)); g.setAttribute("r","5");
+            g.setAttribute("fill","transparent"); g.style.cursor="pointer";
+            const ttl=document.createElementNS("http://www.w3.org/2000/svg","title");
+            ttl.textContent=`${x.name} (${fmtDs(x.floor)}): ${x.pct}% (${x.passed}/${x.started}${x.c2?` · ${t("certR1S")} ${x.c1} + ${t("certR2S")} ${x.c2}`:""})`;
+            g.appendChild(ttl); svg.appendChild(g);
+          });
+        }
+      }
+    }else{
+      const sorted=state.cohorts.slice().sort((a,b)=>cohortFloorDate(a)<cohortFloorDate(b)?-1:1);
+      const pts=sorted.map(c=>({y:+c.yield,fl:cohortFloorDate(c)})).filter(x=>isFinite(x.y)&&x.y>0);
+      if(yl){ yl.dataset.i18n="yldPlanTitle"; yl.textContent=t("yldPlanTitle"); }
+      if(yd) yd.hidden=true;
+      if(pts.length){
+        yv.textContent=Math.round(pts.reduce((a,b)=>a+b.y,0)/pts.length)+"%";
+        if(ysub) ysub.textContent=t("yldPlanSub");
+        const vals=pts.map(x=>x.y), p0=pts[0], pZ=pts[pts.length-1];
+        sparkline(spEl,capEl,vals.length>1?vals:[vals[0],vals[0]],"#5b8ec9",
+          `${mmyy(p0.fl)} · ${Math.round(p0.y)}%`, pts.length>1?`${mmyy(pZ.fl)} · ${Math.round(pZ.y)}%`:"");
+      }else{
+        yv.textContent="—"; if(ysub) ysub.textContent="";
+        spEl.innerHTML=""; capEl.textContent=t("noCoursesYet");
+      }
+    }
+  }
 
   renderOutlook(plan);
   renderRecruitScope(); // 🎧 answering scope that feeds the simulator (state.capSkills)
@@ -17063,11 +17202,17 @@ winBind("setDayStart","dayStart"); winBind("setDayEnd","dayEnd"); winBind("setFr
 function normCourse(c){ const d=courseDefaults(), n=v=>{ const x=+String(v??"").replace("%",""); return isFinite(x)?x:NaN; };
   if(c.count!=null&&c.count!==""&&isFinite(n(c.count))&&n(c.count)>=0) c.count=Math.round(n(c.count)); else delete c.count; // actual reps recruited / started (0 allowed; empty = not entered)
   c.duration=Math.max(1,Math.round(n(c.duration)>0?n(c.duration):d.dur));
-  let y=n(c.yield); if(y>0&&y<=1) y*=100; c.yield=Math.min(100,Math.max(10,Math.round(y>0?y:d.yield)));
+  if(c.cert1!=null&&c.cert1!==""&&isFinite(n(c.cert1))&&n(c.cert1)>=0) c.cert1=Math.round(n(c.cert1)); else delete c.cert1;
+  if(c.cert2!=null&&c.cert2!==""&&isFinite(n(c.cert2))&&n(c.cert2)>=0) c.cert2=Math.round(n(c.cert2)); else delete c.cert2;
+  if(c.floorActual&&!/^\d{4}-\d{2}-\d{2}$/.test(String(c.floorActual))) delete c.floorActual;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(c.start||""))) c.start=addDays(iso(new Date()),14);
   if(c.name) c.name=String(c.name).replace(BIDI_MARKS_(),""); // a name carries no hidden direction marks (Word draws them as boxes)
   if(c.req!=null){ const r=Math.round(n(c.req)); if(r>0) c.req=r; else delete c.req; } // recruiting target: optional, empty = the location's class size
-  if(!c.name||!String(c.name).trim()) c.name=t("courseDefault"); return c; }
+  if(!c.name||!String(c.name).trim()) c.name=t("courseDefault");
+  const ac=typeof courseActualCert==="function"?courseActualCert(c):{has:false};
+  if(ac.has&&ac.started>0){ c.yield=ac.pct; }
+  else{ let y=n(c.yield); if(y>0&&y<=1) y*=100; c.yield=Math.min(100,Math.max(10,Math.round(y>0?y:d.yield))); }
+  return c; }
 function BIDI_MARKS_(){ return /[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g; } // a function: courses load before this line runs
 // a file for Word: Word has no isolates (LRI/RLI … PDI — it draws them as boxes) but knows the RLM. An LRI…PDI becomes
 // RLM + a left-to-right span + RLM (tested in Word: "5:00 → 4:09" stays in order, "4%" stays whole, the spaces stay put)
@@ -17094,6 +17239,49 @@ function renderCrsSample(){
 }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".crsTpl"); if(!b) return; e.preventDefault(); e.stopPropagation();
   downloadFile(t("crsTplFile"),crsTemplateRows().map(r=>r.map(csvQuote).join(",")).join("\n")); });
+function openCertPopover(idx){
+  const c=state.cohorts[idx]; if(!c) return;
+  const old=document.getElementById("certPopBack"); if(old) old.remove();
+  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  const ac=courseActualCert(c), started=crsReps(c), calcFl=cohortCalcFloor(c);
+  const back=document.createElement("div"); back.id="certPopBack"; back.className="certPopBack";
+  back.innerHTML=`<div class="certPop" role="dialog" aria-modal="true" aria-label="${esc(t("certTitle"))}">
+    <div class="certPopH"><h3>${esc(c.name)} — ${esc(t("certTitle"))}</h3><button type="button" class="xbtn" id="cpClose" aria-label="${esc(t("close"))}">✕</button></div>
+    <p class="certPopSub">${esc(t("certSub",{n:started}))}</p>
+    <div class="certPopGrid">
+      <div class="certPopFld"><label for="cpC1">${esc(t("certR1"))}</label><input type="number" id="cpC1" min="0" max="500" value="${c.cert1!=null?c.cert1:""}" placeholder="0"></div>
+      <div class="certPopFld"><label for="cpC2">${esc(t("certR2"))}</label><input type="number" id="cpC2" min="0" max="500" value="${c.cert2!=null?c.cert2:""}" placeholder="0"><span class="cohSub">${esc(t("certR2Hint"))}</span></div>
+      <div class="certPopFld full"><label for="cpFl">${esc(t("certFlAct"))}</label>
+        <div style="display:flex;gap:6px;align-items:center"><input type="date" id="cpFl" value="${c.floorActual||""}" style="flex:1"><button type="button" class="linklike" id="cpFlRst" title="${esc(t("certFlCalc",{d:fmtDs(calcFl)}))}">↺</button></div>
+        <span class="cohSub">${esc(t("certFlCalc",{d:fmtDs(calcFl)}))}</span></div>
+    </div>
+    <div class="certPopSum" id="cpSum"></div>
+    <div class="certPopAct">${ac.has||c.floorActual?`<button type="button" class="btn ghost applymini" id="cpReset">${esc(t("certReset"))}</button>`:"<span></span>"}<button type="button" class="btn navy" id="cpSave">${esc(t("certSave"))}</button></div>
+  </div>`;
+  document.body.appendChild(back);
+  const c1El=back.querySelector("#cpC1"), c2El=back.querySelector("#cpC2"), flEl=back.querySelector("#cpFl"), sumEl=back.querySelector("#cpSum");
+  const upd=()=>{ const v1=Math.max(0,Math.round(+c1El.value||0)), v2=Math.max(0,Math.round(+c2El.value||0)), tot=v1+v2;
+    const pct=started>0?Math.min(100,Math.round(tot/started*100)):0;
+    sumEl.textContent=t("certTotal",{p:tot,n:started,y:pct}); };
+  upd(); c1El.addEventListener("input",upd); c2El.addEventListener("input",upd);
+  const close=()=>{ back.remove(); document.removeEventListener("keydown",onKey); };
+  const onKey=e=>{ if(e.key==="Escape") close(); };
+  document.addEventListener("keydown",onKey);
+  back.addEventListener("click",e=>{ if(e.target===back) close(); });
+  back.querySelector("#cpClose").addEventListener("click",close);
+  back.querySelector("#cpFlRst").addEventListener("click",()=>{ flEl.value=""; });
+  const rst=back.querySelector("#cpReset");
+  if(rst) rst.addEventListener("click",()=>{ crsSnap(c.name); delete c.cert1; delete c.cert2; delete c.floorActual; c.yield=state.settings.defYield||85; close(); cohortsChanged(true); });
+  back.querySelector("#cpSave").addEventListener("click",()=>{
+    crsSnap(c.name);
+    const r1=c1El.value.trim(), r2=c2El.value.trim();
+    if(r1!==""||r2!==""){ c.cert1=r1!==""?Math.max(0,Math.round(+r1)):0; c.cert2=r2!==""?Math.max(0,Math.round(+r2)):0; }
+    else{ delete c.cert1; delete c.cert2; }
+    if(flEl.value&&/^\d{4}-\d{2}-\d{2}$/.test(flEl.value)) c.floorActual=flEl.value; else delete c.floorActual;
+    close(); cohortsChanged(true);
+  });
+  c1El.focus(); c1El.select();
+}
 function renderCohortTable(){
   const cl=document.getElementById("cohortList"); if(!cl) return; cl.innerHTML="";
   const dz=document.getElementById("dzCourses"); if(dz) dz.style.display=state.cohorts.length?"none":"";
@@ -17101,27 +17289,69 @@ function renderCohortTable(){
   { const tb=document.querySelector(".crsBar .crsTpl"); if(tb) tb.style.display=state.cohorts.length?"":"none"; } // empty: the drop box carries it
   { const y=document.getElementById("cohYield"); if(y&&document.activeElement!==y) y.value=state.settings.defYield||85;
     const a=document.getElementById("cohAttr"); if(a&&document.activeElement!==a) a.value=state.settings.attrition; }
+  // 1-click "apply past actual yield (by site / overall) to upcoming courses" pill in .crsBar
+  { const bar=document.querySelector(".crsBar"), old=document.getElementById("crsLearnBtn"); if(old) old.remove();
+    const ys=learnedYieldStats(), today=iso(new Date()), hasFut=state.cohorts.some(c=>c.start>today&&!courseActualCert(c).has);
+    if(bar&&ys.overall&&hasFut){
+      const bits=[...ys.bySite].map(([s,o])=>`${s} ${o.pct}%`);
+      const sumTxt=bits.length?bits.join(" · ")+(bits.length>1?` · ${ys.overall.pct}%`:""):`${ys.overall.pct}%`;
+      const b=document.createElement("button"); b.type="button"; b.id="crsLearnBtn"; b.className="crsLearnPill";
+      b.textContent=t("crsLearnBtn",{s:sumTxt});
+      b.addEventListener("click",()=>{
+        let n=0; crsSnap(t("crsLearnDone",{n:state.cohorts.filter(c=>c.start>today&&!courseActualCert(c).has).length}));
+        state.cohorts.forEach(c=>{ if(c.start>today&&!courseActualCert(c).has){ const sp=ys.bySite.get(courseSite(c)); c.yield=sp?sp.pct:ys.overall.pct; n++; } });
+        if(n){ showToast("✓ "+t("crsLearnDone",{n}),true); cohortsChanged(true); }
+      });
+      bar.appendChild(b);
+    }
+  }
   const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
   { const u=document.getElementById("crsUndo"); if(u){ const U=state._crsUndo;
     u.innerHTML=U?`<div class="crsUndo">✓ ${esc(U.msg)} <button type="button" class="undoPill" id="crsUndoB">↶ ${t("hpUndo")}</button></div>`:"";
     const bt=u.querySelector("#crsUndoB"); if(bt) bt.addEventListener("click",()=>{ try{ state.cohorts=JSON.parse(state._crsUndo.prev); }catch(e){}
       state._crsUndo=null; showToast("↶ "+t("hpUndone"),true); cohortsChanged(); }); } }
   if(!state.cohorts.length) return;
-  const rows=[...state.cohorts.entries()].sort((x,y)=>cohortFloorDate(x[1])<cohortFloorDate(y[1])?-1:1); // nearest floor entry first
+  const today=iso(new Date());
+  const rows=[...state.cohorts.entries()].sort((x,y)=>x[1].start<y[1].start?-1:x[1].start>y[1].start?1:(cohortFloorDate(x[1])<cohortFloorDate(y[1])?-1:1)); // strict chronological order by start date
   const ovl=courseOverlaps();
   const sel=state._cohSel=state._cohSel||new Set(); [...sel].forEach(i=>{ if(!state.cohorts[i]) sel.delete(i); });
   const bulk=sel.size?`<div class="cohBulk"><b>${t("crsSelN",{n:sel.size})}</b> <label class="mini">${t("cohYieldS")} <input type="number" min="10" max="100" id="cohBulkY" class="hpIn" style="width:58px"></label> <button type="button" class="btn ghost applymini" id="cohBulkYGo">${t("crsBulkApply")}</button> <button type="button" class="btn ghost applymini" id="cohBulkDel">🗑 ${t("crsBulkDelB")}</button> <button type="button" class="linklike" id="cohBulkNone">${t("crsSelNone")}</button></div>`:"";
-  cl.innerHTML=bulk+`<div class="tablewrap"><table class="cohT"><thead><tr><th><input type="checkbox" id="cohAll"${sel.size&&sel.size===state.cohorts.length?" checked":""} title="${esc(t("crsSelAll"))}"></th><th>${t("cohName")}</th><th>${t("cohSite")}</th><th>${t("cohCount")}</th><th>${t("repReq")}</th><th>${t("cohStart")}</th><th>${t("cohDurS")}</th><th>${t("cohYieldS")}</th><th>${t("cohFloor")}</th><th>${t("cohReps")}</th><th></th></tr></thead><tbody>`
-    +rows.map(([i,c])=>`<tr data-i="${i}"${ovl[i]?` class="ovl" title="${esc(ovl[i].why==="site"?t("crsOverlapSite",{n:ovl[i].n,s:ovl[i].s,k:siteAtOnce(ovl[i].s)}):t("crsOverlapRule",{n:ovl[i].n,s:ovl[i].s}))}"`:""}><td><input type="checkbox" class="cohSel" aria-label="${esc(c.name)}" data-i="${i}"${sel.has(i)?" checked":""}></td><td><input class="cohIn" aria-label="${esc(t("cohName"))}" data-k="name" value="${esc(c.name)}"></td>`
-      +`<td><select class="cohIn cohSite" aria-label="${esc(t("cohSite"))}" data-k="site">${[""].concat(allKnownSites()).map(s=>`<option value="${esc(s)}"${courseSite(c)===s?" selected":""}>${esc(s||t("hpOther"))}</option>`).join("")}</select></td>`
-      +(()=>{ const fut=c.start>iso(new Date()), val=c.count!=null&&c.count!==""?c.count:"";
-        return `<td><input class="cohIn n" type="number" min="0" max="500" aria-label="${esc(t("cohCount"))}" data-k="count" value="${val}" placeholder="${fut?0:crsReps(c)}" title="${esc(fut?t("cohCountFut"):t("cohCountH",{n:crsReps(c)}))}"></td>`; })()
-      +(()=>{ const m=siteMax(courseSite(c)); return `<td><input class="cohIn n" type="number" min="1" max="500" aria-label="${esc(t("repReq"))}" data-k="req" value="${c.req||""}" placeholder="${m}" title="${esc(t("cohReqH",{n:m}))}"></td>`; })()
-      +`<td><input class="cohIn" type="date" aria-label="${esc(t("cohStart"))}" data-k="start" value="${c.start}"></td>`
-      +`<td><input class="cohIn n" type="number" min="1" max="180" aria-label="${esc(t("cohDurS"))}" data-k="duration" value="${c.duration}"></td>`
-      +`<td><input class="cohIn n" type="number" min="10" max="100" aria-label="${esc(t("cohYieldS"))}" data-k="yield" value="${c.yield}"></td>`
-      +`<td class="cohFl">${fmtDs(cohortFloorDate(c))}</td><td><b>${Math.round(cohortEffective(c))}</b></td>`
-      +`<td><button class="xbtn" type="button" data-x="${i}" title="${esc(t("remove"))}">✕</button></td></tr>`).join("")+`</tbody></table></div>`;
+  const stOf=c=>{ const fl=cohortFloorDate(c); return fl<=today?"past":c.start<=today?"now":"fut"; };
+  const hasPast=rows.some(([,c])=>stOf(c)==="past"), hasActiveOrFut=rows.some(([,c])=>stOf(c)!=="past");
+  let drewToday=false;
+  const rowHtml=rows.map(([i,c])=>{
+    const st=stOf(c), isPast=st==="past", isFut=st==="fut", ac=courseActualCert(c), fl=cohortFloorDate(c), calcFl=cohortCalcFloor(c);
+    const site=courseSite(c), sCol=site?siteColor(site):"#8a9bb0", m=siteMax(site);
+    const val=c.count!=null&&c.count!==""?c.count:"";
+    const stBadge=`<span class="cohSt ${st}">${esc(t(st==="past"?"cohStPast":st==="now"?"cohStNow":"cohStFut"))}</span>`;
+    let divRow="";
+    if(hasPast&&hasActiveOrFut&&!drewToday&&!isPast){
+      drewToday=true;
+      divRow=`<tr class="cohTodayDiv"><td colspan="10"><div class="cohTodayBar"><span>${esc(t("cohToday"))} · ${fmtDs(today)}</span></div></td></tr>`;
+    }
+    const cls=[st==="past"?"cohPast":st==="now"?"cohNow":"cohFut",ovl[i]?"ovl":""].filter(Boolean).join(" ");
+    const ovlTip=ovl[i]?` title="${esc(ovl[i].why==="site"?t("crsOverlapSite",{n:ovl[i].n,s:ovl[i].s,k:siteAtOnce(ovl[i].s)}):t("crsOverlapRule",{n:ovl[i].n,s:ovl[i].s}))}"`:"";
+    const yieldCell=isFut
+      ?`<td><input class="cohIn n" type="number" min="10" max="100" aria-label="${esc(t("cohYieldS"))}" data-k="yield" value="${c.yield}"></td>`
+      :`<td><button type="button" class="certBtn ${ac.has?"real":"plan"}" data-cert="${i}" title="${esc(t("certTitle"))}"><span>${ac.has?ac.pct+"%":c.yield+"%"}</span><small>${ac.has?(t("certR1S")+" "+ac.c1+(ac.c2?" · "+t("certR2S")+" "+ac.c2:"")):esc(t("certEnter"))}</small></button></td>`;
+    const floorCell=isFut
+      ?`<td class="cohFl">${fmtDs(fl)}</td>`
+      :`<td><button type="button" class="cohFlBtn${c.floorActual?" cohFlAct":""}" data-cert="${i}" title="${esc(c.floorActual?t("certFlAct"):t("certFlCalc",{d:fmtDs(calcFl)}))}">${fmtDs(fl)}${c.floorActual?" ✓":""}</button></td>`;
+    const repsCell=ac.has
+      ?`<td><span class="cohRepsReal" title="${esc(t("certR1S")+" "+ac.c1+(ac.c2?" + "+t("certR2S")+" "+ac.c2:""))}">${ac.passed}</span></td>`
+      :`<td><span class="cohRepsEst">~${Math.round(cohortEffective(c))}</span></td>`;
+    return divRow+`<tr data-i="${i}" class="${cls}"${ovlTip}>`
+      +`<td><input type="checkbox" class="cohSel" aria-label="${esc(c.name)}" data-i="${i}"${sel.has(i)?" checked":""}></td>`
+      +`<td><input class="cohIn" type="date" aria-label="${esc(t("cohStart"))}" data-k="start" value="${c.start}"><div>${stBadge}</div></td>`
+      +`<td class="cohNameCell"><input class="cohIn" aria-label="${esc(t("cohName"))}" data-k="name" value="${esc(c.name)}"><div class="cohSiteRow"><i class="cohDot" style="background:${sCol}"></i><select class="cohIn cohSite" aria-label="${esc(t("cohSite"))}" data-k="site">${[""].concat(allKnownSites()).map(s=>`<option value="${esc(s)}"${site===s?" selected":""}>${esc(s||t("hpOther"))}</option>`).join("")}</select></div></td>`
+      +`<td><input class="cohIn n" type="number" min="1" max="500" aria-label="${esc(t("repReq"))}" data-k="req" value="${c.req||""}" placeholder="${m}" title="${esc(t("cohReqH",{n:m}))}"></td>`
+      +`<td><input class="cohIn n" type="number" min="0" max="500" aria-label="${esc(t("cohCount"))}" data-k="count" value="${val}" placeholder="${isFut?0:crsReps(c)}" title="${esc(isFut?t("cohCountFut"):t("cohCountH",{n:crsReps(c)}))}"></td>`
+      +`<td><input class="cohIn n" type="number" min="1" max="180" aria-label="${esc(t("cohDurS"))}" data-k="duration" value="${c.duration}"><span class="cohSub">${fmtDs(calcFl)}</span></td>`
+      +yieldCell+floorCell+repsCell
+      +`<td><button class="xbtn" type="button" data-x="${i}" title="${esc(t("remove"))}">✕</button></td></tr>`;
+  }).join("");
+  cl.innerHTML=bulk+`<div class="tablewrap"><table class="cohT"><thead><tr><th><input type="checkbox" id="cohAll"${sel.size&&sel.size===state.cohorts.length?" checked":""} title="${esc(t("crsSelAll"))}"></th><th>${t("cohStart")}</th><th style="text-align:start">${t("cohNameSite")}</th><th>${t("repReq")}</th><th>${t("cohCount")}</th><th>${t("cohDurS")}</th><th>${t("cohYieldS")}</th><th>${t("cohFloor")}</th><th>${t("cohToFloor")}</th><th></th></tr></thead><tbody>`+rowHtml+`</tbody></table></div>`;
+  cl.querySelectorAll("[data-cert]").forEach(b=>b.addEventListener("click",()=>openCertPopover(+b.dataset.cert)));
   cl.querySelectorAll(".cohIn").forEach(inp=>inp.addEventListener("change",()=>{
     const c=state.cohorts[+inp.closest("tr").dataset.i]; if(!c) return; const k=inp.dataset.k, v=inp.value;
     crsSnap(c.name);
@@ -17130,9 +17360,9 @@ function renderCohortTable(){
     else if(k==="start"){ if(v) c.start=v; }
     else if(k==="req"){ if(+v>0) c.req=Math.round(+v); else delete c.req; }
     else if(k==="count"){ if(v.trim()!==""&&isFinite(+v)&&+v>=0) c.count=Math.round(+v); else if(v.trim()==="") delete c.count; else showToast(lang==="he"?"מספר נציגים לא תקין":"Invalid rep count",false); } // actual reps (0 allowed; emptied = not typed)
-    else if(+v>0){ const cl=k==="yield"?Math.min(100,Math.max(10,Math.round(+v))):Math.round(+v);
-      if(cl!==Math.round(+v)) showToast(lang==="he"?"הערך הוגבל לטווח 10–100%":"Value clamped to 10–100%",true);
-      c[k]=cl; }
+    else if(+v>0){ const clv=k==="yield"?Math.min(100,Math.max(10,Math.round(+v))):Math.round(+v);
+      if(clv!==Math.round(+v)) showToast(lang==="he"?"הערך הוגבל לטווח 10–100%":"Value clamped to 10–100%",true);
+      c[k]=clv; }
     else showToast(lang==="he"?"יש להזין ערך חיובי":"Please enter a positive number",false);
     cohortsChanged(true); }));
   cl.querySelectorAll(".cohSel").forEach(x=>x.addEventListener("change",()=>{ const i=+x.dataset.i; x.checked?sel.add(i):sel.delete(i); renderCohortTable(); }));
@@ -17194,8 +17424,10 @@ function siteAtOnce(s){ return Math.max(1,Math.min(9,Math.round(+((state.setting
 /* the most courses of list L running together at any moment of [a,b) */
 function crsPeak(L,a,b){ let pk=0; for(const p of [a].concat(L.map(x=>x.a).filter(d=>d>a&&d<b))) pk=Math.max(pk,L.filter(x=>x.a<=p&&p<x.b).length); return pk; }
 /* courses that break a rule and the rule they break: {i:{n: the other course, why: "site"|"rule", s: the location / the rule}}.
-   Same location: more courses at once than it runs (⚙). Different locations: only a rule you set ("not at the same time") */
-function courseOverlaps(){ const out={}, L=state.cohorts.map((c,i)=>({i,c,s:courseSite(c),a:c.start,b:cohortFloorDate(c)})).filter(x=>x.s&&x.a&&x.b>x.a);
+   Active & upcoming courses ONLY (finished historical courses are never flagged!).
+   Same location: more courses at once than it runs (⚙). Different locations: only a rule you set ("not at the same time"). */
+function courseOverlaps(){ const today=iso(new Date()), out={};
+  const L=state.cohorts.map((c,i)=>({i,c,s:courseSite(c),a:c.start,b:cohortFloorDate(c)})).filter(x=>x.s&&x.a&&x.b>x.a&&x.b>today);
   const mark=(x,y,why,s)=>{ if(!out[x.i]) out[x.i]={n:y.c.name,why,s}; if(!out[y.i]) out[y.i]={n:x.c.name,why,s}; };
   for(const x of L) for(const y of L){ if(x.i>=y.i||!(x.a<y.b&&y.a<x.b)) continue;
     if(x.s===y.s){ const k=siteAtOnce(x.s), lo=x.a>y.a?x.a:y.a, hi=x.b<y.b?x.b:y.b; if(crsPeak(L.filter(z=>z.s===x.s),lo,hi)>k) mark(x,y,"site",x.s); }
@@ -17502,9 +17734,14 @@ function renderRcValid(){
   if(!state.cohorts.length&&!state.days.size) return;
   const chips=[];
   const ovl=courseOverlaps(), ovKeys=Object.keys(ovl);
-  if(ovKeys.length) chips.push({cls:"warn",txt:t("rcValOvl",{n:ovKeys.length}),act:()=>{
-    const tr=document.querySelector(`.cohT tr[data-i="${ovKeys[0]}"]`);
-    if(tr){ tr.scrollIntoView({behavior:"smooth",block:"center"}); tr.classList.add("hl"); setTimeout(()=>tr.classList.remove("hl"),1800); } }});
+  if(ovKeys.length){
+    const first=ovl[ovKeys[0]], isSite=first&&first.why==="site"&&ovKeys.every(k=>ovl[k].why==="site");
+    const txt=isSite?t("rcValOvlSite",{n:ovKeys.length,s:first.s,k:siteAtOnce(first.s)}):t("rcValOvl",{n:ovKeys.length});
+    chips.push({cls:"warn",txt,act:()=>{
+      const tr=document.querySelector(`.cohT tr[data-i="${ovKeys[0]}"]`);
+      if(tr){ tr.scrollIntoView({behavior:"smooth",block:"center"}); tr.classList.add("hl"); setTimeout(()=>tr.classList.remove("hl"),1800); }
+      if(isSite){ state._hpRules=true; renderHirePlan(); const lim=document.querySelector("#hirePlan .hpLim:last-of-type"); if(lim) lim.open=true; } }});
+  }
   if(state.horizonISO&&planTo()>state.horizonISO) chips.push({cls:"",txt:t("rcValHor",{d:fmtD(state.horizonISO)}),act:()=>{
     const w=document.getElementById("planToW"); if(w){ w.scrollIntoView({behavior:"smooth",block:"center"}); const b=w.querySelector(".dpBtn"); if(b) b.click(); } }});
   const today=iso(new Date()), noSite=state.cohorts.map((c,i)=>({c,i})).filter(x=>x.c.start>=today&&!courseSite(x.c));
@@ -17834,8 +18071,8 @@ function addCourses(list){
   return {a,u};
 }
 document.getElementById("cohNew").addEventListener("click",()=>{
-  const d=courseDefaults();
-  state.cohorts.push({name:t("courseDefault")+" "+(state.cohorts.length+1),req:d.count,start:addDays(iso(new Date()),14),duration:d.dur,yield:d.yield,skill:"",wd:true});
+  const d=courseDefaults(), ys=learnedYieldStats();
+  state.cohorts.push({name:t("courseDefault")+" "+(state.cohorts.length+1),req:d.count,start:addDays(iso(new Date()),14),duration:d.dur,yield:ys.overall?ys.overall.pct:d.yield,skill:"",wd:true});
   cohortsChanged(); // courses = new hires to קו 1; graduates scale forecast-day agents
   const inp=document.querySelector(`.cohT tr[data-i="${state.cohorts.length-1}"] [data-k="name"]`); if(inp){ inp.focus(); inp.select(); }
 });
