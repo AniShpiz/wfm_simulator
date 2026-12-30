@@ -254,6 +254,21 @@ const fcCSV = (() => {
     const yKpiCap = document.getElementById("spark2c").textContent;
     const hasTodayDiv = !!document.querySelector(".cohT .cohTodayDiv");
     const hasPastRow = !!document.querySelector(".cohT tr.cohPast .cohSt.past");
+    // Compact single-line row density (<= 44px), frozen sticky thead inside .cohWrap, and All / Active & upcoming filter
+    const rowH = Math.round(document.querySelector(".cohT tbody tr[data-i]").getBoundingClientRect().height);
+    const thCs = getComputedStyle(document.querySelector(".cohT thead th"));
+    const wrapCs = getComputedStyle(document.querySelector(".cohWrap"));
+    const stickyFrozenOk = thCs.position === "sticky" && thCs.top === "0px" && wrapCs.overflowY === "auto" && rowH <= 44;
+    const filtActBtn = document.querySelector('#cohFilt button[data-f="active"]');
+    let filtWorks = false;
+    if (filtActBtn) {
+      filtActBtn.click();
+      const pastWhileFiltered = document.querySelectorAll(".cohT tr.cohPast").length;
+      const filtAllBtn = document.querySelector('#cohFilt button[data-f="all"]');
+      if (filtAllBtn) filtAllBtn.click();
+      const pastRestored = document.querySelectorAll(".cohT tr.cohPast").length;
+      filtWorks = pastWhileFiltered === 0 && pastRestored >= 2;
+    }
     const learnBtn = document.getElementById("crsLearnBtn");
     const hasLearnBtn = !!learnBtn;
     const floorOverrideOk = cohortFloorDate(state.cohorts[state.cohorts.length - 2]) === "2026-09-25";
@@ -314,7 +329,7 @@ const fcCSV = (() => {
       ovrHc: moOvr.H0, ovrNeed: moOvr.N, baseNeed0, baseGap0, gapOvr, ovrPulled,
       cleanScopeHdr, courseStatusExcluded, dec30FirstMo,
       histOvlCount, ysOverallPct: ys.overall ? ys.overall.pct : null, yKpiVal, yKpiDelta, yKpiCap,
-      hasTodayDiv, hasPastRow, hasLearnBtn, floorOverrideOk, futYieldLearned, certPopEqual, certDpOnTop, certDpPickWorks
+      hasTodayDiv, hasPastRow, hasLearnBtn, floorOverrideOk, futYieldLearned, certPopEqual, certDpOnTop, certDpPickWorks, rowH, stickyFrozenOk, filtWorks
     };
   });
 
@@ -343,6 +358,7 @@ const fcCSV = (() => {
   ok(r.histOvlCount === 0, "Finished historical courses NEVER trigger false overlap warnings (" + r.histOvlCount + ")");
   ok(r.ysOverallPct === 80 && r.yKpiVal === "80%" && /\+20/.test(r.yKpiDelta) && /70%/.test(r.yKpiCap) && /90%/.test(r.yKpiCap), `Actual certification KPI card shows weighted sum-over-sum (${r.yKpiVal}), start→end delta (${r.yKpiDelta}) and dated start/end captions (${r.yKpiCap})`);
   ok(r.hasTodayDiv && r.hasPastRow && r.floorOverrideOk, "Chronological cohort table renders Today divider, clear Past status badges & actual floor-date override");
+  ok(r.stickyFrozenOk && r.filtWorks, `Compact 1-line rows (${r.rowH}px <= 44px), frozen sticky thead in .cohWrap & All/Active filter works`);
   ok(r.certPopEqual && r.certDpOnTop && r.certDpPickWorks, "Certification modal has pixel-identical R1/R2 fields & date picker opens ON TOP (hit-tested) and sets date cleanly");
   ok(r.hasLearnBtn && r.futYieldLearned === 80, `1-click learned past yield applies per-site actual rate (${r.futYieldLearned}%) to upcoming courses`);
   ok(r.briefMs < 600, `Executive Brief generates fast (${r.briefMs} ms < 600 ms)`);
