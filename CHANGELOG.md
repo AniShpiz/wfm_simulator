@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- **3-Table Executive Report AR Reconciliation (Rule 36):** Unified `M`/`M2` day-by-day monthly ground truth (`trendDayStat`/`dayScen`) across **all three** Executive Report tables — `חודש אחרי חודש` (`mon`), `הקורסים מספיקים?` (`plan`), and a bold **`סיכום {חודש} (חודש מלא)`** closing summary row at the bottom of `הגעה ליעד` (`wi`) — so every month's Answer Rate matches to the exact tenth of a percent (`90.2% === 90.2% === 90.2%`) across the entire report. Verified by `tests/browser/recruit-reconcile.js`.
+
 ### 🎓 Apple-Grade Recruitment Pipeline — Actual Certification Tracking (`מועד א׳/ב׳` + `floorActual`), Learned Yield KPI Card, Compact Sticky-Header Sheet & Historical Overlap Fix
 
 *As a WFM analyst managing past, active, and upcoming courses, I want to record real certification results (`מועד א׳` + optional `מועד ב׳` whose date varies, plus optional actual Round-1 floor date) on past/started courses in a clean, bug-free modal (with `#dpPop` calendar reliably above the modal), see true weighted actual certification trends (`start → end` with dates, values, and delta) in the top Yield KPI card, apply learned past per-site/overall yield to upcoming courses in 1 click, scan a compact 1-line zebra-striped chronological sheet (`~34px` rows, frozen sticky `thead` inside a `520px` scroll frame, `הכול | פעילים ועתידיים` filter, hairline `היום` divider), and never be nagged by false overlap warnings on finished historical courses.*

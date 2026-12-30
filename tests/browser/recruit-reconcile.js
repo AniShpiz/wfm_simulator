@@ -114,6 +114,14 @@ const fcCSV = (() => {
     const wiIdx = full.indexOf(">הגעה ליעד");
     const wiSec = wiIdx >= 0 ? full.slice(wiIdx, full.indexOf("<h3", wiIdx + 10)) : "";
     const wiHasSnapNote = />שבוע \(נקודת זמן\)</.test(wiSec);
+    // Exact 3-table monthly AR reconciliation for the plan's final month (Mar 2027):
+    // Month-by-Month === Are Your Courses Enough? === Reaching-the-Target final-month summary row!
+    const monMarMatch = monSec.match(/מרץ 2027[\s\S]*?<\/td><td[^>]*>[\d,]+<\/td><td[^>]*>[\d,]+<\/td><td[^>]*>([\d.]+)%/);
+    const planSec = brief.slice(brief.indexOf(">הקורסים מספיקים?"), brief.indexOf("<h3", brief.indexOf(">הקורסים מספיקים?") + 10));
+    const planMarMatch = planSec.match(/מרץ 2027<\/td>(?:<td[^>]*>[^<]*<\/td>){3}<td[^>]*>([\d.]+)%/);
+    const wiMarMatch = wiSec.match(/סיכום מרץ 2027 \(חודש מלא\)<\/b><\/td><td[^>]*><b>([\d.]+)%/);
+    const threeTablesExactAr = !!(monMarMatch && planMarMatch && wiMarMatch
+      && monMarMatch[1] === planMarMatch[1] && monMarMatch[1] === wiMarMatch[1]);
 
     // Check course site limits never leak raw Tikshuv roster operational site names ("מושלם באר שבע" etc.) with default class size 20
     state.rosterMeta.set("__probe1", { site: "מושלם באר שבע", team: "", skill: "" });
@@ -319,7 +327,7 @@ const fcCSV = (() => {
       briefHasExpAr: /צפוי/.test(brief.slice(brief.indexOf(">הקורסים מספיקים?"))),
       fullHasHow: /class="how"/.test(full),
       fullHasOut: /כמה נציגים יהיו לנו\?/.test(full),
-      hasMarInMon, hasAprInMon, monHasAnsCol, monArExact, wiHasSnapNote, rulesClean, sitesAfterRawRoster,
+      hasMarInMon, hasAprInMon, monHasAnsCol, monArExact, wiHasSnapNote, threeTablesExactAr, marArVal: monMarMatch ? monMarMatch[1] : null, rulesClean, sitesAfterRawRoster,
       kpiHasBoth: kpiSec.includes(String(sh.hc)) && kpiSec.includes(String(mo0.N)) && (gap0 <= 0 ? kpiSec.includes("✓") : kpiSec.includes("−" + gap0)),
       cleanValidN, ovlValidN, briefMs,
       futEditable, noActChip, hasQMark, hasUnkNote, pulledFut7, pulledZero, oldHistTrimmed, excelCellsClean,
@@ -342,6 +350,7 @@ const fcCSV = (() => {
   ok(r.hasMarInMon && !r.hasAprInMon, "Month-by-month table stops cleanly at planTo's month (Mar 2027, no Apr 2027)");
   ok(r.monHasAnsCol && r.monArExact, "Month-by-month table includes Answered calls + Total summary row where Answered ÷ Inbound matches AR% on every row");
   ok(r.wiHasSnapNote, "Reaching-the-target table uses concise 'Week (snapshot)' column header (zero verbose prose)");
+  ok(r.threeTablesExactAr, `100% 3-table monthly AR reconciliation: Month-by-Month === Courses-Enough === Reaching-Target summary row (${r.marArVal}%)`);
   ok(r.rulesClean, "Course site limits stay clean on clalit_mushlam (no raw roster operational sites leaking with default 20: " + r.sitesAfterRawRoster.join(", ") + ")");
   ok(r.kpiHasBoth, "Report KPI section reconciles today's team, Month 1 needed, and exact gap");
   ok(r.briefHasExpAr, "Report 'Are your courses enough?' table includes Expected AR column matching Month-by-month");
