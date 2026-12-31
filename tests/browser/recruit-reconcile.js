@@ -352,12 +352,15 @@ const fcCSV = (() => {
       && wfHrs.up.length === 1 && wfHrs.up[0].name === "Rep Raise" && wfHrs.up[0].dh === 10;
     const vSer = vaultIronSeries();
     const vSerOk = vSer.length === 2 && vSer[0].hours === 150 && vSer[1].hours === 150 && vSer[1].ivAvg["16:00"] === 1 && vSer[0].ivAvg["16:00"] === undefined;
-    // Render Recruitment BI Studio & generate Word/PDF report → must embed crisp 2x Retina PNG data URI
+    // Render Recruitment BI Studio & generate Word/PDF report → must embed crisp 2x Retina PNG data URI + full drilldown (incl. Rep Raise!)
     renderRcBi();
     const biCv = document.getElementById("rcBiCv");
-    const biCanvasOk = !!biCv && biCv.width === 1560 && biCv.height === 760 && !!document.querySelector("#rcBiBody .biDrillWrap");
+    const biCanvasOk = !!biCv && biCv.width === 1760 && biCv.height === 780 && !!document.querySelector("#rcBiBody .biDrillWrap");
     const repWithBi = rcReportHtml();
-    const biInReportOk = /data:image\/png;base64,/.test(repWithBi) && repWithBi.includes("Rep Left") && repWithBi.includes("Rep Drop");
+    const biInReportOk = /data:image\/png;base64,/.test(repWithBi) && repWithBi.includes("Rep Left") && repWithBi.includes("Rep Drop") && repWithBi.includes("Rep Raise");
+    // Hardening checks: prototype/XSS keys rejected in vaultNormalize, Rule 32 undo on #biApplyBtn
+    const badNorm = vaultNormalize({ N: ["A"], W: { "__proto__": [], "2026-10-04": [[0,0,0,0,0,0,0,0,0,0]] }, attrManual: { "bad<script>": { left: 9 }, "2026-10": { left: "NaN" } } });
+    const vaultSafeOk = !Object.prototype.hasOwnProperty.call(badNorm.W, "__proto__") && Object.keys(badNorm.attrManual).length === 0;
     // Restore clean vault state
     if (prevVault != null) localStorage.setItem(PERSIST_VAULT, prevVault); else localStorage.removeItem(PERSIST_VAULT);
     _vaultCache = null; renderRcBi();
@@ -390,7 +393,7 @@ const fcCSV = (() => {
       cleanScopeHdr, courseStatusExcluded, dec30FirstMo,
       histOvlCount, ysOverallPct: ys.overall ? ys.overall.pct : null, yKpiVal, yKpiNoDelta, yKpiSub, yKpiCap, yKpiDots, yKpiHasAxis,
       hasTodayDiv, hasPastRow, hasLearnBtn, floorOverrideOk, futYieldLearned, certPopEqual, certDpOnTop, certDpPickWorks, rowH, stickyFrozenOk, filtWorks,
-      noCutDef, noCutZeroCuts, canCutWhenOff, wfConserved, vSerOk, biCanvasOk, biInReportOk
+      noCutDef, noCutZeroCuts, canCutWhenOff, wfConserved, vSerOk, biCanvasOk, biInReportOk, vaultSafeOk
     };
   });
 
@@ -425,7 +428,7 @@ const fcCSV = (() => {
   ok(r.hasLearnBtn && r.futYieldLearned === 80, `1-click learned past yield applies per-site actual rate (${r.futYieldLearned}%) to upcoming courses`);
   ok(r.noCutDef && r.noCutZeroCuts && r.canCutWhenOff, "Course cut floor = 0 (noCutCourses default true) prevents canceling courses while toggle restores cuts");
   ok(r.wfConserved && r.vSerOk, "Indestructible Iron Vault conserves exact weekly Iron pool (150h +40 -40 +10 -10 = 150h), tracks rep names/hours & weekday interval shifts");
-  ok(r.biCanvasOk && r.biInReportOk, "Recruitment BI Studio renders 2x Retina Waterfall canvas + Names drilldown and embeds PNG + drilldown into Word/PDF report");
+  ok(r.biCanvasOk && r.biInReportOk && r.vaultSafeOk, "Recruitment BI Studio renders 2x Retina Waterfall canvas + Names drilldown, rejects malformed/XSS vault keys & embeds PNG + full drilldown into Word/PDF report");
   ok(r.briefMs < 600, `Executive Brief generates fast (${r.briefMs} ms < 600 ms)`);
 
   console.log(out.join("\n"));

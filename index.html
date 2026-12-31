@@ -913,10 +913,10 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .biGrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
 @media (max-width:1100px){ .biGrid{grid-template-columns:minmax(0,1fr)} }
 .biToolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
-.biCanvasBox{border:1px solid #d5dfec;border-radius:10px;background:#fff;padding:8px;direction:ltr}
-.biCanvasBox canvas{display:block;width:100%;height:auto}
-.biNetStrip{margin-top:6px;padding:6px 10px;border-radius:8px;background:#eef5fc;color:var(--navy);font-size:.8rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
-.biTblWrap{max-height:310px;overflow:auto;border:1px solid #d5dfec;border-radius:10px;background:#fff}
+.biCanvasBox{border:1px solid #d5dfec;border-radius:10px;background:#fff;padding:10px;direction:ltr}
+.biCanvasBox canvas{display:block;width:100%;height:auto;margin:0 auto}
+.biNetStrip{margin-top:8px;padding:6px 10px;border-radius:8px;background:#eef5fc;color:var(--navy);font-size:.8rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.biTblWrap{max-height:310px;overflow:auto;border:1px solid #d5dfec;border-radius:10px;background:#fff;margin-top:6px}
 .biTbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.78rem;font-variant-numeric:tabular-nums}
 .biTbl thead th{position:sticky;top:0;z-index:2;background:#eef3f9;color:var(--navy);font-size:.7rem;font-weight:700;padding:6px 4px;border-bottom:1.5px solid #c7d6e8;white-space:nowrap;text-align:center}
 .biTbl tbody td{padding:4px 5px;border-bottom:1px solid #e9eef5;text-align:center;white-space:nowrap}
@@ -924,16 +924,23 @@ td.cell:hover .whoLnk::before{content:"👥 ";font-size:.8rem} .whoLnk:hover{bac
 .biTbl input{width:54px;border:1px solid transparent;border-radius:5px;padding:2px 3px;text-align:center;font:inherit;font-weight:600;background:transparent;color:var(--ink)}
 .biTbl input:hover{border-color:#c6d4e5;background:#fff} .biTbl input:focus{border-color:var(--navy);background:#fff;outline:none}
 .biTag{display:inline-block;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:999px}
-.biTag.auto{background:#e3eefc;color:#17457a} .biTag.man{background:#fef3c7;color:#7a4b00}
+.biTag.auto{background:#e3eefc;color:#17457a} .biTag.man,.biTag.manual{background:#fef3c7;color:#7a4b00}
 .biVaultBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #e5ecf4;font-size:.74rem;color:#4f6175}
+.biMoAddBar{display:inline-flex;align-items:center;gap:5px;padding:2px 6px;border:1px solid #9cc8ee;border-radius:8px;background:#f4f9fe}
+.biMoAddBar input[type=month]{font:inherit;font-size:.76rem;border:1px solid var(--border);border-radius:5px;padding:2px 5px;background:#fff;color:var(--ink)}
+.biUndoBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;padding:5px 10px;border-radius:8px;background:#eef8f1;border:1px solid #b6dfc4;color:#0e6245;font-size:.78rem;font-weight:600}
 .icTabs{display:inline-flex;margin:0 0 8px}
-.icTrendBox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start}
-@media (max-width:980px){ .icTrendBox{grid-template-columns:minmax(0,1fr)} }
-.ivDeltaGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;direction:ltr}
-.ivDeltaCell{border:1px solid #d9e3ef;border-radius:8px;padding:5px 7px;background:#fff;text-align:center;font-variant-numeric:tabular-nums}
-.ivDeltaCell b{display:block;font-size:.78rem;color:var(--navy)}
-.ivDeltaCell span{display:block;font-size:.74rem;font-weight:700;margin-top:1px}
-.ivDeltaCell.pos span{color:#0e6245} .ivDeltaCell.neg span{color:#a61d14} .ivDeltaCell.flat span{color:#4f6175}
+.icTrendBox{display:flex;flex-direction:column;gap:8px}
+.ivDeltaGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;direction:ltr}
+.ivDeltaCell{border:1px solid #d9e3ef;border-radius:8px;padding:5px 6px;background:#fff;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.ivDeltaCell:hover,.ivDeltaCell.sel{border-color:var(--navy);box-shadow:0 2px 6px rgba(13,42,77,.12)}
+.ivDeltaCell small{display:block;font-size:.72rem;color:#4f6175}
+.ivDeltaCell b{display:block;font-size:.82rem;font-weight:700;margin-top:1px;color:var(--navy)}
+.ivDeltaCell.pos{background:#eef9f3;border-color:#b2dfc7} .ivDeltaCell.pos b{color:#0e6245}
+.ivDeltaCell.neg{background:#fdf0ef;border-color:#eab5b0} .ivDeltaCell.neg b{color:#a61d14}
+.ivDeltaCell.flat b{color:#4f6175}
+.icIvDet{margin-top:6px;padding:8px 10px;border-radius:8px;border:1px solid #c9d9ec;background:#f8fbff;font-size:.78rem}
+.icIvDetH{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;color:var(--navy)}
 .hpNoCutRow{display:flex;align-items:center;gap:6px;margin:8px 0 4px;font-size:.78rem;color:var(--navy);font-weight:600;cursor:pointer}
 /* 🎯 how many to recruit */
 .hirePlan{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#fbfdff}
@@ -1312,7 +1319,7 @@ details.danger .inner{padding-top:8px;display:flex;align-items:center;gap:12px;f
 .biDrillRow{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:2px 0;border-bottom:1px dashed #eef3f8}
 .biDrillRow:last-child{border-bottom:none}
 .biDrillRow .nm{font-weight:600;color:var(--ink)} .biDrillRow .tm{font-size:.68rem;color:var(--muted);margin-inline-start:4px}
-.biDrillRow .dh{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;direction:ltr}
+.biDrillRow .dh{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .biDrillRow .dh.neg{color:#b02a2a} .biDrillRow .dh.warn{color:#9a5200} .biDrillRow .dh.pos{color:#0f6b43} .biDrillRow .dh.up{color:#155e75}
 .biPickRow{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;color:var(--muted)}
 .biPickRow select{font:inherit;font-size:.75rem;padding:2px 6px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink)}
@@ -2874,7 +2881,7 @@ en:{
   arNoteL:"Actual answer %", arNoteTip:"Type this day's real answer rate (the file doesn't hold it yet). The calls that will come back enter the forecast of the next two working days.", arNoteRes:"↩ about {n} calls will come back: {a} on the next working day, {b} on the one after", profPtRet:"The day after heavy abandonment",
   repMonNo:"As the center runs today", repMonYes:"With the measures improved — the forecast months", repMonWhy:"The same months twice: as the center runs today, and with the measures improved — what happens to the answer rate and how many hours there are to schedule. Under each number that changed: by how much.", repMonSave:"In the forecast months: {h} fewer hours to schedule", repAns:"Answered", repAnsSla:"Within SLA", repWiWk:"Week (snapshot)", repWiMoSum:"{m} total (full month)", repHistTrim:"latest historical per site ({n} older hidden)",
   cohFiltAll:"All ({n})", cohFiltAct:"Active & upcoming ({n})", certTitle:"Actual certification results", close:"Close",
-  hpNoCut:"Never suggest cutting courses (change floor = 0)", repBi:"Certification & attrition chart", biTitle:"Certification & Attrition Trends (BI)", tipBi:"Weighted actual certification % paired with monthly attrition % (auto-tracked from weekly Iron snapshots + editable overrides). Exported as a crisp Retina chart into Word & PDF.", biModeHc:"Headcount attrition %", biModeHrs:"Iron hours attrition %", biApplyAttr:"📊 Use measured attrition ({r}%) in forecast", biApplyAttrDone:"Forecast monthly attrition updated to {r}% (undoable via Settings).", biAddMo:"+ Add month", biVaultInfo:"🛡 Iron Vault: {w} weeks · {n} reps · {kb} KB (preserved on reset)", biBackup:"💾 Backup history", biRestore:"📂 Restore", biRestored:"History restored ({w} weeks)", biBadFile:"Invalid history backup file", biNoData:"Load weekly Iron files or add a past month below (or enter certification actuals above) to build the BI chart.", biColMo:"Month", biColCert:"Certified", biColStart:"Started", biColYld:"Yield %", biColLeft:"Left", biColHc:"Avg HC", biColRate:"HC Attrition %", biColHrsRate:"Hours Attrition %", biColSrc:"Source", biSrcAuto:"Iron auto", biSrcMan:"Manual", biNetLine:"Period net ({n} mo): +{c} certified · -{l} left = {net} net headcount", biTopT:"Actual Certification % (weighted)", biBotHcT:"Monthly Headcount Attrition %", biBotHrsT:"Monthly Iron-Hours Attrition %", biViewWf:"🌊 Iron Pool Waterfall", biViewTrend:"📈 Monthly Trend (%)", biUnitHrs:"Iron hours", biUnitHc:"Headcount", biWfOpen:"Opening pool", biWfJoin:"+ Joined / Cert", biWfUp:"+ Iron up", biWfDown:"− Iron down", biWfLeft:"− Departed", biWfClose:"Closing pool", biWfTitleHrs:"Iron Pool Bridge — Weekly Contracted Hours ({a} → {b})", biWfTitleHc:"Iron Pool Bridge — Active Headcount ({a} → {b})", biWfNet:"Net: {d} ({p}%)", biWfCertTag:"Cert {y}%", biWfAttrTag:"{r}%/mo", biWfRepsN:"{n} reps", biWfFrom:"From", biWfTo:"To", biDrillT:"Names & weekly Iron hours behind the bridge", biDrillCopy:"📋 Copy breakdown", biDrillCopied:"Breakdown copied to clipboard", biDrillEmpty:"None in this period", biDrillMore:"+{n} more", biDrillName:"Rep", biDrillTeam:"Team", biDrillType:"Change", biDrillDelta:"Weekly Iron Δ", biMoPrompt:"Month (YYYY-MM), e.g. 2026-11:", biBadMo:"Use YYYY-MM format", icTabDiff:"Changes vs previous week", icTabTrend:"Iron trend & intervals over time", icTrendMeta:"{w} saved weeks in Iron Vault ({a} → {b})", icIvHead:"Interval shift ({a} → {b}) — avg weekday Iron reps", icTotalHrs:"Weekly Iron hours (active reps)", icNeed2:"Load at least 2 different weeks' Iron files to see the trend over time.", yldRealSubW:"Weighted: {p} / {n} certified · {k} courses", certSub:"Started course: {n} reps · enter actual pass counts (updates KPI & history)", certR1:"Passed Round 1 (מועד א׳)", certR2:"Passed Round 2 (מועד ב׳)", certR2Hint:"Round 2 date varies — counted into total certified", certFlAct:"Actual floor entry date (Round 1)", certFlCalc:"Calculated: {d}", certReset:"↺ Reset to planned", certSave:"Save", certTotal:"Total certified: {p} / {n} ({y}%)", certEnter:"Enter actual", certR1S:"R1", certR2S:"R2", certActTag:"actual", cohStPast:"Ended", cohStNow:"Active", cohStFut:"Upcoming", cohToday:"Today", cohNameSite:"Course & location", cohToFloor:"On floor", yldRealTitle:"Actual certification rate", yldPlanTitle:"Planned certification rate", yldRealSub:"{p} / {n} certified · {k} courses", yldPlanSub:"Planned · click a past course to enter actuals", crsLearnBtn:"📊 Apply past yield to upcoming ({s})", crsLearnDone:"Updated {n} upcoming courses from past certification actuals.", rcValOvlSite:"⚠ {n} parallel courses in {s} (limit {k} — adjust in ⚙ Course rules)",
+  hpNoCut:"Never suggest cutting courses (change floor = 0)", repBi:"Certification & attrition chart", biTitle:"Certification & Attrition Trends (BI)", tipBi:"Weighted actual certification % paired with monthly attrition % (auto-tracked from weekly Iron snapshots + editable overrides). Exported as a crisp Retina chart into Word & PDF.", biModeHc:"Headcount attrition %", biModeHrs:"Iron hours attrition %", biApplyAttr:"📊 Use measured attrition ({r}%) in forecast", biApplyAttrDone:"Forecast monthly attrition updated to {r}% (undoable via Settings).", biAddMo:"+ Add month", biVaultInfo:"🛡 Iron Vault: {w} weeks · {n} reps · {kb} KB (preserved on reset)", biBackup:"💾 Backup history", biRestore:"📂 Restore", biRestored:"History restored ({w} weeks)", biBadFile:"Invalid history backup file", biNoData:"Load weekly Iron files or add a past month below (or enter certification actuals above) to build the BI chart.", biColMo:"Month", biColCert:"Certified", biColStart:"Started", biColYld:"Yield %", biColLeft:"Left", biColHc:"Avg HC", biColRate:"HC Attrition %", biColHrsRate:"Hours Attrition %", biColSrc:"Source", biSrcAuto:"Iron auto", biSrcMan:"Manual", biNetLine:"Period net ({n} mo): +{c} certified · -{l} left = {net} net headcount", biTopT:"Actual Certification % (weighted)", biBotHcT:"Monthly Headcount Attrition %", biBotHrsT:"Monthly Iron-Hours Attrition %", biViewWf:"🌊 Iron Pool Waterfall", biViewTrend:"📈 Monthly Trend (%)", biUnitHrs:"Iron hours", biUnitHc:"Headcount", biWfOpen:"Opening pool", biWfJoin:"+ Joined / Cert", biWfUp:"+ Iron up", biWfDown:"− Iron down", biWfLeft:"− Departed", biWfClose:"Closing pool", biWfTitleHrs:"Iron Pool Bridge — Weekly Contracted Hours ({a} → {b})", biWfTitleHc:"Iron Pool Bridge — Active Headcount ({a} → {b})", biWfNet:"Net: {d} ({p})", biWfCertTag:"Cert {y}%", biWfAttrTag:"{r}%/mo", biWfRepsN:"{n} reps", biWfRep1:"1 rep", repBiWf:"Iron Pool Bridge (Waterfall)", biUndoAttr:"Forecast monthly attrition: {a}% → {b}%", biUndoDel:"Removed manual month {ym}", biUndoBtn:"↶ Undo", biMoExists:"Month {ym} already exists — edit it in the table below.", biQuotaErr:"Browser storage full — oldest Iron Vault weeks could not be saved.", icIvDetH:"Interval {tm} ({a} → {b}): {n} rep changes", icIvJump:"Open interval gaps ↑", icIvNone:"No rep-level shift in this half-hour.", icWksSum:"{w} wks", biWfFrom:"From", biWfTo:"To", biDrillT:"Names & weekly Iron hours behind the bridge", biDrillCopy:"📋 Copy breakdown", biDrillCopied:"Breakdown copied to clipboard", biDrillEmpty:"None in this period", biDrillMore:"+{n} more", biDrillName:"Rep", biDrillTeam:"Team", biDrillType:"Change", biDrillDelta:"Weekly Iron Δ", biMoPrompt:"Month (YYYY-MM), e.g. 2026-11:", biBadMo:"Use YYYY-MM format", icTabDiff:"Changes vs previous week", icTabTrend:"Iron trend & intervals over time", icTrendMeta:"{w} saved weeks in Iron Vault ({a} → {b})", icIvHead:"Interval shift ({a} → {b}) — avg weekday Iron reps", icTotalHrs:"Weekly Iron hours (active reps)", icNeed2:"Load at least 2 different weeks' Iron files to see the trend over time.", yldRealSubW:"Weighted: {p} / {n} certified · {k} courses", certSub:"Started course: {n} reps · enter actual pass counts (updates KPI & history)", certR1:"Passed Round 1 (מועד א׳)", certR2:"Passed Round 2 (מועד ב׳)", certR2Hint:"Round 2 date varies — counted into total certified", certFlAct:"Actual floor entry date (Round 1)", certFlCalc:"Calculated: {d}", certReset:"↺ Reset to planned", certSave:"Save", certTotal:"Total certified: {p} / {n} ({y}%)", certEnter:"Enter actual", certR1S:"R1", certR2S:"R2", certActTag:"actual", cohStPast:"Ended", cohStNow:"Active", cohStFut:"Upcoming", cohToday:"Today", cohNameSite:"Course & location", cohToFloor:"On floor", yldRealTitle:"Actual certification rate", yldPlanTitle:"Planned certification rate", yldRealSub:"{p} / {n} certified · {k} courses", yldPlanSub:"Planned · click a past course to enter actuals", crsLearnBtn:"📊 Apply past yield to upcoming ({s})", crsLearnDone:"Updated {n} upcoming courses from past certification actuals.", rcValOvlSite:"⚠ {n} parallel courses in {s} (limit {k} — adjust in ⚙ Course rules)",
   brkSpareTip:"Extra places on the board for a break that was pushed (a long call). A share of the day's breaks, placed where they cost the fewest answered calls.",
   brkCapNow:"up to {c} on a break at once", brkCapWhy:"Chosen automatically: the fewest at once that keeps the day's answer rate.", brkCapLess:"With {c}: −{p}% in the day's answer rate.", brkCapLessFit:"With {c} there is no place for everyone.", brkCapMore:"With {c}: only +{p}%.",
   brkAltAuto:"Automatic limit", brkLegLd:"call load",
@@ -3612,7 +3619,7 @@ he:{
   arNoteL:"מענה בפועל %", arNoteTip:"הקלידו את אחוז המענה האמיתי של היום הזה (הקובץ עוד לא מכיל אותו). השיחות שיחזרו ייכנסו לתחזית של שני ימי העבודה הבאים.", arNoteRes:"↩ כ־{n} שיחות יחזרו: {a} ביום העבודה הבא, {b} ביום שאחריו", profPtRet:"יום אחרי נטישה גבוהה",
   repMonNo:"כמו שהמוקד עובד היום", repMonYes:"עם שיפור המדדים — חודשי התחזית", repMonWhy:"אותם חודשים פעמיים: כמו שהמוקד עובד היום, ועם שיפור המדדים — מה קורה למענה וכמה שעות יש לשבץ. מתחת לכל מספר שהשתנה: בכמה.", repMonSave:"בחודשי התחזית: {h} שעות פחות לשיבוץ", repAns:"שיחות נענות", repAnsSla:"נענות ביעד", repWiWk:"שבוע (נקודת זמן)", repWiMoSum:"סיכום {m} (חודש מלא)", repHistTrim:"היסטורי אחרון למיקום ({n} קודמים הוסתרו)",
   cohFiltAll:"הכול ({n})", cohFiltAct:"פעילים ועתידיים ({n})", certTitle:"תוצאות הסמכה בפועל", close:"סגירה",
-  hpNoCut:"ללא צמצום קורסים (רצפת שינוי = 0)", repBi:"גרף הסמכה ועזיבה לאורך זמן", biTitle:"מגמת הסמכה ועזיבה לאורך זמן (BI)", tipBi:"אחוז הסמכה משוקלל בפועל מול שיעור עזיבה חודשי (נמדד אוטומטית מהזיכרון ההיסטורי של הברזל + עריכה ידנית). יוצא כגרף חד גם ל־Word ו־PDF.", biModeHc:"עזיבת מצבה (%)", biModeHrs:"עזיבת שעות ברזל (%)", biApplyAttr:"📊 החל עזיבה נמדדת ({r}%) על התחזית", biApplyAttrDone:"אחוז העזיבה החודשי בתחזית עודכן ל־{r}%.", biAddMo:"+ הוסף חודש", biVaultInfo:"🛡 כספת ברזל: {w} שבועות · {n} נציגים · {kb} KB (נשמר גם באיפוס)", biBackup:"💾 גיבוי היסטוריה", biRestore:"📂 שחזור", biRestored:"ההיסטוריה שוחזרה ({w} שבועות)", biBadFile:"קובץ גיבוי לא תקין", biNoData:"טענו קבצי ברזל שבועיים, הוסיפו חודש עזיבה ידנית או הזינו הסמכות עבר כדי לבנות את גרף ה־BI.", biColMo:"חודש", biColCert:"הוסמכו", biColStart:"התחילו", biColYld:"הסמכה %", biColLeft:"עזבו", biColHc:"מצבה ממוצעת", biColRate:"עזיבת מצבה %", biColHrsRate:"עזיבת שעות %", biColSrc:"מקור", biSrcAuto:"אוטומטי מברזל", biSrcMan:"ידני", biNetLine:"מאזן תקופה ({n} חודשים): +{c} הוסמכו · -{l} עזבו = {net} נטו במצבה", biTopT:"אחוז הסמכה בפועל (משוקלל)", biBotHcT:"שיעור עזיבה חודשי — מצבה (%)", biBotHrsT:"שיעור עזיבה חודשי — שעות ברזל (%)", biViewWf:"🌊 גשר בריכת הברזל", biViewTrend:"📈 מגמה חודשית (%)", biUnitHrs:"שעות ברזל", biUnitHc:"מצבה (נציגים)", biWfOpen:"בריכה בפתיחה", biWfJoin:"+ הצטרפו / הוסמכו", biWfUp:"+ עלו בברזל", biWfDown:"− ירדו בברזל", biWfLeft:"− עזבו", biWfClose:"בריכה בסגירה", biWfTitleHrs:"גשר בריכת הברזל — שעות ברזל שבועיות ({a} ← {b})", biWfTitleHc:"גשר בריכת הברזל — מצבת נציגים פעילה ({a} ← {b})", biWfNet:"נטו: {d} ({p}%)", biWfCertTag:"הסמכה {y}%", biWfAttrTag:"{r}%/חודש", biWfRepsN:"{n} נציגים", biWfFrom:"משבוע", biWfTo:"עד שבוע", biDrillT:"שמות ושעות ברזל מאחורי הגשר", biDrillCopy:"📋 העתק פירוט שמות", biDrillCopied:"פירוט השמות והשעות הועתק", biDrillEmpty:"אין בתקופה זו", biDrillMore:"+{n} נוספים", biDrillName:"נציג/ה", biDrillTeam:"צוות", biDrillType:"סוג שינוי", biDrillDelta:"שינוי שעות ברזל", biMoPrompt:"חודש (YYYY-MM), לדוגמה 2026-11:", biBadMo:"יש להזין בפורמט YYYY-MM", icTabDiff:"שינויים משבוע קודם", icTabTrend:"מגמת ברזל ואינטרוואלים לאורך זמן", icTrendMeta:"{w} שבועות שמורים בכספת הברזל ({a} ← {b})", icIvHead:"שינוי באינטרוואלים ({a} ← {b}) — ממוצע נציגים בברזל ליום חול", icTotalHrs:"סה״כ שעות ברזל שבועיות (נציגים פעילים)", icNeed2:"טענו לפחות 2 שבועות שונים של קובץ ברזל כדי לראות מגמה לאורך זמן.", yldRealSubW:"משוקלל: {p} / {n} הוסמכו · {k} קורסים", certSub:"התחילו בקורס: {n} נציגים · הזנת נתוני אמת (מעדכנת את כרטיס ה־KPI ולמידת העבר)", certR1:"עברו מועד א׳", certR2:"עברו מועד ב׳", certR2Hint:"תאריך מועד ב׳ לא קבוע — נספר בסה״כ המוסמכים", certFlAct:"תאריך כניסה בפועל למשמרות (מועד א׳)", certFlCalc:"מחושב לפי ימי קורס: {d}", certReset:"↺ איפוס למתוכנן", certSave:"שמירה", certTotal:"סה״כ הוסמכו: {p} מתוך {n} ({y}%)", certEnter:"✎ הזן אמת", certR1S:"א׳", certR2S:"ב׳", certActTag:"בפועל", cohStPast:"הסתיים", cohStNow:"פעיל", cohStFut:"עתידי", cohToday:"היום", cohNameSite:"קורס ומיקום", cohToFloor:"למשמרות", yldRealTitle:"אחוז הסמכה בפועל", yldPlanTitle:"אחוז הסמכה (מתוכנן)", yldRealSub:"{p} / {n} הוסמכו · {k} קורסים", yldPlanSub:"מתוכנן · לחצו על עמודת הסמכה בקורס עבר להזנת אמת", crsLearnBtn:"📊 החל אחוזי עבר על עתידיים ({s})", crsLearnDone:"עודכנו {n} קורסים עתידיים לפי נתוני ההסמכה בפועל מהעבר.", rcValOvlSite:"⚠ {n} קורסים מקבילים ב{s} (מגבלה: {k} — ניתן לשנות ב־⚙ כללי קורסים)",
+  hpNoCut:"ללא צמצום קורסים (רצפת שינוי = 0)", repBi:"גרף הסמכה ועזיבה לאורך זמן", biTitle:"מגמת הסמכה ועזיבה לאורך זמן (BI)", tipBi:"אחוז הסמכה משוקלל בפועל מול שיעור עזיבה חודשי (נמדד אוטומטית מהזיכרון ההיסטורי של הברזל + עריכה ידנית). יוצא כגרף חד גם ל־Word ו־PDF.", biModeHc:"עזיבת מצבה (%)", biModeHrs:"עזיבת שעות ברזל (%)", biApplyAttr:"📊 החל עזיבה נמדדת ({r}%) על התחזית", biApplyAttrDone:"אחוז העזיבה החודשי בתחזית עודכן ל־{r}%.", biAddMo:"+ הוסף חודש", biVaultInfo:"🛡 כספת ברזל: {w} שבועות · {n} נציגים · {kb} KB (נשמר גם באיפוס)", biBackup:"💾 גיבוי היסטוריה", biRestore:"📂 שחזור", biRestored:"ההיסטוריה שוחזרה ({w} שבועות)", biBadFile:"קובץ גיבוי לא תקין", biNoData:"טענו קבצי ברזל שבועיים, הוסיפו חודש עזיבה ידנית או הזינו הסמכות עבר כדי לבנות את גרף ה־BI.", biColMo:"חודש", biColCert:"הוסמכו", biColStart:"התחילו", biColYld:"הסמכה %", biColLeft:"עזבו", biColHc:"מצבה ממוצעת", biColRate:"עזיבת מצבה %", biColHrsRate:"עזיבת שעות %", biColSrc:"מקור", biSrcAuto:"אוטומטי מברזל", biSrcMan:"ידני", biNetLine:"מאזן תקופה ({n} חודשים): +{c} הוסמכו · -{l} עזבו = {net} נטו במצבה", biTopT:"אחוז הסמכה בפועל (משוקלל)", biBotHcT:"שיעור עזיבה חודשי — מצבה (%)", biBotHrsT:"שיעור עזיבה חודשי — שעות ברזל (%)", biViewWf:"🌊 גשר בריכת הברזל", biViewTrend:"📈 מגמה חודשית (%)", biUnitHrs:"שעות ברזל", biUnitHc:"מצבה (נציגים)", biWfOpen:"בריכה בפתיחה", biWfJoin:"+ הצטרפו / הוסמכו", biWfUp:"+ עלו בברזל", biWfDown:"− ירדו בברזל", biWfLeft:"− עזבו", biWfClose:"בריכה בסגירה", biWfTitleHrs:"גשר בריכת הברזל — שעות ברזל שבועיות ({a} ← {b})", biWfTitleHc:"גשר בריכת הברזל — מצבת נציגים פעילה ({a} ← {b})", biWfNet:"נטו: {d} ({p})", biWfCertTag:"הסמכה {y}%", biWfAttrTag:"{r}%/חודש", biWfRepsN:"{n} נציגים", biWfRep1:"נציג 1", repBiWf:"גשר בריכת הברזל (Waterfall)", biUndoAttr:"עזיבה חודשית בתחזית: {a}% ← {b}%", biUndoDel:"חודש ידני {ym} הוסר", biUndoBtn:"↶ בטל", biMoExists:"חודש {ym} כבר קיים — ניתן לערוך אותו בטבלה מטה.", biQuotaErr:"אחסון הדפדפן מלא — חלק משבועות כספת הברזל לא נשמרו.", icIvDetH:"אינטרוואל {tm} ({a} ← {b}): {n} נציגים שהשתנו", icIvJump:"לפערי אינטרוואלים ↑", icIvNone:"אין שינוי נציגים בחצי שעה זו.", icWksSum:"{w} שבועות", biWfFrom:"משבוע", biWfTo:"עד שבוע", biDrillT:"שמות ושעות ברזל מאחורי הגשר", biDrillCopy:"📋 העתק פירוט שמות", biDrillCopied:"פירוט השמות והשעות הועתק", biDrillEmpty:"אין בתקופה זו", biDrillMore:"+{n} נוספים", biDrillName:"נציג/ה", biDrillTeam:"צוות", biDrillType:"סוג שינוי", biDrillDelta:"שינוי שעות ברזל", biMoPrompt:"חודש (YYYY-MM), לדוגמה 2026-11:", biBadMo:"יש להזין בפורמט YYYY-MM", icTabDiff:"שינויים משבוע קודם", icTabTrend:"מגמת ברזל ואינטרוואלים לאורך זמן", icTrendMeta:"{w} שבועות שמורים בכספת הברזל ({a} ← {b})", icIvHead:"שינוי באינטרוואלים ({a} ← {b}) — ממוצע נציגים בברזל ליום חול", icTotalHrs:"סה״כ שעות ברזל שבועיות (נציגים פעילים)", icNeed2:"טענו לפחות 2 שבועות שונים של קובץ ברזל כדי לראות מגמה לאורך זמן.", yldRealSubW:"משוקלל: {p} / {n} הוסמכו · {k} קורסים", certSub:"התחילו בקורס: {n} נציגים · הזנת נתוני אמת (מעדכנת את כרטיס ה־KPI ולמידת העבר)", certR1:"עברו מועד א׳", certR2:"עברו מועד ב׳", certR2Hint:"תאריך מועד ב׳ לא קבוע — נספר בסה״כ המוסמכים", certFlAct:"תאריך כניסה בפועל למשמרות (מועד א׳)", certFlCalc:"מחושב לפי ימי קורס: {d}", certReset:"↺ איפוס למתוכנן", certSave:"שמירה", certTotal:"סה״כ הוסמכו: {p} מתוך {n} ({y}%)", certEnter:"✎ הזן אמת", certR1S:"א׳", certR2S:"ב׳", certActTag:"בפועל", cohStPast:"הסתיים", cohStNow:"פעיל", cohStFut:"עתידי", cohToday:"היום", cohNameSite:"קורס ומיקום", cohToFloor:"למשמרות", yldRealTitle:"אחוז הסמכה בפועל", yldPlanTitle:"אחוז הסמכה (מתוכנן)", yldRealSub:"{p} / {n} הוסמכו · {k} קורסים", yldPlanSub:"מתוכנן · לחצו על עמודת הסמכה בקורס עבר להזנת אמת", crsLearnBtn:"📊 החל אחוזי עבר על עתידיים ({s})", crsLearnDone:"עודכנו {n} קורסים עתידיים לפי נתוני ההסמכה בפועל מהעבר.", rcValOvlSite:"⚠ {n} קורסים מקבילים ב{s} (מגבלה: {k} — ניתן לשנות ב־⚙ כללי קורסים)",
   brkSpareTip:"מקומות נוספים על הלוח למי שההפסקה שלו נדחתה (שיחה ארוכה). אחוז מההפסקות של היום, במקומות שעולים הכי פחות שיחות.",
   brkCapNow:"עד {c} בהפסקה בו־זמנית", brkCapWhy:"נבחר אוטומטית: המספר הקטן ביותר ששומר על אחוז המענה של היום.", brkCapLess:"עם {c}: ‎−{p}%‎ במענה היומי.", brkCapLessFit:"עם {c} אין מקום לכולם.", brkCapMore:"עם {c}: רק ‎+{p}%‎.",
   brkAltAuto:"מקסימום אוטומטי", brkLegLd:"עומס שיחות",
@@ -6400,55 +6407,73 @@ function ironChanges(){ const H0=state.settings.ironHist||[], wk=state.iron&&sta
 const IC_KINDS=[["down","#cf5a46"],["del","#a11a1a"],["up","#2f9e66"],["add","#0f6a3f"],["move","#8a63d2"],["new","#3fa9f5"],["gone","#5a6b80"]];
 function renderIronChanges(){
   const card=document.getElementById("wfIronChg"), box=document.getElementById("icBody"), sum=document.getElementById("icSum"); if(!card) return;
-  const C=state.iron?ironChanges():null, vSer=typeof vaultIronSeries==="function"?vaultIronSeries():[];
-  const hasDiff=!!(C&&C.list.length), hasTrend=vSer.length>=2;
+  const C=state.iron?ironChanges():null, vWks=typeof vaultLoad==="function"?Object.keys(vaultLoad().W||{}).sort():[];
+  const hasDiff=!!(C&&C.list.length), hasTrend=vWks.length>=2;
   card.style.display=(hasDiff||hasTrend)?"":"none"; if(!hasDiff&&!hasTrend) return; // silence: nothing changed & <2 vault weeks
   const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"), dS=t("daysShort");
+  const ddmm=ds=>ds&&ds.length>=10?ds.slice(8,10)+"/"+ds.slice(5,7):String(ds||"");
   if(!state._icTab||(state._icTab==="diff"&&!hasDiff)||(state._icTab==="trend"&&!hasTrend)) state._icTab=hasDiff?"diff":"trend";
   const tab=state._icTab;
-  if(hasDiff){
-    const net=C.list.reduce((s,x)=>s+x.dh,0);
-    sum.textContent=t("icSum",{w:isoWeek(C.from),n:C.list.length,h:(net>0?"+":"")+hU(net)});
-  }else{
-    const a=vSer[0], b=vSer[vSer.length-1], dh=b.hours-a.hours;
-    sum.textContent=`${vSer.length}w · ${(dh>0?"+":"")+hU(dh)}`;
-  }
   const tabBar=(hasDiff&&hasTrend)?`<div class="seg icTabs"><button type="button" data-ict="diff" class="${tab==="diff"?"active":""}">${esc(t("icTabDiff"))}</button><button type="button" data-ict="trend" class="${tab==="trend"?"active":""}">${esc(t("icTabTrend"))}</button></div>`:"";
-  let html=tabBar;
   if(tab==="trend"){
-    const a=vSer[0], b=vSer[vSer.length-1], W=680, Hh=170, pL=54, pR=24, pT=22, pB=32;
+    const vSer=vaultIronSeries();
+    const a=vSer[0], b=vSer[vSer.length-1], dhTot=Math.round((b.hours-a.hours)*10)/10;
+    if(!hasDiff) sum.textContent=t("icWksSum",{w:vSer.length})+" · \u2066"+(dhTot>0?"+":"")+hU(dhTot)+"\u2069";
+    else{ const net=C.list.reduce((s,x)=>s+x.dh,0); sum.textContent=t("icSum",{w:isoWeek(C.from),n:C.list.length,h:"\u2066"+(net>0?"+":"")+hU(net)+"\u2069"}); }
+    const W=760, Hh=180, pL=54, pR=24, pT=22, pB=32;
     const vals=vSer.map(x=>x.hours), lo=Math.min(...vals)*0.92, hi=Math.max(...vals)*1.06, span=Math.max(10,hi-lo);
     const X=i=>pL+(vSer.length>1?i*(W-pL-pR)/(vSer.length-1):(W-pL-pR)/2);
     const Y=v=>pT+(1-(v-lo)/span)*(Hh-pT-pB);
     const pts=vSer.map((x,i)=>X(i).toFixed(1)+","+Y(x.hours).toFixed(1)).join(" ");
     const step=Math.max(1,Math.ceil(vSer.length/8));
-    const xTicks=vSer.map((x,i)=>i%step===0||i===vSer.length-1?`<text x="${X(i).toFixed(1)}" y="${Hh-8}" text-anchor="middle" font-size="10" fill="#5a6b80">${fmtDs(x.wk).slice(0,5)}</text>`:"").join("");
-    const yTicks=[lo,lo+span/2,hi].map(v=>`<line x1="${pL}" y1="${Y(v).toFixed(1)}" x2="${W-pR}" y2="${Y(v).toFixed(1)}" stroke="#e6edf5" stroke-width="1"/><text x="${pL-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" font-size="10" fill="#5a6b80">${Math.round(v)}</text>`).join("");
-    const dots=vSer.map((x,i)=>`<g><circle cx="${X(i).toFixed(1)}" cy="${Y(x.hours).toFixed(1)}" r="4" fill="#0f2e54" stroke="#fff" stroke-width="1.5"><title>${esc(fmtDs(x.wk)+" · "+hU(x.hours)+" · "+x.reps+" "+t("uReps"))}</title></circle></g>`).join("");
-    const svg=`<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;max-width:700px;display:block;margin:4px auto;direction:ltr">`
+    const xTicks=vSer.map((x,i)=>i%step===0||i===vSer.length-1?`<text x="${X(i).toFixed(1)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="#5a6b80">${ddmm(x.wk)}</text>`:"").join("");
+    const yTicks=[lo,lo+span/2,hi].map(v=>`<line x1="${pL}" y1="${Y(v).toFixed(1)}" x2="${W-pR}" y2="${Y(v).toFixed(1)}" stroke="#e6edf5" stroke-width="1"/><text x="${pL-6}" y="${(Y(v)+3).toFixed(1)}" text-anchor="end" font-size="11" fill="#5a6b80">${Math.round(v)}</text>`).join("");
+    const dots=vSer.map((x,i)=>`<g><circle cx="${X(i).toFixed(1)}" cy="${Y(x.hours).toFixed(1)}" r="4.2" fill="#0f2e54" stroke="#fff" stroke-width="1.5"><title>${esc(ddmm(x.wk)+" · "+hU(x.hours)+" · "+x.reps+" "+t("uReps"))}</title></circle></g>`).join("");
+    const svg=`<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;max-width:780px;display:block;margin:4px auto;direction:ltr">`
       +`${yTicks}<line x1="${pL}" y1="${Hh-pB}" x2="${W-pR}" y2="${Hh-pB}" stroke="#9fb3c8" stroke-width="1.2"/>`
       +`<polygon points="${W-pR},${Hh-pB} ${W-pR-6},${Hh-pB-3} ${W-pR-6},${Hh-pB+3}" fill="#9fb3c8"/>`
       +`<polyline fill="none" stroke="#1d4f91" stroke-width="2.4" stroke-linejoin="round" points="${pts}"/>${dots}${xTicks}`
-      +`<text x="${pL}" y="13" font-size="11" font-weight="700" fill="#0f2e54">${esc(t("icTotalHrs"))}</text></svg>`;
-    const slots=(typeof TIMES!=="undefined"&&TIMES.length?TIMES:[]).filter(tm=>tm>="08:00"&&tm<"18:00");
-    const ivHtml=slots.length?`<div class="mini" style="font-weight:700;color:var(--navy);margin:10px 0 4px">${esc(t("icIvHead",{a:fmtDs(a.wk).slice(0,5),b:fmtDs(b.wk).slice(0,5)}))}</div><div class="ivDeltaGrid" style="direction:ltr">`
+      +`<text x="${pL}" y="13" font-size="11.5" font-weight="700" fill="#0f2e54">${esc(t("icTotalHrs"))}</text></svg>`;
+    // Dynamic center operating hours via TIMES (honors dayStart/dayEnd for any call center)
+    const slots=(typeof TIMES!=="undefined"&&TIMES.length?TIMES:[]).slice();
+    const selTm=state._icIvSel&&slots.includes(state._icIvSel)?state._icIvSel:null;
+    const ivHtml=slots.length?`<div class="mini" style="font-weight:700;color:var(--navy);margin:6px 0 4px">${esc(t("icIvHead",{a:ddmm(a.wk),b:ddmm(b.wk)}))}</div><div class="ivDeltaGrid" style="direction:ltr">`
       +slots.map(tm=>{ const v0=a.ivAvg[tm]||0, v1=b.ivAvg[tm]||0, d=Math.round((v1-v0)*10)/10;
-        const cls=d<=-0.3?"neg":d>=0.3?"pos":"flat", sg=d>0?"+"+d.toFixed(1):d<0?d.toFixed(1):"0";
-        return `<div class="ivDeltaCell ${cls}" title="${esc(tm+": "+v0.toFixed(1)+" → "+v1.toFixed(1))}"><small>${tm}</small><b>${sg}</b></div>`; }).join("")+`</div>`:"";
+        const cls=(d<=-0.3?"neg":d>=0.3?"pos":"flat")+(selTm===tm?" sel":""), sg=d>0?"+"+d.toFixed(1):d<0?d.toFixed(1):"0";
+        return `<button type="button" class="ivDeltaCell ${cls}" data-iv="${tm}" title="${esc(tm+": "+v0.toFixed(1)+" → "+v1.toFixed(1))}"><small>${tm}</small><b>${sg}</b></button>`; }).join("")+`</div>`:"";
+    // Interactive interval erosion drilldown: click any half-hour slot to see which reps gained/dropped it + jump to #wfIvCard
+    let detHtml="";
+    if(selTm){
+      const V=vaultLoad(), mpA=vaultUnpackWeek(V,a.wk), mpB=vaultUnpackWeek(V,b.wk), chgs=[];
+      const cntDays=o=>{ if(!o) return 0; let n=0; for(let di=0;di<5;di++){ const s=o.days[di]; if(!s) continue;
+        if(s.split("+").some(p=>{ const [x,y]=p.split("-"); return x&&y&&halfHoursBetween(x,y).includes(selTm); })) n++; } return n; };
+      for(const nm of new Set([...mpA.keys(),...mpB.keys()])){
+        const dA=cntDays(mpA.get(nm)), dB=cntDays(mpB.get(nm));
+        if(dA!==dB){ const meta=mpB.get(nm)||mpA.get(nm); chgs.push({nm,tm:meta.team||"—",dA,dB,dd:dB-dA}); }
+      }
+      chgs.sort((x,y)=>x.dd-y.dd);
+      const hasIvCard=!!document.getElementById("wfIvCard")&&document.getElementById("wfIvCard").style.display!=="none";
+      detHtml=`<div class="icIvDet"><div class="icIvDetH"><b>${esc(t("icIvDetH",{tm:selTm,a:ddmm(a.wk),b:ddmm(b.wk),n:chgs.length}))}</b>`
+        +`${hasIvCard?`<button type="button" class="linklike icJumpIv">${esc(t("icIvJump"))}</button>`:""}</div>`
+        +(chgs.length?chgs.slice(0,12).map(x=>`<span class="icD" style="--c:${x.dd<0?"#cf4a3a":"#168a52"}">${esc(x.nm)} <small>(${esc(x.tm)})</small> <bdi dir="ltr"><b>${x.dA}→${x.dB}d</b></bdi></span>`).join(" "):`<span class="mini">${esc(t("icIvNone"))}</span>`)
+        +`</div>`;
+    }
     const st=vaultStats();
-    html+=`<div class="icTrendBox"><div class="mini" style="margin-bottom:6px">${esc(t("icTrendMeta",{w:vSer.length,a:fmtDs(a.wk).slice(0,5),b:fmtDs(b.wk).slice(0,5)}))}</div>${svg}${ivHtml}`
+    box.innerHTML=tabBar+`<div class="icTrendBox"><div class="mini">${esc(t("icTrendMeta",{w:vSer.length,a:ddmm(a.wk),b:ddmm(b.wk)}))}</div>${svg}${ivHtml}${detHtml}`
       +`<div class="biVaultBar"><span>${esc(t("biVaultInfo",{w:st.weeks,n:st.reps,kb:st.kb}))}</span><span class="grow"></span><button type="button" class="btn ghost icVExp">${esc(t("biBackup"))}</button></div></div>`;
-    box.innerHTML=html;
     box.querySelectorAll("[data-ict]").forEach(btn=>btn.addEventListener("click",()=>{ state._icTab=btn.dataset.ict; renderIronChanges(); }));
+    box.querySelectorAll(".ivDeltaCell[data-iv]").forEach(btn=>btn.addEventListener("click",()=>{ state._icIvSel=state._icIvSel===btn.dataset.iv?null:btn.dataset.iv; renderIronChanges(); }));
+    const jmp=box.querySelector(".icJumpIv"); if(jmp) jmp.addEventListener("click",()=>{ const el=document.getElementById("wfIvCard"); if(el){ el.open=true; el.scrollIntoView({behavior:"smooth",block:"start"}); } });
     const eb=box.querySelector(".icVExp"); if(eb) eb.addEventListener("click",vaultExportJson);
     return;
   }
-  const teamOf=x=>(state.rosterMeta.get(x.n)||{}).team||x.t||"—";
+  const teamOf=x=>(state.rosterMeta.get(x.n)||{}).team||x.t||"—", net=C.list.reduce((s,x)=>s+x.dh,0);
+  sum.textContent=t("icSum",{w:isoWeek(C.from),n:C.list.length,h:"\u2066"+(net>0?"+":"")+hU(net)+"\u2069"});
   const sel=state._icSel instanceof Set?state._icSel:(state._icSel=new Set()), cnt={};
   C.list.forEach(x=>x.kinds.forEach(k=>cnt[k]=(cnt[k]||0)+1)); [...sel].forEach(k=>{ if(!cnt[k]) sel.delete(k); });
   const shown=sel.size?C.list.filter(x=>x.kinds.some(k=>sel.has(k))):C.list;
   const col=Object.fromEntries(IC_KINDS);
-  html+=`<div class="legend rdyLeg top rrLeg">${IC_KINDS.filter(([k])=>cnt[k]).map(([k,c])=>`<span><i style="background:${c}"></i>${t("ic_"+k)}</span>`).join("")}</div>`
+  let html=tabBar+`<div class="legend rdyLeg top rrLeg">${IC_KINDS.filter(([k])=>cnt[k]).map(([k,c])=>`<span><i style="background:${c}"></i>${t("ic_"+k)}</span>`).join("")}</div>`
     +`<div class="rrWhyBar">${IC_KINDS.filter(([k])=>cnt[k]).map(([k,c])=>`<button type="button" class="rrWhy${sel.has(k)?" on":""}" data-k="${k}" title="${esc(t("rrWhyTip",{n:cnt[k]}))}"><i style="background:${c}"></i>${t("ic_"+k)} <b>${cnt[k]}</b></button>`).join("")}${sel.size?`<button type="button" class="linklike icAll">${t("rrWhyAll")}</button>`:""}</div>`;
   const spark=tm=>{ const v=C.H.map(h=>Object.entries(h.reps).filter(([n,r])=>((state.rosterMeta.get(n)||{}).team||r.t||"—")===tm).reduce((s,[,r])=>s+icWeek(r),0));
     if(v.length<2) return ""; const lo=Math.min(...v), hi=Math.max(...v), W=90, Hh=20, X=i=>4+i*(W-8)/(v.length-1), Y=x=>hi>lo?Hh-3-(x-lo)/(hi-lo)*(Hh-6):Hh/2;
@@ -6459,8 +6484,8 @@ function renderIronChanges(){
   const byTeam=new Map(); shown.forEach(x=>{ const tm=teamOf(x); if(!byTeam.has(tm)) byTeam.set(tm,[]); byTeam.get(tm).push(x); });
   const teams=[...byTeam.entries()].sort((a,b)=>a[1].reduce((s,x)=>s+x.dh,0)-b[1].reduce((s,x)=>s+x.dh,0));
   html+=teams.map(([tm,xs])=>{ const th=xs.reduce((s,x)=>s+x.dh,0);
-    return `<div class="icTeam"><div class="icTH"><b>${esc(tm)}</b><span class="mini">${t("icTeamN",{n:xs.length})} · <b class="${th<0?"neg":""}">${hU(th,th>0)}</b></span>${spark(tm)}<span class="grow"></span><button type="button" class="linklike icMsg" data-tm="${esc(tm)}">${t("icTlBtn")}</button></div>`
-      +xs.sort((a,b)=>a.dh-b.dh).map(x=>`<div class="icRow"><span class="icN">${esc(x.n)}</span>${x.days.length?x.days.map(dayChip).join(""):`<span class="icD" style="--c:${col[x.kinds[0]]}">${t("ic_"+x.kinds[0])} · <b>${hU(x.dh,x.dh>0)}</b></span>`}</div>`).join("")+`</div>`; }).join("");
+    return `<div class="icTeam"><div class="icTH"><b>${esc(tm)}</b><span class="mini">${t("icTeamN",{n:xs.length})} · <b class="${th<0?"neg":""}"><bdi dir="ltr">${hU(th,th>0)}</bdi></b></span>${spark(tm)}<span class="grow"></span><button type="button" class="linklike icMsg" data-tm="${esc(tm)}">${t("icTlBtn")}</button></div>`
+      +xs.sort((a,b)=>a.dh-b.dh).map(x=>`<div class="icRow"><span class="icN">${esc(x.n)}</span>${x.days.length?x.days.map(dayChip).join(""):`<span class="icD" style="--c:${col[x.kinds[0]]}">${t("ic_"+x.kinds[0])} · <b><bdi dir="ltr">${hU(x.dh,x.dh>0)}</bdi></b></span>`}</div>`).join("")+`</div>`; }).join("");
   box.innerHTML=html;
   box.querySelectorAll("[data-ict]").forEach(btn=>btn.addEventListener("click",()=>{ state._icTab=btn.dataset.ict; renderIronChanges(); }));
   box.querySelectorAll(".rrWhy").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.k; if(sel.has(k)) sel.delete(k); else sel.add(k); renderIronChanges(); }));
@@ -6474,32 +6499,85 @@ function renderIronChanges(){
    Stores up to 104 weekly Iron snapshots (rep names + team/skill/site + exact 6-day shift patterns)
    using dictionary-encoded integer tuples (~30-50 KB total). Lives in dedicated PERSIST_VAULT
    (NEVER wiped on Workspace Reset), mirrored to IndexedDB + synced into wfm-config.js. */
-const PERSIST_VAULT=typeof wfmKey==="function"?wfmKey("Vault"):"wfmSimVault";
+function vaultKey(){ return typeof wfmKey==="function"?wfmKey("Vault"):"wfmSimVault"; }
+const PERSIST_VAULT=vaultKey();
 const VAULT_MAX_WKS=104;
-let _vaultCache=null;
-function vaultEmpty(){ return {v:1,N:[],T:[""],K:[""],S:[""],P:[""],W:{},attrManual:{}}; }
+const VAULT_WK_RE=/^\d{4}-\d{2}-\d{2}$/, VAULT_YM_RE=/^\d{4}-\d{2}$/;
+let _vaultCache=null, _vaultCacheKey=null, _vaultStatsCache=null;
+if(typeof window!=="undefined") window.addEventListener("storage",e=>{ if(!e||e.key===vaultKey()){ _vaultCache=null; _vaultCacheKey=null; _vaultStatsCache=null; } });
+function vaultEmpty(){ return {v:1,N:[],T:[""],K:[""],S:[""],P:[""],W:{},attrManual:{},delManual:{}}; }
 function vaultIntern(arr,val){ const s=String(val||"").trim(), i=arr.indexOf(s); if(i>=0) return i; arr.push(s); return arr.length-1; }
 function vaultNormalize(raw){
-  if(!raw||typeof raw!=="object"||!raw.W||typeof raw.W!=="object") return vaultEmpty();
-  return {
-    v:1,
-    N:Array.isArray(raw.N)?raw.N.slice():[],
-    T:Array.isArray(raw.T)&&raw.T.length?raw.T.slice():[""],
-    K:Array.isArray(raw.K)&&raw.K.length?raw.K.slice():[""],
-    S:Array.isArray(raw.S)&&raw.S.length?raw.S.slice():[""],
-    P:Array.isArray(raw.P)&&raw.P.length?raw.P.slice():[""],
-    W:{...raw.W},
-    attrManual:raw.attrManual&&typeof raw.attrManual==="object"?JSON.parse(JSON.stringify(raw.attrManual)):{}
-  };
+  if(!raw||typeof raw!=="object"||!raw.W||typeof raw.W!=="object"||Array.isArray(raw.W)) return vaultEmpty();
+  const strArr=(a,def)=>Array.isArray(a)&&a.length?a.map(x=>typeof x==="string"?x:""):def;
+  const N=Array.isArray(raw.N)?raw.N.map(x=>typeof x==="string"?x:""):[];
+  const T=strArr(raw.T,[""]), K=strArr(raw.K,[""]), S=strArr(raw.S,[""]), P=strArr(raw.P,[""]);
+  const W={}, attrManual={}, delManual={};
+  for(const wk of Object.keys(raw.W)){
+    if(!VAULT_WK_RE.test(wk)) continue;
+    const rows=raw.W[wk]; if(!Array.isArray(rows)) continue;
+    const clean=[];
+    for(const r of rows){
+      if(!Array.isArray(r)||r.length<10) continue;
+      const ni=r[0]|0; if(ni<0||ni>=N.length||!N[ni]) continue;
+      const clamp=(v,lim)=>{ const q=v|0; return q>=0&&q<lim?q:0; };
+      clean.push([ni,clamp(r[1],T.length),clamp(r[2],K.length),clamp(r[3],S.length),
+        clamp(r[4],P.length),clamp(r[5],P.length),clamp(r[6],P.length),clamp(r[7],P.length),clamp(r[8],P.length),clamp(r[9],P.length)]);
+    }
+    if(clean.length) W[wk]=clean;
+  }
+  if(raw.attrManual&&typeof raw.attrManual==="object"&&!Array.isArray(raw.attrManual)){
+    for(const ym of Object.keys(raw.attrManual)){
+      if(!VAULT_YM_RE.test(ym)) continue;
+      const m=raw.attrManual[ym]; if(!m||typeof m!=="object") continue;
+      const o={};
+      if(m.left!=null&&m.left!==""&&Number.isFinite(+m.left)) o.left=Math.max(0,+m.left);
+      if(m.hc!=null&&m.hc!==""&&Number.isFinite(+m.hc)) o.hc=Math.max(1,+m.hc);
+      if(m.hrsPct!=null&&m.hrsPct!==""&&Number.isFinite(+m.hrsPct)) o.hrsPct=Math.max(0,Math.min(100,+m.hrsPct));
+      if(Object.keys(o).length) attrManual[ym]=o;
+    }
+  }
+  if(raw.delManual&&typeof raw.delManual==="object"&&!Array.isArray(raw.delManual)){
+    for(const ym of Object.keys(raw.delManual)) if(VAULT_YM_RE.test(ym)&&raw.delManual[ym]) delManual[ym]=1;
+  }
+  return {v:1,N,T,K,S,P,W,attrManual,delManual};
 }
-function vaultPrune(V){
-  const wks=Object.keys(V.W).sort();
-  while(wks.length>VAULT_MAX_WKS){ const old=wks.shift(); delete V.W[old]; }
+function vaultCompact(V){
+  // Dictionary GC: rebuild N/T/K/S/P from live V.W rows so pruned/overwritten weeks never leak orphaned strings
+  const nN=[], nT=[""], nK=[""], nS=[""], nP=[""], nW={};
+  const mapI=(arr,val)=>vaultIntern(arr,val);
+  for(const wk of Object.keys(V.W).sort()){
+    if(!VAULT_WK_RE.test(wk)) continue;
+    const rows=[];
+    for(const r of (V.W[wk]||[])){
+      if(!Array.isArray(r)||r.length<10||!V.N[r[0]]) continue;
+      rows.push([mapI(nN,V.N[r[0]]),mapI(nT,V.T[r[1]]||""),mapI(nK,V.K[r[2]]||""),mapI(nS,V.S[r[3]]||""),
+        mapI(nP,V.P[r[4]]||""),mapI(nP,V.P[r[5]]||""),mapI(nP,V.P[r[6]]||""),
+        mapI(nP,V.P[r[7]]||""),mapI(nP,V.P[r[8]]||""),mapI(nP,V.P[r[9]]||"")]);
+    }
+    if(rows.length){ rows.sort((a,b)=>a[0]-b[0]); nW[wk]=rows; }
+  }
+  V.N=nN; V.T=nT; V.K=nK; V.S=nS; V.P=nP; V.W=nW;
+  return V;
+}
+function vaultPrune(V,maxW){
+  const cap=maxW||VAULT_MAX_WKS, wks=Object.keys(V.W).sort(); let pruned=false;
+  while(wks.length>cap){ const old=wks.shift(); delete V.W[old]; pruned=true; }
+  if(pruned||V.N.length>1500) vaultCompact(V);
   return V;
 }
 function vaultSave(V){
-  vaultPrune(V); _vaultCache=V;
-  try{ localStorage.setItem(PERSIST_VAULT,JSON.stringify(V)); }catch(e){}
+  vaultPrune(V); const key=vaultKey(); _vaultCache=V; _vaultCacheKey=key; _vaultStatsCache=null;
+  let saved=false;
+  const tryPut=()=>{ const str=JSON.stringify(V); localStorage.setItem(key,str); _vaultStatsCache={bytes:str.length}; saved=true; };
+  try{ tryPut(); }catch(e){
+    // Quota recovery (Rule 41): drop oldest weeks down to 12 and retry before surfacing error
+    for(const lim of [52,26,12]){
+      if(saved) break;
+      try{ vaultPrune(V,lim); tryPut(); }catch(_){}
+    }
+    if(!saved&&typeof showToast==="function") showToast("⚠ "+t("biQuotaErr"),false);
+  }
   if(typeof fdSet==="function") try{ fdSet("ironVault",V).catch(()=>{}); }catch(e){}
 }
 function vaultSeedFromIronHist(V){
@@ -6507,7 +6585,7 @@ function vaultSeedFromIronHist(V){
   if(!H.length||Object.keys(V.W).length) return false;
   let added=false;
   for(const h of H){
-    const wk=h.wk||sundayOf(h.at||iso(new Date())); if(!wk||!h.reps) continue;
+    const wk=h.wk||sundayOf(h.at||iso(new Date())); if(!wk||!VAULT_WK_RE.test(wk)||!h.reps) continue;
     const rows=[];
     for(const [nm,r] of Object.entries(h.reps)){
       if(!nm) continue;
@@ -6522,17 +6600,19 @@ function vaultSeedFromIronHist(V){
   return added;
 }
 function vaultLoad(){
-  if(_vaultCache) return _vaultCache;
+  const key=vaultKey();
+  if(_vaultCache&&_vaultCacheKey===key) return _vaultCache;
   let V=null;
-  try{ const raw=JSON.parse(localStorage.getItem(PERSIST_VAULT)||"null"); if(raw&&raw.W) V=vaultNormalize(raw); }catch(e){}
+  try{ const raw=JSON.parse(localStorage.getItem(key)||"null"); if(raw&&raw.W) V=vaultNormalize(raw); }catch(e){}
   if(!V) V=vaultEmpty();
   if(!Object.keys(V.W).length&&vaultSeedFromIronHist(V)) vaultSave(V);
-  _vaultCache=V;
+  _vaultCache=V; _vaultCacheKey=key;
   return V;
 }
 function vaultRecord(wk){
   if(!state.iron||!state.iron.emps||!state.iron.emps.size) return;
   wk=wk||state.iron.wk||sundayOf(iso(new Date()));
+  if(!VAULT_WK_RE.test(wk)) return;
   const V=vaultLoad(), rows=[];
   for(const [nm,e] of state.iron.emps){
     if(!nm) continue;
@@ -6563,20 +6643,23 @@ function vaultRecord(wk){
 }
 function vaultUnpackWeek(V,wk){
   const rows=V&&V.W&&V.W[wk]; const out=new Map(); if(!Array.isArray(rows)) return out;
+  const friK=1/Math.max(1,+((state.settings&&state.settings.friEvery)||1)); // aligns Friday Iron hours with ironWeekH rotation
   for(const r of rows){
+    if(!Array.isArray(r)||r.length<10) continue;
     const nm=V.N[r[0]]; if(!nm) continue;
     const days=[V.P[r[4]]||"",V.P[r[5]]||"",V.P[r[6]]||"",V.P[r[7]]||"",V.P[r[8]]||"",V.P[r[9]]||""];
-    let h=0; for(let di=0;di<6;di++) if(days[di]) h+=icHrs(days[di]);
+    let h=0; for(let di=0;di<6;di++) if(days[di]) h+=icHrs(days[di])*(di===5?friK:1);
     if(!(h>0)) continue;
     out.set(nm,{name:nm,team:V.T[r[1]]||"",skill:V.K[r[2]]||"",site:V.S[r[3]]||"",days,h:Math.round(h*100)/100});
   }
   return out;
 }
-function vaultMergeRaw(raw){
-  if(!raw||typeof raw!=="object"||!raw.W) return 0;
-  const src=vaultNormalize(raw), dst=vaultLoad(); let added=0;
+function vaultMergeRaw(raw,opts){
+  if(!raw||typeof raw!=="object"||!raw.W||typeof raw.W!=="object"||Array.isArray(raw.W)) return {weeks:0,manual:0};
+  const src=vaultNormalize(raw), dst=vaultLoad(), respectDel=!!(opts&&opts.respectDel);
+  let addedW=0, addedM=0;
   for(const wk of Object.keys(src.W).sort()){
-    if(dst.W[wk]) continue;
+    if(!VAULT_WK_RE.test(wk)||dst.W[wk]) continue;
     const mp=vaultUnpackWeek(src,wk); if(!mp.size) continue;
     const rows=[];
     for(const [nm,o] of mp){
@@ -6584,79 +6667,115 @@ function vaultMergeRaw(raw){
         vaultIntern(dst.P,o.days[0]),vaultIntern(dst.P,o.days[1]),vaultIntern(dst.P,o.days[2]),
         vaultIntern(dst.P,o.days[3]),vaultIntern(dst.P,o.days[4]),vaultIntern(dst.P,o.days[5])]);
     }
-    rows.sort((a,b)=>a[0]-b[0]); dst.W[wk]=rows; added++;
+    rows.sort((a,b)=>a[0]-b[0]); dst.W[wk]=rows; addedW++;
   }
-  if(src.attrManual) for(const [ym,m] of Object.entries(src.attrManual)) if(!dst.attrManual[ym]){ dst.attrManual[ym]={...m}; added++; }
-  if(added) vaultSave(dst);
-  return added;
+  if(src.attrManual) for(const [ym,m] of Object.entries(src.attrManual)){
+    if(!VAULT_YM_RE.test(ym)||dst.attrManual[ym]) continue;
+    if(respectDel&&dst.delManual&&dst.delManual[ym]) continue;
+    dst.attrManual[ym]={...m}; addedM++;
+  }
+  if(addedW||addedM) vaultSave(dst);
+  return {weeks:addedW,manual:addedM};
 }
 async function vaultSyncFromIdb(){
   if(typeof fdGet!=="function") return;
   try{
     const idb=await fdGet("ironVault");
-    if(idb&&idb.W){ const n=vaultMergeRaw(idb); if(n&&typeof renderAll==="function") renderAll(); }
+    if(idb&&idb.W){ const res=vaultMergeRaw(idb,{respectDel:true}); if((res.weeks||res.manual)&&typeof renderAll==="function") renderAll(); }
     else{ const V=vaultLoad(); if(Object.keys(V.W).length||Object.keys(V.attrManual||{}).length) fdSet("ironVault",V).catch(()=>{}); }
   }catch(e){}
 }
 function vaultStats(){
-  const V=vaultLoad(), wks=Object.keys(V.W).sort(), reps=new Set();
-  for(const wk of wks) for(const r of (V.W[wk]||[])) if(V.N[r[0]]) reps.add(V.N[r[0]]);
-  const bytes=JSON.stringify(V).length;
+  const V=vaultLoad(), wks=Object.keys(V.W).filter(w=>VAULT_WK_RE.test(w)).sort(), reps=new Set();
+  for(const wk of wks) for(const r of (V.W[wk]||[])) if(Array.isArray(r)&&V.N[r[0]]) reps.add(V.N[r[0]]);
+  const bytes=_vaultStatsCache?_vaultStatsCache.bytes:(_vaultStatsCache={bytes:JSON.stringify(V).length}).bytes;
   return {weeks:wks.length,reps:reps.size,kb:Math.max(1,Math.round(bytes/102.4)/10),wks};
 }
 function vaultIronSeries(){
-  const V=vaultLoad(), wks=Object.keys(V.W).sort(), out=[];
+  const V=vaultLoad(), wks=Object.keys(V.W).filter(w=>VAULT_WK_RE.test(w)).sort(), out=[];
   for(const wk of wks){
-    const mp=vaultUnpackWeek(V,wk); let hours=0; const ivSum={};
+    const mp=vaultUnpackWeek(V,wk); let hours=0; const ivSum={}, dayActive=[0,0,0,0,0];
     for(const o of mp.values()){
       hours+=o.h;
       for(let di=0;di<5;di++){ // Sun-Thu weekday profile
         const str=o.days[di]; if(!str) continue;
+        dayActive[di]=1;
         for(const p of str.split("+")){ const [a,b]=p.split("-"); if(!a||!b) continue;
           for(const tm of halfHoursBetween(a,b)) ivSum[tm]=(ivSum[tm]||0)+1; }
       }
     }
-    const ivAvg={}; for(const k in ivSum) ivAvg[k]=Math.round(ivSum[k]/5*10)/10;
+    const wdN=Math.max(1,dayActive.reduce((a,b)=>a+b,0));
+    const ivAvg={}; for(const k in ivSum) ivAvg[k]=Math.round(ivSum[k]/wdN*10)/10;
     out.push({wk,reps:mp.size,hours:Math.round(hours*10)/10,ivAvg});
   }
   return out;
 }
+/* Time-span-normalized monthly attrition (prorates multi-week gaps across overlapped calendar months & normalizes to per-month rate) */
 function vaultMonthlyAttrition(){
-  const V=vaultLoad(), wks=Object.keys(V.W).sort(), auto=new Map();
+  const V=vaultLoad(), wks=Object.keys(V.W).filter(w=>VAULT_WK_RE.test(w)).sort(), auto=new Map();
   for(let i=1;i<wks.length;i++){
     const A=vaultUnpackWeek(V,wks[i-1]), B=vaultUnpackWeek(V,wks[i]);
-    const ym=wks[i].slice(0,7);
-    const cur=auto.get(ym)||{leftNames:new Set(),leftHrs:0,hcSum:0,hrsSum:0,n:0};
-    let hA=0, hB=0; for(const o of A.values()) hA+=o.h; for(const o of B.values()) hB+=o.h;
-    cur.hcSum+=(A.size+B.size)/2; cur.hrsSum+=(hA+hB)/2; cur.n++;
-    for(const [nm,o] of A){ if(!B.has(nm)&&!cur.leftNames.has(nm)){ cur.leftNames.add(nm); cur.leftHrs+=o.h; } }
-    auto.set(ym,cur);
+    const tA=fromISO(wks[i-1]), tB=fromISO(wks[i]);
+    const spanD=Math.max(7,Math.round((tB-tA)/86400000));
+    if(!Number.isFinite(spanD)) continue;
+    let hA=0, hB=0, leftN=0, leftH=0;
+    for(const o of A.values()) hA+=o.h;
+    for(const o of B.values()) hB+=o.h;
+    for(const [nm,o] of A) if(!B.has(nm)){ leftN++; leftH+=o.h; }
+    const avgHc=(A.size+B.size)/2, avgHrs=(hA+hB)/2;
+    // Prorate transition days across each calendar month spanned between wks[i-1] and wks[i]
+    const moDays=new Map();
+    for(let k=1;k<=spanD;k++){ const ym=addDays(wks[i-1],k).slice(0,7); moDays.set(ym,(moDays.get(ym)||0)+1); }
+    for(const [ym,d] of moDays){
+      const w=d/spanD, moFrac=d/30.4375;
+      const cur=auto.get(ym)||{left:0,leftHrs:0,hcW:0,hrsW:0,moSpan:0};
+      cur.left+=leftN*w; cur.leftHrs+=leftH*w; cur.hcW+=avgHc*moFrac; cur.hrsW+=avgHrs*moFrac; cur.moSpan+=moFrac;
+      auto.set(ym,cur);
+    }
   }
   const out=new Map();
   for(const [ym,c] of auto){
-    const avgHc=c.n>0?Math.round(c.hcSum/c.n*10)/10:0, avgHrs=c.n>0?Math.round(c.hrsSum/c.n*10)/10:0;
-    const left=c.leftNames.size, hcPct=avgHc>0?Math.round(left/avgHc*1000)/10:0;
-    const hrsPct=avgHrs>0?Math.round(c.leftHrs/avgHrs*1000)/10:0;
-    out.set(ym,{ym,left,avgHc,hcPct,leftHrs:Math.round(c.leftHrs*10)/10,avgHrs,hrsPct,src:"auto"});
+    const span=Math.max(0.2,c.moSpan);
+    const avgHc=Math.round((c.hcW/span)*10)/10, avgHrs=Math.round((c.hrsW/span)*10)/10;
+    const left=Math.round(c.left*10)/10, leftHrs=Math.round(c.leftHrs*10)/10;
+    const hcPct=c.hcW>0?Math.round((c.left/c.hcW)*1000)/10:0;
+    const hrsPct=c.hrsW>0?Math.round((c.leftHrs/c.hrsW)*1000)/10:0;
+    out.set(ym,{ym,left,avgHc,hcPct,leftHrs,avgHrs,hrsPct,moSpan:span,src:"auto"});
   }
   for(const [ym,m] of Object.entries(V.attrManual||{})){
-    const prev=out.get(ym)||{};
-    const left=m.left!=null&&m.left!==""?Math.max(0,+m.left):prev.left||0;
-    const avgHc=m.hc!=null&&m.hc!==""?Math.max(1,+m.hc):(prev.avgHc||Math.max(1,+state.settings.headcount||60));
+    if(!VAULT_YM_RE.test(ym)) continue;
+    const prev=out.get(ym)||null;
+    const hasL=m.left!=null&&m.left!==""&&Number.isFinite(+m.left);
+    const hasH=m.hc!=null&&m.hc!==""&&Number.isFinite(+m.hc);
+    const hasHP=m.hrsPct!=null&&m.hrsPct!==""&&Number.isFinite(+m.hrsPct);
+    const left=hasL?Math.max(0,+m.left):(prev?prev.left:0);
+    const avgHc=hasH?Math.max(1,+m.hc):(prev&&prev.avgHc>0?prev.avgHc:Math.max(1,+state.settings.headcount||60));
     const hcPct=avgHc>0?Math.round(left/avgHc*1000)/10:0;
-    const hrsPct=m.hrsPct!=null&&m.hrsPct!==""?Math.max(0,+m.hrsPct):(prev.hrsPct!=null?prev.hrsPct:hcPct);
-    out.set(ym,{ym,left,avgHc,hcPct,leftHrs:prev.leftHrs||0,avgHrs:prev.avgHrs||0,hrsPct,src:"manual"});
+    let hrsPct=hcPct;
+    if(hasHP) hrsPct=Math.max(0,Math.min(100,+m.hrsPct));
+    else if(prev&&prev.hcPct>0&&prev.hrsPct>0) hrsPct=Math.round(hcPct*(prev.hrsPct/prev.hcPct)*10)/10; // rescale proportionally when left edited
+    out.set(ym,{ym,left,avgHc,hcPct,leftHrs:prev?prev.leftHrs:0,avgHrs:prev?prev.avgHrs:0,hrsPct,moSpan:1,src:"manual"});
   }
   return out;
 }
 function vaultSetManual(ym,patch){
-  if(!/^\d{4}-\d{2}$/.test(ym)) return false;
-  const V=vaultLoad(); V.attrManual=V.attrManual||{};
-  V.attrManual[ym]={...(V.attrManual[ym]||{}),...patch};
+  if(!VAULT_YM_RE.test(ym)) return false;
+  const V=vaultLoad(); V.attrManual=V.attrManual||{}; V.delManual=V.delManual||{};
+  delete V.delManual[ym];
+  const prev=V.attrManual[ym]||{}, next={...prev};
+  if("left" in patch&&patch.left!=null&&Number.isFinite(+patch.left)) next.left=Math.max(0,+patch.left);
+  if("hc" in patch&&patch.hc!=null&&Number.isFinite(+patch.hc)) next.hc=Math.max(1,+patch.hc);
+  if("hrsPct" in patch){ if(patch.hrsPct!=null&&Number.isFinite(+patch.hrsPct)) next.hrsPct=Math.max(0,Math.min(100,+patch.hrsPct)); else delete next.hrsPct; }
+  V.attrManual[ym]=next;
   vaultSave(V); return true;
 }
 function vaultDelManual(ym){
-  const V=vaultLoad(); if(V.attrManual&&ym in V.attrManual){ delete V.attrManual[ym]; vaultSave(V); }
+  const V=vaultLoad(); if(V.attrManual&&ym in V.attrManual){
+    const prev={...V.attrManual[ym]}; delete V.attrManual[ym];
+    V.delManual=V.delManual||{}; V.delManual[ym]=1;
+    vaultSave(V); return prev;
+  }
+  return null;
 }
 function vaultExportJson(){
   const V=vaultLoad();
@@ -6665,17 +6784,19 @@ function vaultExportJson(){
 function vaultImportJson(txt){
   try{
     const obj=JSON.parse(txt), raw=obj&&obj.vault?obj.vault:obj;
-    if(!raw||!raw.W) return -1;
-    const n=vaultMergeRaw(raw);
-    return n;
+    if(!raw||typeof raw!=="object"||!raw.W||typeof raw.W!=="object"||Array.isArray(raw.W)) return -1;
+    const res=vaultMergeRaw(raw,{respectDel:false});
+    return res.weeks+res.manual;
   }catch(e){ return -1; }
 }
 /* 🌊 McKinsey Iron Pool Waterfall Bridge — exact rep-level pool accounting (hours or headcount) */
 function vaultWaterfall(unit,fromWk,toWk){
   unit=unit==="hc"?"hc":"hrs";
-  const V=vaultLoad(), wks=Object.keys(V.W).sort();
+  const V=vaultLoad(), wks=Object.keys(V.W).filter(w=>VAULT_WK_RE.test(w)).sort();
+  const repLbl=n=>n===1?t("biWfRep1"):t("biWfRepsN",{n});
   if(wks.length>=2){
-    const wkA=fromWk&&V.W[fromWk]?fromWk:wks[0];
+    let wkA=fromWk&&V.W[fromWk]?fromWk:wks[0];
+    if(wkA===wks[wks.length-1]) wkA=wks[wks.length-2];
     let wkB=toWk&&V.W[toWk]?toWk:wks[wks.length-1];
     if(wkB<=wkA) wkB=wks[wks.length-1];
     const A=vaultUnpackWeek(V,wkA), B=vaultUnpackWeek(V,wkB);
@@ -6700,26 +6821,34 @@ function vaultWaterfall(unit,fromWk,toWk){
     const sum=arr=>Math.round(arr.reduce((s,x)=>s+x.dh,0)*10)/10;
     const jH=sum(joined), uH=sum(up), dH=sum(down), lH=sum(left);
     openH=Math.round(openH*10)/10; closeH=Math.round(closeH*10)/10;
-    const spanDays=Math.max(7,Math.round((fromISO(wkB)-fromISO(wkA))/86400000));
-    const spanMo=Math.max(0.25,spanDays/30.4375);
-    const avgPool=unit==="hrs"?(openH+closeH)/2:(openN+closeN)/2;
-    const lossAbs=unit==="hrs"?Math.abs(lH):left.length;
-    const attrMoPct=avgPool>0?Math.round((lossAbs/avgPool/spanMo)*1000)/10:0;
+    // Step-by-step gross departures across all intermediate snapshots in [wkA..wkB] (captures intra-period churn)
+    const winWks=wks.filter(w=>w>=wkA&&w<=wkB);
+    let grossLeftN=0, grossLeftH=0, poolHcMo=0, poolHrsMo=0;
+    for(let i=1;i<winWks.length;i++){
+      const w0=vaultUnpackWeek(V,winWks[i-1]), w1=vaultUnpackWeek(V,winWks[i]);
+      const rawD=Math.round((fromISO(winWks[i])-fromISO(winWks[i-1]))/86400000);
+      if(!Number.isFinite(rawD)) continue;
+      const d=Math.max(7,rawD), mo=d/30.4375;
+      let s0=0, s1=0; for(const o of w0.values()) s0+=o.h; for(const o of w1.values()) s1+=o.h;
+      poolHcMo+=((w0.size+w1.size)/2)*mo; poolHrsMo+=((s0+s1)/2)*mo;
+      for(const [nm,o] of w0) if(!w1.has(nm)){ grossLeftN++; grossLeftH+=o.h; }
+    }
+    const attrMoPct=unit==="hrs"?(poolHrsMo>0?Math.round(grossLeftH/poolHrsMo*1000)/10:0):(poolHcMo>0?Math.round(grossLeftN/poolHcMo*1000)/10:0);
+    // Strict post-opening certification window (wkA, addDays(wkB,6)] — never attributes unrelated old cohorts
     const ys=typeof learnedYieldStats==="function"?learnedYieldStats():null;
-    const inWin=ys?ys.list.filter(x=>x.floor>=wkA&&x.floor<=addDays(wkB,6)):[];
+    const inWin=ys?ys.list.filter(x=>x.floor>wkA&&x.floor<=addDays(wkB,6)):[];
     let certPct=null;
     if(inWin.length){ const tp=inWin.reduce((s,x)=>s+x.passed,0), ts=inWin.reduce((s,x)=>s+x.started,0); if(ts>0) certPct=Math.round(tp/ts*100); }
-    else if(ys&&ys.overall) certPct=ys.overall.pct;
     const open=unit==="hrs"?openH:openN, close=unit==="hrs"?closeH:closeN;
     const net=Math.round((close-open)*10)/10, netPct=open>0?Math.round((net/open)*1000)/10:0;
     const bars=unit==="hrs"
       ?[
-        {k:"open",label:t("biWfOpen"),val:openH,sub:t("biWfRepsN",{n:openN}),type:"total",color:"#0f2e54"},
-        {k:"join",label:t("biWfJoin"),val:jH,sub:t("biWfRepsN",{n:joined.length})+(certPct!=null?" · "+t("biWfCertTag",{y:certPct}):""),type:"pos",color:"#168a52"},
-        {k:"up",label:t("biWfUp"),val:uH,sub:up.length?t("biWfRepsN",{n:up.length}):"",type:"pos",color:"#2a9d8f"},
-        {k:"down",label:t("biWfDown"),val:dH,sub:down.length?t("biWfRepsN",{n:down.length}):"",type:"neg",color:"#d97706"},
-        {k:"left",label:t("biWfLeft"),val:lH,sub:t("biWfRepsN",{n:left.length})+(attrMoPct>0?" · "+t("biWfAttrTag",{r:attrMoPct}):""),type:"neg",color:"#cf4a3a"},
-        {k:"close",label:t("biWfClose"),val:closeH,sub:t("biWfRepsN",{n:closeN}),type:"total",color:"#1d4f91"}
+        {k:"open",label:t("biWfOpen"),val:openH,sub:repLbl(openN),type:"total",color:"#0f2e54"},
+        {k:"join",label:t("biWfJoin"),val:jH,sub:repLbl(joined.length)+(certPct!=null?" · "+t("biWfCertTag",{y:certPct}):""),type:"pos",color:"#168a52"},
+        {k:"up",label:t("biWfUp"),val:uH,sub:up.length?repLbl(up.length):"",type:"pos",color:"#2a9d8f"},
+        {k:"down",label:t("biWfDown"),val:dH,sub:down.length?repLbl(down.length):"",type:"neg",color:"#d97706"},
+        {k:"left",label:t("biWfLeft"),val:lH,sub:repLbl(left.length)+(attrMoPct>0?" · "+t("biWfAttrTag",{r:attrMoPct}):""),type:"neg",color:"#cf4a3a"},
+        {k:"close",label:t("biWfClose"),val:closeH,sub:repLbl(closeN),type:"total",color:"#1d4f91"}
       ]
       :[
         {k:"open",label:t("biWfOpen"),val:openN,sub:hU(openH),type:"total",color:"#0f2e54"},
@@ -6729,11 +6858,12 @@ function vaultWaterfall(unit,fromWk,toWk){
       ];
     return {source:"vault",unit,wkA,wkB,wks,open,close,net,netPct,certPct,attrMoPct,bars,joined,up,down,left};
   }
-  // Fallback when Vault has < 2 weeks: construct Headcount Pool Waterfall from monthly actual cert + manual attrition
+  // Fallback when Vault has < 2 weeks: construct balanced Headcount Pool Waterfall from monthly actual cert + manual attrition
   const bi=rcBiData(); if(!bi.months.length) return null;
-  const totCert=bi.months.reduce((s,m)=>s+(m.passed||0),0), totLeft=bi.months.reduce((s,m)=>s+(m.left||0),0);
+  const totCert=Math.round(bi.months.reduce((s,m)=>s+(m.passed||0),0)), totLeft=Math.round(bi.months.reduce((s,m)=>s+(m.left||0),0));
   if(!totCert&&!totLeft) return null;
-  const closeN=Math.max(1,Math.round(+state.settings.headcount||60)), openN=Math.max(0,closeN-totCert+totLeft);
+  const shHc=typeof scopeHc==="function"&&scopeHc().hc>0?Math.round(scopeHc().hc):Math.max(1,Math.round(+state.settings.headcount||60));
+  const openN=Math.max(1,shHc-totCert+totLeft), closeN=openN+totCert-totLeft; // exact conservation: open + cert - left === close
   const net=closeN-openN, netPct=openN>0?Math.round(net/openN*1000)/10:0;
   const aM=bi.months[0].ym, bM=bi.months[bi.months.length-1].ym;
   const bars=[
@@ -6748,7 +6878,7 @@ function rcBiData(){
   const attrMap=vaultMonthlyAttrition(), certMap=new Map();
   const ys=typeof learnedYieldStats==="function"?learnedYieldStats():{list:[],overall:null};
   for(const x of ys.list){
-    const ym=(x.floor||x.start||"").slice(0,7); if(!/^\d{4}-\d{2}$/.test(ym)) continue;
+    const ym=(x.floor||x.start||"").slice(0,7); if(!VAULT_YM_RE.test(ym)) continue;
     const o=certMap.get(ym)||{passed:0,started:0,courses:0};
     o.passed+=x.passed; o.started+=x.started; o.courses++; certMap.set(ym,o);
   }
@@ -6756,40 +6886,47 @@ function rcBiData(){
   const months=keys.map(ym=>{
     const a=attrMap.get(ym)||null, c=certMap.get(ym)||null;
     const yld=c&&c.started>0?Math.round(c.passed/c.started*100):null;
-    return {ym,passed:c?c.passed:null,started:c?c.started:null,yld,left:a?a.left:null,avgHc:a?a.avgHc:null,hcPct:a?a.hcPct:null,hrsPct:a?a.hrsPct:null,src:a?a.src:null};
+    return {ym,passed:c?c.passed:null,started:c?c.started:null,yld,left:a?a.left:null,avgHc:a?a.avgHc:null,hcPct:a?a.hcPct:null,hrsPct:a?a.hrsPct:null,moSpan:a?a.moSpan:1,src:a?a.src:null};
   });
-  const aRows=months.filter(m=>m.hcPct!=null), hRows=months.filter(m=>m.hrsPct!=null);
-  const avgAttrHc=aRows.length?Math.round(aRows.reduce((s,m)=>s+m.hcPct,0)/aRows.length*10)/10:null;
-  const avgAttrHrs=hRows.length?Math.round(hRows.reduce((s,m)=>s+m.hrsPct,0)/hRows.length*10)/10:null;
+  // Rule 23 sums-over-sums weighted monthly attrition (never unweighted average of percents)
+  let sumL=0, sumHcW=0, sumHrsNum=0, sumHrsDen=0;
+  for(const m of months){
+    if(m.hcPct!=null&&m.avgHc>0){ const sp=m.moSpan||1; sumL+=(m.left||0); sumHcW+=m.avgHc*sp; }
+    if(m.hrsPct!=null&&m.avgHc>0){ const sp=m.moSpan||1; sumHrsNum+=m.hrsPct*m.avgHc*sp; sumHrsDen+=m.avgHc*sp; }
+  }
+  const avgAttrHc=sumHcW>0?Math.round((sumL/sumHcW)*1000)/10:null;
+  const avgAttrHrs=sumHrsDen>0?Math.round((sumHrsNum/sumHrsDen)*10)/10:null;
   const totP=months.reduce((s,m)=>s+(m.passed||0),0), totS=months.reduce((s,m)=>s+(m.started||0),0);
-  const totL=months.reduce((s,m)=>s+(m.left||0),0);
+  const totL=Math.round(months.reduce((s,m)=>s+(m.left||0),0)*10)/10;
   const avgYield=totS>0?Math.round(totP/totS*100):null;
   return {months,avgAttrHc,avgAttrHrs,avgYield,totP,totS,totL,hasData:months.length>0||vaultStats().weeks>=2};
 }
-/* 2x Retina Waterfall Canvas — 100% WYSIWYG between live UI & Word/PDF export (strictly LTR, DESGIN Rule 44) */
+/* 2x Retina Waterfall Canvas — 100% WYSIWYG between live UI & Word/PDF export (strictly LTR axes, proper RTL Hebrew text BiDi) */
 function drawWaterfallCanvas(cv,wf){
   if(!cv||!wf||!wf.bars||!wf.bars.length) return false;
-  const cvD=s=>String(s??"").replace(/\u2066/g,"\u202a").replace(/\u2069/g,"\u202c");
-  const W=780, H=380, dpr=2;
+  const LRE="\u202a", PDF="\u202c", isoN=s=>LRE+String(s)+PDF;
+  const W=880, H=390, dpr=2;
   cv.width=W*dpr; cv.height=H*dpr; cv.style.width="100%"; cv.style.maxWidth=W+"px"; cv.style.height="auto";
   const x=cv.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0);
   const F="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif", rtl=lang==="he";
+  const ddmm=ds=>ds&&ds.length===10?ds.slice(8,10)+"/"+ds.slice(5,7):String(ds||"");
   const fmtVal=(v,signed)=>{ const a=Math.abs(v), num=wf.unit==="hrs"?(a>=100?Math.round(a).toLocaleString():a.toFixed(1)):String(Math.round(a));
-    const u=wf.unit==="hrs"?(rtl?" ש׳":"h"):""; return (signed?(v>0?"+":v<0?"-":""):"")+num+u; };
+    const core=(signed?(v>0?"+":v<0?"-":""):"")+num;
+    return wf.unit==="hrs"?(rtl?isoN(core)+" ש׳":core+"h"):isoN(core); };
   x.fillStyle="#ffffff"; x.fillRect(0,0,W,H);
-  // Header strip
-  const dA=wf.wkA.length===10?fmtDs(wf.wkA).slice(0,5):wf.wkA, dB=wf.wkB.length===10?fmtDs(wf.wkB).slice(0,5):wf.wkB;
-  const title=t(wf.unit==="hrs"?"biWfTitleHrs":"biWfTitleHc",{a:dA,b:dB});
-  x.font="700 15px "+F; x.fillStyle="#0f2e54"; x.textAlign=rtl?"right":"left"; x.textBaseline="middle";
-  x.fillText(cvD(title),rtl?W-24:24,26);
-  // Net pill opposite header
-  const netStr=t("biWfNet",{d:fmtVal(wf.net,true),p:(wf.netPct>0?"+":"")+wf.netPct.toFixed(1)});
-  x.font="700 12px "+F; const pw=x.measureText(netStr).width+22, px=rtl?24:W-24-pw;
+  // Header strip (native canvas RTL direction for crisp Hebrew text!)
+  x.direction=rtl?"rtl":"ltr";
+  const title=t(wf.unit==="hrs"?"biWfTitleHrs":"biWfTitleHc",{a:isoN(ddmm(wf.wkA)),b:isoN(ddmm(wf.wkB))});
+  x.font="700 15.5px "+F; x.fillStyle="#0f2e54"; x.textAlign=rtl?"right":"left"; x.textBaseline="middle";
+  x.fillText(title,rtl?W-26:26,28);
+  // Net pill opposite header (% kept inside LTR isolate so RTL never flips it to "(%7.8+)")
+  const netStr=t("biWfNet",{d:fmtVal(wf.net,true),p:isoN((wf.netPct>0?"+":"")+wf.netPct.toFixed(1)+"%")});
+  x.font="700 12.5px "+F; const pw=x.measureText(netStr).width+26, px=rtl?26:W-26-pw;
   const netPos=wf.net>=0;
   x.fillStyle=netPos?"#e8f6ee":"#fdecec"; x.strokeStyle=netPos?"#9dd6b8":"#e7aaaa"; x.lineWidth=1;
-  x.beginPath(); if(x.roundRect) x.roundRect(px,14,pw,24,12); else x.rect(px,14,pw,24); x.fill(); x.stroke();
-  x.fillStyle=netPos?"#0f6b43":"#b02a2a"; x.textAlign="center"; x.fillText(cvD(netStr),px+pw/2,26);
-  // Compute running waterfall bounds (strictly LTR left -> right)
+  x.beginPath(); if(x.roundRect) x.roundRect(px,15,pw,26,13); else x.rect(px,15,pw,26); x.fill(); x.stroke();
+  x.fillStyle=netPos?"#0f6b43":"#b02a2a"; x.textAlign="center"; x.fillText(netStr,px+pw/2,28);
+  // Compute running waterfall bounds (strictly LTR left -> right, Rule 44)
   let run=0, maxV=0;
   const segs=wf.bars.map(b=>{
     if(b.type==="total"){ const lo=0, hi=Math.max(0,b.val); run=hi; maxV=Math.max(maxV,hi); return {...b,lo,hi}; }
@@ -6797,11 +6934,12 @@ function drawWaterfallCanvas(cv,wf){
     const lo=Math.min(start,end), hi=Math.max(start,end); maxV=Math.max(maxV,hi);
     return {...b,lo,hi,start,end};
   });
-  const pL=58, pR=28, pT=64, pB=72, pW=W-pL-pR, pH=H-pT-pB;
+  const pL=60, pR=30, pT=68, pB=74, pW=W-pL-pR, pH=H-pT-pB;
   const yMax=Math.max(10,maxV*1.22);
   const Y=v=>pT+(1-v/yMax)*pH;
-  // Horizontal grid + Y labels
-  x.strokeStyle="#eef3f8"; x.lineWidth=1; x.font="11px "+F; x.fillStyle="#6b7c93"; x.textAlign="right"; x.textBaseline="middle";
+  // Horizontal grid + Y labels (strictly LTR numeric)
+  x.direction="ltr";
+  x.strokeStyle="#eef3f8"; x.lineWidth=1; x.font="12px "+F; x.fillStyle="#5a6b80"; x.textAlign="right"; x.textBaseline="middle";
   for(let g=0;g<=4;g++){
     const v=yMax*g/4, y=Y(v);
     x.beginPath(); x.moveTo(pL,y); x.lineTo(W-pR,y); x.stroke();
@@ -6812,28 +6950,27 @@ function drawWaterfallCanvas(cv,wf){
   x.beginPath(); x.moveTo(pL,pT+pH); x.lineTo(W-pR+6,pT+pH); x.stroke();
   x.fillStyle="#9fb3c8"; x.beginPath(); x.moveTo(W-pR+10,pT+pH); x.lineTo(W-pR+3,pT+pH-3.5); x.lineTo(W-pR+3,pT+pH+3.5); x.closePath(); x.fill();
   // Draw bars + dashed connectors
-  const n=segs.length, slotW=pW/n, barW=Math.min(76,slotW*0.56);
+  const n=segs.length, slotW=pW/n, barW=Math.min(82,slotW*0.55);
   segs.forEach((s,i)=>{
-    const cx=pL+slotW*(i+0.5), bx=cx-barW/2, yTop=Y(s.hi), yBot=Y(s.lo), bh=Math.max(3,yBot-yTop);
-    // Connector from previous bar's ending level
+    const cx=pL+slotW*(i+0.5), bx=cx-barW/2, yTop=Y(s.hi), yBot=Y(s.lo), bh=Math.max(4,yBot-yTop);
     if(i>0){
       const prev=segs[i-1], prevY=Y(prev.type==="total"?prev.hi:prev.end), prevRight=pL+slotW*(i-0.5)+barW/2;
       x.save(); x.strokeStyle="#94a3b8"; x.lineWidth=1.1; x.setLineDash([3,3]);
       x.beginPath(); x.moveTo(prevRight,prevY); x.lineTo(bx,prevY); x.stroke(); x.restore();
     }
-    // Bar body
     x.fillStyle=s.color;
     x.beginPath(); if(x.roundRect) x.roundRect(bx,yTop,barW,bh,4); else x.rect(bx,yTop,barW,bh); x.fill();
     // Value label above bar
+    x.direction=rtl?"rtl":"ltr";
     const lbl=s.type==="total"?fmtVal(s.val,false):fmtVal(s.val,true);
-    x.font="700 12.5px "+F; x.fillStyle=s.type==="total"?"#0f2e54":s.color; x.textAlign="center"; x.textBaseline="bottom";
-    x.fillText(cvD(lbl),cx,Math.max(pT-4,yTop-6));
+    x.font="700 13px "+F; x.fillStyle=s.type==="total"?"#0f2e54":s.color; x.textAlign="center"; x.textBaseline="bottom";
+    x.fillText(lbl,cx,Math.max(pT-4,yTop-6));
     // Bottom category label + sub badge
-    x.font="700 11.5px "+F; x.fillStyle="#1f2f44"; x.textBaseline="top";
-    x.fillText(cvD(s.label),cx,pT+pH+10);
+    x.font="700 12px "+F; x.fillStyle="#1f2f44"; x.textBaseline="top";
+    x.fillText(s.label,cx,pT+pH+10);
     if(s.sub){
-      x.font="10.5px "+F; x.fillStyle="#5a6b80";
-      x.fillText(cvD(s.sub),cx,pT+pH+27);
+      x.font="11.5px "+F; x.fillStyle="#5a6b80";
+      x.fillText(s.sub,cx,pT+pH+29);
     }
   });
   return true;
@@ -6841,19 +6978,20 @@ function drawWaterfallCanvas(cv,wf){
 /* 2x Retina Dual Stacked Monthly Trend Canvas (Cert % top + Attrition % bottom on shared LTR X-axis) */
 function drawBiTrendCanvas(cv,bi,attrMode){
   if(!cv||!bi||!bi.months.length) return false;
-  const cvD=s=>String(s??"").replace(/\u2066/g,"\u202a").replace(/\u2069/g,"\u202c");
-  const W=780, H=400, dpr=2;
+  const W=880, H=410, dpr=2;
   cv.width=W*dpr; cv.height=H*dpr; cv.style.width="100%"; cv.style.maxWidth=W+"px"; cv.style.height="auto";
   const x=cv.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0);
   const F="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif", rtl=lang==="he";
-  const ms=bi.months, n=ms.length, pL=54, pR=28, pW=W-pL-pR;
+  const ms=bi.months, n=ms.length, pL=56, pR=30, pW=W-pL-pR;
   const X=i=>pL+(n>1?(i+0.5)*pW/n:pW/2);
   x.fillStyle="#ffffff"; x.fillRect(0,0,W,H);
   // Top Panel: Certification % (0..100)
-  const tTop=34, tBot=176, tH=tBot-tTop, yT=v=>tTop+(1-Math.min(100,Math.max(0,v))/100)*tH;
-  x.font="700 13px "+F; x.fillStyle="#0f2e54"; x.textAlign=rtl?"right":"left"; x.textBaseline="middle";
-  x.fillText(cvD(t("biTopT")),rtl?W-pR:pL,16);
-  x.strokeStyle="#eef3f8"; x.lineWidth=1; x.font="10.5px "+F; x.fillStyle="#6b7c93"; x.textAlign="right";
+  const tTop=36, tBot=180, tH=tBot-tTop, yT=v=>tTop+(1-Math.min(100,Math.max(0,v))/100)*tH;
+  x.direction=rtl?"rtl":"ltr";
+  x.font="700 13.5px "+F; x.fillStyle="#0f2e54"; x.textAlign=rtl?"right":"left"; x.textBaseline="middle";
+  x.fillText(t("biTopT"),rtl?W-pR:pL,17);
+  x.direction="ltr";
+  x.strokeStyle="#eef3f8"; x.lineWidth=1; x.font="11.5px "+F; x.fillStyle="#5a6b80"; x.textAlign="right";
   for(const v of [0,50,100]){ const y=yT(v); x.beginPath(); x.moveTo(pL,y); x.lineTo(W-pR,y); x.stroke(); x.fillText(v+"%",pL-8,y); }
   const cPts=ms.map((m,i)=>m.yld!=null?{i,x:X(i),y:yT(m.yld),v:m.yld}:null).filter(Boolean);
   if(cPts.length>1){
@@ -6863,38 +7001,38 @@ function drawBiTrendCanvas(cv,bi,attrMode){
   cPts.forEach(p=>{
     x.fillStyle="#0f2e54"; x.beginPath(); x.arc(p.x,p.y,4.5,0,Math.PI*2); x.fill();
     x.strokeStyle="#fff"; x.lineWidth=1.5; x.stroke();
-    x.font="700 11px "+F; x.fillStyle="#0f2e54"; x.textAlign="center"; x.textBaseline="bottom";
+    x.font="700 12px "+F; x.fillStyle="#0f2e54"; x.textAlign="center"; x.textBaseline="bottom";
     x.fillText(p.v+"%",p.x,p.y-7);
   });
   // Bottom Panel: Monthly Attrition % (HC or Hours)
-  const bTop=218, bBot=356, bH=bBot-bTop;
+  const bTop=224, bBot=364, bH=bBot-bTop;
   const aVals=ms.map(m=>attrMode==="hrs"?m.hrsPct:m.hcPct);
   const maxA=Math.max(10,Math.ceil(Math.max(0,...aVals.filter(v=>v!=null))*1.3/5)*5);
   const yB=v=>bTop+(1-Math.min(maxA,Math.max(0,v))/maxA)*bH;
-  x.font="700 13px "+F; x.fillStyle="#b02a2a"; x.textAlign=rtl?"right":"left"; x.textBaseline="middle";
-  x.fillText(cvD(t(attrMode==="hrs"?"biBotHrsT":"biBotHcT")),rtl?W-pR:pL,200);
-  x.strokeStyle="#eef3f8"; x.lineWidth=1; x.font="10.5px "+F; x.fillStyle="#6b7c93"; x.textAlign="right";
+  x.direction=rtl?"rtl":"ltr";
+  x.font="700 13.5px "+F; x.fillStyle="#b02a2a"; x.textAlign=rtl?"right":"left"; x.textBaseline="middle";
+  x.fillText(t(attrMode==="hrs"?"biBotHrsT":"biBotHcT"),rtl?W-pR:pL,204);
+  x.direction="ltr";
+  x.strokeStyle="#eef3f8"; x.lineWidth=1; x.font="11.5px "+F; x.fillStyle="#5a6b80"; x.textAlign="right";
   for(const g of [0,0.5,1]){ const v=maxA*g, y=yB(v); x.beginPath(); x.moveTo(pL,y); x.lineTo(W-pR,y); x.stroke(); x.fillText(Math.round(v)+"%",pL-8,y); }
   const avgA=attrMode==="hrs"?bi.avgAttrHrs:bi.avgAttrHc;
   if(avgA!=null){
     const ya=yB(avgA); x.save(); x.strokeStyle="#cf4a3a"; x.lineWidth=1.2; x.setLineDash([4,4]);
     x.beginPath(); x.moveTo(pL,ya); x.lineTo(W-pR,ya); x.stroke(); x.restore();
   }
-  const barW=Math.min(34,pW/Math.max(3,n)*0.48);
+  const barW=Math.min(38,pW/Math.max(3,n)*0.48);
   ms.forEach((m,i)=>{
     const v=aVals[i];
     if(v!=null){
       const cx=X(i), y=yB(v), h=Math.max(2,bBot-y);
       x.fillStyle=m.src==="manual"?"#e07a5f":"#cf4a3a";
       x.beginPath(); if(x.roundRect) x.roundRect(cx-barW/2,y,barW,h,3); else x.rect(cx-barW/2,y,barW,h); x.fill();
-      x.font="700 10.5px "+F; x.fillStyle="#9b2226"; x.textAlign="center"; x.textBaseline="bottom";
+      x.font="700 11.5px "+F; x.fillStyle="#9b2226"; x.textAlign="center"; x.textBaseline="bottom";
       x.fillText(v.toFixed(1)+"%",cx,y-4);
     }
-    // Shared LTR X-axis month label
-    x.font="11px "+F; x.fillStyle="#475569"; x.textAlign="center"; x.textBaseline="top";
+    x.font="12px "+F; x.fillStyle="#475569"; x.textAlign="center"; x.textBaseline="top";
     x.fillText(m.ym.slice(5,7)+"/"+m.ym.slice(2,4),X(i),bBot+8);
   });
-  // Shared X-axis baseline with LTR arrow
   x.strokeStyle="#9fb3c8"; x.lineWidth=1.4;
   x.beginPath(); x.moveTo(pL,bBot); x.lineTo(W-pR+6,bBot); x.stroke();
   x.fillStyle="#9fb3c8"; x.beginPath(); x.moveTo(W-pR+10,bBot); x.lineTo(W-pR+3,bBot-3.5); x.lineTo(W-pR+3,bBot+3.5); x.closePath(); x.fill();
@@ -6903,19 +7041,23 @@ function drawBiTrendCanvas(cv,bi,attrMode){
 function renderRcBi(){
   const card=document.getElementById("rcBiCard"), body=document.getElementById("rcBiBody"), sum=document.getElementById("biSum");
   if(!card||!body) return;
-  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const ddmm=ds=>ds&&ds.length===10?ds.slice(8,10)+"/"+ds.slice(5,7):String(ds||"");
   const S=state.settings, bi=rcBiData(), st=vaultStats();
   const view=S.biView==="trend"?"trend":"wf", unit=S.biUnit==="hc"?"hc":"hrs", attrMode=S.biAttrMode==="hrs"?"hrs":"hc";
   const wf=vaultWaterfall(unit,state._biFromWk,state._biToWk);
+  if(wf&&wf.source==="vault"){ state._biFromWk=wf.wkA; state._biToWk=wf.wkB; }
+  // Match measured attrition button to active view/unit (Rule 36 single source of truth)
+  const measAttr=view==="wf"&&wf&&wf.attrMoPct>0?wf.attrMoPct:(attrMode==="hrs"?bi.avgAttrHrs:bi.avgAttrHc);
   if(sum){
     const parts=[];
-    if(wf) parts.push((wf.net>=0?"+":"")+(wf.unit==="hrs"?hU(wf.net):wf.net+" "+t("uReps")));
+    if(wf) parts.push("\u2066"+(wf.net>=0?"+":"")+(wf.unit==="hrs"?hU(wf.net):wf.net+" "+t("uReps"))+"\u2069");
     if(bi.avgYield!=null) parts.push(t("biWfCertTag",{y:bi.avgYield}));
-    if(bi.avgAttrHc!=null) parts.push(t("biWfAttrTag",{r:bi.avgAttrHc}));
+    if(measAttr!=null&&measAttr>0) parts.push(t("biWfAttrTag",{r:measAttr}));
     sum.textContent=parts.join(" · ");
   }
-  const measAttr=attrMode==="hrs"?bi.avgAttrHrs:bi.avgAttrHc;
-  const wkOpts=wf&&wf.wks&&wf.wks.length>=2?`<span class="biPickRow">${esc(t("biWfFrom"))}<select id="biWkA">${wf.wks.map(w=>`<option value="${w}"${w===wf.wkA?" selected":""}>${fmtDs(w)}</option>`).join("")}</select>${esc(t("biWfTo"))}<select id="biWkB">${wf.wks.map(w=>`<option value="${w}"${w===wf.wkB?" selected":""}>${fmtDs(w)}</option>`).join("")}</select></span>`:"";
+  const lastWk=wf&&wf.wks&&wf.wks.length?wf.wks[wf.wks.length-1]:null;
+  const wkOpts=wf&&wf.wks&&wf.wks.length>=2?`<span class="biPickRow">${esc(t("biWfFrom"))}<select id="biWkA">${wf.wks.map(w=>`<option value="${esc(w)}"${w===wf.wkA?" selected":""}${w===lastWk?" disabled":""}>${esc(ddmm(w))}</option>`).join("")}</select>${esc(t("biWfTo"))}<select id="biWkB">${wf.wks.map(w=>`<option value="${esc(w)}"${w===wf.wkB?" selected":""}${w<=wf.wkA?" disabled":""}>${esc(ddmm(w))}</option>`).join("")}</select></span>`:"";
   let html=`<div class="biToolbar">`
     +`<div class="seg" id="biViewSeg"><button type="button" data-v="wf" class="${view==="wf"?"active":""}">${esc(t("biViewWf"))}</button><button type="button" data-v="trend" class="${view==="trend"?"active":""}">${esc(t("biViewTrend"))}</button></div>`;
   if(view==="wf"){
@@ -6926,24 +7068,32 @@ function renderRcBi(){
   if(measAttr!=null&&measAttr>0){
     html+=`<button type="button" class="btn ghost" id="biApplyBtn">${esc(t("biApplyAttr",{r:measAttr}))}</button>`;
   }
-  html+=`<span class="grow"></span><button type="button" class="btn ghost" id="biAddMoBtn">${esc(t("biAddMo"))}</button>`
+  html+=`<span class="grow"></span>`
+    +(state._biAddingMo
+      ?`<span class="biMoAddBar"><input type="month" id="biMoIn" value="${esc(iso(new Date()).slice(0,7))}"><button type="button" class="btn navy" id="biMoOk" style="padding:3px 9px;min-height:26px">✓</button><button type="button" class="btn ghost" id="biMoNo" style="padding:3px 8px;min-height:26px">✕</button></span>`
+      :`<button type="button" class="btn ghost" id="biAddMoBtn">${esc(t("biAddMo"))}</button>`)
     +`<button type="button" class="btn ghost" id="biExpBtn">${esc(t("biBackup"))}</button>`
     +`<button type="button" class="btn ghost" id="biImpBtn">${esc(t("biRestore"))}</button>`
     +`<input type="file" id="biImpIn" accept=".json" style="display:none"></div>`;
+  // Rule 32 Before -> After + 1-click Undo strip
+  if(state._biUndo){
+    html+=`<div class="biUndoBar"><span>${esc(state._biUndo.msg)}</span><button type="button" class="linklike" id="biUndoGo">${esc(t("biUndoBtn"))}</button></div>`;
+  }
   const canDraw=(view==="wf"&&wf)||(view==="trend"&&bi.months.length);
   if(canDraw){
     html+=`<div class="biCanvasBox" style="direction:ltr"><canvas id="rcBiCv"></canvas></div>`;
   }else{
     html+=`<p class="mini" style="text-align:center;padding:18px 8px">${esc(t("biNoData"))}</p>`;
   }
-  // Waterfall interactive Names & Iron Hours Drilldown
+  // Waterfall interactive Names & Iron Hours Drilldown (separate LTR isolates for ASCII numbers/ranges & Hebrew units)
   if(view==="wf"&&wf&&wf.source==="vault"){
+    const fmtDh=v=>{ const a=Math.abs(Math.round(v*10)/10), s=(v>0?"+":v<0?"-":"")+a; return lang==="he"?`<span dir="ltr" style="unicode-bidi:isolate">${s}</span> ש׳`:`<span dir="ltr" style="unicode-bidi:isolate">${s}h</span>`; };
     const mkCol=(title,cls,arr,showFromTo)=>{
       const totH=arr.reduce((s,x)=>s+x.dh,0);
       const rows=arr.length?arr.map(x=>`<div class="biDrillRow"><span><span class="nm">${esc(x.name)}</span><span class="tm">${esc(x.team)}</span></span>`
-        +`<span class="dh ${cls}">${showFromTo?`${Math.round(x.fromH)}→${Math.round(x.toH)} (${x.dh>0?"+":""}${hU(x.dh)})`:(x.dh>0?"+":"")+hU(x.dh)}</span></div>`).join("")
+        +`<span class="dh ${cls}">${showFromTo?`<span dir="ltr" style="unicode-bidi:isolate">${Math.round(x.fromH)}→${Math.round(x.toH)}</span> (${fmtDh(x.dh)})`:fmtDh(x.dh)}</span></div>`).join("")
         :`<div class="mini">${esc(t("biDrillEmpty"))}</div>`;
-      return `<div class="biDrillBox"><div class="biDrillBoxH ${cls}"><span>${esc(title)} (${arr.length})</span><span dir="ltr">${arr.length?(totH>0?"+":"")+hU(totH):"0"}</span></div><div class="biDrillList">${rows}</div></div>`;
+      return `<div class="biDrillBox"><div class="biDrillBoxH ${cls}"><span>${esc(title)} (${arr.length})</span><span>${arr.length?fmtDh(totH):"0"}</span></div><div class="biDrillList">${rows}</div></div>`;
     };
     html+=`<div class="biDrillWrap"><div class="biDrillHead"><b>${esc(t("biDrillT"))}</b><button type="button" class="btn ghost" id="biCopyDrill">${esc(t("biDrillCopy"))}</button></div>`
       +`<div class="biDrillCols">`
@@ -6953,18 +7103,18 @@ function renderRcBi(){
       +mkCol(t("biWfUp"),"up",wf.up,true)
       +`</div></div>`;
   }
-  // Monthly editable table
+  // Monthly editable table (Rule 29: "—" placeholder on cert-only rows, "%" unit next to hrsPct)
   if(bi.months.length){
-    const netHc=bi.totP-bi.totL;
-    html+=`<div class="biNetStrip">${esc(t("biNetLine",{n:bi.months.length,c:bi.totP,l:bi.totL,net:(netHc>=0?"+":"")+netHc}))}</div>`
+    const netHc=Math.round((bi.totP-bi.totL)*10)/10;
+    html+=`<div class="biNetStrip">${esc(t("biNetLine",{n:bi.months.length,c:"\u2066"+bi.totP+"\u2069",l:"\u2066"+bi.totL+"\u2069",net:"\u2066"+(netHc>=0?"+":"")+netHc+"\u2069"}))}</div>`
       +`<div class="biTblWrap"><table class="biTbl"><thead><tr><th>${esc(t("biColMo"))}</th><th>${esc(t("biColCert"))}</th><th>${esc(t("biColStart"))}</th><th>${esc(t("biColYld"))}</th><th>${esc(t("biColLeft"))}</th><th>${esc(t("biColHc"))}</th><th>${esc(t("biColRate"))}</th><th>${esc(t("biColHrsRate"))}</th><th>${esc(t("biColSrc"))}</th><th></th></tr></thead><tbody>`
-      +bi.months.map(m=>`<tr data-ym="${m.ym}"><td><b>${m.ym}</b></td><td>${m.passed!=null?m.passed:"—"}</td><td>${m.started!=null?m.started:"—"}</td><td>${m.yld!=null?m.yld+"%":"—"}</td>`
-        +`<td><input type="number" class="biIn" data-f="left" min="0" max="500" step="1" value="${m.left!=null?m.left:""}" placeholder="0"></td>`
-        +`<td><input type="number" class="biIn" data-f="hc" min="1" max="5000" step="1" value="${m.avgHc!=null?Math.round(m.avgHc):""}" placeholder="${Math.round(+S.headcount||60)}"></td>`
+      +bi.months.map(m=>`<tr data-ym="${esc(m.ym)}"><td><b>${esc(m.ym)}</b></td><td>${m.passed!=null?m.passed:"—"}</td><td>${m.started!=null?m.started:"—"}</td><td>${m.yld!=null?m.yld+"%":"—"}</td>`
+        +`<td><input type="number" class="biIn" data-f="left" min="0" max="500" step="0.1" value="${m.left!=null?m.left:""}" placeholder="—"></td>`
+        +`<td><input type="number" class="biIn" data-f="hc" min="1" max="5000" step="1" value="${m.avgHc!=null?Math.round(m.avgHc):""}" placeholder="—"></td>`
         +`<td><b>${m.hcPct!=null?m.hcPct.toFixed(1)+"%":"—"}</b></td>`
-        +`<td><input type="number" class="biIn" data-f="hrsPct" min="0" max="100" step="0.1" value="${m.hrsPct!=null?m.hrsPct.toFixed(1):""}" placeholder="—"></td>`
-        +`<td>${m.src?`<span class="biTag ${m.src}">${esc(t(m.src==="manual"?"biSrcMan":"biSrcAuto"))}</span>`:"—"}</td>`
-        +`<td>${m.src==="manual"?`<button type="button" class="xbtn biDel" data-ym="${m.ym}" title="${esc(t("remove"))}">✕</button>`:""}</td></tr>`).join("")
+        +`<td><span dir="ltr"><input type="number" class="biIn" data-f="hrsPct" min="0" max="100" step="0.1" value="${m.hrsPct!=null?m.hrsPct.toFixed(1):""}" placeholder="—" style="width:46px">%</span></td>`
+        +`<td>${m.src?`<span class="biTag ${esc(m.src)}">${esc(t(m.src==="manual"?"biSrcMan":"biSrcAuto"))}</span>`:"—"}</td>`
+        +`<td>${m.src==="manual"?`<button type="button" class="xbtn biDel" data-ym="${esc(m.ym)}" title="${esc(t("remove"))}">✕</button>`:""}</td></tr>`).join("")
       +`</tbody></table></div>`;
   }
   html+=`<div class="biVaultBar"><span>${esc(t("biVaultInfo",{w:st.weeks,n:st.reps,kb:st.kb}))}</span></div>`;
@@ -6980,20 +7130,28 @@ function renderRcBi(){
   const us=body.querySelector("#biUnitSeg"); if(us) us.addEventListener("click",e=>{ const b=e.target.closest("[data-u]"); if(!b) return; S.biUnit=b.dataset.u; saveState(); renderRcBi(); });
   const ms=body.querySelector("#biModeSeg"); if(ms) ms.addEventListener("click",e=>{ const b=e.target.closest("[data-m]"); if(!b) return; S.biAttrMode=b.dataset.m; saveState(); renderRcBi(); });
   const wa=body.querySelector("#biWkA"), wb=body.querySelector("#biWkB");
-  if(wa) wa.addEventListener("change",()=>{ state._biFromWk=wa.value; renderRcBi(); });
+  if(wa) wa.addEventListener("change",()=>{ state._biFromWk=wa.value; if(state._biToWk&&state._biToWk<=wa.value&&wf&&wf.wks.length) state._biToWk=wf.wks[wf.wks.length-1]; renderRcBi(); });
   if(wb) wb.addEventListener("change",()=>{ state._biToWk=wb.value; renderRcBi(); });
   const ap=body.querySelector("#biApplyBtn");
   if(ap) ap.addEventListener("click",()=>{
+    const prevAttr=+S.attrition||0;
     S.attrition=measAttr; const el=document.getElementById("setAttr"); if(el) el.value=measAttr;
+    state._biUndo={msg:t("biUndoAttr",{a:prevAttr,b:measAttr}),fn:()=>{ S.attrition=prevAttr; const e2=document.getElementById("setAttr"); if(e2) e2.value=prevAttr; state._biUndo=null; saveState(); renderAll(); }};
     saveState(); renderAll(); showToast("✅ "+t("biApplyAttrDone",{r:measAttr}),true);
   });
+  const undoB=body.querySelector("#biUndoGo");
+  if(undoB&&state._biUndo) undoB.addEventListener("click",()=>{ const fn=state._biUndo.fn; state._biUndo=null; fn(); });
   const addB=body.querySelector("#biAddMoBtn");
-  if(addB) addB.addEventListener("click",()=>{
-    const defMo=iso(new Date()).slice(0,7), ym=(prompt(t("biMoPrompt"),defMo)||"").trim();
-    if(!ym) return;
-    if(!/^\d{4}-\d{2}$/.test(ym)){ showToast("⚠ "+t("biBadMo"),false); return; }
+  if(addB) addB.addEventListener("click",()=>{ state._biAddingMo=true; renderRcBi(); const mi=body.querySelector("#biMoIn"); if(mi) mi.focus(); });
+  const moOk=body.querySelector("#biMoOk"), moNo=body.querySelector("#biMoNo"), moIn=body.querySelector("#biMoIn");
+  if(moNo) moNo.addEventListener("click",()=>{ state._biAddingMo=false; renderRcBi(); });
+  if(moOk&&moIn) moOk.addEventListener("click",()=>{
+    const ym=(moIn.value||"").trim();
+    if(!VAULT_YM_RE.test(ym)){ showToast("⚠ "+t("biBadMo"),false); return; }
+    const V=vaultLoad();
+    if(V.attrManual&&V.attrManual[ym]){ state._biAddingMo=false; renderRcBi(); showToast("ℹ "+t("biMoExists",{ym}),true); return; }
     vaultSetManual(ym,{left:0,hc:Math.round(+S.headcount||60)});
-    renderRcBi();
+    state._biAddingMo=false; renderRcBi();
   });
   const expB=body.querySelector("#biExpBtn"), impB=body.querySelector("#biImpBtn"), impIn=body.querySelector("#biImpIn");
   if(expB) expB.addEventListener("click",vaultExportJson);
@@ -7009,8 +7167,8 @@ function renderRcBi(){
   }
   const cpB=body.querySelector("#biCopyDrill");
   if(cpB&&wf) cpB.addEventListener("click",()=>{
-    const lines=[];
-    const secL=(hdr,arr,ft)=>{ if(!arr.length) return; lines.push(hdr+":"); arr.forEach(x=>lines.push("• "+x.name+" ("+x.team+") — "+(ft?`${Math.round(x.fromH)}→${Math.round(x.toH)} (${x.dh>0?"+":""}${hU(x.dh)})`:(x.dh>0?"+":"")+hU(x.dh)))); };
+    const lines=[t(wf.unit==="hrs"?"biWfTitleHrs":"biWfTitleHc",{a:ddmm(wf.wkA),b:ddmm(wf.wkB)})+" — "+t("biWfNet",{d:(wf.net>=0?"+":"")+(wf.unit==="hrs"?hU(wf.net):wf.net),p:(wf.netPct>=0?"+":"")+wf.netPct.toFixed(1)+"%"})];
+    const secL=(hdr,arr,ft)=>{ if(!arr.length) return; lines.push("",hdr+":"); arr.forEach(x=>lines.push("• "+x.name+" ("+x.team+") — "+(ft?`${Math.round(x.fromH)}→${Math.round(x.toH)} (${hU(x.dh,x.dh>0)})`:hU(x.dh,x.dh>0)))); };
     secL(t("biWfLeft"),wf.left,false); secL(t("biWfDown"),wf.down,true); secL(t("biWfJoin"),wf.joined,false); secL(t("biWfUp"),wf.up,true);
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(lines.join("\n"));
     showToast("📋 "+t("biDrillCopied"),true);
@@ -7018,14 +7176,18 @@ function renderRcBi(){
   body.querySelectorAll(".biIn").forEach(inp=>inp.addEventListener("change",()=>{
     const tr=inp.closest("tr"), ym=tr&&tr.dataset.ym; if(!ym) return;
     const f=inp.dataset.f, v=inp.value===""?null:+inp.value;
-    if(v!=null&&!isFinite(v)) return;
+    if(v!=null&&!Number.isFinite(v)) return;
     const patch={}; patch[f]=v;
     const lIn=tr.querySelector('[data-f="left"]'), hIn=tr.querySelector('[data-f="hc"]');
     if(lIn&&lIn.value!=="") patch.left=+lIn.value;
     if(hIn&&hIn.value!=="") patch.hc=+hIn.value;
     vaultSetManual(ym,patch); renderRcBi();
   }));
-  body.querySelectorAll(".biDel").forEach(b=>b.addEventListener("click",()=>{ vaultDelManual(b.dataset.ym); renderRcBi(); }));
+  body.querySelectorAll(".biDel").forEach(b=>b.addEventListener("click",()=>{
+    const ym=b.dataset.ym, prev=vaultDelManual(ym);
+    if(prev) state._biUndo={msg:t("biUndoDel",{ym}),fn:()=>{ vaultSetManual(ym,prev); state._biUndo=null; renderRcBi(); }};
+    renderRcBi();
+  }));
 }
 /* ============ INTERVAL & WORKFORCE AUDIT ENGINE (Single Source of Truth — DESGIN Rule 36) ============
    Feeds: (1) Workforce #wfIvCard (short vs surplus windows + 3-bucket rescue),
@@ -12393,7 +12555,8 @@ function ensureEmptyState(pageId){
   const hasData=pageId==="matrix"||pageId==="trends"?state.days.size>0
     :pageId==="workforce"?hasRo
     :!!(state.days.size||hasRo);
-  const showEmpty=!hasData&&(pageId!=="recruit"||!(state.cohorts&&state.cohorts.length));
+  const hasVault=typeof vaultLoad==="function"&&(Object.keys(vaultLoad().W||{}).length>0||Object.keys(vaultLoad().attrManual||{}).length>0);
+  const showEmpty=!hasData&&(pageId!=="recruit"||(!(state.cohorts&&state.cohorts.length)&&!hasVault));
   page.classList.toggle("isEmpty",showEmpty);
   if(pageId==="matrix"&&showEmpty) document.body.classList.remove("mxFit");
   let es=page.querySelector(".emptyState");
@@ -14019,8 +14182,9 @@ function whatIfSaveSliders(){ const S=state.settings, v={};
   if(Object.keys(v).length) S.wiSliders=v; else delete S.wiSliders; saveState(); }
 let _wiRaf=0;
 function whatIfRun(){
-  const card=document.getElementById("whatIfCard"); if(!card) return;
-  if(!state.days.size||!state.maxDate){ card.style.display="none"; return; }
+  const card=document.getElementById("whatIfCard"), wrap=document.getElementById("whatIfCardWrap"); if(!card) return;
+  if(!state.days.size||!state.maxDate){ card.style.display="none"; if(wrap) wrap.style.display="none"; return; }
+  if(wrap) wrap.style.display="";
   card.style.display="block";
   { const r=document.getElementById("wiReset"); if(r) r.style.display=wiScenario()?"":"none"; } // "back to current" only once a slider moved
   const val=id=>+(document.getElementById(id)||{}).value||0;
@@ -14490,9 +14654,9 @@ function renderRecruit(){
       spEl.innerHTML=""; if(capEl) capEl.innerHTML="";
       if(!pts.length) return;
       const W=190, H=44, pL=10, pR=10, pT=7, pB=10;
-      const vals=pts.map(x=>x.y), lo=Math.max(0,Math.min(...vals)-8), hi=Math.min(100,Math.max(...vals)+6), span=Math.max(10,hi-lo);
+      const vals=pts.map(x=>Math.min(100,Math.max(0,x.y))), lo=Math.max(0,Math.min(...vals)-8), hi=Math.min(100,Math.max(...vals)+6), span=Math.max(10,hi-lo);
       const X=i=>pts.length===1?(W/2):(pL+i*(W-pL-pR)/(pts.length-1));
-      const Y=v=>pT+(1-(v-lo)/span)*(H-pT-pB);
+      const Y=v=>pT+(1-(Math.min(hi,Math.max(lo,v))-lo)/span)*(H-pT-pB);
       const coords=pts.map((x,i)=>[X(i),Y(x.y)]);
       const line=coords.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ");
       const baseY=(H-pB).toFixed(1), gid="spg"+(++_sparkSeq);
@@ -14520,10 +14684,11 @@ function renderRecruit(){
       drawYldSvg(ys.list.map(x=>({name:x.name,fl:x.floor,y:x.pct,det:`${x.passed}/${x.started}${x.c2?` (${t("certR1S")} ${x.c1} + ${t("certR2S")} ${x.c2})`:""}`})),"#18b39a");
     }else{
       const sorted=state.cohorts.slice().sort((a,b)=>cohortFloorDate(a)<cohortFloorDate(b)?-1:1);
-      const pts=sorted.map(c=>({name:c.name,y:+c.yield,fl:cohortFloorDate(c)})).filter(x=>isFinite(x.y)&&x.y>0);
+      const validC=sorted.filter(c=>isFinite(+c.yield)&&+c.yield>0);
+      const pts=validC.map(c=>({name:c.name,y:Math.min(100,+c.yield),fl:cohortFloorDate(c)}));
       if(yl){ yl.dataset.i18n="yldPlanTitle"; yl.textContent=t("yldPlanTitle"); }
       if(pts.length){
-        const totS=sorted.reduce((a,c)=>a+crsReps(c),0), totP=sorted.reduce((a,c)=>a+crsReps(c)*(+c.yield||0)/100,0);
+        const totS=validC.reduce((a,c)=>a+crsReps(c),0), totP=validC.reduce((a,c)=>a+crsReps(c)*Math.min(100,+c.yield)/100,0);
         yv.textContent=(totS>0?Math.round(totP/totS*100):Math.round(pts.reduce((a,b)=>a+b.y,0)/pts.length))+"%";
         if(ysub) ysub.textContent=t("yldPlanSub");
         drawYldSvg(pts,"#5b8ec9");
@@ -18465,7 +18630,7 @@ document.getElementById("rcRepWrap").addEventListener("click",e=>{ if(!e.target.
 }
 document.getElementById("rcRepMenu").addEventListener("click",e=>{ const l=e.target.closest("label"); if(l&&!e.target.closest("input")){ e.preventDefault(); const x=l.querySelector("input"); if(!x||x.disabled) return; x.checked=!x.checked; x.dispatchEvent(new Event("change",{bubbles:true})); } });
 function rcReportHtml(){
-  const S=state.settings, rtl=lang==="he", on=new Set(repSecs()), showHow=repPreset()==="full", esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const S=state.settings, rtl=lang==="he", on=new Set(repSecs()), showHow=repPreset()==="full", esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   // dates on paper = dd/mm, no year, no hidden direction marks (Word shows them as stray characters)
   const loc=rtl?"he-IL":"en-GB", mL=m=>new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleDateString(loc,{month:"long",year:"numeric"}), d5=ds=>ds?fmtDx(ds).slice(0,5):"";
   const sec=(title,body,how,st)=>`<h3${st?` style="${st}"`:""}>${esc(title)}</h3>${how&&showHow?`<p class="how" dir="${rtl?"rtl":"ltr"}">(${esc(t(how))})</p>`:""}${body}`;
@@ -18618,16 +18783,26 @@ function rcReportHtml(){
       }catch(_){}
       let biBody=imgTag;
       if(drawWf&&wf.source==="vault"){
-        const dRows=[];
-        wf.left.slice(0,5).forEach(x=>dRows.push([esc(x.name),esc(x.team),esc(t("biWfLeft")),`<span dir="ltr">${x.dh.toFixed(1)}</span>`]));
-        wf.down.slice(0,4).forEach(x=>dRows.push([esc(x.name),esc(x.team),esc(t("biWfDown")),`<span dir="ltr">${x.dh.toFixed(1)}</span>`]));
-        wf.joined.slice(0,4).forEach(x=>dRows.push([esc(x.name),esc(x.team),esc(t("biWfJoin")),`<span dir="ltr">+${x.dh.toFixed(1)}</span>`]));
-        if(dRows.length) biBody+=tbl([t("biDrillName"),t("biDrillTeam"),t("biDrillType"),t("biDrillDelta")],dRows,1);
+        const dRows=[]; let hidN=0, hidH=0;
+        const fH=v=>{ const a=Math.abs(Math.round(v*10)/10), s=(v>0?"+":v<0?"-":"")+a; return rtl?`<span dir="ltr">${s}</span> ש׳`:`<span dir="ltr">${s}h</span>`; };
+        const pushList=(arr,lbl,lim)=>{
+          arr.slice(0,lim).forEach(x=>dRows.push([esc(x.name),esc(x.team),esc(lbl),fH(x.dh)]));
+          if(arr.length>lim){ hidN+=arr.length-lim; hidH+=arr.slice(lim).reduce((s,x)=>s+x.dh,0); }
+        };
+        pushList(wf.left,t("biWfLeft"),5);
+        pushList(wf.down,t("biWfDown"),4);
+        pushList(wf.joined,t("biWfJoin"),4);
+        pushList(wf.up,t("biWfUp"),3);
+        if(hidN>0) dRows.push([`<i>${esc(t("biDrillMore",{n:hidN}))}</i>`,"—","—",fH(hidH)]);
+        if(dRows.length){
+          const sumH=Math.round((wf.close-wf.open)*10)/10;
+          biBody+=tbl([t("biDrillName"),t("biDrillTeam"),t("biDrillType"),t("biDrillDelta")],dRows,1,`<b>${esc(t("repTotal"))}:</b> ${wf.unit==="hrs"?fH(sumH):`<span dir="ltr">${(sumH>0?"+":"")+sumH}</span>`}`);
+        }
       }else if(bi.months.length){
         const mRows=bi.months.map(m=>[esc(m.ym),m.passed!=null?String(m.passed):"0",m.started!=null?String(m.started):"0",m.yld!=null?m.yld+"%":"0%",m.left!=null?String(m.left):"0",m.hcPct!=null?m.hcPct.toFixed(1)+"%":"0.0%",m.hrsPct!=null?m.hrsPct.toFixed(1)+"%":"0.0%"]);
         biBody+=tbl([t("biColMo"),t("biColCert"),t("biColStart"),t("biColYld"),t("biColLeft"),t("biColRate"),t("biColHrsRate")],mRows,1);
       }
-      b+=sec(t("repBi"),biBody);
+      b+=sec(drawWf?t("repBiWf"):t("repBi"),biBody);
     }
   }
   if(on.has("wi")){ const val=id=>+(document.getElementById(id)||{}).value||0, wi={ahtCut:val("wiAht"),attrCut:val("wiAttr"),shrinkCut:val("wiShrink"),absCut:val("wiAbsence")};
@@ -19489,7 +19664,7 @@ function renderWfSwaps(){
     const p=getProfiles()[_ctrEditId]; if(!p||p.builtin) return;
     const pfx=p.storagePrefix||("wfmSim_"+p.id);
     try{
-      ["Workspace","Data","Now","Commit","Inputs","Src"].forEach(k=>localStorage.removeItem(pfx+k));
+      ["Workspace","Data","Now","Commit","Inputs","Src","Vault"].forEach(k=>localStorage.removeItem(pfx+k));
       localStorage.removeItem(pfx+"_TeamBase"); localStorage.removeItem(pfx+"_TeamAt");
       sessionStorage.removeItem(pfx+"ApiSecrets");
       if(typeof indexedDB!=="undefined") indexedDB.deleteDatabase(pfx);
