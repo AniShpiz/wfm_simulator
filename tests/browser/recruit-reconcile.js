@@ -258,8 +258,11 @@ const fcCSV = (() => {
     const histOvlCount = Object.keys(courseOverlaps()).length;
     const ys = learnedYieldStats();
     const yKpiVal = document.getElementById("spark2v").textContent;
-    const yKpiDelta = document.getElementById("spark2d").textContent;
+    const yKpiNoDelta = !document.getElementById("spark2d");
+    const yKpiSub = document.getElementById("spark2s").textContent;
     const yKpiCap = document.getElementById("spark2c").textContent;
+    const yKpiDots = document.querySelectorAll("#spark2 svg circle").length;
+    const yKpiHasAxis = !!document.querySelector("#spark2 svg line");
     const hasTodayDiv = !!document.querySelector(".cohT .cohTodayDiv");
     const hasPastRow = !!document.querySelector(".cohT tr.cohPast .cohSt.past");
     // Compact single-line row density (<= 44px), frozen sticky thead inside .cohWrap, and All / Active & upcoming filter
@@ -310,6 +313,55 @@ const fcCSV = (() => {
     state.cohorts.pop(); state.cohorts.pop(); state.cohorts[2].yield = 85;
     cohortsChanged();
 
+    // 6) Course cut floor = 0 (noCutCourses default true) + Indestructible Iron Vault + McKinsey Waterfall Bridge BI + Word/PDF Retina PNG export
+    const noCutDef = state.settings.noCutCourses === true;
+    const origCoh = state.cohorts.slice();
+    state.cohorts.push({ name: "קורס עודף לבדיקה", site: "ב\"ש", count: 80, start: "2027-01-10", duration: 10, yield: 100, skill: "", wd: true });
+    state._hpCs = null; state._hpDays = null;
+    const hpNoCut = hirePlan(null);
+    const noCutZeroCuts = hpNoCut.cut.size === 0;
+    state.settings.noCutCourses = false; state._hpCs = null; state._hpDays = null;
+    const hpWithCut = hirePlan(null);
+    const canCutWhenOff = hpWithCut.cut.size > 0;
+    state.settings.noCutCourses = true; state.cohorts = origCoh; state._hpCs = null; state._hpDays = null;
+
+    // Seed 2 clean synthetic weekly Iron snapshots into PERSIST_VAULT to test exact Waterfall conservation, names & hours drilldown, interval series, and Retina PNG Word/PDF export
+    const prevVault = localStorage.getItem(PERSIST_VAULT);
+    localStorage.removeItem(PERSIST_VAULT); _vaultCache = null;
+    const V0 = vaultEmpty();
+    const mkRow = (nm, tm, sh) => [vaultIntern(V0.N, nm), vaultIntern(V0.T, tm), 0, 0,
+      vaultIntern(V0.P, sh), vaultIntern(V0.P, sh), vaultIntern(V0.P, sh), vaultIntern(V0.P, sh), vaultIntern(V0.P, sh), 0];
+    V0.W["2026-10-04"] = [
+      mkRow("Rep Stay", "Team A", "08:00-16:00"),  // 40h -> 40h
+      mkRow("Rep Drop", "Team A", "08:00-16:00"),  // 40h -> 30h (-10h)
+      mkRow("Rep Raise", "Team B", "08:00-14:00"), // 30h -> 40h (+10h)
+      mkRow("Rep Left", "Team B", "08:00-16:00")   // 40h -> gone (-40h)
+    ];
+    V0.W["2026-11-01"] = [
+      mkRow("Rep Stay", "Team A", "08:00-16:00"),  // 40h
+      mkRow("Rep Drop", "Team A", "08:00-14:00"),  // 30h (-10h)
+      mkRow("Rep Raise", "Team B", "08:00-16:00"), // 40h (+10h)
+      mkRow("Rep New", "Team A", "09:00-17:00")    // +40h joined
+    ];
+    vaultSave(V0);
+    const wfHrs = vaultWaterfall("hrs");
+    const wfConserved = !!wfHrs && wfHrs.open === 150 && wfHrs.close === 150 && wfHrs.net === 0
+      && wfHrs.joined.length === 1 && wfHrs.joined[0].name === "Rep New" && wfHrs.joined[0].dh === 40
+      && wfHrs.left.length === 1 && wfHrs.left[0].name === "Rep Left" && wfHrs.left[0].dh === -40
+      && wfHrs.down.length === 1 && wfHrs.down[0].name === "Rep Drop" && wfHrs.down[0].dh === -10
+      && wfHrs.up.length === 1 && wfHrs.up[0].name === "Rep Raise" && wfHrs.up[0].dh === 10;
+    const vSer = vaultIronSeries();
+    const vSerOk = vSer.length === 2 && vSer[0].hours === 150 && vSer[1].hours === 150 && vSer[1].ivAvg["16:00"] === 1 && vSer[0].ivAvg["16:00"] === undefined;
+    // Render Recruitment BI Studio & generate Word/PDF report → must embed crisp 2x Retina PNG data URI
+    renderRcBi();
+    const biCv = document.getElementById("rcBiCv");
+    const biCanvasOk = !!biCv && biCv.width === 1560 && biCv.height === 760 && !!document.querySelector("#rcBiBody .biDrillWrap");
+    const repWithBi = rcReportHtml();
+    const biInReportOk = /data:image\/png;base64,/.test(repWithBi) && repWithBi.includes("Rep Left") && repWithBi.includes("Rep Drop");
+    // Restore clean vault state
+    if (prevVault != null) localStorage.setItem(PERSIST_VAULT, prevVault); else localStorage.removeItem(PERSIST_VAULT);
+    _vaultCache = null; renderRcBi();
+
     return {
       shHc: sh.hc,
       lensFromVal: lensFrom(),
@@ -336,8 +388,9 @@ const fcCSV = (() => {
       bothHasBoth: /בלי שיפור במוקד/.test(rBoth) && /עם שיפור המדדים/.test(rBoth) && /class="scenBox"/.test(rBoth) && rBoth.includes(String(pBase.months[0].N)) && rBoth.includes(String(pImp.months[0].N)),
       ovrHc: moOvr.H0, ovrNeed: moOvr.N, baseNeed0, baseGap0, gapOvr, ovrPulled,
       cleanScopeHdr, courseStatusExcluded, dec30FirstMo,
-      histOvlCount, ysOverallPct: ys.overall ? ys.overall.pct : null, yKpiVal, yKpiDelta, yKpiCap,
-      hasTodayDiv, hasPastRow, hasLearnBtn, floorOverrideOk, futYieldLearned, certPopEqual, certDpOnTop, certDpPickWorks, rowH, stickyFrozenOk, filtWorks
+      histOvlCount, ysOverallPct: ys.overall ? ys.overall.pct : null, yKpiVal, yKpiNoDelta, yKpiSub, yKpiCap, yKpiDots, yKpiHasAxis,
+      hasTodayDiv, hasPastRow, hasLearnBtn, floorOverrideOk, futYieldLearned, certPopEqual, certDpOnTop, certDpPickWorks, rowH, stickyFrozenOk, filtWorks,
+      noCutDef, noCutZeroCuts, canCutWhenOff, wfConserved, vSerOk, biCanvasOk, biInReportOk
     };
   });
 
@@ -365,11 +418,14 @@ const fcCSV = (() => {
   ok(r.courseStatusExcluded, "Reps with status='קורס' are excluded from active HC, ironCapAt & needed-N calculation");
   ok(r.dec30FirstMo === "2027-01", "End-of-month <5-day stub (Dec 30) is skipped so planning & KPI start at full next month (" + r.dec30FirstMo + ")");
   ok(r.histOvlCount === 0, "Finished historical courses NEVER trigger false overlap warnings (" + r.histOvlCount + ")");
-  ok(r.ysOverallPct === 80 && r.yKpiVal === "80%" && /\+20/.test(r.yKpiDelta) && /70%/.test(r.yKpiCap) && /90%/.test(r.yKpiCap), `Actual certification KPI card shows weighted sum-over-sum (${r.yKpiVal}), start→end delta (${r.yKpiDelta}) and dated start/end captions (${r.yKpiCap})`);
+  ok(r.ysOverallPct === 80 && r.yKpiVal === "80%" && r.yKpiNoDelta && /משוקלל/.test(r.yKpiSub) && r.yKpiDots === 2 && r.yKpiHasAxis && /70%/.test(r.yKpiCap) && /90%/.test(r.yKpiCap), `Actual certification KPI card shows weighted sum-over-sum (${r.yKpiVal}), clean X-axis + ${r.yKpiDots} course dots, no confusing delta chip, and dated start/end captions (${r.yKpiCap})`);
   ok(r.hasTodayDiv && r.hasPastRow && r.floorOverrideOk, "Chronological cohort table renders Today divider, clear Past status badges & actual floor-date override");
   ok(r.stickyFrozenOk && r.filtWorks, `Compact 1-line rows (${r.rowH}px <= 44px), frozen sticky thead in .cohWrap & All/Active filter works`);
   ok(r.certPopEqual && r.certDpOnTop && r.certDpPickWorks, "Certification modal has pixel-identical R1/R2 fields & date picker opens ON TOP (hit-tested) and sets date cleanly");
   ok(r.hasLearnBtn && r.futYieldLearned === 80, `1-click learned past yield applies per-site actual rate (${r.futYieldLearned}%) to upcoming courses`);
+  ok(r.noCutDef && r.noCutZeroCuts && r.canCutWhenOff, "Course cut floor = 0 (noCutCourses default true) prevents canceling courses while toggle restores cuts");
+  ok(r.wfConserved && r.vSerOk, "Indestructible Iron Vault conserves exact weekly Iron pool (150h +40 -40 +10 -10 = 150h), tracks rep names/hours & weekday interval shifts");
+  ok(r.biCanvasOk && r.biInReportOk, "Recruitment BI Studio renders 2x Retina Waterfall canvas + Names drilldown and embeds PNG + drilldown into Word/PDF report");
   ok(r.briefMs < 600, `Executive Brief generates fast (${r.briefMs} ms < 600 ms)`);
 
   console.log(out.join("\n"));
